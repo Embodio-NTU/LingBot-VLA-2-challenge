@@ -50,9 +50,11 @@ def audit(shared,r004,r001,expected_episode_sha,rtc_fixtures=None):
             if len(raw)!=len(set(raw)):raise ValueError('Duplicate raw seeds')
             if raw[:len(old[setting][task])]!=old[setting][task]:raise ValueError('Published extension changed original D seeds')
             chosen=raw[10:30]
+            legacy=r1.get(setting,{}).get(task)
             record=dict(c_seeds=chosen,d_overlap=sorted(set(chosen)&set(old[setting][task][:10])),
-                        r001_10_29_overlap=sorted(set(chosen)&set(r1[setting][task][10:30])),
-                        r001_10_29_equal=chosen==r1[setting][task][10:30],cases=[])
+                        r001_10_29_overlap=sorted(set(chosen)&set(legacy[10:30])) if legacy is not None else None,
+                        r001_10_29_equal=chosen==legacy[10:30] if legacy is not None else None,
+                        r001_setting_available=legacy is not None,cases=[])
             if record['d_overlap']:raise ValueError('C and D task-seeds overlap')
             for seed in chosen:
                 relative=f'cases/{setting}/{task}/{seed:03d}.json'
