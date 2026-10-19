@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import socket
 import subprocess
 import sys
 import time
@@ -16,6 +17,14 @@ def main(a):
     worker.mkdir(parents=True,exist_ok=False);(worker/'episodes').mkdir();(worker/'jobs').mkdir()
     repo=Path(a.repo).resolve();sim=Path(a.simulator).resolve();runtime=Path(a.runtime).resolve()
     model=spec['model'];gpu=spec['gpu'];port=a.port
+    # Detect pre-existing listeners without disturbing them. Port 0 asks the OS.
+    with socket.socket() as reservation:
+        try:reservation.bind(('127.0.0.1',port))
+        except OSError:
+            if port==0:raise
+            print('REQUESTED_PORT_OCCUPIED',port,flush=True)
+            reservation.bind(('127.0.0.1',0))
+        port=reservation.getsockname()[1]
     occupied=subprocess.check_output(['nvidia-smi','--id',str(gpu),'--query-compute-apps=pid','--format=csv,noheader'],text=True).strip()
     if occupied:raise RuntimeError(f'Reserved GPU occupied before worker launch: {occupied}')
     env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(gpu),CUBLAS_WORKSPACE_CONFIG=':4096:8',
@@ -31,7 +40,7 @@ def main(a):
     if model['has_history']:command+=['--history',model['history']]
     with (worker/'server.log').open('xb') as f:
         server=subprocess.Popen(command,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
-    stats=dict(worker=a.worker,gpu=gpu,pid=os.getpid(),server_pid=server.pid,completed=0,planned=len(spec['jobs']))
+    stats=dict(worker=a.worker,gpu=gpu,port=port,pid=os.getpid(),server_pid=server.pid,completed=0,planned=len(spec['jobs']))
     def status(**kwargs):
         stats.update(kwargs);tmp=worker/'status.tmp';tmp.write_text(json.dumps(stats,indent=2));tmp.replace(worker/'status.json')
     status(state='loading')

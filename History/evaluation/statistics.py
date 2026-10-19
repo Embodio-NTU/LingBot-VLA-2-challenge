@@ -54,6 +54,45 @@ def dependency_warning(result):
     return result.get('n',0)>0 and result['delta']<=-.10+1e-12 and result['delta_ci'][1]<0
 
 
+def compare_gains(history_a,control_a,history_b,control_b):
+    """Paired interaction (history-control) at k_a minus that at k_b."""
+    maps=[{key(r):r for r in rows if r['status']=='valid'} for rows in (history_a,control_a,history_b,control_b)]
+    common=sorted(set.intersection(*(set(m) for m in maps)))
+    if not common:return dict(n=0)
+    for k in common:
+        for field in ['case_sha256','seed_manifest_sha256','precision','moe_backend','H','flow_steps','policy_seed']:
+            if len({m[k].get(field) for m in maps})!=1:raise ValueError(f'Unpaired interaction {field}: {k}')
+    delta=np.array([maps[0][k]['success']-maps[1][k]['success']-maps[2][k]['success']+maps[3][k]['success'] for k in common])
+    rng=np.random.default_rng(BOOTSTRAP_SEED);means=[];boots=[]
+    for task in sorted({k[0] for k in common}):
+        indices=np.array([i for i,k in enumerate(common) if k[0]==task])
+        means.append(delta[indices].mean());boots.append(delta[rng.choice(indices,(1000,len(indices)),replace=True)].mean(1))
+    return dict(n=len(common),delta=float(np.mean(means)),ci=np.quantile(np.stack(boots).mean(0),[.025,.975]).tolist())
+
+
+def select_k(rows, history_label, control_label, candidates=(20,35)):
+    def subset(model,k,setting):
+        return [r for r in rows if r['model']==model and r['k']==k and r['setting']==setting and r['history_mode']=='normal']
+    results={}
+    for k in candidates:
+        results[k]={s:paired(subset(history_label,k,s),subset(control_label,k,s)) for s in ['clean','randomized']}
+        if any(results[k][s].get('n')!=120 for s in ['clean','randomized']):
+            raise ValueError('C selection requires exactly 120 complete paired episodes per setting/configuration')
+        results[k]['clean_gate']=clean_gate(results[k]['clean'])
+    eligible=[k for k in candidates if results[k]['clean_gate']]
+    if not eligible:return dict(k=35,reason='No configuration passes clean gate; automatic risk fallback',risk=True,results=results)
+    best=max(eligible,key=lambda k:results[k]['randomized']['delta'])
+    reason='Largest randomized gain among configurations passing the clean gate'
+    interaction=None
+    if 35 in eligible and best!=35:
+        interaction=compare_gains(subset(history_label,best,'randomized'),subset(control_label,best,'randomized'),
+                                  subset(history_label,35,'randomized'),subset(control_label,35,'randomized'))
+        if interaction['ci'][0]<=0:
+            best=35;reason='No significant randomized gain advantage over eligible k35; predefined tie-break'
+    return dict(k=best,reason=reason,risk=False,results=results,randomized_gain_interaction=interaction,
+                append_k10=best==20)
+
+
 def setting_summary(rows):
     statuses={k:sum(r['status']==k for r in rows) for k in ('valid','invalid_env','runtime_error')}
     valid=[r for r in rows if r['status']=='valid']

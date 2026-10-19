@@ -83,8 +83,13 @@ def main(a):
     encoder = None
     history_meta = None
     if a.history:
+        if Path(a.history).resolve().parent != Path(a.weights).resolve():
+            raise ValueError('History and base weights must be exported from the same checkpoint bundle')
+        proof=json.loads((Path(a.weights)/'VERIFIED.json').read_text())
+        if hashlib.sha256(Path(a.history).read_bytes()).hexdigest()!=proof['history']['sha256']:
+            raise ValueError('History export hash mismatch')
         history_meta = torch.load(a.history, map_location='cpu', weights_only=False)
-        if history_meta['kind'] != 'target':
+        if history_meta['kind'] != 'target' or history_meta['updates']!=proof['step']-8000:
             raise ValueError('Wrong history representation')
         encoder = HistoryEncoder().cuda().eval()
         encoder.load_state_dict(history_meta['encoder'], strict=True)
