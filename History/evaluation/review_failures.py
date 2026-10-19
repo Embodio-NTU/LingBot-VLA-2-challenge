@@ -1,0 +1,96 @@
+"""Blinded visual review sheets; never infer failure labels from model or score."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import textwrap
+from PIL import Image,ImageDraw
+import numpy as np
+from History.evaluation.report import collect
+
+CATEGORIES=('perception_wrong_target','distractor','position_offset','jitter_intent_switch','other')
+
+
+def frames(video,indices,width=320,height=240):
+    select='+'.join(f'eq(n\\,{i})' for i in indices)
+    proc=subprocess.run(['ffmpeg','-v','error','-i',str(video),'-vf',f'select={select},scale={width}:{height}',
+                         '-vsync','0','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],capture_output=True,check=True)
+    size=width*height*3
+    if len(proc.stdout)!=len(indices)*size:raise ValueError('Review frame count mismatch')
+    return np.frombuffer(proc.stdout,np.uint8).reshape(len(indices),height,width,3)
+
+
+def prepare(a):
+    out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
+    rows,sources,health=collect(a.root,a.group,not a.progress)
+    cohort=[r for r in rows if r['setting']=='randomized' and r['status']=='valid']
+    failures=[r for r in cohort if not r['success']]
+    index=[]
+    for row in failures:
+        identity=json.dumps({k:row[k] for k in ['group','task','setting','seed','case_sha256']},sort_keys=True)
+        blind=hashlib.sha256(('history-failure-review-v1:'+identity).encode()).hexdigest()[:16]
+        index.append(dict(review_id=blind,row=row))
+    index.sort(key=lambda r:r['review_id'])
+    (out/'private_index.json').write_text(json.dumps(dict(sources=sources,health=health,cohort=cohort,failures=index),indent=2)+'\n')
+    template=[]
+    for item in index:
+        blind=item['review_id'];row=item['row'];video=Path(row['job_dir'])/'rollout.mp4'
+        meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
+                                                'stream=nb_frames,width,height','-of','json',str(video)],text=True))['streams'][0]
+        count=int(meta['nb_frames']);chosen=sorted(set(np.linspace(0,count-1,min(24,count),dtype=int).tolist()))
+        images=frames(video,chosen)
+        sheet=Image.new('RGB',(1280,110+270*((len(images)+3)//4)),color='white');draw=ImageDraw.Draw(sheet)
+        heading=f"Review {blind} | task {row['task']} | frame number = completed outer-action count"
+        draw.text((12,8),heading,fill='black')
+        for n,line in enumerate(textwrap.wrap(row.get('instruction',''),160)):
+            draw.text((12,30+15*n),line,fill='black')
+        for i,(frame,number) in enumerate(zip(images,chosen)):
+            x=i%4*320;y=110+i//4*270
+            draw.text((x+4,y),f'outer step {number}',fill='black')
+            sheet.paste(Image.fromarray(frame),(x,y+20))
+        sheet.save(out/(blind+'.jpg'),quality=90)
+        template.append(dict(review_id=blind,category=None,confidence=None,evidence_steps=[],note='',
+                             sheet=blind+'.jpg',requires_video_review=False))
+    (out/'annotations_template.json').write_text(json.dumps(template,indent=2)+'\n')
+    (out/'README.md').write_text('# Blinded failure review\n\n'+
+        'Inspect every sheet before labeling. Do not infer category from task, model identity or score. '+
+        'The private index is for aggregation after annotation. Step labels are outer-action indices, not physical seconds.\n\n'+
+        'Categories: perception_wrong_target; distractor; position_offset; jitter_intent_switch; other. '+
+        'Unclear evidence belongs in other with an uncertainty note. At least one observed step and a behavior description are required. '+
+        'Repeated-motion claims need consecutive frames/video inspection; sparse stills alone cannot prove jitter.\n')
+    print('FAILURE_REVIEW_READY',len(index),str(out))
+
+
+def summarize(a):
+    root=Path(a.review);index=json.loads((root/'private_index.json').read_text())
+    annotations=json.loads(Path(a.annotations).read_text());by_id={r['review_id']:r for r in annotations}
+    expected={r['review_id'] for r in index['failures']}
+    if len(by_id)!=len(annotations) or set(by_id)!=expected:raise ValueError('Every failure must have exactly one annotation')
+    groups={}
+    for row in index['cohort']:
+        g=groups.setdefault(row['group'],dict(valid_episodes=0,successes=0,failures=0,categories={c:0 for c in CATEGORIES},uncertain=0))
+        g['valid_episodes']+=1;g['successes']+=row['success'];g['failures']+=1-row['success']
+    for item in index['failures']:
+        ann=by_id[item['review_id']]
+        if ann['category'] not in CATEGORIES or ann['confidence'] not in ('high','medium','low') or not ann['note']:
+            raise ValueError('Incomplete visual annotation')
+        if ann['category']!='other' and not ann['evidence_steps']:raise ValueError('A specific failure category needs visual step evidence')
+        g=groups[item['row']['group']];g['categories'][ann['category']]+=1;g['uncertain']+=ann['confidence']=='low'
+    for g in groups.values():
+        g['category_rates_all_valid']={c:n/g['valid_episodes'] for c,n in g['categories'].items()}
+        if sum(g['categories'].values())!=g['failures']:raise ValueError('Failure counts do not sum')
+    report=dict(groups=groups,reviewer=a.reviewer,annotation_sha256=hashlib.sha256(Path(a.annotations).read_bytes()).hexdigest(),
+                method='blinded single primary behavior category; not proof of internal perception or intent causality')
+    with Path(a.output).open('x') as f:json.dump(report,f,indent=2);f.write('\n')
+    print(json.dumps(report,indent=2))
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
+    prep=sub.add_parser('prepare');prep.add_argument('--root',action='append',required=True);prep.add_argument('--group',action='append')
+    prep.add_argument('--output',required=True);prep.add_argument('--progress',action='store_true')
+    summary=sub.add_parser('summarize')
+    for key in ['review','annotations','reviewer','output']:summary.add_argument('--'+key,required=True)
+    a=p.parse_args();prepare(a) if a.command=='prepare' else summarize(a)

@@ -40,7 +40,7 @@ def main(a):
     if model['has_history']:command+=['--history',model['history']]
     with (worker/'server.log').open('xb') as f:
         server=subprocess.Popen(command,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
-    stats=dict(worker=a.worker,gpu=gpu,port=port,pid=os.getpid(),server_pid=server.pid,completed=0,planned=len(spec['jobs']))
+    stats=dict(worker=a.worker,gpu=gpu,port=port,pid=os.getpid(),server_pid=server.pid,completed=0,skipped=0,planned=len(spec['jobs']))
     def status(**kwargs):
         stats.update(kwargs);tmp=worker/'status.tmp';tmp.write_text(json.dumps(stats,indent=2));tmp.replace(worker/'status.json')
     status(state='loading')
@@ -67,7 +67,10 @@ def main(a):
         for job in spec['jobs']:
             # Coordinator can drain a group after a >=200-episode runtime alarm.
             drain=root/'drain_groups'/job['group']
-            if drain.exists():status(state='drained',reason=drain.read_text());break
+            if drain.exists():
+                stats['skipped']+=1
+                status(state='draining',reason=drain.read_text())
+                continue
             if server.poll() is not None:raise RuntimeError('Model server exited during rollouts')
             jobfile=worker/'jobs'/(job['id']+'.json');jobfile.write_text(json.dumps(job,indent=2))
             episode=worker/'episodes'/job['id'];status(state='running',current=job['id'])
@@ -91,7 +94,7 @@ def main(a):
                             job_dir=str(episode),history_inferences=0,total_inferences=0)
                 with (episode/'result.json').open('x') as f:json.dump(result,f,indent=2)
             stats['completed']+=1;status(state='running',current=None)
-        else:status(state='complete',current=None)
+        else:status(state='drained' if stats['skipped'] else 'complete',current=None)
     except BaseException as exc:
         status(state='infrastructure_error',error=repr(exc));raise
     finally:
