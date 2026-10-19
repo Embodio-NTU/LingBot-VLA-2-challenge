@@ -132,3 +132,7 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 ## 2026-10-19 22:42 UTC：原8k配对基线首个异常率检查
 
 原8k同内核k35冻结D清单已尝试209/1000回合，209 valid、0 runtime_error、0 invalid_env；runtime_error/(valid+runtime_error)=0%，达到至少200回合的检查分母，未触发2%基础设施重跑规则。检查仅用于健康判定，不据此提前选择k或报告模型效果。冻结plan SHA及原始健康快照保存在Results/history/stage_b_20261019/original8k_runtime200.json；后续仍检查全部1000回合。
+
+## 2026-10-19 22:48 UTC：冻结失败分类的可观察证据规则
+
+在新历史/对照评测揭盲前补充docs/failure_review.md，固定五类行为证据、其他/低置信度处理和单人审阅局限。新增segment工具按匿名review_id导出连续外层动作帧并记录视频SHA；既有prepare/summarize及活动评测协议均未变。原8k录像烟测成功提取30–53步24连续帧，人工检查标签与画面序列；这不是正式失败分类。输出保留在新reports/review_segment_smoke_20261019T224800Z。同步修正文档末尾遗留的旧预算，统一使用20:58修正的462–619 GPU小时。

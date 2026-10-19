@@ -87,10 +87,46 @@ def summarize(a):
     print(json.dumps(report,indent=2))
 
 
+def segment(a):
+    """Inspect consecutive outer-action frames without revealing model identity."""
+    root=Path(a.review)
+    index=json.loads((root/'private_index.json').read_text())
+    matches=[r for r in index['failures'] if r['review_id']==a.review_id]
+    if len(matches)!=1:raise ValueError('Unknown or duplicate review ID')
+    if a.start<0 or not 1<=a.count<=48 or a.stride<1:
+        raise ValueError('Require start >= 0, count 1..48 and stride >= 1')
+    row=matches[0]['row'];video=Path(row['job_dir'])/'rollout.mp4'
+    meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
+                                            'stream=nb_frames','-of','json',str(video)],text=True))['streams'][0]
+    count=int(meta['nb_frames'])
+    chosen=list(range(a.start,min(count,a.start+a.count*a.stride),a.stride))
+    if not chosen:raise ValueError('Requested segment starts after the last recorded frame')
+    out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
+    images=frames(video,chosen)
+    sheet=Image.new('RGB',(1280,110+270*((len(images)+3)//4)),color='white');draw=ImageDraw.Draw(sheet)
+    draw.text((12,8),f'Review {a.review_id} | task {row["task"]} | stride {a.stride} outer action(s)',fill='black')
+    for n,line in enumerate(textwrap.wrap(row.get('instruction',''),160)):
+        draw.text((12,30+15*n),line,fill='black')
+    for i,(frame,number) in enumerate(zip(images,chosen)):
+        x=i%4*320;y=110+i//4*270
+        draw.text((x+4,y),f'outer step {number}',fill='black')
+        sheet.paste(Image.fromarray(frame),(x,y+20))
+    sheet.save(out/'segment.jpg',quality=90)
+    proof=dict(review_id=a.review_id,outer_steps=chosen,consecutive=a.stride==1,
+               total_video_frames=count,video_sha256=hashlib.sha256(video.read_bytes()).hexdigest())
+    (out/'evidence.json').write_text(json.dumps(proof,indent=2)+'\n')
+    print(json.dumps(proof,indent=2))
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
     prep=sub.add_parser('prepare');prep.add_argument('--root',action='append',required=True);prep.add_argument('--group',action='append')
     prep.add_argument('--output',required=True);prep.add_argument('--progress',action='store_true')
     summary=sub.add_parser('summarize')
     for key in ['review','annotations','reviewer','output']:summary.add_argument('--'+key,required=True)
-    a=p.parse_args();prepare(a) if a.command=='prepare' else summarize(a)
+    seg=sub.add_parser('segment')
+    for key in ['review','review-id','output']:seg.add_argument('--'+key,required=True)
+    seg.add_argument('--start',type=int,required=True);seg.add_argument('--count',type=int,default=24)
+    seg.add_argument('--stride',type=int,default=1)
+    a=p.parse_args()
+    {'prepare':prepare,'summarize':summarize,'segment':segment}[a.command](a)
