@@ -98,3 +98,10 @@ A960job已按v1冻结，先派8个：bell/alarmclock randomized，original/combi
 A小批8/8 valid，原始/组合各2成功2失败，所有小批行完整计入A。4失败全部查看头/腕部均匀帧与疑似反复的密集帧，固定docs/rtc_failure_rubric_v1.md（SHA256 8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed）：各1铃反复接近撤回、1闹钟停滞证据不确定。试标不声称双盲/人类独立评审；小样本不作效果结论。未观察类别不补齐，未观看录像明确unreviewed。
 
 a3完整组合smoke valid/success1，GPU1–7已释放筛选，加入B1/a1的余下952回合派发。A精确计划：冻结v1各六任务clean/randomized前20（indices0–19），4条件original/combined×k20/35，无替换。计划SHA256 f78f455b541f8b15202da65c42db2c2b56fe7ef68a73a31dee7a9e8c9471e60e。B不适用；k37复核及clean门槛决定全量C，不把RTC门槛失败伪称RTC生效。
+
+
+## 2026-10-19T21:51:27.584795+00:00：统计、恢复与磁盘保护（D016）
+
+新增分类证据合并/全部valid分母/配对类别转移，未观看录像保留unreviewed；重复、场景/rubric/hash错配及给成功回合贴失败标签均拒绝。新增跨checkpoint统计，seed联合重采样，不池化McNemar p。7项分类/统计测试与4项collection/review测试通过；对真实阶段A小规模快照导出成功，非最终效果报告。
+
+原控制器已正常派发A，计划只替换本地监控进程以载入恢复/单实例锁、每分钟磁盘剩余量与5GiB自然drain保护；不停止远端episode、不重新派发A、不改已有产物。恢复后重用已冻结dispatch，新增watch目录；新阶段报告/决策存在时须一致或新目录输出。预算基于原上限：A回退按960/2160缩放为51.11GPUh，review32，C两条件300、每额外条件150；超30%依用户顺序停止v2（本已停）、B缩网格（本已不适用）、去归因、仅8k。阶段8k报告先于后续派发。

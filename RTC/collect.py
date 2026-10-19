@@ -16,7 +16,7 @@ def collect(dispatch, output):
         config = json.loads((Path(dispatch)/host/'node.json').read_text())
         python = str(Path(config['model_env'])/'bin/python')
         # Use the export implementation shipped with the immutable worker code.
-        script = ('import sys,json;sys.path.insert(0,'+repr(run)+');'
+        script = ('import sys,json,os;sys.path.insert(0,'+repr(run)+');'
                   'from RTC.report import export_node;'
                   'from pathlib import Path;'
                   'data=export_node('+repr(run)+');'
@@ -24,7 +24,8 @@ def collect(dispatch, output):
                   'cmd=Path("/proc/"+str(c["pid"])+"/cmdline");'
                   'data.update(controller_alive=cmd.exists() and '+repr(run)+' in '
                   'cmd.read_bytes().decode(errors="replace"),'
-                  'stop_requested=(Path('+repr(run)+')/"STOP").exists());'
+                  'stop_requested=(Path('+repr(run)+')/"STOP").exists(),'
+                  'local_free_bytes=os.statvfs("/var/tmp").f_bavail*os.statvfs("/var/tmp").f_frsize);'
                   'print(json.dumps(data))')
         raw = subprocess.check_output(['ssh', '-o', 'BatchMode=yes', host,
                                       shlex.quote(python)+' -B -c '+shlex.quote(script)], timeout=120)

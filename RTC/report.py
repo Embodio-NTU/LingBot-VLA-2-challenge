@@ -104,15 +104,17 @@ def summarize(exports, output):
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader()
         for row in rows:w.writerow({k:json.dumps(v) if isinstance(v,(list,dict)) else v for k,v in row.items()})
     cells=defaultdict(list)
-    for r in rows:cells[(r['checkpoint'],r['setting'],r['group'])].append(r)
+    for r in rows:
+        cells[(r['checkpoint'],r['setting'],r['group'])].append(r)
+        cells[('all_checkpoints',r['setting'],r['group'])].append(r)
     summaries={};comparisons={}
     for (ckpt,setting,group),values in sorted(cells.items()):
         key='/'.join((ckpt,setting,group))
         stats=success_summary(values)
         denominator=stats['counts']['valid']+stats['counts']['runtime_error']
         stats.update(runtime_error_rate=stats['counts']['runtime_error']/denominator if denominator else None,
-                     runtime_error_threshold_evaluable=denominator>=200,
-                     runtime_error_stop=denominator>=200 and stats['counts']['runtime_error']/denominator>.02,
+                     runtime_error_threshold_evaluable=ckpt!='all_checkpoints' and denominator>=200,
+                     runtime_error_stop=ckpt!='all_checkpoints' and denominator>=200 and stats['counts']['runtime_error']/denominator>.02,
                      gpu_hours=sum(r['wall_time_s'] for r in values)/3600,
                      boundary_mean=mean([r['boundary_mean'] for r in values if r['boundary_mean'] is not None]),
                      inference_mean_s=mean([r['inference_mean_s'] for r in values if r['inference_mean_s'] is not None]),

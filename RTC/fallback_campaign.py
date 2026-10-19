@@ -5,6 +5,7 @@ infrastructure/coverage stop returns control for diagnosis and a fresh rerun.
 """
 import argparse
 from datetime import datetime, timezone
+import fcntl
 import json
 from pathlib import Path
 import shlex
@@ -22,6 +23,40 @@ from RTC.statistics import paired_summary
 def write(path, value):
     with Path(path).open('x') as f:
         json.dump(value, f, indent=2)
+
+
+def frozen(path,value):
+    """Resume reuses identical decisions; it never replaces a prior artifact."""
+    path=Path(path)
+    if path.exists():
+        if json.loads(path.read_text())!=value:
+            raise ValueError(f'Existing frozen artifact differs: {path}')
+    else:write(path,value)
+
+
+def stage(root,name,plan,nodes,code,fixed=()):
+    dispatch=root/name
+    if not (dispatch/'dispatch.json').exists():
+        launch(plan,nodes,dispatch,code)
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    return watch(plan,[dispatch],root/(name+'-watch-'+stamp),fixed)
+
+
+def stage_report(exports,root,name):
+    # A resumed report uses a fresh directory; original reports remain intact.
+    output=root/name
+    if output.exists():
+        output=root/(name+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+    summarize(exports,output)
+    return output
+
+
+def budget(exports,expected):
+    rows=[r for p in exports for r in json.loads(Path(p).read_text())['rows']]
+    hours=sum(r['wall_time_s'] for r in rows)/3600
+    return dict(completed=len(rows),expected=expected,episode_gpu_hours=hours,
+        projected_gpu_hours=hours*expected/len(rows) if rows else None,
+        note='Episode sums exclude server startup/idle; partial completion can be success-biased.')
 
 
 def generate_jobs(host, groups, stage, checkpoint, count, all_tasks=False):
@@ -64,50 +99,74 @@ def run(a):
     if any(not json.loads(p.read_text())['controller_complete'] for p in existing):
         raise ValueError('Pilot has not released all workers')
     plan_remaining = root/'A-remaining-dispatched.json'
-    write(plan_remaining, missing)
-    launch(plan_remaining, nodes, root/'A-main', code)
-    status = watch(root/'A-jobs.json', [root/'A-main'], root/'A-watch', existing)
+    frozen(plan_remaining, missing)
+    if not (root/'A-main/dispatch.json').exists():
+        launch(plan_remaining,nodes,root/'A-main',code)
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    status = watch(root/'A-jobs.json', [root/'A-main'], root/('A-watch-'+stamp), existing)
     if status['action'] != 'COMPLETE':
         write(root/'campaign_stopped.json',dict(phase='A',status=status));return
     exports = list(map(Path,status['exports']))
     rows,_ = validate_plan(first_plan,exports)
-    summarize(exports, root/'A-report')
+    stage_report(exports,root,'A-report')
     selected = choose(rows,[c for c in cells('A',rtc=False) if c['condition']=='combined'],
                       reference_k=None,allow_risk=True)
-    write(root/'A-selection.json',selected)
-    write(root/'B-report.json',dict(status='NOT_APPLICABLE',reason='RTC failed real-pair hard gate; no guidance hyperparameters in combined condition',selection=selected))
+    frozen(root/'A-selection.json',selected)
+    frozen(root/'B-report.json',dict(status='NOT_APPLICABLE',reason='RTC failed real-pair hard gate; no guidance hyperparameters in combined condition',selection=selected))
     cfg = selected['selected']
     review_plan = generate_jobs('B1',cells('review',selected=cfg,rtc=False),'review','8k',20)
-    write(root/'review-jobs.json',review_plan)
-    launch(root/'review-jobs.json',nodes,root/'review',code)
-    status = watch(root/'review-jobs.json',[root/'review'],root/'review-watch')
+    frozen(root/'review-jobs.json',review_plan)
+    status = stage(root,'review',root/'review-jobs.json',nodes,code)
     if status['action']!='COMPLETE':
         write(root/'campaign_stopped.json',dict(phase='review',status=status));return
     review_exports = list(map(Path,status['exports']))
     review_rows,_ = validate_plan(review_plan,review_exports)
     exports += review_exports
-    summarize(exports,root/'review-report')
+    stage_report(exports,root,'review-report')
     decision = registered_review(rows+review_rows,cfg)
-    write(root/'review-selection.json',decision)
+    frozen(root/'review-selection.json',decision)
     if decision['selected'] is None:
         write(root/'campaign_stopped.json',dict(phase='clean_gate',reason='No combined configuration passes registered clean gate; do not start full C',decision=decision));return
     cfg = decision['selected']
     all_c_exports=[]
+    # Fallback-specific upper estimates scale only the A budget; B and seed-v2
+    # are already inactive. No budget reduction can affect seeds or labels.
+    budgets={'A':budget(exports[:len(exports)-len(review_exports)],len(first_plan)),
+             'review':budget(review_exports,len(review_plan))}
+    prior_over=budgets['A']['episode_gpu_hours']>(115*960/2160)*1.3 or budgets['review']['episode_gpu_hours']>32*1.3
+    frozen(root/'pre-C-budget.json',dict(phases=budgets,upper_estimates_gpu_h=dict(A=115*960/2160,review=32,C=300),
+        seed_v2='INACTIVE',B_grid='NOT_APPLICABLE',remove_attribution=prior_over))
     for checkpoint in ('8k','7k','9k'):
-        plan=generate_jobs('B1',cells('C',selected=cfg,rtc=False),'C',checkpoint,10,all_tasks=True)
-        write(root/f'C-{checkpoint}-jobs.json',plan)
-        launch(root/f'C-{checkpoint}-jobs.json',nodes,root/f'C-{checkpoint}',code)
-        status=watch(root/f'C-{checkpoint}-jobs.json',[root/f'C-{checkpoint}'],root/f'C-{checkpoint}-watch')
+        groups=cells('C',selected=cfg,rtc=False)
+        if prior_over:groups=[g for g in groups if g['condition']=='original' or g['k']==cfg['k']]
+        plan=generate_jobs('B1',groups,'C',checkpoint,10,all_tasks=True)
+        frozen(root/f'C-{checkpoint}-jobs.json',plan)
+        status=stage(root,'C-'+checkpoint,root/f'C-{checkpoint}-jobs.json',nodes,code)
         if status['action']!='COMPLETE':
             write(root/'campaign_stopped.json',dict(phase='C-'+checkpoint,status=status));return
         completed=list(map(Path,status['exports']))
         validate_plan(plan,completed)
         # 8k interim report is written BEFORE any 7k/9k dispatch.
-        summarize(completed,root/f'C-{checkpoint}-report')
+        stage_report(completed,root,f'C-{checkpoint}-report')
         all_c_exports+=completed
-    summarize(all_c_exports,root/'C-all-report')
+        # After 8k all conditions and its interim report, apply the final budget
+        # cut if extrapolated full C exceeds the registered upper estimate30%.
+        if checkpoint=='8k':
+            b=budget(completed,len(plan)*3)
+            frozen(root/'C-8k-budget.json',b)
+            upper=300+150*max(0,len(groups)-2)
+            if b['projected_gpu_hours']>upper*1.3:
+                prior_over=True
+                main_projection=b['projected_gpu_hours']*2/len(groups)
+                only8k=main_projection>300*1.3
+                frozen(root/'C-budget-reduction.json',dict(
+                    action='C_ONLY_8K' if only8k else 'C_MAIN_COMPARISON_ONLY',evidence=b,
+                    projected_main_gpu_hours=main_projection,upper_full_gpu_hours=upper,
+                    prior_steps=['seed_v2 inactive','B not applicable','C attribution removed for future dispatch']))
+                if only8k:break
+    stage_report(all_c_exports,root,'C-all-report')
     write(root/'simulation_complete.json',dict(time=datetime.now(timezone.utc).isoformat(),
-        config=cfg,C_reports=[str(root/f'C-{k}-report') for k in ('8k','7k','9k')],
+        config=cfg,C_reports=[str(p) for p in sorted(root.glob('C-?k-report'))],
         classification='Video review and category report still required; simulation completion is not final task delivery'))
 
 
@@ -116,4 +175,8 @@ if __name__=='__main__':
     p.add_argument('--campaign',required=True)
     p.add_argument('--nodes')
     p.add_argument('--pilot-exports',nargs='+',required=True)
-    run(p.parse_args())
+    a=p.parse_args()
+    # The lock is local orchestration metadata, never a remote result file.
+    with (Path(a.campaign)/'controller.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        run(a)

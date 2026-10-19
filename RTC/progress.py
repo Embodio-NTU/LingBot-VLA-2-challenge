@@ -63,10 +63,16 @@ def watch(plan_path, dispatches, output, fixed_exports=(), interval=60):
                       exports=list(map(str, paths)),
                       episode_gpu_hours=sum(r['wall_time_s'] for r in rows)/3600)
         workers = [json.loads(p.read_text()) for p in paths]
+        status['disk_free_bytes']={d.get('ssh_host',d['run']):d.get('local_free_bytes') for d in workers
+                                   if 'local_free_bytes' in d}
+        low_disk=[host for host,n in status['disk_free_bytes'].items() if n<5*1024**3]
         stopped = [d['run'] for d in workers if d.get('stop_requested') or
                    (not d.get('controller_alive', True) and not d['controller_complete']) or
                    (d['controller_complete'] and d['controller_complete']['stopped'])]
-        if status['nonfinite'] or status['runtime_breaches']:
+        if low_disk:
+            stop(dispatches,status)
+            status.update(action='LOW_DISK_DRAIN',low_disk=low_disk)
+        elif status['nonfinite'] or status['runtime_breaches']:
             stop(dispatches, status)
             status['action'] = 'DRAIN_AND_INSPECT_FRESH_GROUP_RERUN'
         elif stopped:
