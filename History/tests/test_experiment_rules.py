@@ -2,6 +2,7 @@ import unittest
 import numpy as np
 from History.evaluation.statistics import paired,clean_gate,dependency_warning,select_k,select_k10_extension,C_TASKS
 from History.train_watchdog import divergent
+from History.evaluation.health import group_health
 
 
 def rows(values):
@@ -63,6 +64,16 @@ class ExperimentRules(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Duplicate'):paired(a,a)
         a=rows([1,0]);a[0]['setting']='clean';a[1]['setting']='randomized'
         with self.assertRaisesRegex(ValueError,'not be pooled'):paired(a,a)
+
+    def test_runtime_alarm_denominator_and_strict_threshold(self):
+        rr=[dict(status='runtime_error')]*5+[dict(status='valid')]*194
+        self.assertFalse(group_health(rr,1000)['runtime_alarm'])
+        self.assertTrue(group_health(rr+[dict(status='valid')],1000)['runtime_alarm'])
+        rr=[dict(status='runtime_error')]*4+[dict(status='valid')]*196
+        self.assertFalse(group_health(rr,1000)['runtime_alarm'])
+        result=group_health(rr+[dict(status='invalid_env')]*100,1000)
+        self.assertEqual(result['runtime_denominator'],200)
+        self.assertEqual(result['runtime_error_rate'],.02)
 
 
 if __name__=='__main__':unittest.main()
