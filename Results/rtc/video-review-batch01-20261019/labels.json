@@ -1,0 +1,231 @@
+[
+  {
+    "review_id": "24d4aae08ab1f02c",
+    "hostname": "lyg2024",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00013/result.json",
+    "source_sha256": "38ab2996cc67ec9e188865f7873cf4081eed7d0214ebf61a4ebb94887af6578b",
+    "case_sha256": "a79589aade9848c1a89a8be83a3da32e85a5b8f4be86ca971249e5abedca09a3",
+    "task": "click_alarmclock",
+    "seed": 19,
+    "k": 20,
+    "setting": "randomized",
+    "condition": "combined",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00013/artifacts/three_views.mp4",
+    "video_sha256": "119f55d002a4df9a5db98af24a042bf76595cb99f9f66a8c99673f897b942c08",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "evidence": "绿色指针钟附近接近后停滞；头部/右腕及20–120密集帧显示调整后稳定悬停，139–400无可确认推进。未确认两次方向反转；下压接触/深度不足以判为稳定位置偏差。",
+    "timestamps": [
+      {
+        "frames": [
+          0,
+          35,
+          70,
+          139,
+          261,
+          400
+        ],
+        "fps": 20,
+        "views": [
+          "head",
+          "left_wrist",
+          "right_wrist"
+        ],
+        "note": "全程均匀帧；若有dense目录同时复核20–120的24帧。"
+      }
+    ],
+    "reviewed_sheets": [
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/24d4aae08ab1f02c/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/24d4aae08ab1f02c/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/24d4aae08ab1f02c/right_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/24d4aae08ab1f02c/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/24d4aae08ab1f02c/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/24d4aae08ab1f02c/right_wrist.jpg"
+    ],
+    "reviewer": "RTC task agent",
+    "reviewed_at": "2026-10-19T22:03:29.920789+00:00"
+  },
+  {
+    "review_id": "4a8a8a0618606e26",
+    "hostname": "lyg2051",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00013/result.json",
+    "source_sha256": "2b66dcd70b7e8a436a6d8f683a99575ea73faaaa3968445be9cc174ea84a3380",
+    "case_sha256": "b650a8f2744400800ecbfb6932e7701d31a53cb0a17e23559e363cf6cab7e580",
+    "task": "click_alarmclock",
+    "seed": 27,
+    "k": 20,
+    "setting": "randomized",
+    "condition": "combined",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00013/artifacts/three_views.mp4",
+    "video_sha256": "fe0a9ae60eebbbc26c58bf20afcf15e4ff6d38e007d5fb1843344f58986d0d44",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "evidence": "左腕持续显示目标指针钟，手臂接近侧后方后长期停滞。头部另一臂靠近喷罐不能证明干扰物操作；接触/深度不足以确定主因。",
+    "timestamps": [
+      {
+        "frames": [
+          0,
+          35,
+          70,
+          139,
+          261,
+          400
+        ],
+        "fps": 20,
+        "views": [
+          "head",
+          "left_wrist",
+          "right_wrist"
+        ],
+        "note": "全程均匀帧；若有dense目录同时复核20–120的24帧。"
+      }
+    ],
+    "reviewed_sheets": [
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/4a8a8a0618606e26/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/4a8a8a0618606e26/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/4a8a8a0618606e26/right_wrist.jpg"
+    ],
+    "reviewer": "RTC task agent",
+    "reviewed_at": "2026-10-19T22:03:29.920815+00:00"
+  },
+  {
+    "review_id": "5ef4610dfd3f6a7e",
+    "hostname": "lyg2024",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00012/result.json",
+    "source_sha256": "a403f425cc3eccae2d21dbcbed29f5765f60ae8bb880bd20f370152d95e257e9",
+    "case_sha256": "b2bedccaf9f7256f07441d153859d992965d70669a05532734046bc6ac00d26c",
+    "task": "click_alarmclock",
+    "seed": 14,
+    "k": 20,
+    "setting": "randomized",
+    "condition": "combined",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00012/artifacts/three_views.mp4",
+    "video_sha256": "400feb03692a3df63b69cba655532b7d4219a91df19cd4af2d9a2385526773d7",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "evidence": "数码钟附近接近后悬停；头部、左腕及20–120密集帧未确认反复撤回。二维码标牌邻近不足以证明受干扰；是否压中目标因接触遮挡不确定。",
+    "timestamps": [
+      {
+        "frames": [
+          0,
+          35,
+          70,
+          139,
+          261,
+          400
+        ],
+        "fps": 20,
+        "views": [
+          "head",
+          "left_wrist",
+          "right_wrist"
+        ],
+        "note": "全程均匀帧；若有dense目录同时复核20–120的24帧。"
+      }
+    ],
+    "reviewed_sheets": [
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/5ef4610dfd3f6a7e/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/5ef4610dfd3f6a7e/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/5ef4610dfd3f6a7e/right_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/5ef4610dfd3f6a7e/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/5ef4610dfd3f6a7e/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/5ef4610dfd3f6a7e/right_wrist.jpg"
+    ],
+    "reviewer": "RTC task agent",
+    "reviewed_at": "2026-10-19T22:03:29.920851+00:00"
+  },
+  {
+    "review_id": "93ed694e81134b1a",
+    "hostname": "lyg2024",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00009/result.json",
+    "source_sha256": "fed0eec1a13a0c58bdf80ac38983cd593871158dcefb6aeed66046ced7d85c35",
+    "case_sha256": "cd6473a6ccbdbf057810c061fdd22ee8af9c351637649a3e139a6045615f5977",
+    "task": "click_alarmclock",
+    "seed": 8,
+    "k": 20,
+    "setting": "randomized",
+    "condition": "combined",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00009/artifacts/three_views.mp4",
+    "video_sha256": "63966239d1b49c97ba51ae832ec2fbdba4405af2493e8d5c4093295e09a70c6d",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "evidence": "手臂向数码钟接近后长期停滞，左腕目标填满画面；没有确认的多次方向反转或干扰物操作，无法仅凭画面确定下压/深度偏差。",
+    "timestamps": [
+      {
+        "frames": [
+          0,
+          35,
+          70,
+          139,
+          261,
+          400
+        ],
+        "fps": 20,
+        "views": [
+          "head",
+          "left_wrist",
+          "right_wrist"
+        ],
+        "note": "全程均匀帧；若有dense目录同时复核20–120的24帧。"
+      }
+    ],
+    "reviewed_sheets": [
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/93ed694e81134b1a/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/93ed694e81134b1a/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/93ed694e81134b1a/right_wrist.jpg"
+    ],
+    "reviewer": "RTC task agent",
+    "reviewed_at": "2026-10-19T22:03:29.920862+00:00"
+  },
+  {
+    "review_id": "9d21e8d37c712090",
+    "hostname": "lyg2051",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00010/result.json",
+    "source_sha256": "a9f4d1aec51128ee36ea671a4ed9b1d9cda75afc1bc1b16ada6c02dab1b70369",
+    "case_sha256": "0490ca7154fd84492378713b92f0ba0651a60b60b670e978357cc7953217c8ca",
+    "task": "click_alarmclock",
+    "seed": 23,
+    "k": 20,
+    "setting": "randomized",
+    "condition": "combined",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T214247Z-A-main/jobs/00010/artifacts/three_views.mp4",
+    "video_sha256": "6ecca203625173d45d6d5811c1474468a5d8cebc0eb256bc6e33274c876f4f58",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "evidence": "头部投影看似靠近瓶子，但右腕确认持续跟随数码钟；20–120密集帧为接近后稳定，139–400无推进。不能据瓶子邻近判干扰或错目标；接触失败主因不确定。",
+    "timestamps": [
+      {
+        "frames": [
+          0,
+          35,
+          70,
+          139,
+          261,
+          400
+        ],
+        "fps": 20,
+        "views": [
+          "head",
+          "left_wrist",
+          "right_wrist"
+        ],
+        "note": "全程均匀帧；若有dense目录同时复核20–120的24帧。"
+      }
+    ],
+    "reviewed_sheets": [
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/9d21e8d37c712090/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/9d21e8d37c712090/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01/9d21e8d37c712090/right_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/9d21e8d37c712090/head.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/9d21e8d37c712090/left_wrist.jpg",
+      "Operations/rtc/campaign-20261019T212658Z/review-batch-01-dense/9d21e8d37c712090/right_wrist.jpg"
+    ],
+    "reviewer": "RTC task agent",
+    "reviewed_at": "2026-10-19T22:03:29.920897+00:00"
+  }
+]
