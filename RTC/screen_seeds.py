@@ -28,7 +28,7 @@ def main(a):
     run = Path(a.run)
     run.mkdir(parents=True, exist_ok=False)
     base = Path(a.base)
-    assert sha(base) == BASE_HASH
+    assert sha(base) == a.base_hash
     m = json.loads(base.read_text())
     oldcases = Path(a.old_cases)
     seeds = copy.deepcopy(m['seeds'])
@@ -41,7 +41,7 @@ def main(a):
         try:
             chosen = list(seeds[setting][task])
             for seed in range(max(chosen) + 1, 400):
-                if len(chosen) == 20:
+                if len(chosen) == a.target_count:
                     break
                 j = run / 'screening' / setting / task / f'{seed:03d}'
                 j.mkdir(parents=True)
@@ -61,7 +61,7 @@ def main(a):
                 if r['status'] == 'valid':
                     chosen.append(seed)
                 print('SCREEN', gpu, setting, task, seed, r['status'], len(chosen), flush=True)
-            if len(chosen) != 20:
+            if len(chosen) != a.target_count:
                 raise RuntimeError(f'Insufficient seeds within frozen cap: {setting}/{task}')
             seeds[setting][task] = chosen
             write(run / 'selected' / setting / (task + '.json'), chosen)
@@ -69,7 +69,7 @@ def main(a):
             pool.put(gpu)
     with ThreadPoolExecutor(max_workers=len(a.gpus)) as executor:
         futures = [executor.submit(extend, setting, task)
-                   for setting in ['clean', 'randomized'] for task in TASKS]
+                   for setting in ['clean', 'randomized'] for task in a.tasks]
         for f in futures:
             f.result()
     shared = Path(a.publish)
@@ -88,14 +88,15 @@ def main(a):
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dst)
                 provenance[f'{setting}/{task}/{seed}'] = dict(source=str(src), sha256=sha(src),
-                    original_r004=seed in original,
+                    original_r004=seed in original[:10], base_version=seed in original,
                     initial_scene_sha256=hashlib.sha256(json.dumps(r['initial_scene'], sort_keys=True).encode()).hexdigest(),
                     instruction=r['instruction'])
-    write(shared / 'valid_seeds.json', dict(revision='shared_seeds_v1', seeds=seeds,
-          original_sha256=BASE_HASH, seed_cap=400, extended_tasks=TASKS,
-          selection='Preserve original ten; append ascending valid raw seeds; official expert criterion'))
+    write(shared / 'valid_seeds.json', dict(revision=a.revision, seeds=seeds,
+          original_sha256=BASE_HASH, base_sha256=a.base_hash, seed_cap=400,
+          extended_tasks=a.tasks, target_count=a.target_count,
+          selection='Preserve complete base prefix; append ascending valid raw seeds; official expert criterion'))
     write(shared / 'provenance.json', dict(created_utc=time.strftime('%FT%TZ', time.gmtime()),
-          base=str(base), base_sha256=BASE_HASH, cases=provenance,
+          base=str(base), base_sha256=a.base_hash, original_sha256=BASE_HASH, cases=provenance,
           screening_script_sha256=sha(__file__), episode_script_sha256=sha(Path(__file__).with_name('seed_episode.py'))))
     files = sorted(p for p in shared.rglob('*') if p.is_file())
     with (shared / 'SHA256SUMS').open('x') as f:
@@ -106,7 +107,7 @@ def main(a):
             p.chmod(0o444)
     # Append only; never rewrite the other route's reservations.
     Path(a.coord).parent.mkdir(parents=True, exist_ok=True)
-    coord_line = (f'\nRTC shared_seeds_v1 published: `{shared}`; '
+    coord_line = (f'\nRTC {a.revision} published: `{shared}`; '
                   f'manifest SHA256 `{sha(shared / "valid_seeds.json")}`.\n')
     try:
         with Path(a.coord).open('a') as f:
@@ -129,4 +130,8 @@ if __name__ == '__main__':
     for k in ['run', 'base', 'old-cases', 'publish', 'episode-shell', 'coord']:
         p.add_argument('--' + k, required=True)
     p.add_argument('--gpus', type=int, nargs='+', required=True)
+    p.add_argument('--tasks', nargs='+', default=TASKS)
+    p.add_argument('--target-count', type=int, default=20)
+    p.add_argument('--base-hash', default=BASE_HASH)
+    p.add_argument('--revision', default='shared_seeds_v1')
     main(p.parse_args())

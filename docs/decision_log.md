@@ -45,3 +45,13 @@ a7/lyg2111在已知旧安装路径通过render probe，GPU1在新采集smoke目�
 发现协调文件历史路线20:24Z登记a7全卡，本路线此前空闲探测后在20:30Z启动18回合采集，两者并发。20:31:39Z在本路线新目录设置STOP，停止新episode，当前episode自然结束后仅释放自己创建的server；不停止历史路线进程。已向协调文件追加冲突事实、a7不再提交、a6/B1 GPU1–7的新预留，a6/B1仍需渲染验证与启动前重新核查。不使用B6/B7，所有GPU0未知占用不动。
 
 保留已完成原始基线回合，剩余相同固定job迁移至新目录；冻结器必须核对最初18个task/setting/seed集合完整、无重复，不因为成功/失败或RTC效果选样。每episode至多5个pair，按全部连续pair索引均匀分位（含首尾）固定；所有原始pair保留。manifest与各推理点NPZ/JSON的SHA256冻结后才运行RTC。聚合先pair平均到episode，再task-setting等权，1000次episode-cluster bootstrap，RNG20261017；同时报告RTC对原始和grad_zero，后者用于同内核引导归因。primary重叠加权MSE和边界RMSE均依用户自动门槛判断。
+
+## 2026-10-19T20:52Z：seed发布、基础设施异常与新采集（D008）
+
+shared_seeds_v1已完成：1160 case，hash cd56ca2ec4038f21d632d539043143636fb5e776fb82194f786c0a485b2e6ae3，所有SHA256SUMS验证通过并只读，协调登记完成。历史路线需要六任务indices10–29，故在独立20261019T204150Z目录追加v1p1（原v1全部前缀不变），不启动全面v2。其正在运行的脚本provenance.base_sha256误写原r004常量，valid_seeds的base_sha256正确；本地已修复后续版本，发布后将以独立校正文件说明，不覆写原产物。v1候选错误审计无CUDA类基础设施故障；专家NoneType/target_pose错误按既有筛选协议保留并披露。
+
+a7固定18回合已完成13、未提交5，全部原记录保留。跨节点直连认证不可用，不改变SSH授权、不经RBS中转大资产，因此a6在新目录完整重采同18。a6回合00003在CuRobo初始化get_unique_nodes触发CUDA index out of bounds，发生在首次推理前；旧脚本将其写为invalid_env，该原行不改，语义应为runtime_error。发现后STOP阻止新episode，当前episode自然收尾，gate等待器退出，不把不完整集合送入验收。不计作RTC硬测试或真实门槛修复轮。
+
+新代码将CUDA/import/hash/protocol错误明确记runtime_error（无论是否已开始推理），scene重建不匹配记invalid_env；fixture配置遇任何非valid结果即停派发。未修改官方执行器、成功判定、seed、环境。B1同一randomized click_bell seed0完整烟测通过（66步、2次推理、valid/success1、99.06秒），证明此前失败不需替换seed。接着在B1新目录重采完整同18回合；不挑选旧试跑成功回合拼接。B6/B7禁用，a7留给历史路线，GPU0不动。
+
+此前部分目录标签由手工命名，与精确启动时间可能相差数分钟；进程controller.started、文件元数据及UTC日志为实际时间证据。今后标签统一由datetime.now(timezone.utc)生成。

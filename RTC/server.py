@@ -14,10 +14,17 @@ def main(a):
     output.mkdir(parents=True, exist_ok=False)
     base = load_baseline(a.deployment, a.source, a.checkpoint)
     from deploy.websocket_policy_server import WebsocketPolicyServer
+    code_files = sorted(Path(__file__).resolve().parent.glob('*.py'))
+    code_hashes = {p.name: sha(p) for p in code_files}
+    checkpoint_dir = Path(a.deployment)/'models'/a.checkpoint
+    checkpoint_proofs = {p.name: sha(p) for p in checkpoint_dir.glob('*.json')
+                         if p.name in ('READY.json', 'VERIFIED.json', 'SOURCE_MATCH.json')}
     metadata = dict(model=a.checkpoint, H=50, flow_steps=10, precision='bf16',
                     vision_attention=base.vla.model.config.vit_attn_implementation,
                     gpu=torch.cuda.get_device_name(0),
                     norm_sha256=sha(Path(a.deployment)/'configs/robotwin_norm.json'),
+                    code_sha256=__import__('hashlib').sha256(json.dumps(code_hashes, sort_keys=True).encode()).hexdigest(),
+                    code_files_sha256=code_hashes, checkpoint_proofs_sha256=checkpoint_proofs,
                     source='RTC.server', conditions=Sessions.conditions,
                     beta=a.beta, alpha=a.alpha, d=a.d, async_inference=False,
                     policy_action_interpolation=False, exec_steps_on_client=True)

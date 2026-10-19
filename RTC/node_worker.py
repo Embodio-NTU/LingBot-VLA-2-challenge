@@ -81,6 +81,9 @@ def main(a):
                 if result['nonfinite']:
                     (run/'STOP').touch(exist_ok=True)
                     raise FloatingPointError(f'Nonfinite guidance {directory}')
+                if config.get('require_all_valid', False) and result['status'] != 'valid':
+                    (run/'STOP').touch(exist_ok=True)
+                    raise RuntimeError(f'Fixture capture requires every frozen episode: {directory}')
                 # No result substitution or seed retries. Stage coordinator
                 # decides about fresh reruns of affected groups.
         finally:

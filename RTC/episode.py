@@ -15,6 +15,10 @@ import yaml
 from RTC.recording import Recorder, request_from_obs, sha, write_json
 
 
+class InvalidEnvironment(ValueError):
+    """A verified seed no longer reconstructs its frozen scene."""
+
+
 def scene(env):
     return dict(joints=env.get_obs()['joint_action']['vector'].tolist(), actors=[
         dict(name=a.name, pose=np.r_[a.get_pose().p, a.get_pose().q].tolist())
@@ -68,7 +72,7 @@ def main(a):
         env.setup_demo(now_ep_num=job['seed'], seed=job['seed'], is_test=True, **cfg)
         initial = scene(env)
         if not same_scene(initial, case['initial_scene']):
-            raise ValueError('Paired scene mismatch')
+            raise InvalidEnvironment('Paired scene mismatch')
         write_json(output/'initial_scene.json', initial)
         env.set_instruction(case['instruction'])
         client = WebsocketClientPolicy(host='127.0.0.1', port=a.port)
@@ -157,7 +161,10 @@ def main(a):
     except BaseException as exc:
         traceback.print_exc()
         nonfinite = nonfinite or 'Nonfinite' in str(exc) or 'NaN/Inf' in str(exc)
-        result.update(status='runtime_error' if result['inference_started'] else 'invalid_env',
+        # CUDA/import/hash/protocol failures remain runtime errors even before
+        # the first inference. Do not relabel infrastructure failures as seeds
+        # rejected by the official expert criterion.
+        result.update(status='invalid_env' if isinstance(exc, InvalidEnvironment) else 'runtime_error',
                       error=repr(exc))
     finally:
         if recorder:
