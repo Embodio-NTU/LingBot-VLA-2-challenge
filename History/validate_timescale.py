@@ -88,7 +88,8 @@ def run(a):
             traj = env.load_tran_data(0)
             cfg.update(left_joint_path=traj['left_joint_path'], right_joint_path=traj['right_joint_path'])
             env.set_path_lst(cfg)
-            # Observe boundaries without changing a single control/recording call.
+            # Observe dense-action boundaries without changing control/recording calls.
+            # This does not cover the separate simultaneous dual-arm path.
             original = env.take_dense_action
             def observe(this, *args, **kwargs):
                 first = int(this.FRAME_IDX); before = poses(this)
