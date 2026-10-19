@@ -1,5 +1,6 @@
 import unittest
-from History.evaluation.statistics import paired,clean_gate,dependency_warning
+import numpy as np
+from History.evaluation.statistics import paired,clean_gate,dependency_warning,select_k,select_k10_extension,C_TASKS
 from History.train_watchdog import divergent
 
 
@@ -15,6 +16,10 @@ class ExperimentRules(unittest.TestCase):
         d=paired(a,b)
         self.assertAlmostEqual(d['delta'],.25);self.assertEqual(d['wins'],5);self.assertEqual(d['losses'],0)
         self.assertAlmostEqual(d['mcnemar_exact_p'],.0625)
+        diff=np.array([x['success']-y['success'] for x,y in zip(a,b)])
+        rng=np.random.default_rng(20261017)
+        legacy=[diff[rng.integers(0,len(diff),len(diff))].mean() for _ in range(1000)]
+        np.testing.assert_array_equal(d['delta_ci'],np.quantile(legacy,[.025,.975]))
         self.assertTrue(clean_gate(dict(n=120,delta=-.05,delta_ci=[-.11,.01])))
         self.assertFalse(clean_gate(dict(n=120,delta=-.06,delta_ci=[-.12,.01])))
         self.assertFalse(clean_gate(dict(n=120,delta=-.02,delta_ci=[-.04,-.001])))
@@ -31,6 +36,33 @@ class ExperimentRules(unittest.TestCase):
         self.assertIsNone(divergent({k:v for k,v in h.items() if k<8300},c))
         self.assertEqual(divergent(h,c)[-1]['stop'],8300)
         self.assertIsNone(divergent(h,c,after_step=8200))
+
+    def test_selection_attempted_denominator_and_k10_extension(self):
+        rr=[]
+        for model in ['history','control']:
+            for k in [10,20,35]:
+                for setting in ['clean','randomized']:
+                    for task in C_TASKS:
+                        for i in range(10,30):
+                            r=rows([1])[0]
+                            r.update(task=task,seed=i,episode_index=i,model=model,k=k,setting=setting,history_mode='normal',case_sha256=str((task,i)))
+                            r['success']=int(setting=='clean' or (model=='history' and k==20))
+                            if task==C_TASKS[0] and i==10:r['status']='invalid_env'
+                            rr.append(r)
+        selection=select_k(rr,'history','control')
+        self.assertEqual(selection['k'],20)
+        self.assertEqual(selection['results'][20]['clean']['n'],119)
+        self.assertEqual(select_k10_extension(rr,'history','control',selection)['k'],20)
+        for r in rr:
+            if r['setting']=='randomized' and r['model']=='history':r['success']=int(r['k']==10)
+        self.assertEqual(select_k10_extension(rr,'history','control',selection)['k'],10)
+        with self.assertRaisesRegex(ValueError,'120 frozen'):select_k(rr[:-1],'history','control')
+
+    def test_duplicate_and_mixed_setting_rejected(self):
+        a=rows([1,0]);a[1]['seed']=0
+        with self.assertRaisesRegex(ValueError,'Duplicate'):paired(a,a)
+        a=rows([1,0]);a[0]['setting']='clean';a[1]['setting']='randomized'
+        with self.assertRaisesRegex(ValueError,'not be pooled'):paired(a,a)
 
 
 if __name__=='__main__':unittest.main()

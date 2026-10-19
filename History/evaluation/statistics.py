@@ -13,10 +13,18 @@ C_TASKS=('click_bell','click_alarmclock','lift_pot','move_can_pot','press_staple
 def key(row):return row['task'],int(row['seed'])
 
 
+def unique_valid(rows):
+    if len({key(r) for r in rows})!=len(rows):
+        raise ValueError('Duplicate task-seed rows; analyze each setting/configuration separately')
+    if len({r.get('setting') for r in rows})>1:
+        raise ValueError('Clean and randomized must not be pooled')
+    return {key(r):r for r in rows if r['status']=='valid'}
+
+
 def paired(a,b):
-    """A minus B: resample paired seeds within each task, fixed task set."""
-    left={key(r):r for r in a if r['status']=='valid'}
-    right={key(r):r for r in b if r['status']=='valid'}
+    """A minus B: legacy pooled task-seed bootstrap, plus stratified sensitivity."""
+    left=unique_valid(a)
+    right=unique_valid(b)
     shared=sorted(set(left)&set(right))
     if not shared:return dict(n=0,unpaired_a=len(left),unpaired_b=len(right))
     for k in shared:
@@ -25,25 +33,30 @@ def paired(a,b):
     x=np.array([left[k]['success'] for k in shared],dtype=float)
     y=np.array([right[k]['success'] for k in shared],dtype=float)
     tasks=sorted({k[0] for k in shared});rng=np.random.default_rng(BOOTSTRAP_SEED)
+    indices=rng.integers(0,len(shared),(1000,len(shared)))
+    boot=np.stack((x[indices].mean(1),y[indices].mean(1)),axis=1)
+    diff=(x-y)[indices].mean(1)
+    rng=np.random.default_rng(BOOTSTRAP_SEED)
     samples=[]
     for task in tasks:
         indices=np.array([i for i,k in enumerate(shared) if k[0]==task])
         draw=rng.choice(indices,size=(1000,len(indices)),replace=True)
         samples.append(np.stack((x[draw].mean(1),y[draw].mean(1)),axis=1))
-    # Official fixed-task macro mean; complete planned data have equal counts.
-    boot=np.stack(samples,axis=1).mean(1)
+    stratified=np.stack(samples,axis=1).mean(1)
     task_means=np.array([[np.mean([left[k]['success'] for k in shared if k[0]==task]),
                           np.mean([right[k]['success'] for k in shared if k[0]==task])] for task in tasks])
     wins=int(((x==1)&(y==0)).sum());losses=int(((x==0)&(y==1)).sum())
-    diff=boot[:,0]-boot[:,1]
-    return dict(n=len(shared),tasks=len(tasks),a_success=float(task_means[:,0].mean()),
-                b_success=float(task_means[:,1].mean()),delta=float(np.mean(task_means[:,0]-task_means[:,1])),
+    return dict(n=len(shared),tasks=len(tasks),a_success=float(x.mean()),
+                b_success=float(y.mean()),delta=float((x-y).mean()),
                 a_ci=np.quantile(boot[:,0],[.025,.975]).tolist(),b_ci=np.quantile(boot[:,1],[.025,.975]).tolist(),
                 delta_ci=np.quantile(diff,[.025,.975]).tolist(),wins=wins,losses=losses,
                 mcnemar_exact_p=float(binomtest(wins,wins+losses,.5).pvalue) if wins+losses else 1.,
                 unpaired_a=len(left)-len(shared),unpaired_b=len(right)-len(shared),
                 bootstrap_replicates=1000,bootstrap_seed=BOOTSTRAP_SEED,
-                inference='Fixed-task exploratory paired estimate; not proof of non-inferiority')
+                bootstrap_unit='pooled paired task-seed, matching legacy k-ablation',
+                stratified_delta_ci=np.quantile(stratified[:,0]-stratified[:,1],[.025,.975]).tolist(),
+                macro_delta=float(np.mean(task_means[:,0]-task_means[:,1])),
+                inference='Exploratory paired estimate; not proof of non-inferiority')
 
 
 def clean_gate(result):
@@ -56,41 +69,66 @@ def dependency_warning(result):
 
 def compare_gains(history_a,control_a,history_b,control_b):
     """Paired interaction (history-control) at k_a minus that at k_b."""
-    maps=[{key(r):r for r in rows if r['status']=='valid'} for rows in (history_a,control_a,history_b,control_b)]
+    maps=[unique_valid(rows) for rows in (history_a,control_a,history_b,control_b)]
     common=sorted(set.intersection(*(set(m) for m in maps)))
     if not common:return dict(n=0)
     for k in common:
         for field in ['case_sha256','seed_manifest_sha256','precision','moe_backend','H','flow_steps','policy_seed']:
             if len({m[k].get(field) for m in maps})!=1:raise ValueError(f'Unpaired interaction {field}: {k}')
     delta=np.array([maps[0][k]['success']-maps[1][k]['success']-maps[2][k]['success']+maps[3][k]['success'] for k in common])
-    rng=np.random.default_rng(BOOTSTRAP_SEED);means=[];boots=[]
-    for task in sorted({k[0] for k in common}):
-        indices=np.array([i for i,k in enumerate(common) if k[0]==task])
-        means.append(delta[indices].mean());boots.append(delta[rng.choice(indices,(1000,len(indices)),replace=True)].mean(1))
-    return dict(n=len(common),delta=float(np.mean(means)),ci=np.quantile(np.stack(boots).mean(0),[.025,.975]).tolist())
+    rng=np.random.default_rng(BOOTSTRAP_SEED)
+    boots=delta[rng.integers(0,len(common),(1000,len(common)))].mean(1)
+    return dict(n=len(common),delta=float(delta.mean()),ci=np.quantile(boots,[.025,.975]).tolist())
 
 
 def select_k(rows, history_label, control_label, candidates=(20,35)):
     def subset(model,k,setting):
         return [r for r in rows if r['model']==model and r['k']==k and r['setting']==setting and r['history_mode']=='normal']
     results={}
+    planned={}
     for k in candidates:
+        for setting in ['clean','randomized']:
+            for model in [history_label,control_label]:
+                rr=subset(model,k,setting)
+                expected={(t,i) for t in C_TASKS for i in range(10,30)}
+                observed={(r['task'],r['episode_index']) for r in rr}
+                if len(rr)!=120 or observed!=expected:
+                    raise ValueError('C selection requires all 120 frozen episodes attempted per setting/configuration')
+                if any(r['status'] not in ('valid','invalid_env','runtime_error') for r in rr):
+                    raise ValueError('Unknown or unfinished episode status')
+                unique_valid(rr)
+                identities={key(r) for r in rr}
+                if setting in planned and identities!=planned[setting]:
+                    raise ValueError('C configurations do not use identical frozen task-seed lists')
+                planned[setting]=identities
         results[k]={s:paired(subset(history_label,k,s),subset(control_label,k,s)) for s in ['clean','randomized']}
-        if any(results[k][s].get('n')!=120 for s in ['clean','randomized']):
-            raise ValueError('C selection requires exactly 120 complete paired episodes per setting/configuration')
         results[k]['clean_gate']=clean_gate(results[k]['clean'])
     eligible=[k for k in candidates if results[k]['clean_gate']]
-    if not eligible:return dict(k=35,reason='No configuration passes clean gate; automatic risk fallback',risk=True,results=results)
+    if not eligible:return dict(k=35,reason='No configuration passes clean gate; automatic risk fallback',risk=True,results=results,append_k10=False)
     best=max(eligible,key=lambda k:results[k]['randomized']['delta'])
     reason='Largest randomized gain among configurations passing the clean gate'
     interaction=None
     if 35 in eligible and best!=35:
         interaction=compare_gains(subset(history_label,best,'randomized'),subset(control_label,best,'randomized'),
                                   subset(history_label,35,'randomized'),subset(control_label,35,'randomized'))
-        if interaction['ci'][0]<=0:
+        if not interaction['n'] or interaction['ci'][0]<=0:
             best=35;reason='No significant randomized gain advantage over eligible k35; predefined tie-break'
     return dict(k=best,reason=reason,risk=False,results=results,randomized_gain_interaction=interaction,
                 append_k10=best==20)
+
+
+def select_k10_extension(rows,history_label,control_label,initial):
+    if initial['k']!=20:raise ValueError('k10 extension is only enabled after k20 wins')
+    extended=select_k(rows,history_label,control_label,candidates=(10,20))
+    def subset(model,k):
+        return [r for r in rows if r['model']==model and r['k']==k and r['setting']=='randomized' and r['history_mode']=='normal']
+    interaction=compare_gains(subset(history_label,10),subset(control_label,10),
+                              subset(history_label,20),subset(control_label,20))
+    use10=(extended['results'][10]['clean_gate'] and interaction['n']>0 and interaction['ci'][0]>0)
+    return dict(k=10 if use10 else 20,reason='k10 has a significant larger randomized gain and passes clean gate' if use10 else
+                'k10 did not demonstrate a larger randomized gain with clean gate; retain selected k20',
+                risk=False,results=extended['results'],randomized_gain_interaction=interaction,append_k10=False,
+                initial_selection=initial)
 
 
 def setting_summary(rows):

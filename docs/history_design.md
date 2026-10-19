@@ -91,7 +91,7 @@ C等待RTC共享 `shared_seeds_v1` 六任务×两设置×20清单路径及SHA256
 
 D为2模型×50任务×2设置×10=2000，冻结r004（sha `e94062541d6253dacfa96d9181f1de406d198979f7c71b25777ba2af679a1468`）。分别报告clean/randomized成功率、95% CI、配对差和检验；不合并设置。不显著只称“未检出退化”，不作非劣性证明。额外报告排除C六任务后的44任务敏感性结果。若选定k已有相同r004原8k结果，核对dtype/内核/筛选/场景hash后做历史、续训对照、原8k的三方配对；不混用不同协议结果。
 
-每episode一行CSV，保留status/seed/scenehash/precision/kernel/history计数。valid-only成功率与invalid_env/runtime_error分别报告；相同任务seed完整有效配对，1000次任务内episode配对bootstrap(seed20261017)，exact双侧McNemar，保留分母。≥200已运行episode后runtime_error/(valid+runtime_error)>2%时诊断基础设施，修复后在新时间戳目录重跑受影响组，旧记录保留；invalid_env不混入。
+每episode一行CSV，保留status/seed/scenehash/precision/kernel/history计数。valid-only成功率与invalid_env/runtime_error分别报告；相同任务seed完整有效配对，1000次以task×seed为配对单位的总体bootstrap(seed20261017，与原k消融代码一致；任务内分层CI另作敏感性分析)，exact双侧McNemar，保留分母。≥200已运行episode后runtime_error/(valid+runtime_error)>2%时诊断基础设施，修复后在新时间戳目录重跑受影响组，旧记录保留；invalid_env不混入。
 
 randomized失败录像按{感知/找错目标,干扰物误导,位置偏差,抖动/意图反复,其他}分类，尽可能盲标，不确定归其他；比较数量和占所有episode比例，不以失败内占比代替总量收益。
 
