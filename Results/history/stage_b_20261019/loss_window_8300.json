@@ -1,0 +1,17 @@
+{
+  "history": {
+    "start": 8201,
+    "stop": 8300,
+    "mean_loss": 0.01573698043823242,
+    "finite": true,
+    "median_step_seconds": 17.067296862602234
+  },
+  "control": {
+    "start": 8201,
+    "stop": 8300,
+    "mean_loss": 0.01570969581604004,
+    "finite": true,
+    "median_step_seconds": 16.910305619239807
+  },
+  "ratio": 1.0017368014321781
+}
