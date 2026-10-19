@@ -31,3 +31,11 @@
 12/12单元测试通过。真实FeatureTransform/部署norm往返也通过：14维有效索引0–11、28、29；原始与融合块round-trip最大绝对误差均2.384185791015625e-7（门槛2e-6）。padding不可能从14维物理块反推，比较明确仅有效维。第一轮错误已修复，没有放宽阈值、硬覆盖或改执行器。远端证据 /var/tmp/chenyuhong/rtc-correctness-20261019T2000Z/{unit-round1.log,unit-round2.log,codec-round1.log,codec-round2.json}。
 
 下一步a4 GPU1做真实模型内核回归/性能测试；合成观测仅用于内核和性能，不用于真实连续pair验收。真实pair仍需从基线闭环补采。复核本地保存的论文HTML公式2–5，与当前负时间符号/标量lambda/soft mask一致。
+
+## 2026-10-19T20:24Z：真实模型内核与性能（D006）
+
+a4真实8k模型测试完成。同grad dispatch的原始Euler与RTC零引导逐元素相同；重复grad调用相同；beta0输出不依赖target；fast-path速度重放与原Euler逐元素相同。原始inference-only Robby MoE自身固定噪声重复调用不逐元素一致（诊断最大约0.046875），不改该路径。fast与grad筛查失败：有效维max_abs=0.0087890625，2元素超过原阈值。按用户规则保留A/C的grad_zero组，并将RTC对grad_zero作为同内核方法归因，不把RTC对original差值全部归因于引导。
+
+每条件warmup2、测量10次：原始中位1.2562s/P95 1.2594s，grad_zero 1.6716s/1.6781s，RTC 3.0619s/3.0697s；峰值allocated分别12.2327/12.7197/12.7197GiB。RTC额外约1.806s（2.44倍原始采样）、0.487GiB。100次连续RTC调用的活跃分配恒为12973322240字节；初次带逐步审计调用NaN/Inf均0，重复性能段未开启逐步审计，不能声称对全部重复段做过逐tensor非有限计数。测试观测是合成图像，仅验证内核/资源，真实门槛另测。
+
+a7/lyg2111在已知旧安装路径通过render probe，GPU1在新采集smoke目录使用；旧仓库/安装/录像不修改。固定三任务两设置各3回合的真实基线采集计划，先运行一回合smoke验证新记录器与反馈协议。原始路径仍调用原模型sampler；额外观察器只记录速度，不改变输出。a3仍占GPU1–7筛seed；B6/B7禁用。证据根及完整JSON在Results报告中列出。

@@ -183,3 +183,29 @@ def sample_actions(model, images, img_masks, lang_tokens, lang_masks, state,
                        target=target, weights=weights, beta=beta,
                        grad_kernel=grad_kernel, active_mask=active_mask,
                        records=records)
+
+
+def sample_original(model, inputs, noise, active_mask, records):
+    """Call the unchanged upstream sampler, observing its velocity calls only.
+
+    The synchronous server serializes calls. No observer changes model inputs,
+    outputs, RNG or the upstream integration loop; the method is restored even
+    on failure. This keeps the original and combined baselines on their actual
+    inference-only kernel, including its measured numerical variability.
+    """
+    predict = model.predict_velocity
+    dt = torch.tensor(-1.0/model.config.num_steps, dtype=noise.dtype, device=noise.device)
+    def observe(state, pad, cache, x, t, **kw):
+        v = predict(state, pad, cache, x, t, **kw)
+        zero = torch.zeros_like(x)
+        record = _audit(dict(x=x, v=v, f=x-t[0]*v, r=zero, g=zero,
+                             correction=zero, x_next=x+dt*v),
+                        t[0], dt, 0., len(records), active_mask.to(x.device))
+        records.append(record)
+        return v
+    model.predict_velocity = observe
+    try:
+        with torch.no_grad():
+            return model.sample_actions(**inputs, noise=noise.clone())
+    finally:
+        model.predict_velocity = predict
