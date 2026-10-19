@@ -1,0 +1,32 @@
+{
+  "precision": "fp32",
+  "weights": "/mnt/cyh/lingbot_ablation_20261017_222248/models/8k",
+  "original_embed_sha256": "53c3cb079c160e75d88cfbe62951698c34277ff21c294db9b28c00d56893a945",
+  "records": [
+    {
+      "task": "click_bell",
+      "max_abs_normalized": 0.0031517744064331055,
+      "max_abs_physical": 0.00024878978729248047,
+      "baseline_repeat_max": 0.0034654736518859863,
+      "threshold": 1e-06,
+      "passed": false
+    },
+    {
+      "task": "lift_pot",
+      "max_abs_normalized": 0.0009851008653640747,
+      "max_abs_physical": 0.0002478361129760742,
+      "baseline_repeat_max": 0.007730960845947266,
+      "threshold": 1e-06,
+      "passed": false
+    },
+    {
+      "task": "move_can_pot",
+      "max_abs_normalized": 0.0011610984802246094,
+      "max_abs_physical": 0.00044226646423339844,
+      "baseline_repeat_max": 0.002581685781478882,
+      "threshold": 1e-06,
+      "passed": false
+    }
+  ],
+  "passed": false
+}

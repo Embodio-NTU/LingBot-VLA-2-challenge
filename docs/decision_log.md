@@ -28,3 +28,11 @@
 按情况3切换后备；不引入任务专用时间补偿。相对当前t的12个arm drive targets，来自HDF5 joint_action/vector及在线get_obs相同drive-target接口；不使用预测块未执行部分。六个零填充维保留原Linear(19,32)输入/70336参数结构，年龄在第19维；夹爪normalized目标不冒充rad，不加入历史分支。历史噪声0.002rad，截断3σ，只施加历史帧。target_sidecars对所有2500条逐帧核验processed state=raw[t]、action=raw[t+1]≤1e−6；549787训练帧中474787有效。
 
 实现选择：history.*作为小型独立复制模块，保持原主干DCP和Muon参数名不变；手动跨rank梯度平均、主干+history联合范数裁剪；AdamW/RNG/步数/归一化hash写入每rank extra_state.history，完整checkpoint不可缺这部分。这样能严格恢复原8k主干optimizer，不以allow_partial_load掩盖漏载。推理从同一checkpoint取主干及history组件，不按任务路由。
+
+## 2026-10-19 19:54 UTC：定位并修复零初始化测试中的推理不确定性
+
+原8k自重复FP32最高0.00773096、BF16 0.046875，不能归因于历史输入。实际第一层MoE输入重复测试定位到robby_moe down GEMM的FP32 atomic_add；固定slot顺序归约后，三个任务真实观测的完整动作在两种精度均逐元素相同，max abs=0。保留v4失败证据，阈值未放宽。
+
+修复仅在History模块中保存各top-k输出后顺序相加，保持原路由/GEMM/激活/中间精度，不改官方源文件、训练内核或执行器。当前尚无新成功率结果；预先冻结所有C/D组使用同一fixed_order内核。旧r004的8k原子内核结果因协议差异不直接配对，D追加同seed/k/新内核8k基线1000回合（约38–55 GPU小时），总预算更新360–479 GPU小时。不把修复不确定性等同于策略效果改进。
+
+另发现测试辅助suffix字段误取tuple第0项（time embedding），已改成第1项真正suffix并将重跑，完整动作比较本身不受此记录错误影响。50步训练试跑和对照3步验收进行中，B尚未启动。
