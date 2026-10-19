@@ -85,3 +85,9 @@ B1完整18/18基线回合冻结40 pair，manifest SHA256 d5b0bb3a289e7f8deae2ac8
 beta10对同40pair完成，weighted overlap MSE下降23.10%，boundary RMSE下降11.11%，NaN/Inf0；均有负paired delta CI，但边界未达20%硬线。按D012已经登记的复测出口，停止RTC条件，不扩大beta、不改变权重/dtype/grid、不硬覆盖。硬性单元与内核测试通过不抵消真实门槛失败。此轮只调beta，不声称修复已发现bug；最大2轮不是必须耗尽。详细报告Results/rtc/real-gate-20261019。
 
 后续A为original/combined ×k20/35×六任务×两设置×20=960回合；RTC10及grad_zero随RTC移除。B的RTC参数网格不适用，记录跳过而非伪造B成功率；A选择combined k后仍做original37/combined37复核，k*按既定clean门槛与分支规则进入C。六任务不换，后三个只称k敏感泛化任务，不虚称已经视频确认抖动。无新seed替换。B6/B7/a7继续排除，计划B1+a1已通过smoke的GPU1–7；启动前再次读协调与资源。
+
+## 2026-10-19T21:27Z：v1p1核验与阶段A小批启动（D014）
+
+v1p1已发布、1282原始hash全部核验，1280case，新增120valid/45invalid无基础设施故障；全部v1前缀不变，六任务两设置30，协调已登记。provenance错误用独立只读校正JSON和hash附录处理，不覆写原文件，详见Results/rtc/shared-seeds-v1p1-20261019。a3筛选释放。
+
+A960job已按v1冻结，先派8个：bell/alarmclock randomized，original/combined k20，indices0/1；它们属于A而非额外选样，剩余952不重复。B1/a1各GPU1/2，经派发器hostname/GPU/disk/coord重新核查。小批验证进程隔离及组合基线，并用于失败录像试标；rubric冻结后再发余下任务。此次小批失败不会替换seed或从A统计中丢弃。

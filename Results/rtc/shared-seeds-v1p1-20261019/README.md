@@ -1,0 +1,7 @@
+# shared_seeds_v1p1 发布核验
+
+路径 `/mnt/cyh/lingbot-shared-seeds/20261019T204150Z`。valid_seeds.json SHA256 `146775b0a9d25f4bf153813f4587892f57bf423ef12a27824b2753c2fb078a3e`；1280 cases，1282项原始SHA256SUMS全部通过。六任务 click_bell/click_alarmclock/lift_pot/move_can_pot/press_stapler/stamp_seal 在clean/randomized各30有效seed，全部v1前缀不变；其他清单保持v1。
+
+新增按raw seed升序筛165候选：120 valid，45 invalid_env；审计未发现CUDA、import、显存等基础设施故障。invalid主要35条专家不成功，9条物体不稳定、1条target_pose断言；原记录保留。无策略成功率筛选。
+
+发布脚本的provenance.base_sha256误记r004，valid_seeds.json的base_sha256已正确为v1的 `cd56ca2ec4038f21d632d539043143636fb5e776fb82194f786c0a485b2e6ae3`。不修改任何原产物；追加PROVENANCE_CORRECTION.json（SHA256 `71554e9f7c2a68d4e380d313be933faed11fc07c71ef7af77d64fedd2e3db6d9`）及SHA256SUMS.addendum。协调文件已登记，可供历史路线使用indices10–29；a3筛选GPU已释放。
