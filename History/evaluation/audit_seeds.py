@@ -27,6 +27,10 @@ def audit(shared,r004,r001,expected_episode_sha,rtc_fixtures=None):
     provenance=json.loads((shared/'provenance.json').read_text())
     if manifest['original_sha256']!=R004_SHA or provenance['base_sha256']!=R004_SHA:
         raise ValueError('Shared list changed its original source')
+    immediate_base=Path(provenance['base'])
+    immediate_sha=sha(immediate_base)
+    if immediate_sha!=manifest.get('base_sha256',R004_SHA):
+        raise ValueError('Shared immediate-parent manifest checksum mismatch')
     if provenance['episode_script_sha256']!=expected_episode_sha:
         raise ValueError('Expert-screen script differs from the inspected plan/check/instruction-fallback implementation')
     old=json.loads(r004.read_text())['seeds'];r1=json.loads(r001.read_text())['seeds'];seeds=manifest['seeds']
@@ -35,6 +39,8 @@ def audit(shared,r004,r001,expected_episode_sha,rtc_fixtures=None):
                 revision=manifest['revision'],checksum_files=len(checks),tasks={},
                 required_indices=list(range(10,30)),screening_script_sha256=provenance['screening_script_sha256'],
                 episode_script_sha256=expected_episode_sha,accepted=True,
+                immediate_base=str(immediate_base),immediate_base_sha256=immediate_sha,
+                provenance_base_sha256_label='original r004, not immediate parent' if immediate_sha!=R004_SHA else 'original r004',
                 rtc_fixtures=rtc_fixtures,rtc_fixture_schema='raw records retained for overlap review' if fixtures else None)
     for setting in ['clean','randomized']:
         report['tasks'][setting]={}
