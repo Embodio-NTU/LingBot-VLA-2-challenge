@@ -1,6 +1,6 @@
 # History memory：设计与阶段 A 验收合同
 
-状态：已按审核与最新补充修订；阶段 A 实现/验证中，未通过验收，未启动阶段 B。
+状态：阶段 A 全部验收通过；当前方案为第11节“目标轨迹记忆”。B从原8k起步，遵守已登记资源时刻和空闲复查；详见恢复A报告与decision_log。
 工作副本为 `LingBotVLA-history`，分支 `dev/history-memory`，基于 `0356e12`。
 本文件取代旧 history-inference-review 的多模态建议。最新用户修订优先于旧审核中的 t−3 参考与 CI 下界 −3pp 门槛。
 

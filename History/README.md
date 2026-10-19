@@ -1,35 +1,22 @@
-# Measured pose history (Stage A)
+# Target trajectory memory
 
-This package is isolated from the pristine upstream source and from other worktrees.
-The approved contract is in `docs/history_design.md`. Stage B is gated on passing Stage A; the latest autonomous rules in
-`docs/decision_log.md` supersede earlier review checkpoints. Nothing in this package launches substantive training.
+Current approved fallback is **目标轨迹记忆**, not measured motion history.
+The measured-pose diagnostics and their limitations remain in `Results/history/`.
+See `docs/history_design.md` and `docs/decision_log.md` for the contract and automatic rules.
 
-- `memory.py`: current-relative/base-axis features, zero-output 70,336-parameter
-  encoder, independent dropout decision, strict per-episode request contract.
-- `validate_timescale.py`: official two-pass clean expert collection with external
-  segment observers, then unchanged `take_action` replay. Collection is validation
-  only. `--collected` reads a retained collection cache without collecting again.
-- `run_timescale.sh`: explicit environment, fresh cache/output paths, chosen GPU.
-- `summarize_clean_motion.py`: original clean motion distributions and a kinematic
-  bell down/up estimate. These are not ground-truth contact/segment annotations.
-- `clean_statistics.py`: all eligible original clean training frames; excludes raw
-  final frame (no next target), warmup, and validation-only data. Logs pose hashes
-  and manifest provenance; does not claim rehashing the entire image HDF5 files.
+- `target_memory.py`, `prepare_targets.py`: current-relative executed arm targets at offsets 3…30, clean-only normalization and strict per-episode buffers.
+- `memory.py`: 70,336-parameter zero-output residual encoder, explicit whole-branch bypass.
+- `integration.patch`, `training.py`: expert state-token residual; separate synchronized AdamW/RNG, full DCP extra state and logging.
+- `deterministic_moe.py`: inference-only fixed-order expert reduction; identical backend for all evaluation arms, pristine upstream files preserved.
+- `identity_8k.py`: actual 8k fixed-noise full-action equality, baseline self-repeat and isolated MoE diagnostics.
+- `export.py`: full DCP validation, exact inference export and history rank consistency.
+- `evaluation/`: synchronous isolated sessions, executed-target capture, off/shuffle, frozen paired queues and bootstrap/McNemar reports.
+- `train_watchdog.py`: own-process-only preregistered recovery, new timestamped attempts, resource/start-time guards.
 
-CPU tests (in an existing environment with PyTorch):
+CPU verification in an existing PyTorch/SciPy environment:
 
 ```bash
-OMP_NUM_THREADS=2 python -m unittest History.tests.test_memory -v
+OMP_NUM_THREADS=2 python -m unittest discover -s History/tests -v
 ```
 
-The small encoder test verifies gradient startup at zero initialization. It is
-**not** the required real-8k fixed-noise full-action identity test or distributed
-optimizer/checkpoint acceptance test. Model/data/client integration and those
-acceptance checks remain pending until the time-scale gate is resolved.
-
-Online clients must append exactly one measured pose after each outer action and
-use the current latest pose as reference. Call `acknowledge` only for successful
-inference responses, and report the two counters plus fraction per episode.
-`validate_request` is called only by history policies; controls need no history.
-Explicit `off` diagnostics bypass deliberately; normal/shuffle cannot mask missing
-fields after step30. The caller must supply its independently tracked step count.
+Real GPU/model/simulator acceptance is documented separately; CPU tests do not substitute for it. No randomized demonstrations enter training. No official executor, old result or another worktree is modified.

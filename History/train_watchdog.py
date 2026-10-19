@@ -60,13 +60,13 @@ def complete_checkpoint(path):
     return (path/'model/.metadata').is_file() and (path/'optimizer/.metadata').is_file() and len(list((path/'extra_state').glob('*.pt')))==8
 
 
-def latest_checkpoint(attempts, original):
+def latest_checkpoint(attempts, original, before_step=10000):
     candidates=[(8000,Path(original))]
     for attempt in attempts:
         run=Path(attempt['run'])
         text=Path(attempt['log']).read_text(errors='replace')
         for cp in (run/'output/checkpoints').glob('global_step_*'):
-            if complete_checkpoint(cp) and f'Distributed checkpoint saved at {cp} successfully!' in text:
+            if int(cp.name.split('_')[-1]) < before_step and complete_checkpoint(cp) and f'Distributed checkpoint saved at {cp} successfully!' in text:
                 candidates.append((int(cp.name.split('_')[-1]),cp))
     return max(candidates,key=lambda v:v[0])
 

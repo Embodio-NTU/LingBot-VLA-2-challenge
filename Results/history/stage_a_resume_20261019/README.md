@@ -1,6 +1,6 @@
 # 阶段 A 自主恢复报告
 
-当前方案：**目标轨迹记忆**。实测位姿方案两轮通用索引补偿未通过全部轨迹后，按用户后备规则切换。下列物理诊断已完成，真实8k零初始化一致性通过；50步梯度、完整保存恢复和客户端端到端验收进行中，尚未进入B。
+当前方案：**目标轨迹记忆**。实测位姿方案两轮通用索引补偿未通过全部轨迹后，按用户后备规则切换。阶段 A 全部验收通过（2026-10-19 20:18 UTC）。B将在已登记的最早时间20:29:26 UTC后、再次确认B6/B7无其他任务且空间≥300GiB时自主开始；A试跑权重不用于B。
 
 ## lift_pot 与 move_can_pot 诊断
 
@@ -62,6 +62,21 @@
 | 物理50×14动作 | 0 | 0 |
 | suffix嵌入 | 0 | 0 |
 
-阈值1e−6/1e−3保持不变。十次真实单层输入重复：原核最高FP32 3.05e−5、BF16 0.001953125，修复均0。完整证据：[FP32](identity/fp32_fixed_order.json)、[BF16](identity/bf16_fixed_order.json)。今后所有评测组统一修复内核；D追加原8k相同内核基线，旧原子内核消融不直接用于配对增益结论。
+阈值1e−6/1e−3保持不变。十次真实单层输入重复：原核最高FP32 3.05e−5、BF16 0.001953125，修复均0。最终完整证据：[FP32](identity/fp32_final.json)、[BF16](identity/bf16_final.json)。v5辅助suffix记录曾取到time embedding，v6已取真正suffix并重跑，所有值仍为0；完整动作比较始终正确。今后所有评测组统一修复内核；D追加原8k相同内核基线，旧原子内核消融不直接用于配对增益结论。
 
-8项CPU测试通过：参考/索引、相对年龄、噪声与独立RNG、零初始化、严格旁路、梯度/模块恢复、回合reset、成熟后缺字段报错、数据读取失败不能暗中切换历史帧。分布式完整恢复验收仍待完成，不能由CPU测试替代。
+8项CPU测试通过：参考/索引、相对年龄、噪声与独立RNG、零初始化、严格旁路、梯度/模块恢复、回合reset、成熟后缺字段报错、数据读取失败不能暗中切换历史帧。另有在线协议、统计边界和训练自动恢复规则测试；总计14项CPU测试通过。分布式实测见下节。
+
+
+## 分布式训练、恢复与客户端验收
+
+![训练试跑曲线](training/curves.png)
+
+50新增步从真实完整8k恢复，global batch1024、8GPU、BF16、Muon/独立history AdamW，loss均有限。第50步最终层范数0.1070565，各层梯度均非零：frame.weight 4.41e−5、frame.bias 4.33e−5、temporal.weight 2.56e−4、temporal.bias 1.44e−4、output.weight 1.73e−3。第1/10/50步具体值见[梯度与残差摘要](training/gradient_summary.json)，完整rank0记录见[日志](training/history_rank0.jsonl)，其余7rank保存在远端。
+
+对照3步与历史前3步的全部8rank共24份state/action/language指纹一致。两次独立8050→8052恢复，全部16份完整batch及CUDA RNG指纹一致；加载历史encoder/AdamW/独立RNG与CPU/CUDA/Python/NumPy RNG逐项hash一致。主干和Muon用DCP strict加载，无partial。两个恢复首步loss与grad norm完全一致；第二步loss为0.01645184与0.01644325，差8.58e−6，披露优化训练内核/分布式数值不保证后续逐位重复，不把它说成训练全程bitwise确定。固定输入推理零初始化的阈值没有放宽。
+
+完整8050、两份8052以及control8003都包含128 model shards、128 optimizer shards、8份extra_state。导出1708张量逐元素回读相同，历史权重/优化器在8rank一致；[恢复证据](training/acceptance.json)、[导出验证](training/export_verified.json)。
+
+完整模型+实际官方执行器接入烟测：clean bell seed0执行67行、randomized bell seed0执行64行，各2次推理、1次真正使用历史。均场景匹配、视频保留、无运行异常。这两回合仅验收接口，不用于模型选择或成功率估计，也不进入训练。
+
+WebSocket协议实测通过：新session与off/shuffle在warmup动作逐元素一致，前两次flow噪声hash一致；t=35缺失历史明确报错；正常/off/shuffle各自计数正确；50步已训练历史在该固定输入上的物理动作相对off最大差0.0103324，证明残差已接入完整推理，不据此宣称任务收益。[协议证据](client/protocol.json)。

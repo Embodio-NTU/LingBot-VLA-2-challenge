@@ -1,0 +1,10 @@
+{
+  "missing": {
+    "expected_error": "Error in inference server:\nTraceback (most recent call last):\n  File \"/mnt/cyh/lingbot-history-resume-20261019_192900/stage_a/identity/source/deploy/websocket_policy_server.py\", line 63, in _handler\n    action = self._policy.infer(obs)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/cyh/lingbot-history-resume-20261019_192900/deploy/repo5/History/evaluation/server.py\", line 52, in infer\n    residual, used = memory.prepare(obs)\n                     ^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/cyh/lingbot-history-resume-20261019_192900/deploy/repo5/History/evaluation/runtime.py\", line 30, in prepare\n    raw = validate_target_request(request, expected, mode=self.mode)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/cyh/lingbot-history-resume-20261019_192900/deploy/repo5/History/target_memory.py\", line 63, in validate_target_request\n    if raw.shape!=(11,12) or not torch.isfinite(raw).all():raise ValueError('Missing/nonfinite target history after warmup')\n                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Missing/nonfinite target history after warmup\n"
+  },
+  "passed": true,
+  "warmup_actions_exact": true,
+  "session_noise_exact": true,
+  "trained_history_vs_off_max_abs": 0.010332439094781876,
+  "trained_history_vs_shuffle_max_abs": 0.010332439094781876
+}

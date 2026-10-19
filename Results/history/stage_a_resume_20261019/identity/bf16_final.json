@@ -1,0 +1,138 @@
+{
+  "precision": "bf16",
+  "moe_backend": "fixed_order",
+  "weights": "/mnt/cyh/lingbot_ablation_20261017_222248/models/8k",
+  "original_embed_sha256": "53c3cb079c160e75d88cfbe62951698c34277ff21c294db9b28c00d56893a945",
+  "records": [
+    {
+      "task": "click_bell",
+      "max_abs_normalized": 0.0,
+      "max_abs_physical": 0.0,
+      "baseline_repeat_max": 0.0,
+      "suffix_max_abs": 0.0,
+      "moe_diagnostic": {
+        "original_atomic": {
+          "repeats": 10,
+          "max_abs": 0.0,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "selected": {
+          "repeats": 10,
+          "max_abs": 0.0,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "task": "lift_pot",
+      "max_abs_normalized": 0.0,
+      "max_abs_physical": 0.0,
+      "baseline_repeat_max": 0.0,
+      "suffix_max_abs": 0.0,
+      "moe_diagnostic": {
+        "original_atomic": {
+          "repeats": 10,
+          "max_abs": 0.0,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "selected": {
+          "repeats": 10,
+          "max_abs": 0.0,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "threshold": 0.001,
+      "passed": true
+    },
+    {
+      "task": "move_can_pot",
+      "max_abs_normalized": 0.0,
+      "max_abs_physical": 0.0,
+      "baseline_repeat_max": 0.0,
+      "suffix_max_abs": 0.0,
+      "moe_diagnostic": {
+        "original_atomic": {
+          "repeats": 10,
+          "max_abs": 0.001953125,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.001953125,
+            0.001953125,
+            0.0,
+            0.0
+          ]
+        },
+        "selected": {
+          "repeats": 10,
+          "max_abs": 0.0,
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "threshold": 0.001,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

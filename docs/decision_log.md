@@ -36,3 +36,13 @@
 修复仅在History模块中保存各top-k输出后顺序相加，保持原路由/GEMM/激活/中间精度，不改官方源文件、训练内核或执行器。当前尚无新成功率结果；预先冻结所有C/D组使用同一fixed_order内核。旧r004的8k原子内核结果因协议差异不直接配对，D追加同seed/k/新内核8k基线1000回合（约38–55 GPU小时），总预算更新360–479 GPU小时。不把修复不确定性等同于策略效果改进。
 
 另发现测试辅助suffix字段误取tuple第0项（time embedding），已改成第1项真正suffix并将重跑，完整动作比较本身不受此记录错误影响。50步训练试跑和对照3步验收进行中，B尚未启动。
+
+## 2026-10-19 20:18 UTC：阶段 A 通过，安排原8k配对续训
+
+最终FP32/BF16 v6已正确比较suffix tuple[1]，三任务完整50×55/50×14与suffix均max abs=0；原子内核失败证据保留。50步实际分布式训练的所有历史层梯度启动，最终层norm0.1070565；rank0残差/state均值0.00058937（包含旁路样本），微批P95均值0.00211525。全部8rank前3步state/action/language样本指纹与对照一致。
+
+8050完整DCP两次独立恢复，历史encoder/AdamW/RNG内容hash、四类主干RNG均严格匹配；恢复两步16份完整batch/CUDA RNG指纹一致，首步loss及grad norm相同。第二步loss有8.58e−6差异，属恢复后训练计算数值差异，未声称全训练bitwise相同。主干/optimizer strict DCP，无partial；4份Acheckpoint各128+128 shards和8rank状态，导出1708张量逐元素回读一致。
+
+实际client的bell clean/randomized各一回合完成（67/64执行行，均1/2推理使用历史）；仅接入验收，不用于选择/成功率结论。WebSocket缺字段错误、warmup逐位旁路、noise/session隔离、off/shuffle计数和非零已训练动作影响均通过。14项CPU回归通过。报告：Results/history/stage_a_resume_20261019/README.md。
+
+B使用后备目标轨迹记忆，均从同一原8k完整checkpoint开始，不继承A试跑。B6历史/B7对照，各2000步，9k/10k完整保存。最早20:29:26.563564 UTC（北京时间次日04:29:26）且节点空闲/空间≥300GiB才启动；保留RTC协调，无终止对方任务。训练监控已实现finite loss、第50步梯度、三连续100步loss比值、一次减半LR恢复/20倍梯度重启规则，所有尝试独立时间戳。
