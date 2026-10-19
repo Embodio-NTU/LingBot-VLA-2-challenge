@@ -83,7 +83,8 @@ def main(a):
             t=torch.ones(1,device='cuda',dtype=dtype)
             before=base(args[4],noise,t)
             after=patched(args[4],noise,t,state_residual=residual)
-        suffix_diff=float((before[0]-after[0]).abs().max())
+        # embed_suffix returns (time_embs, suffix_embs, pad_mask, attention_mask).
+        suffix_diff=float((before[1]-after[1]).abs().max())
         diff=float((old-new).abs().max());selfdiff=float((old-repeat).abs().max())
         original_actions=server._unapply_batched_actions([prepared],old)['action']
         new_actions=server._unapply_batched_actions([prepared],new)['action']

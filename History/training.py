@@ -102,6 +102,11 @@ class HistoryTraining:
         self.generator.set_state(state['generator'].cpu())
         if state['dropout']!=self.args.history_dropout:raise ValueError('Resume dropout mismatch')
         if self.updates!=step-8000:raise ValueError('History scheduler step mismatch')
+        from .state_audit import assert_same
+        restored=self.state_dict()
+        hashes={key:assert_same(state[key],restored[key],f'history.{key}')
+                for key in ['encoder','optimizer','generator','updates','normalization_sha256','dropout','kind']}
+        print(f'STRICT_HISTORY_CONTENT_RESTORED rank={self.rank} '+json.dumps(hashes),flush=True)
 
 
 def base_clip_function(model,args):

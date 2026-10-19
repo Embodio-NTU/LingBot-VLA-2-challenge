@@ -696,6 +696,12 @@ def main():
                     torch.cuda.set_rng_state(extra["cuda_rng_state"])
                     random.setstate(extra["python_rng_state"])
                     np.random.set_state(extra["numpy_rng_state"])
+                    from History.state_audit import assert_same
+                    rng_hashes = {key: assert_same(extra[key], value, key) for key, value in {
+                        "torch_rng_state": torch.get_rng_state(), "cuda_rng_state": torch.cuda.get_rng_state(),
+                        "python_rng_state": random.getstate(), "numpy_rng_state": np.random.get_state(),
+                    }.items()}
+                    logger.info(f"STRICT_RNG_CONTENT_RESTORED rank={args.train.global_rank} hashes={rng_hashes}")
                     logger.info_rank0("STRICT_RESUME_RNG_VERIFIED torch_cpu,cuda,python,numpy")
                 else:
                     # Original checkpoint lacks these RNGs: initialize both arms identically.
@@ -779,6 +785,9 @@ def main():
                     for key in ('state', 'actions', 'lang_tokens'):
                         digest.update(batch[key].contiguous().numpy().tobytes())
                 logger.info(f"BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={digest.hexdigest()}")
+                from History.state_audit import fingerprint
+                full_batch = [{k:v for k,v in batch.items() if not k.startswith('history_')} for batch in micro_batches]
+                logger.info(f"FULL_BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={fingerprint(full_batch)} cuda_rng={fingerprint(torch.cuda.get_rng_state())}")
             if global_step == 1:
                 helper.print_example(example=micro_batches[0], rank=args.train.local_rank)
 
@@ -984,6 +993,13 @@ def main():
 
 
             if args.train.global_rank == 0:
+                # Exact scalars for paired-window health monitoring and curves.
+                with open(os.path.join(args.train.output_dir, "training_metrics.jsonl"), "a") as metrics_file:
+                    metrics_file.write(json.dumps(dict(step=global_step,loss=float(total_loss),vla_loss=float(total_vla_loss),
+                        depth_loss=float(total_depth_loss),future_depth_loss=float(total_future_depth_loss),
+                        future_video_loss=float(total_future_video_loss),grad_norm=float(grad_norm),
+                        lr=float(lr),expert_lr=float(expert_lr) if expert_lr is not None else None,
+                        step_seconds=float(delta_time))) + "\n")
                 writer.add_scalar("training/loss", total_loss, global_step)
                 writer.add_scalar("training/vla_loss", total_vla_loss, global_step)
                 writer.add_scalar("training/depth_loss", total_depth_loss, global_step)
