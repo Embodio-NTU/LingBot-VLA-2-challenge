@@ -67,3 +67,9 @@ B1完整18回合已有13 valid；在独立rtc-real-gate-20261019T210154Z启动�
 a1/lyg2051与a5/lyg2056在既有仿真安装通过headless physics/render probe；a5 GPU1未知负载不碰，两节点GPU0均排除。本地盘各约33GiB，先跑单episode smoke并根据产物增长限量派发；不搬大资产经RBS。B8/a4无已知本地仿真安装，不复制或更新共享环境。
 
 后续worker对episode使用独立进程组；1800s超时只终止自己创建的episode组，保留timeout.json，明确runtime_error并停止新派发。不覆盖任何原结果；a6旧run仍按其原代码等待自然超时。此修正防止shell超时留下仿真子进程或错误缺失分母。
+
+## 2026-10-19T21:12Z：任务冻结、派发与选择工具（D011）
+
+新增阶段A/B/k37复核/全量C的冻结job生成器，所有任务保持manifest首N seed与case SHA256，固定调度shuffle RNG20261017，不改变各episode模型seed0。A为2160回合；仅RTC追加k10。B仍至多六组，若真实门槛选beta10则网格为{1,5,10}×{0.5,1}，不超过10。选择函数遵循clean门槛、randomized配对差和无显著差时clean/边界/耗时顺序；A的k10用original35参考，同k方法归因另报。选择结果是探索集决策，不作确认性非劣结论。
+
+派发器只在新私有目录写代码与任务，排除B6/B7/a7，启动前重新读hostname、GPU、磁盘与协调记录。a1完整同seed smoke valid/success1，a5完整smoke因/dev/shm资产链接缺失runtime_error而停止；不修共享安装、不在a5提交A。B1 fixture尚有最后一回合运行，真实gate仍等待，没有A策略结果。
