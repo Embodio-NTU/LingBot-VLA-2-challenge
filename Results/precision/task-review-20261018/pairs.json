@@ -1,0 +1,2462 @@
+[
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 2,
+    "case_sha256": "2880a15cc597d9333d3aca2dc9f1e76024a343b9c1aa683335fe5c41c7ba3cbb",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 3,
+    "case_sha256": "6e269371c552efb032565ded97f197ddc8dcb05174e8e0f58c307247211f5270",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 4,
+    "case_sha256": "44c0fd662cf11f1554a211ca0911dde7791caf8555dd965f6f886dddd5d36fb1",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 5,
+    "case_sha256": "cfffd82c5f66f843468380e95d9fd7816a000a34f4785aca65f5efeb70cdd6c4",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 6,
+    "case_sha256": "e69827ecadc3030677c6b9b1e4e34eb53a50b62ede81ad9090bd5f7e1835d298",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 7,
+    "case_sha256": "44c8b7a91fd6e067f9c6c3637973eca3dd80239da6897147a12f0af69afa2313",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 8,
+    "case_sha256": "bba3da4c59c3003e6ccc50830850a3cf06ff590c7c5e7b00b53d25671e90a08d",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 9,
+    "case_sha256": "eda0bc4b37d101791bf6dc63ba344c218bf3795db42edc8c9728946d469cd9b9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "11k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "11k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 2,
+    "case_sha256": "2880a15cc597d9333d3aca2dc9f1e76024a343b9c1aa683335fe5c41c7ba3cbb",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 3,
+    "case_sha256": "6e269371c552efb032565ded97f197ddc8dcb05174e8e0f58c307247211f5270",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 4,
+    "case_sha256": "44c0fd662cf11f1554a211ca0911dde7791caf8555dd965f6f886dddd5d36fb1",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 5,
+    "case_sha256": "cfffd82c5f66f843468380e95d9fd7816a000a34f4785aca65f5efeb70cdd6c4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 6,
+    "case_sha256": "e69827ecadc3030677c6b9b1e4e34eb53a50b62ede81ad9090bd5f7e1835d298",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 7,
+    "case_sha256": "44c8b7a91fd6e067f9c6c3637973eca3dd80239da6897147a12f0af69afa2313",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 8,
+    "case_sha256": "bba3da4c59c3003e6ccc50830850a3cf06ff590c7c5e7b00b53d25671e90a08d",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 9,
+    "case_sha256": "eda0bc4b37d101791bf6dc63ba344c218bf3795db42edc8c9728946d469cd9b9",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 2,
+    "case_sha256": "2880a15cc597d9333d3aca2dc9f1e76024a343b9c1aa683335fe5c41c7ba3cbb",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 3,
+    "case_sha256": "6e269371c552efb032565ded97f197ddc8dcb05174e8e0f58c307247211f5270",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 4,
+    "case_sha256": "44c0fd662cf11f1554a211ca0911dde7791caf8555dd965f6f886dddd5d36fb1",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 5,
+    "case_sha256": "cfffd82c5f66f843468380e95d9fd7816a000a34f4785aca65f5efeb70cdd6c4",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 6,
+    "case_sha256": "e69827ecadc3030677c6b9b1e4e34eb53a50b62ede81ad9090bd5f7e1835d298",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 7,
+    "case_sha256": "44c8b7a91fd6e067f9c6c3637973eca3dd80239da6897147a12f0af69afa2313",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 8,
+    "case_sha256": "bba3da4c59c3003e6ccc50830850a3cf06ff590c7c5e7b00b53d25671e90a08d",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 9,
+    "case_sha256": "eda0bc4b37d101791bf6dc63ba344c218bf3795db42edc8c9728946d469cd9b9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 2,
+    "case_sha256": "2880a15cc597d9333d3aca2dc9f1e76024a343b9c1aa683335fe5c41c7ba3cbb",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 3,
+    "case_sha256": "6e269371c552efb032565ded97f197ddc8dcb05174e8e0f58c307247211f5270",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 4,
+    "case_sha256": "44c0fd662cf11f1554a211ca0911dde7791caf8555dd965f6f886dddd5d36fb1",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 5,
+    "case_sha256": "cfffd82c5f66f843468380e95d9fd7816a000a34f4785aca65f5efeb70cdd6c4",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 6,
+    "case_sha256": "e69827ecadc3030677c6b9b1e4e34eb53a50b62ede81ad9090bd5f7e1835d298",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 7,
+    "case_sha256": "44c8b7a91fd6e067f9c6c3637973eca3dd80239da6897147a12f0af69afa2313",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 8,
+    "case_sha256": "bba3da4c59c3003e6ccc50830850a3cf06ff590c7c5e7b00b53d25671e90a08d",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 9,
+    "case_sha256": "eda0bc4b37d101791bf6dc63ba344c218bf3795db42edc8c9728946d469cd9b9",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 2,
+    "case_sha256": "2880a15cc597d9333d3aca2dc9f1e76024a343b9c1aa683335fe5c41c7ba3cbb",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 3,
+    "case_sha256": "6e269371c552efb032565ded97f197ddc8dcb05174e8e0f58c307247211f5270",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 4,
+    "case_sha256": "44c0fd662cf11f1554a211ca0911dde7791caf8555dd965f6f886dddd5d36fb1",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 5,
+    "case_sha256": "cfffd82c5f66f843468380e95d9fd7816a000a34f4785aca65f5efeb70cdd6c4",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 6,
+    "case_sha256": "e69827ecadc3030677c6b9b1e4e34eb53a50b62ede81ad9090bd5f7e1835d298",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 7,
+    "case_sha256": "44c8b7a91fd6e067f9c6c3637973eca3dd80239da6897147a12f0af69afa2313",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 8,
+    "case_sha256": "bba3da4c59c3003e6ccc50830850a3cf06ff590c7c5e7b00b53d25671e90a08d",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 9,
+    "case_sha256": "eda0bc4b37d101791bf6dc63ba344c218bf3795db42edc8c9728946d469cd9b9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 0,
+    "case_sha256": "292df57d97d1d536a50cf8f581b89b3d37d5bfea364b8d54a59f8d607ce75a13",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 1,
+    "case_sha256": "55d046f4a2cb89da08b241929415be978fc94adc15167947590351f64db18f06",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 2,
+    "case_sha256": "2880a15cc597d9333d3aca2dc9f1e76024a343b9c1aa683335fe5c41c7ba3cbb",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 3,
+    "case_sha256": "6e269371c552efb032565ded97f197ddc8dcb05174e8e0f58c307247211f5270",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 4,
+    "case_sha256": "44c0fd662cf11f1554a211ca0911dde7791caf8555dd965f6f886dddd5d36fb1",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 5,
+    "case_sha256": "cfffd82c5f66f843468380e95d9fd7816a000a34f4785aca65f5efeb70cdd6c4",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 6,
+    "case_sha256": "e69827ecadc3030677c6b9b1e4e34eb53a50b62ede81ad9090bd5f7e1835d298",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 7,
+    "case_sha256": "44c8b7a91fd6e067f9c6c3637973eca3dd80239da6897147a12f0af69afa2313",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 8,
+    "case_sha256": "bba3da4c59c3003e6ccc50830850a3cf06ff590c7c5e7b00b53d25671e90a08d",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 9,
+    "case_sha256": "eda0bc4b37d101791bf6dc63ba344c218bf3795db42edc8c9728946d469cd9b9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 2,
+    "case_sha256": "88d1c020fdf27728e1db2b8b9fd6953e0faa0a70607628a242921ca14c748028",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 3,
+    "case_sha256": "46a8f8699fcf12e31791be10e4887cb895c794d9cc54913fe3100d36b4c77fc8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 4,
+    "case_sha256": "bf72462c6ea3f41ecf864231ad95a1f80a381c9a9eb5a6eca19d028e1569fcc4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 5,
+    "case_sha256": "7eac5d1a9ee75f2ef68b22bd9621c0159d8aee07c64b1b2cb039dabc09b5fba9",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 6,
+    "case_sha256": "d392a92d70ab8cc6952bde55739cf6a586dd796621c3004a4d11aa798480d1dc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 7,
+    "case_sha256": "645d9fb57ce37f1c0b2be610705f195e203b8ff1324d5d2a83e711d9a479cd80",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 8,
+    "case_sha256": "afd6c61df61a2f095004873046b0e259680c07bdc6aefa60129f9970d48a0c28",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 9,
+    "case_sha256": "80cc5c902ff9bc34724da524d47afa14e57bf6391b5bb362a75eb247572f74f7",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "11k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "11k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 2,
+    "case_sha256": "88d1c020fdf27728e1db2b8b9fd6953e0faa0a70607628a242921ca14c748028",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 3,
+    "case_sha256": "46a8f8699fcf12e31791be10e4887cb895c794d9cc54913fe3100d36b4c77fc8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 4,
+    "case_sha256": "bf72462c6ea3f41ecf864231ad95a1f80a381c9a9eb5a6eca19d028e1569fcc4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 5,
+    "case_sha256": "7eac5d1a9ee75f2ef68b22bd9621c0159d8aee07c64b1b2cb039dabc09b5fba9",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 6,
+    "case_sha256": "d392a92d70ab8cc6952bde55739cf6a586dd796621c3004a4d11aa798480d1dc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 7,
+    "case_sha256": "645d9fb57ce37f1c0b2be610705f195e203b8ff1324d5d2a83e711d9a479cd80",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 8,
+    "case_sha256": "afd6c61df61a2f095004873046b0e259680c07bdc6aefa60129f9970d48a0c28",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 9,
+    "case_sha256": "80cc5c902ff9bc34724da524d47afa14e57bf6391b5bb362a75eb247572f74f7",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 2,
+    "case_sha256": "88d1c020fdf27728e1db2b8b9fd6953e0faa0a70607628a242921ca14c748028",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 3,
+    "case_sha256": "46a8f8699fcf12e31791be10e4887cb895c794d9cc54913fe3100d36b4c77fc8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 4,
+    "case_sha256": "bf72462c6ea3f41ecf864231ad95a1f80a381c9a9eb5a6eca19d028e1569fcc4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 5,
+    "case_sha256": "7eac5d1a9ee75f2ef68b22bd9621c0159d8aee07c64b1b2cb039dabc09b5fba9",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 6,
+    "case_sha256": "d392a92d70ab8cc6952bde55739cf6a586dd796621c3004a4d11aa798480d1dc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 7,
+    "case_sha256": "645d9fb57ce37f1c0b2be610705f195e203b8ff1324d5d2a83e711d9a479cd80",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 8,
+    "case_sha256": "afd6c61df61a2f095004873046b0e259680c07bdc6aefa60129f9970d48a0c28",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 9,
+    "case_sha256": "80cc5c902ff9bc34724da524d47afa14e57bf6391b5bb362a75eb247572f74f7",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 2,
+    "case_sha256": "88d1c020fdf27728e1db2b8b9fd6953e0faa0a70607628a242921ca14c748028",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 3,
+    "case_sha256": "46a8f8699fcf12e31791be10e4887cb895c794d9cc54913fe3100d36b4c77fc8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 4,
+    "case_sha256": "bf72462c6ea3f41ecf864231ad95a1f80a381c9a9eb5a6eca19d028e1569fcc4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 5,
+    "case_sha256": "7eac5d1a9ee75f2ef68b22bd9621c0159d8aee07c64b1b2cb039dabc09b5fba9",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 6,
+    "case_sha256": "d392a92d70ab8cc6952bde55739cf6a586dd796621c3004a4d11aa798480d1dc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 7,
+    "case_sha256": "645d9fb57ce37f1c0b2be610705f195e203b8ff1324d5d2a83e711d9a479cd80",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 8,
+    "case_sha256": "afd6c61df61a2f095004873046b0e259680c07bdc6aefa60129f9970d48a0c28",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 9,
+    "case_sha256": "80cc5c902ff9bc34724da524d47afa14e57bf6391b5bb362a75eb247572f74f7",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 2,
+    "case_sha256": "88d1c020fdf27728e1db2b8b9fd6953e0faa0a70607628a242921ca14c748028",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 3,
+    "case_sha256": "46a8f8699fcf12e31791be10e4887cb895c794d9cc54913fe3100d36b4c77fc8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 4,
+    "case_sha256": "bf72462c6ea3f41ecf864231ad95a1f80a381c9a9eb5a6eca19d028e1569fcc4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 5,
+    "case_sha256": "7eac5d1a9ee75f2ef68b22bd9621c0159d8aee07c64b1b2cb039dabc09b5fba9",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 6,
+    "case_sha256": "d392a92d70ab8cc6952bde55739cf6a586dd796621c3004a4d11aa798480d1dc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 7,
+    "case_sha256": "645d9fb57ce37f1c0b2be610705f195e203b8ff1324d5d2a83e711d9a479cd80",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 8,
+    "case_sha256": "afd6c61df61a2f095004873046b0e259680c07bdc6aefa60129f9970d48a0c28",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 9,
+    "case_sha256": "80cc5c902ff9bc34724da524d47afa14e57bf6391b5bb362a75eb247572f74f7",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 0,
+    "case_sha256": "c86a8f4025e7b671fce905186db1cfeb7f3e869f68b427b4241cdfce4e463793",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 1,
+    "case_sha256": "050daf59a34e6df3d149e05b451c62418ee7940e348240ee63245de6e9229e9c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 2,
+    "case_sha256": "88d1c020fdf27728e1db2b8b9fd6953e0faa0a70607628a242921ca14c748028",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 3,
+    "case_sha256": "46a8f8699fcf12e31791be10e4887cb895c794d9cc54913fe3100d36b4c77fc8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 4,
+    "case_sha256": "bf72462c6ea3f41ecf864231ad95a1f80a381c9a9eb5a6eca19d028e1569fcc4",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 5,
+    "case_sha256": "7eac5d1a9ee75f2ef68b22bd9621c0159d8aee07c64b1b2cb039dabc09b5fba9",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 6,
+    "case_sha256": "d392a92d70ab8cc6952bde55739cf6a586dd796621c3004a4d11aa798480d1dc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 7,
+    "case_sha256": "645d9fb57ce37f1c0b2be610705f195e203b8ff1324d5d2a83e711d9a479cd80",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 8,
+    "case_sha256": "afd6c61df61a2f095004873046b0e259680c07bdc6aefa60129f9970d48a0c28",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "lift_pot",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 9,
+    "case_sha256": "80cc5c902ff9bc34724da524d47afa14e57bf6391b5bb362a75eb247572f74f7",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 1,
+    "case_sha256": "7c7e4800aec8d6d64222731af25a6d31217a587610918058b2b53e8ff759c0d2",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 2,
+    "case_sha256": "9aa23e542b20c2be80fd2ee3fb199c5fa0f54c188db3e476719385f6b64f2d86",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 3,
+    "case_sha256": "f2e31ffd0bb806d0874cc509815c80ad214abe51b360fc56ff83c8083220b2ab",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 4,
+    "case_sha256": "0141a1cbc0d2f488dcd58c1f0ca5e29a2f7bcdcd847cc9cae447b9140dec2ffa",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 5,
+    "case_sha256": "978d4f1e198beeec5bdba523dfd923a10d8dd456f874bebce513a75d66150d64",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 6,
+    "case_sha256": "11b4dfaae77016f98097a3d6f9239e4d61b6d818481876b9c0fff0f134e5c464",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 7,
+    "case_sha256": "62ead8cb724cac376a66f2ff49c541a0bcce4e8a04a6c1b92b077eda3857e9c9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 8,
+    "case_sha256": "bc6f7c1d6da7244c189f2b34ef80dbeb177e485aabd2aadd7a9a98948ce3bfaf",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "10k",
+    "index": 9,
+    "case_sha256": "d541b869f347ca80909599a0db5df0aa170205aa8f223951ea299738ec26d036",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "11k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 1,
+    "case_sha256": "7c7e4800aec8d6d64222731af25a6d31217a587610918058b2b53e8ff759c0d2",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 2,
+    "case_sha256": "9aa23e542b20c2be80fd2ee3fb199c5fa0f54c188db3e476719385f6b64f2d86",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 3,
+    "case_sha256": "f2e31ffd0bb806d0874cc509815c80ad214abe51b360fc56ff83c8083220b2ab",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 4,
+    "case_sha256": "0141a1cbc0d2f488dcd58c1f0ca5e29a2f7bcdcd847cc9cae447b9140dec2ffa",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 5,
+    "case_sha256": "978d4f1e198beeec5bdba523dfd923a10d8dd456f874bebce513a75d66150d64",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 6,
+    "case_sha256": "11b4dfaae77016f98097a3d6f9239e4d61b6d818481876b9c0fff0f134e5c464",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 7,
+    "case_sha256": "62ead8cb724cac376a66f2ff49c541a0bcce4e8a04a6c1b92b077eda3857e9c9",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 8,
+    "case_sha256": "bc6f7c1d6da7244c189f2b34ef80dbeb177e485aabd2aadd7a9a98948ce3bfaf",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "5k",
+    "index": 9,
+    "case_sha256": "d541b869f347ca80909599a0db5df0aa170205aa8f223951ea299738ec26d036",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 1,
+    "case_sha256": "7c7e4800aec8d6d64222731af25a6d31217a587610918058b2b53e8ff759c0d2",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 2,
+    "case_sha256": "9aa23e542b20c2be80fd2ee3fb199c5fa0f54c188db3e476719385f6b64f2d86",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 3,
+    "case_sha256": "f2e31ffd0bb806d0874cc509815c80ad214abe51b360fc56ff83c8083220b2ab",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 4,
+    "case_sha256": "0141a1cbc0d2f488dcd58c1f0ca5e29a2f7bcdcd847cc9cae447b9140dec2ffa",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 5,
+    "case_sha256": "978d4f1e198beeec5bdba523dfd923a10d8dd456f874bebce513a75d66150d64",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 6,
+    "case_sha256": "11b4dfaae77016f98097a3d6f9239e4d61b6d818481876b9c0fff0f134e5c464",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 7,
+    "case_sha256": "62ead8cb724cac376a66f2ff49c541a0bcce4e8a04a6c1b92b077eda3857e9c9",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 8,
+    "case_sha256": "bc6f7c1d6da7244c189f2b34ef80dbeb177e485aabd2aadd7a9a98948ce3bfaf",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "6k",
+    "index": 9,
+    "case_sha256": "d541b869f347ca80909599a0db5df0aa170205aa8f223951ea299738ec26d036",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 1,
+    "case_sha256": "7c7e4800aec8d6d64222731af25a6d31217a587610918058b2b53e8ff759c0d2",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 2,
+    "case_sha256": "9aa23e542b20c2be80fd2ee3fb199c5fa0f54c188db3e476719385f6b64f2d86",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 3,
+    "case_sha256": "f2e31ffd0bb806d0874cc509815c80ad214abe51b360fc56ff83c8083220b2ab",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 4,
+    "case_sha256": "0141a1cbc0d2f488dcd58c1f0ca5e29a2f7bcdcd847cc9cae447b9140dec2ffa",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 5,
+    "case_sha256": "978d4f1e198beeec5bdba523dfd923a10d8dd456f874bebce513a75d66150d64",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 6,
+    "case_sha256": "11b4dfaae77016f98097a3d6f9239e4d61b6d818481876b9c0fff0f134e5c464",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 7,
+    "case_sha256": "62ead8cb724cac376a66f2ff49c541a0bcce4e8a04a6c1b92b077eda3857e9c9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 8,
+    "case_sha256": "bc6f7c1d6da7244c189f2b34ef80dbeb177e485aabd2aadd7a9a98948ce3bfaf",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "7k",
+    "index": 9,
+    "case_sha256": "d541b869f347ca80909599a0db5df0aa170205aa8f223951ea299738ec26d036",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 1,
+    "case_sha256": "7c7e4800aec8d6d64222731af25a6d31217a587610918058b2b53e8ff759c0d2",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 2,
+    "case_sha256": "9aa23e542b20c2be80fd2ee3fb199c5fa0f54c188db3e476719385f6b64f2d86",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 3,
+    "case_sha256": "f2e31ffd0bb806d0874cc509815c80ad214abe51b360fc56ff83c8083220b2ab",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 4,
+    "case_sha256": "0141a1cbc0d2f488dcd58c1f0ca5e29a2f7bcdcd847cc9cae447b9140dec2ffa",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 5,
+    "case_sha256": "978d4f1e198beeec5bdba523dfd923a10d8dd456f874bebce513a75d66150d64",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 6,
+    "case_sha256": "11b4dfaae77016f98097a3d6f9239e4d61b6d818481876b9c0fff0f134e5c464",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 7,
+    "case_sha256": "62ead8cb724cac376a66f2ff49c541a0bcce4e8a04a6c1b92b077eda3857e9c9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 8,
+    "case_sha256": "bc6f7c1d6da7244c189f2b34ef80dbeb177e485aabd2aadd7a9a98948ce3bfaf",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "8k",
+    "index": 9,
+    "case_sha256": "d541b869f347ca80909599a0db5df0aa170205aa8f223951ea299738ec26d036",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 0,
+    "case_sha256": "7d7ea32c46b726503f8094b8278996b56391221eceb66ea3c9e2ec7b172f41d1",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 1,
+    "case_sha256": "7c7e4800aec8d6d64222731af25a6d31217a587610918058b2b53e8ff759c0d2",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 2,
+    "case_sha256": "9aa23e542b20c2be80fd2ee3fb199c5fa0f54c188db3e476719385f6b64f2d86",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 3,
+    "case_sha256": "f2e31ffd0bb806d0874cc509815c80ad214abe51b360fc56ff83c8083220b2ab",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 4,
+    "case_sha256": "0141a1cbc0d2f488dcd58c1f0ca5e29a2f7bcdcd847cc9cae447b9140dec2ffa",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 5,
+    "case_sha256": "978d4f1e198beeec5bdba523dfd923a10d8dd456f874bebce513a75d66150d64",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 6,
+    "case_sha256": "11b4dfaae77016f98097a3d6f9239e4d61b6d818481876b9c0fff0f134e5c464",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 7,
+    "case_sha256": "62ead8cb724cac376a66f2ff49c541a0bcce4e8a04a6c1b92b077eda3857e9c9",
+    "bf16": 1,
+    "fp32": 1,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 8,
+    "case_sha256": "bc6f7c1d6da7244c189f2b34ef80dbeb177e485aabd2aadd7a9a98948ce3bfaf",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "clean_seen",
+    "ckpt": "9k",
+    "index": 9,
+    "case_sha256": "d541b869f347ca80909599a0db5df0aa170205aa8f223951ea299738ec26d036",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 1,
+    "case_sha256": "d079a4a06a3bbb69f5a31c76d7b3cfb21eb8fa140f80c3a1b567a736c32ec6c8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 2,
+    "case_sha256": "d308e4fa52d79af4c1efc7590f1d974d1cbd57bd9453f292ecfbce36dc73e9df",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 3,
+    "case_sha256": "f4d1b102f5c197899ea138bbd0c50ce005ac1895d9e6081269e0efd97856a22c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 4,
+    "case_sha256": "7f2ee484b2a6517cc48adf61ad8c51f6ef7a02f08818718ba44d137ecb2926fd",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 5,
+    "case_sha256": "360965a04a11a054475d0fef5408c9aa6def52ffd0e3cdcf10ff65d523f92fdc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 6,
+    "case_sha256": "1416424d6dc198eaf4d5fd4b3ae95b45a25c01c0c42145216d7947d704135940",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 7,
+    "case_sha256": "03cc1ea615f6df7da8e7111ba531c85608ff1ce07f934571589ed33afc1c2b6c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 8,
+    "case_sha256": "069106a069c605e59fc5b3900d508ada55aa3493f0be6604873287121f4f7019",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "10k",
+    "index": 9,
+    "case_sha256": "42d7b0e0f940e16c8ef461d09a318b20f4f66d06e53247529dc37c27b85d4ef6",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "11k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 1,
+    "case_sha256": "d079a4a06a3bbb69f5a31c76d7b3cfb21eb8fa140f80c3a1b567a736c32ec6c8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 2,
+    "case_sha256": "d308e4fa52d79af4c1efc7590f1d974d1cbd57bd9453f292ecfbce36dc73e9df",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 3,
+    "case_sha256": "f4d1b102f5c197899ea138bbd0c50ce005ac1895d9e6081269e0efd97856a22c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 4,
+    "case_sha256": "7f2ee484b2a6517cc48adf61ad8c51f6ef7a02f08818718ba44d137ecb2926fd",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 5,
+    "case_sha256": "360965a04a11a054475d0fef5408c9aa6def52ffd0e3cdcf10ff65d523f92fdc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 6,
+    "case_sha256": "1416424d6dc198eaf4d5fd4b3ae95b45a25c01c0c42145216d7947d704135940",
+    "bf16": 1,
+    "fp32": 0,
+    "delta": -1
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 7,
+    "case_sha256": "03cc1ea615f6df7da8e7111ba531c85608ff1ce07f934571589ed33afc1c2b6c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 8,
+    "case_sha256": "069106a069c605e59fc5b3900d508ada55aa3493f0be6604873287121f4f7019",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "5k",
+    "index": 9,
+    "case_sha256": "42d7b0e0f940e16c8ef461d09a318b20f4f66d06e53247529dc37c27b85d4ef6",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 1,
+    "case_sha256": "d079a4a06a3bbb69f5a31c76d7b3cfb21eb8fa140f80c3a1b567a736c32ec6c8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 2,
+    "case_sha256": "d308e4fa52d79af4c1efc7590f1d974d1cbd57bd9453f292ecfbce36dc73e9df",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 3,
+    "case_sha256": "f4d1b102f5c197899ea138bbd0c50ce005ac1895d9e6081269e0efd97856a22c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 4,
+    "case_sha256": "7f2ee484b2a6517cc48adf61ad8c51f6ef7a02f08818718ba44d137ecb2926fd",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 5,
+    "case_sha256": "360965a04a11a054475d0fef5408c9aa6def52ffd0e3cdcf10ff65d523f92fdc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 6,
+    "case_sha256": "1416424d6dc198eaf4d5fd4b3ae95b45a25c01c0c42145216d7947d704135940",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 7,
+    "case_sha256": "03cc1ea615f6df7da8e7111ba531c85608ff1ce07f934571589ed33afc1c2b6c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 8,
+    "case_sha256": "069106a069c605e59fc5b3900d508ada55aa3493f0be6604873287121f4f7019",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "6k",
+    "index": 9,
+    "case_sha256": "42d7b0e0f940e16c8ef461d09a318b20f4f66d06e53247529dc37c27b85d4ef6",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 1,
+    "case_sha256": "d079a4a06a3bbb69f5a31c76d7b3cfb21eb8fa140f80c3a1b567a736c32ec6c8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 2,
+    "case_sha256": "d308e4fa52d79af4c1efc7590f1d974d1cbd57bd9453f292ecfbce36dc73e9df",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 3,
+    "case_sha256": "f4d1b102f5c197899ea138bbd0c50ce005ac1895d9e6081269e0efd97856a22c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 4,
+    "case_sha256": "7f2ee484b2a6517cc48adf61ad8c51f6ef7a02f08818718ba44d137ecb2926fd",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 5,
+    "case_sha256": "360965a04a11a054475d0fef5408c9aa6def52ffd0e3cdcf10ff65d523f92fdc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 6,
+    "case_sha256": "1416424d6dc198eaf4d5fd4b3ae95b45a25c01c0c42145216d7947d704135940",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 7,
+    "case_sha256": "03cc1ea615f6df7da8e7111ba531c85608ff1ce07f934571589ed33afc1c2b6c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 8,
+    "case_sha256": "069106a069c605e59fc5b3900d508ada55aa3493f0be6604873287121f4f7019",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "7k",
+    "index": 9,
+    "case_sha256": "42d7b0e0f940e16c8ef461d09a318b20f4f66d06e53247529dc37c27b85d4ef6",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 1,
+    "case_sha256": "d079a4a06a3bbb69f5a31c76d7b3cfb21eb8fa140f80c3a1b567a736c32ec6c8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 2,
+    "case_sha256": "d308e4fa52d79af4c1efc7590f1d974d1cbd57bd9453f292ecfbce36dc73e9df",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 3,
+    "case_sha256": "f4d1b102f5c197899ea138bbd0c50ce005ac1895d9e6081269e0efd97856a22c",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 4,
+    "case_sha256": "7f2ee484b2a6517cc48adf61ad8c51f6ef7a02f08818718ba44d137ecb2926fd",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 5,
+    "case_sha256": "360965a04a11a054475d0fef5408c9aa6def52ffd0e3cdcf10ff65d523f92fdc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 6,
+    "case_sha256": "1416424d6dc198eaf4d5fd4b3ae95b45a25c01c0c42145216d7947d704135940",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 7,
+    "case_sha256": "03cc1ea615f6df7da8e7111ba531c85608ff1ce07f934571589ed33afc1c2b6c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 8,
+    "case_sha256": "069106a069c605e59fc5b3900d508ada55aa3493f0be6604873287121f4f7019",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "8k",
+    "index": 9,
+    "case_sha256": "42d7b0e0f940e16c8ef461d09a318b20f4f66d06e53247529dc37c27b85d4ef6",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 0,
+    "case_sha256": "d7e735b60cc99dbd9e914c1400618d981d3d51cfa1c35ddd99e480dea4fbd85c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 1,
+    "case_sha256": "d079a4a06a3bbb69f5a31c76d7b3cfb21eb8fa140f80c3a1b567a736c32ec6c8",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 2,
+    "case_sha256": "d308e4fa52d79af4c1efc7590f1d974d1cbd57bd9453f292ecfbce36dc73e9df",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 3,
+    "case_sha256": "f4d1b102f5c197899ea138bbd0c50ce005ac1895d9e6081269e0efd97856a22c",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 4,
+    "case_sha256": "7f2ee484b2a6517cc48adf61ad8c51f6ef7a02f08818718ba44d137ecb2926fd",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 5,
+    "case_sha256": "360965a04a11a054475d0fef5408c9aa6def52ffd0e3cdcf10ff65d523f92fdc",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 6,
+    "case_sha256": "1416424d6dc198eaf4d5fd4b3ae95b45a25c01c0c42145216d7947d704135940",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 7,
+    "case_sha256": "03cc1ea615f6df7da8e7111ba531c85608ff1ce07f934571589ed33afc1c2b6c",
+    "bf16": 0,
+    "fp32": 1,
+    "delta": 1
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 8,
+    "case_sha256": "069106a069c605e59fc5b3900d508ada55aa3493f0be6604873287121f4f7019",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  },
+  {
+    "task": "place_fan",
+    "setting": "random_unseen",
+    "ckpt": "9k",
+    "index": 9,
+    "case_sha256": "42d7b0e0f940e16c8ef461d09a318b20f4f66d06e53247529dc37c27b85d4ef6",
+    "bf16": 0,
+    "fp32": 0,
+    "delta": 0
+  }
+]

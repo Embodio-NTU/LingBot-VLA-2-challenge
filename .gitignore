@@ -1,0 +1,9 @@
+# Local operational records, deployment snapshots and runtime evidence
+/Operations/
+
+# Per-machine paths and generated training products
+Training/paths.env
+__pycache__/
+*.py[cod]
+/checkpoints/
+/runs/

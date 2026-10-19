@@ -1,0 +1,162 @@
+{
+  "host": "lyg2052",
+  "jobs": [
+    {
+      "name": "v2b-fixed",
+      "checkpoint": "/var/tmp/chenyuhong/lingbot-path-smoke-20261020/v2b-fixed/output/checkpoints/global_step_8002",
+      "step": 8002,
+      "resume_step": 8000,
+      "model_shards": 128,
+      "model_metadata_sha256": "726f50b5ba0cdcf0361fbd65eee2edb96362bf5c128882a80151880a597bd98c",
+      "optimizer_shards": 128,
+      "optimizer_metadata_sha256": "c553227b509293f20b3df3bd6c462cc0c70c28132085337216a3b5f46c141faf",
+      "extra_state_ranks": 8,
+      "log_sha256": "b8971074fb54233dcfe57d0ecbbc297334a4efc1f5a19f71686c2fdf85277670",
+      "passed": true,
+      "metrics": [
+        {
+          "step": 8001,
+          "loss": 0.0406,
+          "grad_norm": 0.6109
+        },
+        {
+          "step": 8002,
+          "loss": 0.0393,
+          "grad_norm": 0.5725
+        }
+      ],
+      "service": {
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "strict_markers": [
+        "LEGACY_CHECKPOINT_RNG",
+        "STRICT_OPTIMIZER_RESTORED",
+        "STRICT_RESUME_BATCH_VERIFIED",
+        "STRICT_RESUME_LR_VERIFIED"
+      ]
+    },
+    {
+      "name": "v2b-resume",
+      "checkpoint": "/var/tmp/chenyuhong/lingbot-path-smoke-20261020/v2b-resume/output/checkpoints/global_step_8003",
+      "step": 8003,
+      "resume_step": 8002,
+      "model_shards": 128,
+      "model_metadata_sha256": "64f1e9b478a42944330d529c7ead24626f8f5e07f6e74f0a1be75f88f03b4882",
+      "optimizer_shards": 128,
+      "optimizer_metadata_sha256": "4f5e2ca55d01c516fd401edb3694878e66b7b376a625859e2fb3346a22c734db",
+      "extra_state_ranks": 8,
+      "log_sha256": "89e4046386a30236ff1824b4dc66bfee5889ff95cc21f282743739b6f14e6557",
+      "passed": true,
+      "metrics": [
+        {
+          "step": 8003,
+          "loss": 0.0381,
+          "grad_norm": 0.5904
+        }
+      ],
+      "service": {
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "strict_markers": [
+        "STRICT_OPTIMIZER_RESTORED",
+        "STRICT_RESUME_BATCH_VERIFIED",
+        "STRICT_RESUME_LR_VERIFIED",
+        "STRICT_RESUME_RNG_VERIFIED"
+      ]
+    },
+    {
+      "name": "baseline-initial",
+      "checkpoint": "/var/tmp/chenyuhong/lingbot-path-smoke-20261020/baseline-initial/output/checkpoints/global_step_1",
+      "step": 1,
+      "resume_step": 0,
+      "model_shards": 128,
+      "model_metadata_sha256": "3e5a1992d3cb9f3eff11022cf52fd2f3ed05f81bb4dafe730be50e3b62c84404",
+      "optimizer_shards": 128,
+      "optimizer_metadata_sha256": "5aec9d375fb382e22305795ede5f1a47e48ab8178057b68281bafb75d22f48c5",
+      "extra_state_ranks": 8,
+      "log_sha256": "8162629752f85c79de28124d95098b91827eaf5a5417a1b604dd50ea5a2e51c1",
+      "passed": true,
+      "metrics": [
+        {
+          "step": 1,
+          "loss": 0.377,
+          "grad_norm": 0.6399
+        }
+      ],
+      "service": {
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "strict_markers": []
+    },
+    {
+      "name": "baseline-transition",
+      "checkpoint": "/var/tmp/chenyuhong/lingbot-path-smoke-20261020/baseline-transition/output/checkpoints/global_step_2",
+      "step": 2,
+      "resume_step": 1,
+      "model_shards": 128,
+      "model_metadata_sha256": "82c07c52e201b14b8372cd0497cd4dc80cabc68b5f776111a61eb65b2bf45e30",
+      "optimizer_shards": 128,
+      "optimizer_metadata_sha256": "72dc0953303202e383fce4ef3fb3cdeeb84dcf6c92fc19f60a179f94f59b2dab",
+      "extra_state_ranks": 8,
+      "log_sha256": "60bb95e2c9681e0cb751fada198632bbf72a97a10b88474cae2b895190937f61",
+      "passed": true,
+      "metrics": [
+        {
+          "step": 2,
+          "loss": 0.3591,
+          "grad_norm": 0.5615
+        }
+      ],
+      "service": {
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "strict_markers": [
+        "STRICT_OPTIMIZER_RESTORED",
+        "STRICT_RESUME_BATCH_VERIFIED",
+        "STRICT_RESUME_LR_VERIFIED",
+        "STRICT_RESUME_RNG_VERIFIED"
+      ]
+    },
+    {
+      "name": "baseline-9k",
+      "checkpoint": "/var/tmp/chenyuhong/lingbot-path-smoke-20261020/baseline-9k/output/checkpoints/global_step_9001",
+      "step": 9001,
+      "resume_step": 9000,
+      "model_shards": 128,
+      "model_metadata_sha256": "69d2fb7767d1bd95a213eb0cac895f523c4cf323758cbab495d16bf70a9222f0",
+      "optimizer_shards": 128,
+      "optimizer_metadata_sha256": "6b176e08092895fd87399ffa7db99cf2ee5dc92fd3f42ddce4b73d1d0a7207b4",
+      "extra_state_ranks": 8,
+      "log_sha256": "89600fee62470a4f4dba05f9ea7e5575a0b303771b39b1b6568d31e4b7aa2c63",
+      "passed": true,
+      "metrics": [
+        {
+          "step": 9001,
+          "loss": 0.0166,
+          "grad_norm": 0.7029
+        }
+      ],
+      "service": {
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "strict_markers": [
+        "LEGACY_CHECKPOINT_RNG",
+        "STRICT_OPTIMIZER_RESTORED",
+        "STRICT_RESUME_BATCH_VERIFIED",
+        "STRICT_RESUME_LR_VERIFIED"
+      ]
+    }
+  ],
+  "status": "passed",
+  "current_job": null,
+  "updated_at": "2026-10-19T17:26:51.584812+00:00",
+  "gpu_processes_after_smoke": "",
+  "scope": "Short real-data 8-GPU training, checkpoint save and restore; not full training or policy evaluation.",
+  "runtime_source_hashes": "runtime-source-hashes.json",
+  "cpu_verification": "cpu-verification.json"
+}

@@ -1,0 +1,2085 @@
+{
+  "time": "2026-10-19T22:26:47.136279+08:00",
+  "fine_tasks": [
+    {
+      "setting": "clean",
+      "task": "adjust_bottle",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "beat_block_hammer",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 10,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        4
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "blocks_ranking_rgb",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 9,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        5
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "blocks_ranking_size",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 10,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        2
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "click_alarmclock",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 10,
+      "gain": 8,
+      "loss": 0,
+      "net": 8,
+      "gain_seeds": [
+        1,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "click_bell",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 10,
+      "gain": 10,
+      "loss": 0,
+      "net": 10,
+      "gain_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "dump_bin_bigbin",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 10,
+      "gain": 2,
+      "loss": 0,
+      "net": 2,
+      "gain_seeds": [
+        16,
+        32
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "grab_roller",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "handover_block",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "handover_mic",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "hanging_mug",
+      "n": 10,
+      "k50_success": 7,
+      "k35_success": 9,
+      "gain": 3,
+      "loss": 1,
+      "net": 2,
+      "gain_seeds": [
+        0,
+        2,
+        7
+      ],
+      "loss_seeds": [
+        10
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "lift_pot",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "move_can_pot",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "move_pillbottle_pad",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        2
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "move_playingcard_away",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 10,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        2
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "move_stapler_pad",
+      "n": 10,
+      "k50_success": 5,
+      "k35_success": 3,
+      "gain": 1,
+      "loss": 3,
+      "net": -2,
+      "gain_seeds": [
+        5
+      ],
+      "loss_seeds": [
+        0,
+        9,
+        11
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "open_laptop",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "open_microwave",
+      "n": 10,
+      "k50_success": 7,
+      "k35_success": 5,
+      "gain": 0,
+      "loss": 2,
+      "net": -2,
+      "gain_seeds": [],
+      "loss_seeds": [
+        6,
+        10
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "pick_diverse_bottles",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "pick_dual_bottles",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_a2b_left",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 8,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_a2b_right",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 10,
+      "gain": 2,
+      "loss": 0,
+      "net": 2,
+      "gain_seeds": [
+        5,
+        8
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_bread_basket",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 10,
+      "gain": 2,
+      "loss": 0,
+      "net": 2,
+      "gain_seeds": [
+        0,
+        1
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_bread_skillet",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        25
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "place_burger_fries",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_can_basket",
+      "n": 10,
+      "k50_success": 7,
+      "k35_success": 7,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        5
+      ],
+      "loss_seeds": [
+        11
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "place_cans_plasticbox",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_container_plate",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        9
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "place_dual_shoes",
+      "n": 10,
+      "k50_success": 7,
+      "k35_success": 8,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        11
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_empty_cup",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_fan",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        9
+      ],
+      "loss_seeds": [
+        1
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "place_mouse_pad",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_object_basket",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        5
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "place_object_scale",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 8,
+      "gain": 0,
+      "loss": 2,
+      "net": -2,
+      "gain_seeds": [],
+      "loss_seeds": [
+        6,
+        12
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "place_object_stand",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_phone_stand",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 10,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        0
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "place_shoe",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "press_stapler",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "put_bottles_dustbin",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 5,
+      "gain": 0,
+      "loss": 3,
+      "net": -3,
+      "gain_seeds": [],
+      "loss_seeds": [
+        3,
+        10,
+        13
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "put_object_cabinet",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 6,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "rotate_qrcode",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "scan_object",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "shake_bottle",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "shake_bottle_horizontally",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 10,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "stack_blocks_three",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 4,
+      "gain": 1,
+      "loss": 3,
+      "net": -2,
+      "gain_seeds": [
+        6
+      ],
+      "loss_seeds": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "stack_blocks_two",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "clean",
+      "task": "stack_bowls_three",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 8,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        16
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "stack_bowls_two",
+      "n": 10,
+      "k50_success": 10,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        11
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "stamp_seal",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 6,
+      "gain": 2,
+      "loss": 4,
+      "net": -2,
+      "gain_seeds": [
+        1,
+        9
+      ],
+      "loss_seeds": [
+        0,
+        4,
+        14,
+        15
+      ]
+    },
+    {
+      "setting": "clean",
+      "task": "turn_switch",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 8,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        3
+      ],
+      "loss_seeds": [
+        4
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "adjust_bottle",
+      "n": 10,
+      "k50_success": 4,
+      "k35_success": 4,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "beat_block_hammer",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 1,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        4
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "blocks_ranking_rgb",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 6,
+      "gain": 0,
+      "loss": 2,
+      "net": -2,
+      "gain_seeds": [],
+      "loss_seeds": [
+        6,
+        8
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "blocks_ranking_size",
+      "n": 10,
+      "k50_success": 1,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        12
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "click_alarmclock",
+      "n": 10,
+      "k50_success": 5,
+      "k35_success": 6,
+      "gain": 2,
+      "loss": 1,
+      "net": 1,
+      "gain_seeds": [
+        4,
+        14
+      ],
+      "loss_seeds": [
+        2
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "click_bell",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 9,
+      "gain": 4,
+      "loss": 1,
+      "net": 3,
+      "gain_seeds": [
+        1,
+        2,
+        7,
+        11
+      ],
+      "loss_seeds": [
+        9
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "dump_bin_bigbin",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 3,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        14
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "grab_roller",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 6,
+      "gain": 0,
+      "loss": 3,
+      "net": -3,
+      "gain_seeds": [],
+      "loss_seeds": [
+        3,
+        9,
+        12
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "handover_block",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "handover_mic",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "hanging_mug",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "lift_pot",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 1,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        5
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "move_can_pot",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "move_pillbottle_pad",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 1,
+      "gain": 1,
+      "loss": 2,
+      "net": -1,
+      "gain_seeds": [
+        1
+      ],
+      "loss_seeds": [
+        2,
+        10
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "move_playingcard_away",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 6,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        4
+      ],
+      "loss_seeds": [
+        11
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "move_stapler_pad",
+      "n": 10,
+      "k50_success": 1,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        1
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "open_laptop",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "open_microwave",
+      "n": 10,
+      "k50_success": 1,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        30
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "pick_diverse_bottles",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 1,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        24
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "pick_dual_bottles",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 6,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_a2b_left",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_a2b_right",
+      "n": 10,
+      "k50_success": 4,
+      "k35_success": 1,
+      "gain": 0,
+      "loss": 3,
+      "net": -3,
+      "gain_seeds": [],
+      "loss_seeds": [
+        1,
+        5,
+        8
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_bread_basket",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 8,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        7
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_bread_skillet",
+      "n": 10,
+      "k50_success": 8,
+      "k35_success": 8,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_burger_fries",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 7,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        3
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_can_basket",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 5,
+      "gain": 5,
+      "loss": 0,
+      "net": 5,
+      "gain_seeds": [
+        5,
+        6,
+        9,
+        11,
+        12
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_cans_plasticbox",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 10,
+      "gain": 4,
+      "loss": 0,
+      "net": 4,
+      "gain_seeds": [
+        4,
+        5,
+        9,
+        13
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_container_plate",
+      "n": 10,
+      "k50_success": 7,
+      "k35_success": 5,
+      "gain": 1,
+      "loss": 3,
+      "net": -2,
+      "gain_seeds": [
+        8
+      ],
+      "loss_seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_dual_shoes",
+      "n": 10,
+      "k50_success": 1,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        0
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_empty_cup",
+      "n": 10,
+      "k50_success": 4,
+      "k35_success": 3,
+      "gain": 1,
+      "loss": 2,
+      "net": -1,
+      "gain_seeds": [
+        10
+      ],
+      "loss_seeds": [
+        6,
+        8
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_fan",
+      "n": 10,
+      "k50_success": 1,
+      "k35_success": 2,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        10
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_mouse_pad",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 1,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        2
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_object_basket",
+      "n": 10,
+      "k50_success": 3,
+      "k35_success": 3,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        7
+      ],
+      "loss_seeds": [
+        15
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_object_scale",
+      "n": 10,
+      "k50_success": 5,
+      "k35_success": 5,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        10
+      ],
+      "loss_seeds": [
+        2
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_object_stand",
+      "n": 10,
+      "k50_success": 5,
+      "k35_success": 9,
+      "gain": 4,
+      "loss": 0,
+      "net": 4,
+      "gain_seeds": [
+        1,
+        2,
+        5,
+        9
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "place_phone_stand",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 2,
+      "net": -2,
+      "gain_seeds": [],
+      "loss_seeds": [
+        2,
+        12
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "place_shoe",
+      "n": 10,
+      "k50_success": 7,
+      "k35_success": 6,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        7
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "press_stapler",
+      "n": 10,
+      "k50_success": 3,
+      "k35_success": 3,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "put_bottles_dustbin",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 2,
+      "gain": 2,
+      "loss": 0,
+      "net": 2,
+      "gain_seeds": [
+        7,
+        9
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "put_object_cabinet",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 1,
+      "gain": 1,
+      "loss": 0,
+      "net": 1,
+      "gain_seeds": [
+        157
+      ],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "rotate_qrcode",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "scan_object",
+      "n": 10,
+      "k50_success": 5,
+      "k35_success": 5,
+      "gain": 2,
+      "loss": 2,
+      "net": 0,
+      "gain_seeds": [
+        9,
+        48
+      ],
+      "loss_seeds": [
+        22,
+        34
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "shake_bottle",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "shake_bottle_horizontally",
+      "n": 10,
+      "k50_success": 9,
+      "k35_success": 9,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    },
+    {
+      "setting": "randomized",
+      "task": "stack_blocks_three",
+      "n": 10,
+      "k50_success": 4,
+      "k35_success": 3,
+      "gain": 1,
+      "loss": 2,
+      "net": -1,
+      "gain_seeds": [
+        8
+      ],
+      "loss_seeds": [
+        5,
+        7
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "stack_blocks_two",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 6,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        11
+      ],
+      "loss_seeds": [
+        7
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "stack_bowls_three",
+      "n": 10,
+      "k50_success": 2,
+      "k35_success": 2,
+      "gain": 1,
+      "loss": 1,
+      "net": 0,
+      "gain_seeds": [
+        0
+      ],
+      "loss_seeds": [
+        5
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "stack_bowls_two",
+      "n": 10,
+      "k50_success": 6,
+      "k35_success": 4,
+      "gain": 0,
+      "loss": 2,
+      "net": -2,
+      "gain_seeds": [],
+      "loss_seeds": [
+        1,
+        5
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "stamp_seal",
+      "n": 10,
+      "k50_success": 1,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 1,
+      "net": -1,
+      "gain_seeds": [],
+      "loss_seeds": [
+        16
+      ]
+    },
+    {
+      "setting": "randomized",
+      "task": "turn_switch",
+      "n": 10,
+      "k50_success": 0,
+      "k35_success": 0,
+      "gain": 0,
+      "loss": 0,
+      "net": 0,
+      "gain_seeds": [],
+      "loss_seeds": []
+    }
+  ],
+  "coarse_matched_tasks": [
+    {
+      "task": "adjust_bottle",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "beat_block_hammer",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 4,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "blocks_ranking_size",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": -1
+    },
+    {
+      "task": "click_alarmclock",
+      "n": 5,
+      "k10_success": 0,
+      "k35_success": 5,
+      "k50_success": 2,
+      "k35_vs10_gain": 5,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 5,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "click_bell",
+      "n": 5,
+      "k10_success": 0,
+      "k35_success": 4,
+      "k50_success": 0,
+      "k35_vs10_gain": 4,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 4,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "n": 5,
+      "k10_success": 2,
+      "k35_success": 3,
+      "k50_success": 4,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "grab_roller",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "handover_block",
+      "n": 5,
+      "k10_success": 2,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 3,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 3,
+      "k50_vs10_gain": 3,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 3
+    },
+    {
+      "task": "handover_mic",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "hanging_mug",
+      "n": 5,
+      "k10_success": 1,
+      "k35_success": 4,
+      "k50_success": 2,
+      "k35_vs10_gain": 3,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 3,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "lift_pot",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "move_can_pot",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 2,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 2,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "move_playingcard_away",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "move_stapler_pad",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 2,
+      "k50_success": 2,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 2,
+      "k35_vs10_net": -1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 2,
+      "k50_vs10_net": -1
+    },
+    {
+      "task": "open_laptop",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "open_microwave",
+      "n": 5,
+      "k10_success": 2,
+      "k35_success": 2,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "pick_dual_bottles",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_a2b_left",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 2,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 2,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "place_a2b_right",
+      "n": 5,
+      "k10_success": 2,
+      "k35_success": 5,
+      "k50_success": 4,
+      "k35_vs10_gain": 3,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 3,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "place_bread_basket",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 4,
+      "k50_success": 3,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_bread_skillet",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 1,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_burger_fries",
+      "n": 5,
+      "k10_success": 0,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 5,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 5,
+      "k50_vs10_gain": 5,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 5
+    },
+    {
+      "task": "place_can_basket",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 3,
+      "k50_success": 3,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 1,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 2,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "n": 5,
+      "k10_success": 0,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 5,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 5,
+      "k50_vs10_gain": 5,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 5
+    },
+    {
+      "task": "place_container_plate",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_dual_shoes",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 3,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 1,
+      "k35_vs10_net": -1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_empty_cup",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 4,
+      "k50_success": 5,
+      "k35_vs10_gain": 2,
+      "k35_vs10_loss": 1,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "place_fan",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 2,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 2,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "place_mouse_pad",
+      "n": 5,
+      "k10_success": 0,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 4,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 4,
+      "k50_vs10_gain": 4,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 4
+    },
+    {
+      "task": "place_object_basket",
+      "n": 5,
+      "k10_success": 5,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "place_object_scale",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "place_object_stand",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "place_phone_stand",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "place_shoe",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "press_stapler",
+      "n": 5,
+      "k10_success": 4,
+      "k35_success": 5,
+      "k50_success": 5,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "n": 5,
+      "k10_success": 3,
+      "k35_success": 3,
+      "k50_success": 3,
+      "k35_vs10_gain": 2,
+      "k35_vs10_loss": 2,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "put_object_cabinet",
+      "n": 4,
+      "k10_success": 2,
+      "k35_success": 2,
+      "k50_success": 2,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "rotate_qrcode",
+      "n": 4,
+      "k10_success": 3,
+      "k35_success": 3,
+      "k50_success": 3,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "scan_object",
+      "n": 4,
+      "k10_success": 3,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "shake_bottle",
+      "n": 4,
+      "k10_success": 4,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "n": 4,
+      "k10_success": 4,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "stack_blocks_three",
+      "n": 4,
+      "k10_success": 0,
+      "k35_success": 1,
+      "k50_success": 2,
+      "k35_vs10_gain": 1,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 2,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 2
+    },
+    {
+      "task": "stack_blocks_two",
+      "n": 4,
+      "k10_success": 1,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 3,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 3,
+      "k50_vs10_gain": 3,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 3
+    },
+    {
+      "task": "stack_bowls_three",
+      "n": 4,
+      "k10_success": 3,
+      "k35_success": 3,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 1
+    },
+    {
+      "task": "stack_bowls_two",
+      "n": 4,
+      "k10_success": 4,
+      "k35_success": 4,
+      "k50_success": 4,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 0,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "stamp_seal",
+      "n": 4,
+      "k10_success": 2,
+      "k35_success": 3,
+      "k50_success": 2,
+      "k35_vs10_gain": 2,
+      "k35_vs10_loss": 1,
+      "k35_vs10_net": 1,
+      "k50_vs10_gain": 1,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": 0
+    },
+    {
+      "task": "turn_switch",
+      "n": 4,
+      "k10_success": 4,
+      "k35_success": 4,
+      "k50_success": 3,
+      "k35_vs10_gain": 0,
+      "k35_vs10_loss": 0,
+      "k35_vs10_net": 0,
+      "k50_vs10_gain": 0,
+      "k50_vs10_loss": 1,
+      "k50_vs10_net": -1
+    }
+  ],
+  "coarse_matched_n": 239,
+  "fine_coarse_exact_scene_matches": 238
+}

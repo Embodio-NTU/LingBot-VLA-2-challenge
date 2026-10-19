@@ -1,0 +1,3423 @@
+{
+  "created_at_utc": "2026-10-19T16:25:19.704715+00:00",
+  "reference_path": "references/Lingbot_Challenge_Training-data_augment",
+  "reference_commit": "f5ca5631ff584779f1c938122cfe26103ee9f712",
+  "upstream_commit": "be969b8fd117fb70550c5d4bf4bc328211b5b1b6",
+  "reference_non_git_files_verified_unchanged": 708,
+  "source_files_verified": 358,
+  "baseline_metadata_entries_verified": 23,
+  "clean_archive_metadata_entries_verified": 50,
+  "historical_episode_entries": 2500,
+  "weights_and_data_downloaded": false,
+  "training_executed": false,
+  "files": [
+    {
+      "path": "Baseline/README.md",
+      "bytes": 1726,
+      "sha256": "38386c7f3872fa9a5c193300fb8baaad4d39fd5d592411ec6a982e50a42f2eda",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Baseline/auxiliary.manifest.json",
+      "bytes": 2156,
+      "sha256": "00cdc31a69a007f7a36ddfa100c31bc1f83ae22474ec02e57a229a889d20b40f",
+      "origin": "extracted unchanged JSON sections: reference configs/assets.manifest.json.qwen/moge"
+    },
+    {
+      "path": "Baseline/model.manifest.json",
+      "bytes": 8385,
+      "sha256": "ae125101daf4b3e0227f83e501d23db7378a4edd43cd32db995aa96095ecda55",
+      "origin": "extracted unchanged JSON section: reference configs/assets.manifest.json.models"
+    },
+    {
+      "path": "Code/README.md",
+      "bytes": 2548,
+      "sha256": "70747b0ab1957afd8b9e4eb253eeea4fc5fdba890e8c0b67fd0d31d59d2e27e1",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Code/lingbot-vla-v2/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/LICENSE",
+        "source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/Makefile",
+      "bytes": 349,
+      "sha256": "5feb562737b4689c8f4de7e499ccbcbd5c0d6a6a424f1900d61a80e5074f6c66",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/Makefile",
+        "source_sha256": "5feb562737b4689c8f4de7e499ccbcbd5c0d6a6a424f1900d61a80e5074f6c66"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/README.md",
+      "bytes": 14068,
+      "sha256": "43e526e942c5c9b0a7302dc2181229ce00b31f06da754d033110c3aafdc72712",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/README.md",
+        "source_sha256": "43e526e942c5c9b0a7302dc2181229ce00b31f06da754d033110c3aafdc72712"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/LingBot_VLA_2_0.pdf",
+      "bytes": 8334906,
+      "sha256": "13bab934180d648d796667704a8cf0abb3ed52c6ae4047c4d6c99403be01553d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/LingBot_VLA_2_0.pdf",
+        "source_sha256": "13bab934180d648d796667704a8cf0abb3ed52c6ae4047c4d6c99403be01553d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_data_demo.png",
+      "bytes": 3989557,
+      "sha256": "2d4a9546b1107eb4ebe2b4d0739601538848ab7a8e84894db0a80043b19456b8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_data_demo.png",
+        "source_sha256": "2d4a9546b1107eb4ebe2b4d0739601538848ab7a8e84894db0a80043b19456b8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_data_dimension.png",
+      "bytes": 693607,
+      "sha256": "21db4a3782018e0965e5676dc6fda609f03e9e5f89b6962e5fda3b07a5247ae5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_data_dimension.png",
+        "source_sha256": "21db4a3782018e0965e5676dc6fda609f03e9e5f89b6962e5fda3b07a5247ae5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_data_process.png",
+      "bytes": 273276,
+      "sha256": "526f19e456b1fec1d5a3b65ff83dee51092870b72a88a74e15ff2c792eb5fbd0",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_data_process.png",
+        "source_sha256": "526f19e456b1fec1d5a3b65ff83dee51092870b72a88a74e15ff2c792eb5fbd0"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_framework.png",
+      "bytes": 234893,
+      "sha256": "5e7fccb501606ae27383bbb0c5e6d6824a5cdcaa9a2534488b5af059bb7e13d7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_framework.png",
+        "source_sha256": "5e7fccb501606ae27383bbb0c5e6d6824a5cdcaa9a2534488b5af059bb7e13d7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_gm100_ablation_barplot.png",
+      "bytes": 158410,
+      "sha256": "e896c942c3106bfb52d00bfe53c411cc521d4ff1c335581ec18acdb048595fff",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_gm100_ablation_barplot.png",
+        "source_sha256": "e896c942c3106bfb52d00bfe53c411cc521d4ff1c335581ec18acdb048595fff"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_loss_mse_comparison.png",
+      "bytes": 58167,
+      "sha256": "fe73c8ace5d606672e6dd37c961d85ea5c929c059abe82b122fcb05ce13359b8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_loss_mse_comparison.png",
+        "source_sha256": "fe73c8ace5d606672e6dd37c961d85ea5c929c059abe82b122fcb05ce13359b8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_mobile_robots.png",
+      "bytes": 309219,
+      "sha256": "9a45455ad6e6238c4e6e71e10bf7bd41ec7eaa72d17bbb87be0217eeb88c35ae",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_mobile_robots.png",
+        "source_sha256": "9a45455ad6e6238c4e6e71e10bf7bd41ec7eaa72d17bbb87be0217eeb88c35ae"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/lingbot_vla2_vis_distillation.png",
+      "bytes": 2317830,
+      "sha256": "40ce6810ea47ab944de030551efd7753fb2ed84bd7477d3668ba0fab84c3277e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/lingbot_vla2_vis_distillation.png",
+        "source_sha256": "40ce6810ea47ab944de030551efd7753fb2ed84bd7477d3668ba0fab84c3277e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/norm_stats/robotwin.json",
+      "bytes": 5460,
+      "sha256": "488ec6569c30dd69419358241efdb2e6c3488117768e7028a1e891be83e10db8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/norm_stats/robotwin.json",
+        "source_sha256": "488ec6569c30dd69419358241efdb2e6c3488117768e7028a1e891be83e10db8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/assets/training_data/robotwin.txt",
+      "bytes": 6334,
+      "sha256": "b5b470fa911f91bd8918befd49ea1cdc5fc31327936ae2b49b4641ab391bb686",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/assets/training_data/robotwin.txt",
+        "source_sha256": "b5b470fa911f91bd8918befd49ea1cdc5fc31327936ae2b49b4641ab391bb686"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/robot_configs/agilex_cobot_magic.yaml",
+      "bytes": 562,
+      "sha256": "8ab06b150fe28d7f0f90e67df445325d6b31d4a11929b46b7e06159d94922baa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/robot_configs/agilex_cobot_magic.yaml",
+        "source_sha256": "8ab06b150fe28d7f0f90e67df445325d6b31d4a11929b46b7e06159d94922baa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/robot_configs/robotwin.yaml",
+      "bytes": 1159,
+      "sha256": "2c2a26509fc9662a8ada64adaa7fa959627dd6dadc6b48b680c4285da2d8ffd8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/robot_configs/robotwin.yaml",
+        "source_sha256": "2c2a26509fc9662a8ada64adaa7fa959627dd6dadc6b48b680c4285da2d8ffd8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/vla/Training_Config.md",
+      "bytes": 20028,
+      "sha256": "8f8609f194b0ea6a81ed19713d8b3a447a4b9e66d080cd0673f3365ddb7d1339",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/vla/Training_Config.md",
+        "source_sha256": "8f8609f194b0ea6a81ed19713d8b3a447a4b9e66d080cd0673f3365ddb7d1339"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/vla/norm_compute/post_data.yaml",
+      "bytes": 251,
+      "sha256": "8d1537aedf05f030c00cf8c1ddad9919d9e609148cdbb3927925682f6c109c41",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/vla/norm_compute/post_data.yaml",
+        "source_sha256": "8d1537aedf05f030c00cf8c1ddad9919d9e609148cdbb3927925682f6c109c41"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/vla/real_robot/real_robot.yaml",
+      "bytes": 4106,
+      "sha256": "8d5ddcd1d6caa846c4c0442cc3e9ea3f25078c6f274536d1ee1caadb560d8124",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/vla/real_robot/real_robot.yaml",
+        "source_sha256": "8d5ddcd1d6caa846c4c0442cc3e9ea3f25078c6f274536d1ee1caadb560d8124"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/vla/robotwin/robotwin.yaml",
+      "bytes": 3991,
+      "sha256": "ee915e4ad34589a6def35c9e3c12bb8ff7d9f768dfc7ad44ce789fa7aaea57e2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/vla/robotwin/robotwin.yaml",
+        "source_sha256": "ee915e4ad34589a6def35c9e3c12bb8ff7d9f768dfc7ad44ce789fa7aaea57e2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/configs/vla/robotwin/robotwin_dist_muon.yaml",
+      "bytes": 4786,
+      "sha256": "ad337ddba68a8e8fabdd7a63d3cdcaf14abaf7129dfc73c45eba8f4eef736505",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/configs/vla/robotwin/robotwin_dist_muon.yaml",
+        "source_sha256": "ad337ddba68a8e8fabdd7a63d3cdcaf14abaf7129dfc73c45eba8f4eef736505"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/image_tools.py",
+      "bytes": 2426,
+      "sha256": "d48b4bd7f44e79fe6db8a8e07c9161144fa250be686e1245014a8b47e6171977",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/image_tools.py",
+        "source_sha256": "d48b4bd7f44e79fe6db8a8e07c9161144fa250be686e1245014a8b47e6171977"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/lingbot_vla_v2_policy.py",
+      "bytes": 23601,
+      "sha256": "ede2f532ea9cf06acd49fadb6915c5b8da2caa09dbd342cfb82754f182f386d2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/lingbot_vla_v2_policy.py",
+        "source_sha256": "ede2f532ea9cf06acd49fadb6915c5b8da2caa09dbd342cfb82754f182f386d2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/msgpack_numpy.py",
+      "bytes": 1944,
+      "sha256": "c04568948fcee52b691e3be4b6cffb759f7e79ad67530fcd5d23095a0d13c057",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/msgpack_numpy.py",
+        "source_sha256": "c04568948fcee52b691e3be4b6cffb759f7e79ad67530fcd5d23095a0d13c057"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/utils.py",
+      "bytes": 98,
+      "sha256": "b90a4d367dcef61cfb86d85e9103af067ab8b8df99c71b597495e573b5bc991e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/utils.py",
+        "source_sha256": "b90a4d367dcef61cfb86d85e9103af067ab8b8df99c71b597495e573b5bc991e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/websocket_client_policy.py",
+      "bytes": 3674,
+      "sha256": "4642c7ab25494b3113372b5abdeaffab9c15b8d31a33c8b7c89df658fdca4151",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/websocket_client_policy.py",
+        "source_sha256": "4642c7ab25494b3113372b5abdeaffab9c15b8d31a33c8b7c89df658fdca4151"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/deploy/websocket_policy_server.py",
+      "bytes": 3283,
+      "sha256": "67bebd23c6d82803f89978a79de7829bd32a62f4c32e485e6e0540204ede565b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/deploy/websocket_policy_server.py",
+        "source_sha256": "67bebd23c6d82803f89978a79de7829bd32a62f4c32e485e6e0540204ede565b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/docker/Dockerfile",
+      "bytes": 1249,
+      "sha256": "8b2a9a71d6e623aed099d7f611aa1f586ca70997412dfca8c08baf2797201cc5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/docker/Dockerfile",
+        "source_sha256": "8b2a9a71d6e623aed099d7f611aa1f586ca70997412dfca8c08baf2797201cc5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/docs/config/lingbotvla_config_doc.md",
+      "bytes": 24629,
+      "sha256": "83d0caa66929dc563cd38546dd331486674ad4a54afee4e729a4fd5e1a4314d3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/docs/config/lingbotvla_config_doc.md",
+        "source_sha256": "83d0caa66929dc563cd38546dd331486674ad4a54afee4e729a4fd5e1a4314d3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/experiment/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/experiment/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/experiment/robotwin/README.md",
+      "bytes": 8135,
+      "sha256": "d8b947331540627c8b08906d11c4cb46064a7c421de209fddf1ed0194fe7f14d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/experiment/robotwin/README.md",
+        "source_sha256": "d8b947331540627c8b08906d11c4cb46064a7c421de209fddf1ed0194fe7f14d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/experiment/robotwin/eval_policy_client_lingbotvla.py",
+      "bytes": 16372,
+      "sha256": "393d2bf6a6bec256c57cfab4cb433d5dbe2a0e0df359e727e80a4b7316ab0e09",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/experiment/robotwin/eval_policy_client_lingbotvla.py",
+        "source_sha256": "393d2bf6a6bec256c57cfab4cb433d5dbe2a0e0df359e727e80a4b7316ab0e09"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/experiment/robotwin/start_robotwin_infer_and_eval.sh",
+      "bytes": 31302,
+      "sha256": "cfe0228d0b6a45ff5405b97d3d5db72bcb37ba81933831f100632a186c46076a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/experiment/robotwin/start_robotwin_infer_and_eval.sh",
+        "source_sha256": "cfe0228d0b6a45ff5405b97d3d5db72bcb37ba81933831f100632a186c46076a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/__init__.py",
+      "bytes": 624,
+      "sha256": "fcfeb5547f909133485a146441ddcc3072447063914eace4793e487967a88f78",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/__init__.py",
+        "source_sha256": "fcfeb5547f909133485a146441ddcc3072447063914eace4793e487967a88f78"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/checkpoint/__init__.py",
+      "bytes": 892,
+      "sha256": "5b68a96dcd313876a211b3023e3e9dbbbedff96b6d5bddfd155c910525d89f96",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/checkpoint/__init__.py",
+        "source_sha256": "5b68a96dcd313876a211b3023e3e9dbbbedff96b6d5bddfd155c910525d89f96"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/checkpoint/checkpointer.py",
+      "bytes": 18180,
+      "sha256": "da48ecca6d78e7982f73018179b50a99b9d211bdebf87c200443b1f51466d8ca",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/checkpoint/checkpointer.py",
+        "source_sha256": "da48ecca6d78e7982f73018179b50a99b9d211bdebf87c200443b1f51466d8ca"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/checkpoint/format_utils.py",
+      "bytes": 5078,
+      "sha256": "25dc1eead76e7cbf1d773196927f472d452efebc4eef53a586ea5d257941e2b5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/checkpoint/format_utils.py",
+        "source_sha256": "25dc1eead76e7cbf1d773196927f472d452efebc4eef53a586ea5d257941e2b5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/__init__.py",
+      "bytes": 1255,
+      "sha256": "db4230123017f1d3f684b402e46b8d94bdd6583f9bc18100c7401855a2b4af2b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/__init__.py",
+        "source_sha256": "db4230123017f1d3f684b402e46b8d94bdd6583f9bc18100c7401855a2b4af2b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/batching_strategy.py",
+      "bytes": 8000,
+      "sha256": "3fae066e32fc83d4df3a15a333bd30d1e4800886c750ade9bd0921a5e569960b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/batching_strategy.py",
+        "source_sha256": "3fae066e32fc83d4df3a15a333bd30d1e4800886c750ade9bd0921a5e569960b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/chat_template.py",
+      "bytes": 11215,
+      "sha256": "54fa29e91838dbab619dc33e9c8619948c0778ac7b1037b7674acfd7930c2126",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/chat_template.py",
+        "source_sha256": "54fa29e91838dbab619dc33e9c8619948c0778ac7b1037b7674acfd7930c2126"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/constants.py",
+      "bytes": 1088,
+      "sha256": "126d4dae9fe60353d4ff3f8a94cb2be0bd1a2ea769771106ce6f73a48c7dd77e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/constants.py",
+        "source_sha256": "126d4dae9fe60353d4ff3f8a94cb2be0bd1a2ea769771106ce6f73a48c7dd77e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/data_collator.py",
+      "bytes": 9618,
+      "sha256": "02505732b0143c39271b38b215d7d72a197f9f95fa9cf9d5e6f18ded51b2cefa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/data_collator.py",
+        "source_sha256": "02505732b0143c39271b38b215d7d72a197f9f95fa9cf9d5e6f18ded51b2cefa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/data_loader.py",
+      "bytes": 8295,
+      "sha256": "3e50b30313a5178295ccc524cbb17cda40fbb0d7c18b85736d2ab1599fabe819",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/data_loader.py",
+        "source_sha256": "3e50b30313a5178295ccc524cbb17cda40fbb0d7c18b85736d2ab1599fabe819"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/data_transform.py",
+      "bytes": 3128,
+      "sha256": "6dd6ab7d3a02a243b548b297045500e8310cdfb7f3fffa493be4027232fabb56",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/data_transform.py",
+        "source_sha256": "6dd6ab7d3a02a243b548b297045500e8310cdfb7f3fffa493be4027232fabb56"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/dataset.py",
+      "bytes": 8994,
+      "sha256": "120991b363c4c4457546de56913d9fb6d5fbcf433a790dba0bc28ff96df15809",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/dataset.py",
+        "source_sha256": "120991b363c4c4457546de56913d9fb6d5fbcf433a790dba0bc28ff96df15809"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/dynamic_batching.py",
+      "bytes": 6975,
+      "sha256": "e5fadeaf804fc78054ca836b3fb21c7f73e1fb9e934519bd06bb88bcbee06416",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/dynamic_batching.py",
+        "source_sha256": "e5fadeaf804fc78054ca836b3fb21c7f73e1fb9e934519bd06bb88bcbee06416"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/multimodal/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/multimodal/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/multimodal/data_collator.py",
+      "bytes": 12416,
+      "sha256": "babb31d85587da9caa79d3e3bcca5b791e8e5e56cb4ad202b8c253a436e7786c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/multimodal/data_collator.py",
+        "source_sha256": "babb31d85587da9caa79d3e3bcca5b791e8e5e56cb4ad202b8c253a436e7786c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/multimodal/multimodal_chat_template.py",
+      "bytes": 22517,
+      "sha256": "4088ff01a8748e7c21024b2966068d98724fd30930f29eb0287be0925561e9d4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/multimodal/multimodal_chat_template.py",
+        "source_sha256": "4088ff01a8748e7c21024b2966068d98724fd30930f29eb0287be0925561e9d4"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/multimodal/multimodal_transform.py",
+      "bytes": 9020,
+      "sha256": "1dbd3e1fba5a50249b440a3f5aa4f32595726d94419a16ad95b758407a2b1de3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/multimodal/multimodal_transform.py",
+        "source_sha256": "1dbd3e1fba5a50249b440a3f5aa4f32595726d94419a16ad95b758407a2b1de3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/multimodal/preprocess.py",
+      "bytes": 12303,
+      "sha256": "d867f93a9d3b6fde2209bdf85dacea2a3d6ea3bf782b2c1bc096ac1dbbb4c950",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/multimodal/preprocess.py",
+        "source_sha256": "d867f93a9d3b6fde2209bdf85dacea2a3d6ea3bf782b2c1bc096ac1dbbb4c950"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/README.md",
+      "bytes": 11892,
+      "sha256": "8e6cb71b5e74fea590727d4c4deab11a32092a50fc2aae72de5dec9a0c45673b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/README.md",
+        "source_sha256": "8e6cb71b5e74fea590727d4c4deab11a32092a50fc2aae72de5dec9a0c45673b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/__init__.py",
+      "bytes": 83,
+      "sha256": "362282de0f8ac1ab332571a3e52ad29e40430a9cd43c7f1f7de003a0d77abb67",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/__init__.py",
+        "source_sha256": "362282de0f8ac1ab332571a3e52ad29e40430a9cd43c7f1f7de003a0d77abb67"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/base_dataset.py",
+      "bytes": 11511,
+      "sha256": "3d1550e644778ab4ec15c22fae4a9ed799ff5b0f27d7d81b83b218d2c777da65",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/base_dataset.py",
+        "source_sha256": "3d1550e644778ab4ec15c22fae4a9ed799ff5b0f27d7d81b83b218d2c777da65"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/ee_pose_transform.py",
+      "bytes": 6269,
+      "sha256": "07a54ad75ca3bb0a7f65ab8e726452548679ae272d960c20b742c5222f13ea53",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/ee_pose_transform.py",
+        "source_sha256": "07a54ad75ca3bb0a7f65ab8e726452548679ae272d960c20b742c5222f13ea53"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/multi_vla_dataset.py",
+      "bytes": 6310,
+      "sha256": "c484c0c10236b35eb133fdc3cb9488fe7c0df0bde4830cdf545b96d3f7de5085",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/multi_vla_dataset.py",
+        "source_sha256": "c484c0c10236b35eb133fdc3cb9488fe7c0df0bde4830cdf545b96d3f7de5085"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/transform.py",
+      "bytes": 21379,
+      "sha256": "e8f237c99ebf6cb4b16178b9bca7fba147337071f004aca8a135ac11f8ca2e49",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/transform.py",
+        "source_sha256": "e8f237c99ebf6cb4b16178b9bca7fba147337071f004aca8a135ac11f8ca2e49"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/utils.py",
+      "bytes": 30006,
+      "sha256": "cfbd6e08dda8f7a3a462c50f6c230c372189f8148b3ffe6a962e240dccd86a16",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/utils.py",
+        "source_sha256": "cfbd6e08dda8f7a3a462c50f6c230c372189f8148b3ffe6a962e240dccd86a16"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/data/vla_data/video_utils.py",
+      "bytes": 17359,
+      "sha256": "016244862ef3bae740ecd55314028dc64c09893553bea2d639dd7b0273110746",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/data/vla_data/video_utils.py",
+        "source_sha256": "016244862ef3bae740ecd55314028dc64c09893553bea2d639dd7b0273110746"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/checkpoint.py",
+      "bytes": 5973,
+      "sha256": "e6c98c3ed48849d79d1f981ab65b8f19011120391ef8f4734e13bf8b12630f8d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/checkpoint.py",
+        "source_sha256": "e6c98c3ed48849d79d1f981ab65b8f19011120391ef8f4734e13bf8b12630f8d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/fsdp/__init__.py",
+      "bytes": 184,
+      "sha256": "ea33030a80e0bf61602e39e8e08fbe612197ba71a9c805eadb7f98afd6409287",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/fsdp/__init__.py",
+        "source_sha256": "ea33030a80e0bf61602e39e8e08fbe612197ba71a9c805eadb7f98afd6409287"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/fsdp/clip_grad_norm.py",
+      "bytes": 5890,
+      "sha256": "bea38ed7ca18f5cd68f1b68407dbe6e5d0ec30ca0086a7c8712ae16decb8775a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/fsdp/clip_grad_norm.py",
+        "source_sha256": "bea38ed7ca18f5cd68f1b68407dbe6e5d0ec30ca0086a7c8712ae16decb8775a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/fsdp/extension.py",
+      "bytes": 18617,
+      "sha256": "3fa259f460f91b49ffb0974af08b26cee2a2b4b9626e7dc20f73de704f9ea8f1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/fsdp/extension.py",
+        "source_sha256": "3fa259f460f91b49ffb0974af08b26cee2a2b4b9626e7dc20f73de704f9ea8f1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/fsdp/initialize.py",
+      "bytes": 12003,
+      "sha256": "54ed6958c2be1cb1a0d43d6e33cfe9aa2037273bd8239ecc11410581b1c362bb",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/fsdp/initialize.py",
+        "source_sha256": "54ed6958c2be1cb1a0d43d6e33cfe9aa2037273bd8239ecc11410581b1c362bb"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/fsdp2/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/fsdp2/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/fsdp2/clip_grad_norm.py",
+      "bytes": 4959,
+      "sha256": "0743ff0c1f175cafcd2d57cbf78031b8ed97472acf5e98d3fea1dae375a9874f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/fsdp2/clip_grad_norm.py",
+        "source_sha256": "0743ff0c1f175cafcd2d57cbf78031b8ed97472acf5e98d3fea1dae375a9874f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/moe/__init__.py",
+      "bytes": 819,
+      "sha256": "1dcf10d80db3716f81de18b07bbccb9d7d4f31d4204e60e8deceacc1f587c31a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/moe/__init__.py",
+        "source_sha256": "1dcf10d80db3716f81de18b07bbccb9d7d4f31d4204e60e8deceacc1f587c31a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/moe/comm.py",
+      "bytes": 1900,
+      "sha256": "6c4a676ae00ae8bbbb4fd9e939b32cd8a08dd0f34bead8171656731dd5ff1b99",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/moe/comm.py",
+        "source_sha256": "6c4a676ae00ae8bbbb4fd9e939b32cd8a08dd0f34bead8171656731dd5ff1b99"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/moe/moe_layer.py",
+      "bytes": 9756,
+      "sha256": "9941aae19371b8b06ba34f0857403a901b78882f7f78fb50f01654a159d49764",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/moe/moe_layer.py",
+        "source_sha256": "9941aae19371b8b06ba34f0857403a901b78882f7f78fb50f01654a159d49764"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/moe/moe_utils.py",
+      "bytes": 3817,
+      "sha256": "ae70dfd57a1ca723a606ed1d934743f71f6847b30b00595e536151bbf921a49d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/moe/moe_utils.py",
+        "source_sha256": "ae70dfd57a1ca723a606ed1d934743f71f6847b30b00595e536151bbf921a49d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/offloading.py",
+      "bytes": 3752,
+      "sha256": "044511219c31a33df46f381a40d5bca9dd5aea8ff6ee4cce6aaf5bea5c2688aa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/offloading.py",
+        "source_sha256": "044511219c31a33df46f381a40d5bca9dd5aea8ff6ee4cce6aaf5bea5c2688aa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/parallel_plan.py",
+      "bytes": 4249,
+      "sha256": "48e8da68e4cc70ac5e955fbf10340fe7b0a5c2442120c8344f85cb6e66554837",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/parallel_plan.py",
+        "source_sha256": "48e8da68e4cc70ac5e955fbf10340fe7b0a5c2442120c8344f85cb6e66554837"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/parallel_state.py",
+      "bytes": 17769,
+      "sha256": "c15d7d0d509845a331ea5bc0503d7ebfac380a16b48d11ce4377ea6310b3dd7c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/parallel_state.py",
+        "source_sha256": "c15d7d0d509845a331ea5bc0503d7ebfac380a16b48d11ce4377ea6310b3dd7c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/__init__.py",
+      "bytes": 2863,
+      "sha256": "cba224d2e25125a28fabdd9dc43970460f8f1b288475672575379cdfe03ceaa7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/__init__.py",
+        "source_sha256": "cba224d2e25125a28fabdd9dc43970460f8f1b288475672575379cdfe03ceaa7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/async_ulysses.py",
+      "bytes": 15527,
+      "sha256": "052b86c46f281376b339811e9ea42f394a417d435a6b11a8b573d59a545aa3ac",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/async_ulysses.py",
+        "source_sha256": "052b86c46f281376b339811e9ea42f394a417d435a6b11a8b573d59a545aa3ac"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/async_ulysses_dit.py",
+      "bytes": 16024,
+      "sha256": "9a28b37253108aaf4d38e34cccb516a47d3f7f7065a8c7bb70f191e68e08bdef",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/async_ulysses_dit.py",
+        "source_sha256": "9a28b37253108aaf4d38e34cccb516a47d3f7f7065a8c7bb70f191e68e08bdef"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/comm.py",
+      "bytes": 12099,
+      "sha256": "aaee38fb444c6c4c9ae0e3f1e09e01da10808e299299e2d8be30fcf393ef1fd4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/comm.py",
+        "source_sha256": "aaee38fb444c6c4c9ae0e3f1e09e01da10808e299299e2d8be30fcf393ef1fd4"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/data.py",
+      "bytes": 5124,
+      "sha256": "ab1081840a5704894c8f622a4558b424acb6189bd180aa8ecfbe2a301ee14b35",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/data.py",
+        "source_sha256": "ab1081840a5704894c8f622a4558b424acb6189bd180aa8ecfbe2a301ee14b35"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/loss.py",
+      "bytes": 1927,
+      "sha256": "4d5ab17b522bced7b693870dbf0953055cb33f441abdd7ef3e757a45530bdf2d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/loss.py",
+        "source_sha256": "4d5ab17b522bced7b693870dbf0953055cb33f441abdd7ef3e757a45530bdf2d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/ulysses.py",
+      "bytes": 11976,
+      "sha256": "25836baadf5c08a567c65774c45e4eed082860dc74dda1740a0f8880b5dd1d11",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/ulysses.py",
+        "source_sha256": "25836baadf5c08a567c65774c45e4eed082860dc74dda1740a0f8880b5dd1d11"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/utils.py",
+      "bytes": 5765,
+      "sha256": "5aa78940f3aa85aaea181528ac551d97a754034a7979b8ac4299965dc45a18dc",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/sequence_parallel/utils.py",
+        "source_sha256": "5aa78940f3aa85aaea181528ac551d97a754034a7979b8ac4299965dc45a18dc"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/torch_parallelize.py",
+      "bytes": 25757,
+      "sha256": "00d6e229fc5587f6590cfab07e581f39ffe272715999946ee50ae35c14bb6e5f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/torch_parallelize.py",
+        "source_sha256": "00d6e229fc5587f6590cfab07e581f39ffe272715999946ee50ae35c14bb6e5f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/utils.py",
+      "bytes": 3771,
+      "sha256": "90638562bd7a2eb63595cc18bba1fc5dc93cb3520820a9ecbad3e30f53e615b3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/utils.py",
+        "source_sha256": "90638562bd7a2eb63595cc18bba1fc5dc93cb3520820a9ecbad3e30f53e615b3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/vescale_parallelize.py",
+      "bytes": 5430,
+      "sha256": "a610275eceb40a0f1bcdc326b1eb3171aa9086b7a66b0b0c2ff0ee46ffba155c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/vescale_parallelize.py",
+        "source_sha256": "a610275eceb40a0f1bcdc326b1eb3171aa9086b7a66b0b0c2ff0ee46ffba155c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/distributed/vescale_plan.py",
+      "bytes": 3667,
+      "sha256": "a5c157cf81a5c200ac4bb7dd8e20674730f541973e66cc86bc0276eebb3ba067",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/distributed/vescale_plan.py",
+        "source_sha256": "a5c157cf81a5c200ac4bb7dd8e20674730f541973e66cc86bc0276eebb3ba067"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/__init__.py",
+      "bytes": 976,
+      "sha256": "e0d0fb7e7ac2f3e5fddbbea68dd4e06a2038dc723ce34a144d98307e61f2ad7e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/__init__.py",
+        "source_sha256": "e0d0fb7e7ac2f3e5fddbbea68dd4e06a2038dc723ce34a144d98307e61f2ad7e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/auto.py",
+      "bytes": 4903,
+      "sha256": "c7c01d27297eefdca3503fef0b2666662550c933c523a87e07597b5d8d2005f1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/auto.py",
+        "source_sha256": "c7c01d27297eefdca3503fef0b2666662550c933c523a87e07597b5d8d2005f1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/config_registry.py",
+      "bytes": 2967,
+      "sha256": "3c5e1758e5c3acb0a9e28e1087b19424340cef614af7d99dd33ffd02b35c45ee",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/config_registry.py",
+        "source_sha256": "3c5e1758e5c3acb0a9e28e1087b19424340cef614af7d99dd33ffd02b35c45ee"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/loader.py",
+      "bytes": 9357,
+      "sha256": "dbac5bb3d6a901bd2ff4ef6c362022cc0096eb3561521a8b9eeaa5ddd18c683e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/loader.py",
+        "source_sha256": "dbac5bb3d6a901bd2ff4ef6c362022cc0096eb3561521a8b9eeaa5ddd18c683e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/modeling_layers.py",
+      "bytes": 2044,
+      "sha256": "9f86f23ced2d9111a5a6a8b6a388fe56554b18650f8dd5168c690e6a846b149b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/modeling_layers.py",
+        "source_sha256": "9f86f23ced2d9111a5a6a8b6a388fe56554b18650f8dd5168c690e6a846b149b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/module_utils.py",
+      "bytes": 17720,
+      "sha256": "95eb1b970829ead088792bf6c6f0e32b349399fc36e6988b6a91e25f2ac2c595",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/module_utils.py",
+        "source_sha256": "95eb1b970829ead088792bf6c6f0e32b349399fc36e6988b6a91e25f2ac2c595"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/registry.py",
+      "bytes": 2933,
+      "sha256": "25b2f06ac447fbbda79b04dbcda4260967d9a839ada35b6c721df2ef13a02f38",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/registry.py",
+        "source_sha256": "25b2f06ac447fbbda79b04dbcda4260967d9a839ada35b6c721df2ef13a02f38"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/__init__.py",
+      "bytes": 976,
+      "sha256": "8beb7f9e986cf86c79caabd9bf916a72287c7e7f18a2d9aa762740fd89cdb4b4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/__init__.py",
+        "source_sha256": "8beb7f9e986cf86c79caabd9bf916a72287c7e7f18a2d9aa762740fd89cdb4b4"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/__init__.py",
+      "bytes": 598,
+      "sha256": "24a6e4f8507703f4f3ae21f2206bc5ec6a713a6b76d171a43900a0cf932e38d7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/__init__.py",
+        "source_sha256": "24a6e4f8507703f4f3ae21f2206bc5ec6a713a6b76d171a43900a0cf932e38d7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/configuration_lingbot_vla.py",
+      "bytes": 8493,
+      "sha256": "37987af05ca8980debf5bfe81211cc2a9db1b2fb0e14e15076fa6497c5baf023",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/configuration_lingbot_vla.py",
+        "source_sha256": "37987af05ca8980debf5bfe81211cc2a9db1b2fb0e14e15076fa6497c5baf023"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/flex_attention.py",
+      "bytes": 8059,
+      "sha256": "c7ea18fc1b122e14b24775b4e0e983dbffc7dd0b02e91b03a5a1c4369eff3da9",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/flex_attention.py",
+        "source_sha256": "c7ea18fc1b122e14b24775b4e0e983dbffc7dd0b02e91b03a5a1c4369eff3da9"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla.py",
+      "bytes": 76809,
+      "sha256": "af6a365f05e4ccd7d2585368412be5d186a3afdabfc6e9eaf0c97e71a51037dc",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla.py",
+        "source_sha256": "af6a365f05e4ccd7d2585368412be5d186a3afdabfc6e9eaf0c97e71a51037dc"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py",
+      "bytes": 58734,
+      "sha256": "9b3c9a2ad6823f9d58da51b732477785a1e4db0d29db80e030e094c7b605e40c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py",
+        "source_sha256": "9b3c9a2ad6823f9d58da51b732477785a1e4db0d29db80e030e094c7b605e40c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/moe_load_balance.py",
+      "bytes": 5017,
+      "sha256": "15dd33d388d503fc96b891e8ff2cb29415cefa5bb165f1450f847a7f0bbca833",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/moe_load_balance.py",
+        "source_sha256": "15dd33d388d503fc96b891e8ff2cb29415cefa5bb165f1450f847a7f0bbca833"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/qwen2_action_expert.py",
+      "bytes": 23255,
+      "sha256": "2221459c676c27eb70e13edd29d6e25c2c6008a1fc3f0b7c820b8abbbf11aff6",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/qwen2_action_expert.py",
+        "source_sha256": "2221459c676c27eb70e13edd29d6e25c2c6008a1fc3f0b7c820b8abbbf11aff6"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/qwen3vl_in_vla.py",
+      "bytes": 13729,
+      "sha256": "eb2202bd01916c891b366c90f9bf11a2782f9387031cc24ed08851b3d8f01e96",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/qwen3vl_in_vla.py",
+        "source_sha256": "eb2202bd01916c891b366c90f9bf11a2782f9387031cc24ed08851b3d8f01e96"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/qwenvl_in_vla.py",
+      "bytes": 17764,
+      "sha256": "6320cbc1c71cfd51b98258e92782d601d00f0b33035bf50979a299fbe29ba7c3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/qwenvl_in_vla.py",
+        "source_sha256": "6320cbc1c71cfd51b98258e92782d601d00f0b33035bf50979a299fbe29ba7c3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/utils.py",
+      "bytes": 11460,
+      "sha256": "aa8d55137c17a1efa78d3a8124a131ddacf8166b56a2d8802f68bc04b434e747",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/lingbot_vla/utils.py",
+        "source_sha256": "aa8d55137c17a1efa78d3a8124a131ddacf8166b56a2d8802f68bc04b434e747"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/pi0/__init__.py",
+      "bytes": 598,
+      "sha256": "24a6e4f8507703f4f3ae21f2206bc5ec6a713a6b76d171a43900a0cf932e38d7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/pi0/__init__.py",
+        "source_sha256": "24a6e4f8507703f4f3ae21f2206bc5ec6a713a6b76d171a43900a0cf932e38d7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/pi0/flex_attention.py",
+      "bytes": 5388,
+      "sha256": "f46e0fd09eddf4ccbeac21fbdea58685fb7e821e6850d3c190db11272ffc8d96",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/pi0/flex_attention.py",
+        "source_sha256": "f46e0fd09eddf4ccbeac21fbdea58685fb7e821e6850d3c190db11272ffc8d96"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/pi0/modeling_pi0.py",
+      "bytes": 100333,
+      "sha256": "cb0186a313f124fc0d70c1957e2fbb6981dbe323bde1f305bc099ae68f1bf59d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/pi0/modeling_pi0.py",
+        "source_sha256": "cb0186a313f124fc0d70c1957e2fbb6981dbe323bde1f305bc099ae68f1bf59d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/pi0/utils.py",
+      "bytes": 7077,
+      "sha256": "7d5d67dbdeeec9d8038ae1445a952d23749938d2ad3d5da7e4f134183fa79bd1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/pi0/utils.py",
+        "source_sha256": "7d5d67dbdeeec9d8038ae1445a952d23749938d2ad3d5da7e4f134183fa79bd1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/.gitignore",
+      "bytes": 7087,
+      "sha256": "0dae49e65a00047d3366919831987bcfc2989d983dfdd1a2dbb48f8f4e55fe30",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/.gitignore",
+        "source_sha256": "0dae49e65a00047d3366919831987bcfc2989d983dfdd1a2dbb48f8f4e55fe30"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/CHANGELOG.md",
+      "bytes": 1635,
+      "sha256": "25dd1fb896e0f0e2cb64a38a40940784667c82f105a53f845831b615fd10ccb5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/CHANGELOG.md",
+        "source_sha256": "25dd1fb896e0f0e2cb64a38a40940784667c82f105a53f845831b615fd10ccb5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/CODE_OF_CONDUCT.md",
+      "bytes": 444,
+      "sha256": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/CODE_OF_CONDUCT.md",
+        "source_sha256": "9daeae709a0bd71bcfd1c96dc5822ecec5210327eff929da64b0ae7f8faf1444"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/LICENSE",
+      "bytes": 12500,
+      "sha256": "ad7d951c80c5fc2b2bce035f2041bc0a0dbf9028c8ecc4c9a8e1fba8130b6b59",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/LICENSE",
+        "source_sha256": "ad7d951c80c5fc2b2bce035f2041bc0a0dbf9028c8ecc4c9a8e1fba8130b6b59"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/README.md",
+      "bytes": 12349,
+      "sha256": "a2c691163d7f4ec066c1a20c7b0a1b7cbd2e1406155600a46d5664501e1eba7f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/README.md",
+        "source_sha256": "a2c691163d7f4ec066c1a20c7b0a1b7cbd2e1406155600a46d5664501e1eba7f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/SECURITY.md",
+      "bytes": 2656,
+      "sha256": "7b6976eec43edfa68b79a459dd089c56b7a395916dbf1a01bd11e6d86e12128f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/SECURITY.md",
+        "source_sha256": "7b6976eec43edfa68b79a459dd089c56b7a395916dbf1a01bd11e6d86e12128f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/SUPPORT.md",
+      "bytes": 1244,
+      "sha256": "149773411caf2c59cb1a6bfb2c6f070d1d054f1f018e7a80be319a8c384eeaf5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/SUPPORT.md",
+        "source_sha256": "149773411caf2c59cb1a6bfb2c6f070d1d054f1f018e7a80be319a8c384eeaf5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/assets/normal_comaprison.jpg",
+      "bytes": 2552556,
+      "sha256": "c653f5e14d29ede3964aa038d9c9529c18de71cacc8aee34cfddf215589c5ebe",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/assets/normal_comaprison.jpg",
+        "source_sha256": "c653f5e14d29ede3964aa038d9c9529c18de71cacc8aee34cfddf215589c5ebe"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/da_v2.py",
+      "bytes": 3955,
+      "sha256": "897958984c030b2388c9801aa25053cd1bf1dd3be98bb4c131e8826d38685ae2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/da_v2.py",
+        "source_sha256": "897958984c030b2388c9801aa25053cd1bf1dd3be98bb4c131e8826d38685ae2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/da_v2_metric.py",
+      "bytes": 4472,
+      "sha256": "d339b3e229b57601a28491cde80a93968826989a76251cbe4f7eff1ee87a49ee",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/da_v2_metric.py",
+        "source_sha256": "d339b3e229b57601a28491cde80a93968826989a76251cbe4f7eff1ee87a49ee"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/metric3d_v2.py",
+      "bytes": 5024,
+      "sha256": "7f40a3f200f84947b30003d70f539da6f5e8242413b06d0edeef69977eb97d33",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/metric3d_v2.py",
+        "source_sha256": "7f40a3f200f84947b30003d70f539da6f5e8242413b06d0edeef69977eb97d33"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/moge.py",
+      "bytes": 3276,
+      "sha256": "c245f279dcfb1abe68b18199c34fe065cbf94c6415b39b6a6601d078ab9a465e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/baselines/moge.py",
+        "source_sha256": "c245f279dcfb1abe68b18199c34fe065cbf94c6415b39b6a6601d078ab9a465e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/all_benchmarks.json",
+      "bytes": 1850,
+      "sha256": "028d405eddf0e5c65cb7ad4f832d11fc9a73992c1acb260b2f1c64437cfa8b54",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/all_benchmarks.json",
+        "source_sha256": "028d405eddf0e5c65cb7ad4f832d11fc9a73992c1acb260b2f1c64437cfa8b54"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/ddad.json",
+      "bytes": 171,
+      "sha256": "bd5479209fa7541cbc189c30ba3a91d47ee3dda7d57584773757a1034af42cc2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/ddad.json",
+        "source_sha256": "bd5479209fa7541cbc189c30ba3a91d47ee3dda7d57584773757a1034af42cc2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/diode.json",
+      "bytes": 173,
+      "sha256": "a223974ab82aff6a2ddad1a7864972b25d67060833a38a7090d3db82bf4257ca",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/diode.json",
+        "source_sha256": "a223974ab82aff6a2ddad1a7864972b25d67060833a38a7090d3db82bf4257ca"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/eth3d.json",
+      "bytes": 199,
+      "sha256": "b6311545d9c7ca5b7581bad694d698b536a93d792390b1f088c49d4014006770",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/eth3d.json",
+        "source_sha256": "b6311545d9c7ca5b7581bad694d698b536a93d792390b1f088c49d4014006770"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/gso.json",
+      "bytes": 130,
+      "sha256": "54e8f7bc4243541c42d79c5fbbf6f5e727b48d6633e73587978ec4ce43d241b9",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/gso.json",
+        "source_sha256": "54e8f7bc4243541c42d79c5fbbf6f5e727b48d6633e73587978ec4ce43d241b9"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/hammer.json",
+      "bytes": 198,
+      "sha256": "aaf6ea2c6fc4a82b2c37428539c89d9dc18e77e481b9c78ab0f55826fdabb252",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/hammer.json",
+        "source_sha256": "aaf6ea2c6fc4a82b2c37428539c89d9dc18e77e481b9c78ab0f55826fdabb252"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/ibims-1.json",
+      "bytes": 212,
+      "sha256": "c56f2362c6bc08f5b91d627ce3a30f8cc71056d36707217aab9afbfdad33343b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/ibims-1.json",
+        "source_sha256": "c56f2362c6bc08f5b91d627ce3a30f8cc71056d36707217aab9afbfdad33343b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/kitti.json",
+      "bytes": 163,
+      "sha256": "caf8893ff50bbeb7f8b1e41c524d07508ca88853c3dd6a8d184fe8bee1cd919e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/kitti.json",
+        "source_sha256": "caf8893ff50bbeb7f8b1e41c524d07508ca88853c3dd6a8d184fe8bee1cd919e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/nyu.json",
+      "bytes": 133,
+      "sha256": "27764421867a97728a9fe03e543f78a27c372fce51487d72eadcc58ee73f6aa7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/nyu.json",
+        "source_sha256": "27764421867a97728a9fe03e543f78a27c372fce51487d72eadcc58ee73f6aa7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/sintel.json",
+      "bytes": 214,
+      "sha256": "e1db76f5e45a46676371d8dc05f753c5450723b7f240c5e51894312121832881",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/sintel.json",
+        "source_sha256": "e1db76f5e45a46676371d8dc05f753c5450723b7f240c5e51894312121832881"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/spring.json",
+      "bytes": 177,
+      "sha256": "e8a474ab587994161ec7391f55c667c52d10e8f590bca782f13fabc857eef92a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/eval/benchmarks/spring.json",
+        "source_sha256": "e8a474ab587994161ec7391f55c667c52d10e8f590bca782f13fabc857eef92a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/train/v1.json",
+      "bytes": 3527,
+      "sha256": "87f8f091ac74b45cfc77137e768cbe52c7e13eb989492652b82ac529cf939375",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/train/v1.json",
+        "source_sha256": "87f8f091ac74b45cfc77137e768cbe52c7e13eb989492652b82ac529cf939375"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/train/v2.json",
+      "bytes": 14104,
+      "sha256": "dccee76a670f09ceafe47d79b6122799af3a35496d18b69539a841794aa8c5bb",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/configs/train/v2.json",
+        "source_sha256": "dccee76a670f09ceafe47d79b6122799af3a35496d18b69539a841794aa8c5bb"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/eval.md",
+      "bytes": 3066,
+      "sha256": "2f91fdf81046c26246c2b9200c2f9f9862ab91577add8fe412e44f0f0bd2d68c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/eval.md",
+        "source_sha256": "2f91fdf81046c26246c2b9200c2f9f9862ab91577add8fe412e44f0f0bd2d68c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/normal.md",
+      "bytes": 1143,
+      "sha256": "2a074d5cc140800e1ffbddbc8c23065f6cedf17b7d7fcc38b2422003d97f5a65",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/normal.md",
+        "source_sha256": "2a074d5cc140800e1ffbddbc8c23065f6cedf17b7d7fcc38b2422003d97f5a65"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/onnx.md",
+      "bytes": 3077,
+      "sha256": "e670ef794ed1d703dfe464894252f3fb1fa0f07bbeef811da60ad11f4a56f39b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/onnx.md",
+        "source_sha256": "e670ef794ed1d703dfe464894252f3fb1fa0f07bbeef811da60ad11f4a56f39b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/train.md",
+      "bytes": 9288,
+      "sha256": "70f46c542fa0367635e4b867b3cb4ef939636ae76301b498852b0a9f88b9d802",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/docs/train.md",
+        "source_sha256": "70f46c542fa0367635e4b867b3cb4ef939636ae76301b498852b0a9f88b9d802"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/01_HouseIndoor.jpg",
+      "bytes": 322353,
+      "sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/01_HouseIndoor.jpg",
+        "source_sha256": "3eb519bc68d4262af0c68166ca69e786cac5f6656a1083f4c585c4a94005c859"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/02_Office.jpg",
+      "bytes": 197508,
+      "sha256": "28767640002f93b703b24a34a6d75ca24b1ef093a19f52ef0f9d3b074ef68c61",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/02_Office.jpg",
+        "source_sha256": "28767640002f93b703b24a34a6d75ca24b1ef093a19f52ef0f9d3b074ef68c61"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/03_Traffic.jpg",
+      "bytes": 1125098,
+      "sha256": "4fa8b46849dd3de5b3b0a141d6aafe98e190f578ccec0c9dacc440cd8434db11",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/03_Traffic.jpg",
+        "source_sha256": "4fa8b46849dd3de5b3b0a141d6aafe98e190f578ccec0c9dacc440cd8434db11"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/04_BunnyCake.jpg",
+      "bytes": 69126,
+      "sha256": "7ddd187d91ebc2cf626bc51a26e1fc71d478237ce348732ae547f83655f05260",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/04_BunnyCake.jpg",
+        "source_sha256": "7ddd187d91ebc2cf626bc51a26e1fc71d478237ce348732ae547f83655f05260"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/05_Mountain.jpg",
+      "bytes": 665958,
+      "sha256": "670d322f6588713f7d9c7349091de0aacb2a5b0b37c7b7433995e110fb2bcfbc",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/05_Mountain.jpg",
+        "source_sha256": "670d322f6588713f7d9c7349091de0aacb2a5b0b37c7b7433995e110fb2bcfbc"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/07_Breads.jpg",
+      "bytes": 156435,
+      "sha256": "a95c2cab81412e252ee5a56a6100df31bb83de0f117607ca8476478f7f152a7b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/07_Breads.jpg",
+        "source_sha256": "a95c2cab81412e252ee5a56a6100df31bb83de0f117607ca8476478f7f152a7b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/09_Restaurant.jpg",
+      "bytes": 794391,
+      "sha256": "b2bb7b5a1e91a174101109b0976b8ae2a4d6bb7d6eadad6569106ed102d0d5a6",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/09_Restaurant.jpg",
+        "source_sha256": "b2bb7b5a1e91a174101109b0976b8ae2a4d6bb7d6eadad6569106ed102d0d5a6"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/10_MedievalVillage.jpg",
+      "bytes": 465285,
+      "sha256": "718ed1aeb1e0010194c5cf0e95371e6a29d45b84e93efbed63ff4cc60e74508b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/10_MedievalVillage.jpg",
+        "source_sha256": "718ed1aeb1e0010194c5cf0e95371e6a29d45b84e93efbed63ff4cc60e74508b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/panorama/Braunschweig_Panoram.jpg",
+      "bytes": 562674,
+      "sha256": "abc31b78f03a0b5254f3735bc3201c28d21b6855708f971ce4b6a740dfbddcba",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/example_images/panorama/Braunschweig_Panoram.jpg",
+        "source_sha256": "abc31b78f03a0b5254f3735bc3201c28d21b6855708f971ce4b6a740dfbddcba"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/__init__.py",
+      "bytes": 555,
+      "sha256": "8cf7085951f070021c3e212f35570d924aaa85e98002c285bc7c1df917d36294",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/__init__.py",
+        "source_sha256": "8cf7085951f070021c3e212f35570d924aaa85e98002c285bc7c1df917d36294"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/__init__.py",
+      "bytes": 218,
+      "sha256": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/__init__.py",
+        "source_sha256": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/hub/__init__.py",
+      "bytes": 195,
+      "sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/hub/__init__.py",
+        "source_sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/hub/backbones.py",
+      "bytes": 4991,
+      "sha256": "11c3b7e3da2a843ba5953191e8fc2027b37490313dfb315c0d4ad1a0ea31d27d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/hub/backbones.py",
+        "source_sha256": "11c3b7e3da2a843ba5953191e8fc2027b37490313dfb315c0d4ad1a0ea31d27d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/hub/utils.py",
+      "bytes": 1260,
+      "sha256": "c0533919016531b320bf9aef7cd7001249bc8ef8957cdb29246c15b67d5abdf8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/hub/utils.py",
+        "source_sha256": "c0533919016531b320bf9aef7cd7001249bc8ef8957cdb29246c15b67d5abdf8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/__init__.py",
+      "bytes": 411,
+      "sha256": "5b5f637b2371089e34e0bec9a49518e2250f915aa9e10cae83a32f8e671ad24f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/__init__.py",
+        "source_sha256": "5b5f637b2371089e34e0bec9a49518e2250f915aa9e10cae83a32f8e671ad24f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/attention.py",
+      "bytes": 3235,
+      "sha256": "cc3f20ec18a07061297bcbeacc842aec43534f8eb5fd62516273c2c3385a6b79",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/attention.py",
+        "source_sha256": "cc3f20ec18a07061297bcbeacc842aec43534f8eb5fd62516273c2c3385a6b79"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/block.py",
+      "bytes": 9619,
+      "sha256": "13a024d6b45dd0c63300f0ef0b5135d8551dc563436c4d70fc4ec7c44980023b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/block.py",
+        "source_sha256": "13a024d6b45dd0c63300f0ef0b5135d8551dc563436c4d70fc4ec7c44980023b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/dino_head.py",
+      "bytes": 2007,
+      "sha256": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/dino_head.py",
+        "source_sha256": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/drop_path.py",
+      "bytes": 1157,
+      "sha256": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/drop_path.py",
+        "source_sha256": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/layer_scale.py",
+      "bytes": 820,
+      "sha256": "abb7bbfae152a9de2e6d0961ab5e75c79428e849281bfe50dd07b66b54b485d1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/layer_scale.py",
+        "source_sha256": "abb7bbfae152a9de2e6d0961ab5e75c79428e849281bfe50dd07b66b54b485d1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/mlp.py",
+      "bytes": 1269,
+      "sha256": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/mlp.py",
+        "source_sha256": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/patch_embed.py",
+      "bytes": 2829,
+      "sha256": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/patch_embed.py",
+        "source_sha256": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/swiglu_ffn.py",
+      "bytes": 2188,
+      "sha256": "4c75f68d902cf497cb51e770ab8720057fa9957dd4c93da83aaf4f8893d14538",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/layers/swiglu_ffn.py",
+        "source_sha256": "4c75f68d902cf497cb51e770ab8720057fa9957dd4c93da83aaf4f8893d14538"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/models/__init__.py",
+      "bytes": 1486,
+      "sha256": "87b360c71997314f41be1c497cc42326fc32617d3a2840f2f19d3795ca8b85ee",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/models/__init__.py",
+        "source_sha256": "87b360c71997314f41be1c497cc42326fc32617d3a2840f2f19d3795ca8b85ee"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/models/vision_transformer.py",
+      "bytes": 15232,
+      "sha256": "1df8a949cf9e7eb3e1e4721f3a82839a0685b9dc94c52a5f5a9ab6ee9ffb0cd0",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/models/vision_transformer.py",
+        "source_sha256": "1df8a949cf9e7eb3e1e4721f3a82839a0685b9dc94c52a5f5a9ab6ee9ffb0cd0"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/__init__.py",
+      "bytes": 195,
+      "sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/__init__.py",
+        "source_sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/cluster.py",
+      "bytes": 3010,
+      "sha256": "ea195476b1f5316520c07233eb73ff4b0e5fe3f7a2645aacec5b416e7bed157c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/cluster.py",
+        "source_sha256": "ea195476b1f5316520c07233eb73ff4b0e5fe3f7a2645aacec5b416e7bed157c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/config.py",
+      "bytes": 2211,
+      "sha256": "588574a78951ccfe7ffaad9ef7cab53d37e837e3ae98cfc1b6a976189073d87c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/config.py",
+        "source_sha256": "588574a78951ccfe7ffaad9ef7cab53d37e837e3ae98cfc1b6a976189073d87c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/dtype.py",
+      "bytes": 1104,
+      "sha256": "610251537bcf55de8961a17dd625560eae5cfa5082e9382bbd9ded86db92e1c6",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/dtype.py",
+        "source_sha256": "610251537bcf55de8961a17dd625560eae5cfa5082e9382bbd9ded86db92e1c6"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/param_groups.py",
+      "bytes": 3761,
+      "sha256": "ec1daae9eb7c50492091504f97087e3179d46a080d7b7f131967c07cb15cf6d4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/param_groups.py",
+        "source_sha256": "ec1daae9eb7c50492091504f97087e3179d46a080d7b7f131967c07cb15cf6d4"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/utils.py",
+      "bytes": 3240,
+      "sha256": "10bfc824fdb00cf0c4afc0a875b5763ad4c5f33ec38c2515b12528307b789305",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/dinov2/utils/utils.py",
+        "source_sha256": "10bfc824fdb00cf0c4afc0a875b5763ad4c5f33ec38c2515b12528307b789305"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/modules.py",
+      "bytes": 12150,
+      "sha256": "cb5d7ff75f410be2f8466fc5ca164e04f7b991385c141b3d896c02ead7858fc2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/modules.py",
+        "source_sha256": "cb5d7ff75f410be2f8466fc5ca164e04f7b991385c141b3d896c02ead7858fc2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/utils.py",
+      "bytes": 1747,
+      "sha256": "cb7279c4295afae9278b13d70181128ab2e29027b08a012a1b0f33213c16de22",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/utils.py",
+        "source_sha256": "cb7279c4295afae9278b13d70181128ab2e29027b08a012a1b0f33213c16de22"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/v1.py",
+      "bytes": 18925,
+      "sha256": "a6c030f2e93e3c02268dc6d523a33d74299b6d012c3c2bf34c7e7c4a44646241",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/v1.py",
+        "source_sha256": "a6c030f2e93e3c02268dc6d523a33d74299b6d012c3c2bf34c7e7c4a44646241"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/v2.py",
+      "bytes": 13460,
+      "sha256": "e736ed59fdb8ad89ec0c29ddfeeccd6a4246c387b3f423b922708366b69758fd",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/model/v2.py",
+        "source_sha256": "e736ed59fdb8ad89ec0c29ddfeeccd6a4246c387b3f423b922708366b69758fd"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/app.py",
+      "bytes": 13475,
+      "sha256": "8ea56be9dbcfaec9dd6a0f41f670e140a3a6f71f48f8e85a3e4eb7232be2e0ba",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/app.py",
+        "source_sha256": "8ea56be9dbcfaec9dd6a0f41f670e140a3a6f71f48f8e85a3e4eb7232be2e0ba"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/cli.py",
+      "bytes": 785,
+      "sha256": "86419e34bbfd15d0646b1d3821fa68651cb21f316428be862ed1df0a126395d0",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/cli.py",
+        "source_sha256": "86419e34bbfd15d0646b1d3821fa68651cb21f316428be862ed1df0a126395d0"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/eval_baseline.py",
+      "bytes": 8531,
+      "sha256": "17702081385cc1221e7ad04d57fbcabb687d1d9705a63011f20c0626b826f3fe",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/eval_baseline.py",
+        "source_sha256": "17702081385cc1221e7ad04d57fbcabb687d1d9705a63011f20c0626b826f3fe"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/infer.py",
+      "bytes": 8983,
+      "sha256": "76b59a7edbb63748ee028f5479aa2ee8beecae4b0e8d240b2166e4207d4e1649",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/infer.py",
+        "source_sha256": "76b59a7edbb63748ee028f5479aa2ee8beecae4b0e8d240b2166e4207d4e1649"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/infer_baseline.py",
+      "bytes": 7553,
+      "sha256": "dfc2ff6b161dceceeeecc31456e9e4ac534de3d0457954cea375ba061e27fbb2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/infer_baseline.py",
+        "source_sha256": "dfc2ff6b161dceceeeecc31456e9e4ac534de3d0457954cea375ba061e27fbb2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/infer_panorama.py",
+      "bytes": 8818,
+      "sha256": "fddd6f0112dbcb91c10c2a3909a6e3c4367dd1b4466c1ed0f283b3a20171251f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/infer_panorama.py",
+        "source_sha256": "fddd6f0112dbcb91c10c2a3909a6e3c4367dd1b4466c1ed0f283b3a20171251f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/train.py",
+      "bytes": 25750,
+      "sha256": "969c12ce3be0a70183da7f6015c3d80ee9cb5c6d92a944b4d662b3e3527f06cd",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/train.py",
+        "source_sha256": "969c12ce3be0a70183da7f6015c3d80ee9cb5c6d92a944b4d662b3e3527f06cd"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/vis_data.py",
+      "bytes": 3211,
+      "sha256": "5f19d6ea30bc4b76fe8ccb1a71423b65bd15b262fc9d3356150c98098464483c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/scripts/vis_data.py",
+        "source_sha256": "5f19d6ea30bc4b76fe8ccb1a71423b65bd15b262fc9d3356150c98098464483c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/baseline.py",
+      "bytes": 1825,
+      "sha256": "8f62da7022ab16f3f00556ac38580f085c68477d9200722646c77a78720a0d75",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/baseline.py",
+        "source_sha256": "8f62da7022ab16f3f00556ac38580f085c68477d9200722646c77a78720a0d75"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/dataloader.py",
+      "bytes": 10237,
+      "sha256": "086974ff7f31378e202a187a73e4224db058fe834de34027850f04871672c60e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/dataloader.py",
+        "source_sha256": "086974ff7f31378e202a187a73e4224db058fe834de34027850f04871672c60e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/metrics.py",
+      "bytes": 14683,
+      "sha256": "f581a2cf1d625127e644f4648d7e8d6414ba3ae0792dc18e3a076ba1e0a4acbf",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/test/metrics.py",
+        "source_sha256": "f581a2cf1d625127e644f4648d7e8d6414ba3ae0792dc18e3a076ba1e0a4acbf"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/dataloader.py",
+      "bytes": 11819,
+      "sha256": "0da45febd0e798de25828ee44ff38a5c9a4bad98c9db07796dce3eb10e45c210",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/dataloader.py",
+        "source_sha256": "0da45febd0e798de25828ee44ff38a5c9a4bad98c9db07796dce3eb10e45c210"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/losses.py",
+      "bytes": 14832,
+      "sha256": "05c090c901e038be389df4cee04dea05444f5c6f2ff4dce9bfc76fe761c7c325",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/losses.py",
+        "source_sha256": "05c090c901e038be389df4cee04dea05444f5c6f2ff4dce9bfc76fe761c7c325"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/utils.py",
+      "bytes": 2504,
+      "sha256": "97b645e3789cb4739ef87437313405b6b0b2dc04e745ae99f3bc987a3b22e723",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/train/utils.py",
+        "source_sha256": "97b645e3789cb4739ef87437313405b6b0b2dc04e745ae99f3bc987a3b22e723"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/alignment.py",
+      "bytes": 21116,
+      "sha256": "85f65b3648a557fd39e76014503a892b2aceea7cd5e0471a1de1def68f0c31e1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/alignment.py",
+        "source_sha256": "85f65b3648a557fd39e76014503a892b2aceea7cd5e0471a1de1def68f0c31e1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/data_augmentation.py",
+      "bytes": 11821,
+      "sha256": "c86762cf72aa07d59a75da42d8d0f2dd45bfd9b1eed14bbed8d05da15f8e8bbd",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/data_augmentation.py",
+        "source_sha256": "c86762cf72aa07d59a75da42d8d0f2dd45bfd9b1eed14bbed8d05da15f8e8bbd"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/download.py",
+      "bytes": 1971,
+      "sha256": "929fde9df713247927b93807809ffa9b5a49572d6bd5bd1ae57235d2c8f4fc91",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/download.py",
+        "source_sha256": "929fde9df713247927b93807809ffa9b5a49572d6bd5bd1ae57235d2c8f4fc91"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/geometry_numpy.py",
+      "bytes": 10110,
+      "sha256": "f540c5b8ef55bfffcc32b1a62b38be605683e29fbf399ca86dfcbfc458ce4c10",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/geometry_numpy.py",
+        "source_sha256": "f540c5b8ef55bfffcc32b1a62b38be605683e29fbf399ca86dfcbfc458ce4c10"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/geometry_torch.py",
+      "bytes": 11844,
+      "sha256": "2f8d5de7d671af16d25fe13c555fd73855d8447bc086bb23aa42e859b303fb05",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/geometry_torch.py",
+        "source_sha256": "2f8d5de7d671af16d25fe13c555fd73855d8447bc086bb23aa42e859b303fb05"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/io.py",
+      "bytes": 9156,
+      "sha256": "36dcbc1fc933dcd19d2c97d3a7a3d556ce3f3a191055bb4cc6f93168c4ef32ba",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/io.py",
+        "source_sha256": "36dcbc1fc933dcd19d2c97d3a7a3d556ce3f3a191055bb4cc6f93168c4ef32ba"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/panorama.py",
+      "bytes": 9712,
+      "sha256": "861e747f6fa5d9c855cd4e9d7964165a6d3e3e73f81ad78d6dfe98f6b6d70d8d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/panorama.py",
+        "source_sha256": "861e747f6fa5d9c855cd4e9d7964165a6d3e3e73f81ad78d6dfe98f6b6d70d8d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/tools.py",
+      "bytes": 8784,
+      "sha256": "ee4893ddbc49da5b24ab43277e9693e86a842dace69452803bab85b531121f60",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/tools.py",
+        "source_sha256": "ee4893ddbc49da5b24ab43277e9693e86a842dace69452803bab85b531121f60"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/vis.py",
+      "bytes": 2930,
+      "sha256": "eb4d3d9a77caf923628312ab56e5fc241f39a2d3f2c066a763e76ce49842c1a9",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/vis.py",
+        "source_sha256": "eb4d3d9a77caf923628312ab56e5fc241f39a2d3f2c066a763e76ce49842c1a9"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/webfile.py",
+      "bytes": 2223,
+      "sha256": "3ffcd69e343b9c867cf52c80ec1923f76478a6e8bda712cc677bfefb077b0777",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/webfile.py",
+        "source_sha256": "3ffcd69e343b9c867cf52c80ec1923f76478a6e8bda712cc677bfefb077b0777"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/webzipfile.py",
+      "bytes": 5131,
+      "sha256": "5e68057dad8f05ecbd08883f2b960211512c28bdb0243d32700ec5102b735668",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/moge/utils/webzipfile.py",
+        "source_sha256": "5e68057dad8f05ecbd08883f2b960211512c28bdb0243d32700ec5102b735668"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/pyproject.toml",
+      "bytes": 943,
+      "sha256": "1c1c41fc449cee5e30cb02c36d4c7b208812f48739e7bcfdffc5a22207f1a3c2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/pyproject.toml",
+        "source_sha256": "1c1c41fc449cee5e30cb02c36d4c7b208812f48739e7bcfdffc5a22207f1a3c2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/pyrightconfig.json",
+      "bytes": 121,
+      "sha256": "b2b2dc093467b72670b2df73dd4e3263c59d6b8aa131cd327438790a57ec4e45",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/pyrightconfig.json",
+        "source_sha256": "b2b2dc093467b72670b2df73dd4e3263c59d6b8aa131cd327438790a57ec4e45"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/requirements.txt",
+      "bytes": 681,
+      "sha256": "aff0d7e9df26146afdcd0e7a4a30d967fd07a8da25c30be0737607b414a81a17",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/MoGe/requirements.txt",
+        "source_sha256": "aff0d7e9df26146afdcd0e7a4a30d967fd07a8da25c30be0737607b414a81a17"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/align_heads/__init_.py",
+      "bytes": 53,
+      "sha256": "3ee313b0fea665d122e54af056dfa3f8ef21528ffa08f23735aa91296c56b007",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/align_heads/__init_.py",
+        "source_sha256": "3ee313b0fea665d122e54af056dfa3f8ef21528ffa08f23735aa91296c56b007"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/align_heads/depth_head.py",
+      "bytes": 2148,
+      "sha256": "78d3a617b8b84647ee3811c606f6554d40efadd5ff330d5efc91a64af919fd79",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/align_heads/depth_head.py",
+        "source_sha256": "78d3a617b8b84647ee3811c606f6554d40efadd5ff330d5efc91a64af919fd79"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/align_heads/resampler.py",
+      "bytes": 11519,
+      "sha256": "21e8444e7af259746c7786ec0064e8325b446305677fffebcc9569d749549ab8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/align_heads/resampler.py",
+        "source_sha256": "21e8444e7af259746c7786ec0064e8325b446305677fffebcc9569d749549ab8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/__init__.py",
+      "bytes": 124,
+      "sha256": "83824d4d91b800227e03562bf303d1e3758582efa6af9d9fb3898a971a21e807",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/__init__.py",
+        "source_sha256": "83824d4d91b800227e03562bf303d1e3758582efa6af9d9fb3898a971a21e807"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/__init__.py",
+      "bytes": 163,
+      "sha256": "94df78b000730b9534e7f575731bf4d1668eba5fa6ef693f57dd25dafc3572ce",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/__init__.py",
+        "source_sha256": "94df78b000730b9534e7f575731bf4d1668eba5fa6ef693f57dd25dafc3572ce"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/__init__.py",
+      "bytes": 529,
+      "sha256": "b745baf826d0df619d7eaaf1d6fdd9c04e2cf87a2e74abad1ca37e435757a894",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/__init__.py",
+        "source_sha256": "b745baf826d0df619d7eaaf1d6fdd9c04e2cf87a2e74abad1ca37e435757a894"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/attention.py",
+      "bytes": 5830,
+      "sha256": "26d9ca3a0a9848dfe0da1221d4d0b902b0f63aa18c6e3bb75cf7bf9b6928d67e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/attention.py",
+        "source_sha256": "26d9ca3a0a9848dfe0da1221d4d0b902b0f63aa18c6e3bb75cf7bf9b6928d67e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/block.py",
+      "bytes": 15092,
+      "sha256": "9ad2173e78d4037aebe7e6ef3a8c64e7f3b08fc8f888eda9e6e62ee92805b0d6",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/block.py",
+        "source_sha256": "9ad2173e78d4037aebe7e6ef3a8c64e7f3b08fc8f888eda9e6e62ee92805b0d6"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/dino_head.py",
+      "bytes": 2089,
+      "sha256": "cd7a83f00ac449f962484bad0f2959be477781e57943508428d32ff88f41fe33",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/dino_head.py",
+        "source_sha256": "cd7a83f00ac449f962484bad0f2959be477781e57943508428d32ff88f41fe33"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/ffn_layers.py",
+      "bytes": 2643,
+      "sha256": "29d3f20800e9bcf5fa4e056f6b0e81c1375c291c1dbffd5b103ac555fe2cb9ff",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/ffn_layers.py",
+        "source_sha256": "29d3f20800e9bcf5fa4e056f6b0e81c1375c291c1dbffd5b103ac555fe2cb9ff"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/flash_attention.py",
+      "bytes": 1102,
+      "sha256": "6f664bc7bc9f9e38e955c7fac07eea5cb236e869b00584ca9b263d11c8f890ad",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/flash_attention.py",
+        "source_sha256": "6f664bc7bc9f9e38e955c7fac07eea5cb236e869b00584ca9b263d11c8f890ad"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/flash_attention_packed.py",
+      "bytes": 1664,
+      "sha256": "2a8776749e7c0d6dd780a67764f8e51cc90b0f417cd53aec7422cf07f8712a6d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/flash_attention_packed.py",
+        "source_sha256": "2a8776749e7c0d6dd780a67764f8e51cc90b0f417cd53aec7422cf07f8712a6d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/flex_attention_packed.py",
+      "bytes": 3382,
+      "sha256": "177f4ffdb522e861677e1178abc2cc114d3bf41d62b690c9baa2fd37dd8d2820",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/flex_attention_packed.py",
+        "source_sha256": "177f4ffdb522e861677e1178abc2cc114d3bf41d62b690c9baa2fd37dd8d2820"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/layer_scale.py",
+      "bytes": 798,
+      "sha256": "f9a10ee763a62136f9e814bfe2f2209c2cb501dfdc5573f858ab01ba9a69c23f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/layer_scale.py",
+        "source_sha256": "f9a10ee763a62136f9e814bfe2f2209c2cb501dfdc5573f858ab01ba9a69c23f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/patch_embed.py",
+      "bytes": 2386,
+      "sha256": "88ceaac1439a54a6553a5ca8e7d97c40f92747e9edc64f5680afd21af7299475",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/patch_embed.py",
+        "source_sha256": "88ceaac1439a54a6553a5ca8e7d97c40f92747e9edc64f5680afd21af7299475"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/rms_norm.py",
+      "bytes": 721,
+      "sha256": "8509ffc53f0bbe9e353a8b9e57ca2396795640b4ecc85140c27b17127c971869",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/rms_norm.py",
+        "source_sha256": "8509ffc53f0bbe9e353a8b9e57ca2396795640b4ecc85140c27b17127c971869"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/rope_position_encoding.py",
+      "bytes": 12002,
+      "sha256": "5236c6fb9d84252655b1a60a7177db5e6cf4a3c15227e49f4959d32947b4ba2e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/rope_position_encoding.py",
+        "source_sha256": "5236c6fb9d84252655b1a60a7177db5e6cf4a3c15227e49f4959d32947b4ba2e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/sdpa_attention_packed.py",
+      "bytes": 2730,
+      "sha256": "e062fe9c9df49330a54bd9922206a8b66fbd8753c61ce2d0ed3d5b3df4580bce",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/layers/sdpa_attention_packed.py",
+        "source_sha256": "e062fe9c9df49330a54bd9922206a8b66fbd8753c61ce2d0ed3d5b3df4580bce"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/__init__.py",
+      "bytes": 2290,
+      "sha256": "1faa23c982cbfcd019e3bbc92021a79123e6ff802c70c618470681068652af5c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/__init__.py",
+        "source_sha256": "1faa23c982cbfcd019e3bbc92021a79123e6ff802c70c618470681068652af5c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/inference/__init__.py",
+      "bytes": 129,
+      "sha256": "75940a6a6035f3fc4cebcd5a0cb8800e1f5bd82547e0ec7cc9463d9774c149b2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/inference/__init__.py",
+        "source_sha256": "75940a6a6035f3fc4cebcd5a0cb8800e1f5bd82547e0ec7cc9463d9774c149b2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/inference/causal_eval.py",
+      "bytes": 5443,
+      "sha256": "c754df45a6113d4ddd6aa6d1527ab4587d4efb35b1906eeb6ef7480bd7da04bc",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/inference/causal_eval.py",
+        "source_sha256": "c754df45a6113d4ddd6aa6d1527ab4587d4efb35b1906eeb6ef7480bd7da04bc"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/inference/kv_cache.py",
+      "bytes": 4142,
+      "sha256": "3d186623252f18d240bf71622127622da5b2ccea15040c92b6109b03ab54e965",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/inference/kv_cache.py",
+        "source_sha256": "3d186623252f18d240bf71622127622da5b2ccea15040c92b6109b03ab54e965"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/navit_eval.py",
+      "bytes": 6385,
+      "sha256": "1fafad9450f0e5a53328cddc066cc37d71db9bbc2e3222dfabed05b4fb6a774e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/navit_eval.py",
+        "source_sha256": "1fafad9450f0e5a53328cddc066cc37d71db9bbc2e3222dfabed05b4fb6a774e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/navit_video_vision_transformer.py",
+      "bytes": 13720,
+      "sha256": "4a3a1bd606c2f639edf418a4ead0864882b152f4c815956baa245c890a5fc503",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/navit_video_vision_transformer.py",
+        "source_sha256": "4a3a1bd606c2f639edf418a4ead0864882b152f4c815956baa245c890a5fc503"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/unified_video_vision_transformer.py",
+      "bytes": 19476,
+      "sha256": "d50e23815d713e77eadf796cb1051a3051a5e38be20689b26e9e4927c3c64a2f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/unified_video_vision_transformer.py",
+        "source_sha256": "d50e23815d713e77eadf796cb1051a3051a5e38be20689b26e9e4927c3c64a2f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/vision_transformer.py",
+      "bytes": 13258,
+      "sha256": "a04ac7f1393e8992bbfc8e8460c59d24e26c65c410baccbdbe90f605d98c3ba9",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/models/vision_transformer.py",
+        "source_sha256": "a04ac7f1393e8992bbfc8e8460c59d24e26c65c410baccbdbe90f605d98c3ba9"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/utils.py",
+      "bytes": 1594,
+      "sha256": "0e9422435fc9fc6a885800527b76476c22709852fb492b4b0f9705a93a4ebe2f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/lumos_dinov3/utils.py",
+        "source_sha256": "0e9422435fc9fc6a885800527b76476c22709852fb492b4b0f9705a93a4ebe2f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/teacher.py",
+      "bytes": 6046,
+      "sha256": "1aa25aca20347d7dca2d265ab377e6b2f8f3b36485422cfc6d6c4a9d503f63b5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/dino_video/teacher.py",
+        "source_sha256": "1aa25aca20347d7dca2d265ab377e6b2f8f3b36485422cfc6d6c4a9d503f63b5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/.gitignore",
+      "bytes": 75,
+      "sha256": "aeb0be9abf1374aeba63ebca85d96149ddfa42f564ca86ffc5f1b971a75187ff",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/.gitignore",
+        "source_sha256": "aeb0be9abf1374aeba63ebca85d96149ddfa42f564ca86ffc5f1b971a75187ff"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/LEGAL.md",
+      "bytes": 572,
+      "sha256": "adba50d9794b9ef3f7ec8cbc680f7f1fa3fbf9df0ac8d1f9b9ccab6d941bc11b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/LEGAL.md",
+        "source_sha256": "adba50d9794b9ef3f7ec8cbc680f7f1fa3fbf9df0ac8d1f9b9ccab6d941bc11b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/LICENSE",
+      "bytes": 11356,
+      "sha256": "56ae0eb5ff848e312f8ecc450c806f710821db153b0e8db18a0d69d5a6f60f8b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/LICENSE",
+        "source_sha256": "56ae0eb5ff848e312f8ecc450c806f710821db153b0e8db18a0d69d5a6f60f8b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/README.md",
+      "bytes": 10174,
+      "sha256": "b97ef65b53f2d5bb05e4a1cc6389f0c3f19f9f09697f7f0077aa1c0074e39267",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/README.md",
+        "source_sha256": "b97ef65b53f2d5bb05e4a1cc6389f0c3f19f9f09697f7f0077aa1c0074e39267"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/assets/device/device-divided.jpg",
+      "bytes": 164334,
+      "sha256": "ebb466c2c5beed4dcf0919dab34d85f837f9e11d58b864d99029cabb2af5c953",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/assets/device/device-divided.jpg",
+        "source_sha256": "ebb466c2c5beed4dcf0919dab34d85f837f9e11d58b864d99029cabb2af5c953"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/assets/device/device-full.jpg",
+      "bytes": 145609,
+      "sha256": "c812502a85f7089740c030c92624e944997bd648c78b84d75cd6ff4389679c00",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/assets/device/device-full.jpg",
+        "source_sha256": "c812502a85f7089740c030c92624e944997bd648c78b84d75cd6ff4389679c00"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/example.py",
+      "bytes": 3521,
+      "sha256": "ed5bc3807bba81be71f3b7d978e0e38100acc3c0d94fe254b2dfcabd45210795",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/example.py",
+        "source_sha256": "ed5bc3807bba81be71f3b7d978e0e38100acc3c0d94fe254b2dfcabd45210795"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/0/intrinsics.txt",
+      "bytes": 88,
+      "sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/0/intrinsics.txt",
+        "source_sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/1/intrinsics.txt",
+      "bytes": 117,
+      "sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/1/intrinsics.txt",
+        "source_sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/1/rgb.jpg",
+      "bytes": 100145,
+      "sha256": "507c1818fca7f5a0270d146006e87744f084200447c9f5a7803b5352804733e8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/1/rgb.jpg",
+        "source_sha256": "507c1818fca7f5a0270d146006e87744f084200447c9f5a7803b5352804733e8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/2/intrinsics.txt",
+      "bytes": 88,
+      "sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/2/intrinsics.txt",
+        "source_sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/3/intrinsics.txt",
+      "bytes": 117,
+      "sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/3/intrinsics.txt",
+        "source_sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/3/rgb.jpg",
+      "bytes": 126665,
+      "sha256": "a9eb065ce6d55edde4a2e60612e0ba0ae02b68bab2d3537dc619b3f35e9ef7fd",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/3/rgb.jpg",
+        "source_sha256": "a9eb065ce6d55edde4a2e60612e0ba0ae02b68bab2d3537dc619b3f35e9ef7fd"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/4/intrinsics.txt",
+      "bytes": 88,
+      "sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/4/intrinsics.txt",
+        "source_sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/5/intrinsics.txt",
+      "bytes": 88,
+      "sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/5/intrinsics.txt",
+        "source_sha256": "599fd7617e1225e289fdbc4dec835d55ccb6577b83953b02ce89a53f3bf237d5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/6/intrinsics.txt",
+      "bytes": 117,
+      "sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/6/intrinsics.txt",
+        "source_sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/6/rgb.jpg",
+      "bytes": 89802,
+      "sha256": "bb3958d5aec29adc8e35abe0980644e71bda48f06bbcddaf91b9957bcfbc1768",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/6/rgb.jpg",
+        "source_sha256": "bb3958d5aec29adc8e35abe0980644e71bda48f06bbcddaf91b9957bcfbc1768"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/7/intrinsics.txt",
+      "bytes": 117,
+      "sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/7/intrinsics.txt",
+        "source_sha256": "76b62be8b9969ed3787630ce12e6667e0e13811b8484e2b9b69936928d31bd0f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/7/rgb.jpg",
+      "bytes": 121283,
+      "sha256": "8bc01589c575a1e5f5363743e4fed922f8093dcc7ca60858d0ac4e7fae1f17ff",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/examples/7/rgb.jpg",
+        "source_sha256": "8bc01589c575a1e5f5363743e4fed922f8093dcc7ca60858d0ac4e7fae1f17ff"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/__init__.py",
+      "bytes": 483,
+      "sha256": "20466a32b5c18e07a2afc9c1793ca48123039ee7e1a46de37461fb153a8d3193",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/__init__.py",
+        "source_sha256": "20466a32b5c18e07a2afc9c1793ca48123039ee7e1a46de37461fb153a8d3193"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/__init__.py",
+      "bytes": 218,
+      "sha256": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/__init__.py",
+        "source_sha256": "0d2b87b7e71c7f7279ccc4b4f8b541d26071425284a0ea01a5a435fac4511cfe"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/hub/__init__.py",
+      "bytes": 195,
+      "sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/hub/__init__.py",
+        "source_sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/hub/backbones.py",
+      "bytes": 5352,
+      "sha256": "74b7f24365cfd454326c91f438c77a4d7f0c3fb2a424eb6a5d48d53573bbf54d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/hub/backbones.py",
+        "source_sha256": "74b7f24365cfd454326c91f438c77a4d7f0c3fb2a424eb6a5d48d53573bbf54d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/hub/utils.py",
+      "bytes": 1260,
+      "sha256": "c0533919016531b320bf9aef7cd7001249bc8ef8957cdb29246c15b67d5abdf8",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/hub/utils.py",
+        "source_sha256": "c0533919016531b320bf9aef7cd7001249bc8ef8957cdb29246c15b67d5abdf8"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/__init__.py",
+      "bytes": 468,
+      "sha256": "29d808e091d40cfdb4d5a4355c3c0fc325353686e6b0b0b3f6a24676ca4afd78",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/__init__.py",
+        "source_sha256": "29d808e091d40cfdb4d5a4355c3c0fc325353686e6b0b0b3f6a24676ca4afd78"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/attention.py",
+      "bytes": 3235,
+      "sha256": "cc3f20ec18a07061297bcbeacc842aec43534f8eb5fd62516273c2c3385a6b79",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/attention.py",
+        "source_sha256": "cc3f20ec18a07061297bcbeacc842aec43534f8eb5fd62516273c2c3385a6b79"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/block.py",
+      "bytes": 9631,
+      "sha256": "fe8ae374b8b08d634320ca4083cdc5f671926bcf7eb012e8988b83920b99ef58",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/block.py",
+        "source_sha256": "fe8ae374b8b08d634320ca4083cdc5f671926bcf7eb012e8988b83920b99ef58"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/dino_head.py",
+      "bytes": 2007,
+      "sha256": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/dino_head.py",
+        "source_sha256": "9fdb1fa61c0609dc0876f711f9d0d828c33bf9fd972aab3d9c968d44e16b98d1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/drop_path.py",
+      "bytes": 1157,
+      "sha256": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/drop_path.py",
+        "source_sha256": "b9f8236e86054b9d9a71275efcad2a9ecaa1f86b529d4b8d6109ddb5e806f67a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/layer_scale.py",
+      "bytes": 820,
+      "sha256": "abb7bbfae152a9de2e6d0961ab5e75c79428e849281bfe50dd07b66b54b485d1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/layer_scale.py",
+        "source_sha256": "abb7bbfae152a9de2e6d0961ab5e75c79428e849281bfe50dd07b66b54b485d1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/mlp.py",
+      "bytes": 1269,
+      "sha256": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/mlp.py",
+        "source_sha256": "255825c73b60a916dd00eb1e38aacbcdbf316e40d6a005efb46e245b7edb43aa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/patch_embed.py",
+      "bytes": 2829,
+      "sha256": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/patch_embed.py",
+        "source_sha256": "40da6add3d811198ea3e17cb99cdd4e5cda59e369efbbe3d18d89308618cf142"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/patch_embed_mlp.py",
+      "bytes": 5094,
+      "sha256": "0c18967ba6195c7864c5a963b3c128f125daea7198a0a9e0fc2528eb3246f221",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/patch_embed_mlp.py",
+        "source_sha256": "0c18967ba6195c7864c5a963b3c128f125daea7198a0a9e0fc2528eb3246f221"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/swiglu_ffn.py",
+      "bytes": 2188,
+      "sha256": "4c75f68d902cf497cb51e770ab8720057fa9957dd4c93da83aaf4f8893d14538",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/layers/swiglu_ffn.py",
+        "source_sha256": "4c75f68d902cf497cb51e770ab8720057fa9957dd4c93da83aaf4f8893d14538"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/models/__init__.py",
+      "bytes": 1953,
+      "sha256": "ed3430c69b7845b741ac3badc189e901a52a7d45a97d6aaa441b79be29734f8a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/models/__init__.py",
+        "source_sha256": "ed3430c69b7845b741ac3badc189e901a52a7d45a97d6aaa441b79be29734f8a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/models/mask_utils.py",
+      "bytes": 4877,
+      "sha256": "f7a7db258f0a29cae1077056c95010b14004952ba455ba7915c0f2bbbffe75f3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/models/mask_utils.py",
+        "source_sha256": "f7a7db258f0a29cae1077056c95010b14004952ba455ba7915c0f2bbbffe75f3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/models/vision_transformer.py",
+      "bytes": 19839,
+      "sha256": "84e9883def1b61c62e438c4ee152c4425c9e7f8bba30cf655e6361eb684ba137",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/models/vision_transformer.py",
+        "source_sha256": "84e9883def1b61c62e438c4ee152c4425c9e7f8bba30cf655e6361eb684ba137"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/__init__.py",
+      "bytes": 195,
+      "sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/__init__.py",
+        "source_sha256": "2932e94a2d67be87b717c49468214c1127be7864aedf37f5891d26be7bc1437f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/cluster.py",
+      "bytes": 3010,
+      "sha256": "ea195476b1f5316520c07233eb73ff4b0e5fe3f7a2645aacec5b416e7bed157c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/cluster.py",
+        "source_sha256": "ea195476b1f5316520c07233eb73ff4b0e5fe3f7a2645aacec5b416e7bed157c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/config.py",
+      "bytes": 2211,
+      "sha256": "588574a78951ccfe7ffaad9ef7cab53d37e837e3ae98cfc1b6a976189073d87c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/config.py",
+        "source_sha256": "588574a78951ccfe7ffaad9ef7cab53d37e837e3ae98cfc1b6a976189073d87c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/dtype.py",
+      "bytes": 1104,
+      "sha256": "610251537bcf55de8961a17dd625560eae5cfa5082e9382bbd9ded86db92e1c6",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/dtype.py",
+        "source_sha256": "610251537bcf55de8961a17dd625560eae5cfa5082e9382bbd9ded86db92e1c6"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/param_groups.py",
+      "bytes": 3761,
+      "sha256": "ec1daae9eb7c50492091504f97087e3179d46a080d7b7f131967c07cb15cf6d4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/param_groups.py",
+        "source_sha256": "ec1daae9eb7c50492091504f97087e3179d46a080d7b7f131967c07cb15cf6d4"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/utils.py",
+      "bytes": 3240,
+      "sha256": "10bfc824fdb00cf0c4afc0a875b5763ad4c5f33ec38c2515b12528307b789305",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/dinov2_rgbd/utils/utils.py",
+        "source_sha256": "10bfc824fdb00cf0c4afc0a875b5763ad4c5f33ec38c2515b12528307b789305"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/modules_decoder.py",
+      "bytes": 8805,
+      "sha256": "e809c6f5abb57061b58e43e50a04e20ac2179503abed02cafda3f82dfac7387e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/modules_decoder.py",
+        "source_sha256": "e809c6f5abb57061b58e43e50a04e20ac2179503abed02cafda3f82dfac7387e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/modules_rgbd_encoder.py",
+      "bytes": 6400,
+      "sha256": "72f06b74ba10c39ae20b01154c8b0b108a17e47e0bb978563c80fc51fe5c46cd",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/modules_rgbd_encoder.py",
+        "source_sha256": "72f06b74ba10c39ae20b01154c8b0b108a17e47e0bb978563c80fc51fe5c46cd"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/utils.py",
+      "bytes": 4447,
+      "sha256": "a7108de9525839a7277c6ce0db6d8108156739cb02571ad6a87eb822814204e6",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/utils.py",
+        "source_sha256": "a7108de9525839a7277c6ce0db6d8108156739cb02571ad6a87eb822814204e6"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/v2.py",
+      "bytes": 11467,
+      "sha256": "45f69b4e2c5fab73f883a2790a3c7839d7fd4c11c4d11343ef1d98b31be0351e",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/model/v2.py",
+        "source_sha256": "45f69b4e2c5fab73f883a2790a3c7839d7fd4c11c4d11343ef1d98b31be0351e"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/__init__.py",
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/geo.py",
+      "bytes": 3759,
+      "sha256": "b235df79d279a8ba0c1d62004df0a8af9a0c2a0faa4ebb52a0e7140f0541c8eb",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/geo.py",
+        "source_sha256": "b235df79d279a8ba0c1d62004df0a8af9a0c2a0faa4ebb52a0e7140f0541c8eb"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/io.py",
+      "bytes": 9155,
+      "sha256": "b6907a108db83f8e40862c96ad089bc4d05dd88a630430b5c0f8c67ef5e1d20c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/io.py",
+        "source_sha256": "b6907a108db83f8e40862c96ad089bc4d05dd88a630430b5c0f8c67ef5e1d20c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/tools.py",
+      "bytes": 8784,
+      "sha256": "ee4893ddbc49da5b24ab43277e9693e86a842dace69452803bab85b531121f60",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/tools.py",
+        "source_sha256": "ee4893ddbc49da5b24ab43277e9693e86a842dace69452803bab85b531121f60"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/vis.py",
+      "bytes": 2778,
+      "sha256": "564fbb5898b6981c70fb3ce845b4ad1a1594360bd10787773ed194efa497c88a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/mdm/utils/vis.py",
+        "source_sha256": "564fbb5898b6981c70fb3ce845b4ad1a1594360bd10787773ed194efa497c88a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/pyproject.toml",
+      "bytes": 469,
+      "sha256": "ead97cc2acc436b7f8dc538c634a1937a85ea89fb2202fa9c1ec8a812a807bfa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/pyproject.toml",
+        "source_sha256": "ead97cc2acc436b7f8dc538c634a1937a85ea89fb2202fa9c1ec8a812a807bfa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/pyrightconfig.json",
+      "bytes": 79,
+      "sha256": "57b08f87f3296e2675929e0202ba868921ab289cb264d417faf1f93ebf88f57b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/pyrightconfig.json",
+        "source_sha256": "57b08f87f3296e2675929e0202ba868921ab289cb264d417faf1f93ebf88f57b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/requirements.txt",
+      "bytes": 465,
+      "sha256": "08e5c1253755a68475afc63e692510c1bbbcbaaa5d758eef1584bc40a455ccb4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/requirements.txt",
+        "source_sha256": "08e5c1253755a68475afc63e692510c1bbbcbaaa5d758eef1584bc40a455ccb4"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/tech-report.pdf",
+      "bytes": 9129324,
+      "sha256": "db1a4bd0435608eafbaad610862e90e20062a642cdcaca4e2038f4ba64a5ea63",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/lingbot-depth/tech-report.pdf",
+        "source_sha256": "db1a4bd0435608eafbaad610862e90e20062a642cdcaca4e2038f4ba64a5ea63"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/models/vla/vision_models/module_utils.py",
+      "bytes": 24217,
+      "sha256": "3d7cc8834d949c193f80add5ce2f031ec08e32312c895de07c68144c4bdc77aa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/models/vla/vision_models/module_utils.py",
+        "source_sha256": "3d7cc8834d949c193f80add5ce2f031ec08e32312c895de07c68144c4bdc77aa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/__init__.py",
+      "bytes": 801,
+      "sha256": "3935848ce37fb4598a1d091bc7162d17ff81df1bfb445bed4e8fc25bef705cc1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/__init__.py",
+        "source_sha256": "3935848ce37fb4598a1d091bc7162d17ff81df1bfb445bed4e8fc25bef705cc1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/attention.py",
+      "bytes": 10668,
+      "sha256": "1e89c4bd5112687e76f2e7a45971672b428fa2d5ff70c4979142feea1bc177c1",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/attention.py",
+        "source_sha256": "1e89c4bd5112687e76f2e7a45971672b428fa2d5ff70c4979142feea1bc177c1"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/dit/rope_wan/rotary.py",
+      "bytes": 10540,
+      "sha256": "b8231dbea9fdbe268375bd0b18cc2b5ba932c27d0bba089fa31f88d5eb1f1aab",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/dit/rope_wan/rotary.py",
+        "source_sha256": "b8231dbea9fdbe268375bd0b18cc2b5ba932c27d0bba089fa31f88d5eb1f1aab"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/fused_moe.py",
+      "bytes": 13471,
+      "sha256": "241f57de1f0745f86ba8620925b1bf6df9ac2753d867441b4b6da653404711ac",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/fused_moe.py",
+        "source_sha256": "241f57de1f0745f86ba8620925b1bf6df9ac2753d867441b4b6da653404711ac"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/group_gemm.py",
+      "bytes": 12155,
+      "sha256": "06d45d9be527a9def13e385297b8444b19ea2d75da58ae769ed838f6539a3d4b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/group_gemm.py",
+        "source_sha256": "06d45d9be527a9def13e385297b8444b19ea2d75da58ae769ed838f6539a3d4b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/moe.py",
+      "bytes": 13999,
+      "sha256": "e2392e269128d440b79f98415ff1ebd6045e015fd17513c68462787653b442a7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/moe.py",
+        "source_sha256": "e2392e269128d440b79f98415ff1ebd6045e015fd17513c68462787653b442a7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/activation.py",
+      "bytes": 3201,
+      "sha256": "19c183fe5bd29444586a54a129414d5f4b79ebba0e58c0b5e4cafee75cf84137",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/activation.py",
+        "source_sha256": "19c183fe5bd29444586a54a129414d5f4b79ebba0e58c0b5e4cafee75cf84137"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/memory.py",
+      "bytes": 3190,
+      "sha256": "070d0de9c420c44daf4b423cccb2b5bd144b1fb5137142b7b84e7db32d7d5b56",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/memory.py",
+        "source_sha256": "070d0de9c420c44daf4b423cccb2b5bd144b1fb5137142b7b84e7db32d7d5b56"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/utils.py",
+      "bytes": 2463,
+      "sha256": "09e7d34dd88216694d07692df80e6db8611aa24df9563c3c024b50af61ec2d12",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/kernel/triton_utils/utils.py",
+        "source_sha256": "09e7d34dd88216694d07692df80e6db8611aa24df9563c3c024b50af61ec2d12"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/benchmark_utils.py",
+      "bytes": 4937,
+      "sha256": "97d9558b56c3ee0e1990fb24d8fe31e56dfa0aa50cc8d05569ae8b905a57d975",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/benchmark_utils.py",
+        "source_sha256": "97d9558b56c3ee0e1990fb24d8fe31e56dfa0aa50cc8d05569ae8b905a57d975"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/config.py",
+      "bytes": 2444,
+      "sha256": "d6a79bb8b43c87b68cf6dafebeed30382e2935c3771a4a7c930245ce860abe9a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/config.py",
+        "source_sha256": "d6a79bb8b43c87b68cf6dafebeed30382e2935c3771a4a7c930245ce860abe9a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/device.py",
+      "bytes": 1029,
+      "sha256": "b6c0b0815f251d6d45ef85c546372cea75ae836d6070e3117641afaab1e55eb2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/device.py",
+        "source_sha256": "b6c0b0815f251d6d45ef85c546372cea75ae836d6070e3117641afaab1e55eb2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/envvars.py",
+      "bytes": 1908,
+      "sha256": "2c0e816a20c5d0cfccf1497c50a78203c7aecc51fb4a08eefafaa33b2f22e8d7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/envvars.py",
+        "source_sha256": "2c0e816a20c5d0cfccf1497c50a78203c7aecc51fb4a08eefafaa33b2f22e8d7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/kernel.py",
+      "bytes": 823,
+      "sha256": "261363ce167e5dfc4e66a5a86bc7c24d6d36ff94c83f421050b98a7455a9b20d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/kernel.py",
+        "source_sha256": "261363ce167e5dfc4e66a5a86bc7c24d6d36ff94c83f421050b98a7455a9b20d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/path.py",
+      "bytes": 1468,
+      "sha256": "82100f20fdf6aa4455dde917606e2f2b36fc062ff23db59f0f4aad01e7751d2d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/path.py",
+        "source_sha256": "82100f20fdf6aa4455dde917606e2f2b36fc062ff23db59f0f4aad01e7751d2d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/pretuned.py",
+      "bytes": 4356,
+      "sha256": "7b09a5353a92c54d49911b96d042545a0143f83e02448f964755d30d0dbe0ba5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/group_gemm/utils/pretuned.py",
+        "source_sha256": "7b09a5353a92c54d49911b96d042545a0143f83e02448f964755d30d0dbe0ba5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/loss.py",
+      "bytes": 2833,
+      "sha256": "c8ed3b1cd2d7eb6246fa126a2ba2cd03a1c15eb4ff038083e0ee32e0759b7b89",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/loss.py",
+        "source_sha256": "c8ed3b1cd2d7eb6246fa126a2ba2cd03a1c15eb4ff038083e0ee32e0759b7b89"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/moe_loss.py",
+      "bytes": 7306,
+      "sha256": "9d3908b76a0becb7164890beb4ed409ea16b27cdafb7503b70debb3d42f1629b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/moe_loss.py",
+        "source_sha256": "9d3908b76a0becb7164890beb4ed409ea16b27cdafb7503b70debb3d42f1629b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/robby_moe.py",
+      "bytes": 8248,
+      "sha256": "56eb2c94987389517431e39cb4b4470967e96ff995713d9031b00b8607db1512",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/robby_moe.py",
+        "source_sha256": "56eb2c94987389517431e39cb4b4470967e96ff995713d9031b00b8607db1512"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/ops/triton_moe_loss.py",
+      "bytes": 25776,
+      "sha256": "614a405e42722d7f77ba5f2183f254a0d2e15a0949ed974ffba70ef41a9faf8c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/ops/triton_moe_loss.py",
+        "source_sha256": "614a405e42722d7f77ba5f2183f254a0d2e15a0949ed974ffba70ef41a9faf8c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/__init__.py",
+      "bytes": 1070,
+      "sha256": "5214e466c80d09494bec7e2fa73c9a720a8d59968d99fce2ca561390e1954d44",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/__init__.py",
+        "source_sha256": "5214e466c80d09494bec7e2fa73c9a720a8d59968d99fce2ca561390e1954d44"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/dist_muon.py",
+      "bytes": 11258,
+      "sha256": "c37ff0ff975e1b07fd3cf5fcc2951b8eb3ff237f218907e546179854ecb43bd3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/dist_muon.py",
+        "source_sha256": "c37ff0ff975e1b07fd3cf5fcc2951b8eb3ff237f218907e546179854ecb43bd3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/dist_muon_params.py",
+      "bytes": 3234,
+      "sha256": "91837d1e5fea718d9795d3eae882fd5500bdece814177d682604c30d87e0ebf9",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/dist_muon_params.py",
+        "source_sha256": "91837d1e5fea718d9795d3eae882fd5500bdece814177d682604c30d87e0ebf9"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/flex_shard/__init__.py",
+      "bytes": 492,
+      "sha256": "271c4ee375bf593e70ced7409e3086bfd9b9da68e8aee7be7e4b0db17878e274",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/flex_shard/__init__.py",
+        "source_sha256": "271c4ee375bf593e70ced7409e3086bfd9b9da68e8aee7be7e4b0db17878e274"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/flex_shard/_compat.py",
+      "bytes": 1081,
+      "sha256": "5ad8e41a593ddf1699a719a766fb33c2389048f7d4e77d87fe87d33b27af7d1a",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/flex_shard/_compat.py",
+        "source_sha256": "5ad8e41a593ddf1699a719a766fb33c2389048f7d4e77d87fe87d33b27af7d1a"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/flex_shard/_optimizer_reshard_runtime.py",
+      "bytes": 29306,
+      "sha256": "3995a8c4b258e3b652942481ade9c618a761b50f7a82bc939e7e04d722d8babf",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/flex_shard/_optimizer_reshard_runtime.py",
+        "source_sha256": "3995a8c4b258e3b652942481ade9c618a761b50f7a82bc939e7e04d722d8babf"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/flex_shard/_optimizer_reshard_schedule.py",
+      "bytes": 46850,
+      "sha256": "1ac4160ad5d5d62df3838646c82e2851befb0e8abf2489de35389ba302aac86f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/flex_shard/_optimizer_reshard_schedule.py",
+        "source_sha256": "1ac4160ad5d5d62df3838646c82e2851befb0e8abf2489de35389ba302aac86f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/flex_shard/dist_muon.py",
+      "bytes": 76469,
+      "sha256": "d12a27006bf23d6493521828129c2643517a7a23e5ef5770547e042f24c86439",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/flex_shard/dist_muon.py",
+        "source_sha256": "d12a27006bf23d6493521828129c2643517a7a23e5ef5770547e042f24c86439"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/flex_shard/optimizer_reshard.py",
+      "bytes": 11055,
+      "sha256": "f2ffcb294068ea7edf309d4a23b6f6b58f273bd7f21bd14e0041abe0d913ec3b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/flex_shard/optimizer_reshard.py",
+        "source_sha256": "f2ffcb294068ea7edf309d4a23b6f6b58f273bd7f21bd14e0041abe0d913ec3b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/lr_scheduler.py",
+      "bytes": 6037,
+      "sha256": "fd1ace611797fb7ee9b33e6b293b0c2154fb18e4744fb77cde0c2e8381c283d2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/lr_scheduler.py",
+        "source_sha256": "fd1ace611797fb7ee9b33e6b293b0c2154fb18e4744fb77cde0c2e8381c283d2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/muon.py",
+      "bytes": 22459,
+      "sha256": "2ca3fcce6c158ed0dbf726313cb623520b13ff249d4ff83a98d6c3a4a6b47881",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/muon.py",
+        "source_sha256": "2ca3fcce6c158ed0dbf726313cb623520b13ff249d4ff83a98d6c3a4a6b47881"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/optim/optimizer.py",
+      "bytes": 12117,
+      "sha256": "88886197cc7aa2c3470ac4ba139c5ad5cc40f483c7dc61e3333611b0f577f733",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/optim/optimizer.py",
+        "source_sha256": "88886197cc7aa2c3470ac4ba139c5ad5cc40f483c7dc61e3333611b0f577f733"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/schedulers/flow_match.py",
+      "bytes": 4170,
+      "sha256": "5a1d3ac920ea1b3b7fe1ee4027c46833c03d5a48f099d2f9bce0a054f9448d6d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/schedulers/flow_match.py",
+        "source_sha256": "5a1d3ac920ea1b3b7fe1ee4027c46833c03d5a48f099d2f9bce0a054f9448d6d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/__init__.py",
+      "bytes": 600,
+      "sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/__init__.py",
+        "source_sha256": "ced14be479d27e864cf3557c37d8abe00d2204ba6c030620bf48ea85e25a5921"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/arguments.py",
+      "bytes": 39490,
+      "sha256": "72a898580d7eeb68dd76395f376aa12a971ae7b0e87fe32a2e5816f7c8683351",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/arguments.py",
+        "source_sha256": "72a898580d7eeb68dd76395f376aa12a971ae7b0e87fe32a2e5816f7c8683351"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/async_hf_checkpoint.py",
+      "bytes": 12050,
+      "sha256": "bf9ab6ec4e166b353fd66313ebc5333696f77cafb2e31c866afc836cbc78c24c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/async_hf_checkpoint.py",
+        "source_sha256": "bf9ab6ec4e166b353fd66313ebc5333696f77cafb2e31c866afc836cbc78c24c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/async_tb_writer.py",
+      "bytes": 5205,
+      "sha256": "f920b4532bc7d37523c266fe4dd82ca1a8ca1d166b393c04830c43092d75b8ac",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/async_tb_writer.py",
+        "source_sha256": "f920b4532bc7d37523c266fe4dd82ca1a8ca1d166b393c04830c43092d75b8ac"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/count_flops.py",
+      "bytes": 23399,
+      "sha256": "fc5c198a1705d30eb93067ac8302acda981bc8c5c3b1cb8c0c6a9797b8b5780c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/count_flops.py",
+        "source_sha256": "fc5c198a1705d30eb93067ac8302acda981bc8c5c3b1cb8c0c6a9797b8b5780c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/dist_utils.py",
+      "bytes": 3177,
+      "sha256": "2fe84232343bc18e6cee980aa2d0531bb58805c3a05493707ea691c6b90cc3aa",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/dist_utils.py",
+        "source_sha256": "2fe84232343bc18e6cee980aa2d0531bb58805c3a05493707ea691c6b90cc3aa"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/dit_utils.py",
+      "bytes": 8685,
+      "sha256": "4302bda642387ec2025823999ef1fffc8cdf2aeaa053c9f9dc7085000406880f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/dit_utils.py",
+        "source_sha256": "4302bda642387ec2025823999ef1fffc8cdf2aeaa053c9f9dc7085000406880f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/ema.py",
+      "bytes": 521,
+      "sha256": "e5491ff90a50f8170c0cc0cd5856a21fe1d084544de691652b5295cb758c8f82",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/ema.py",
+        "source_sha256": "e5491ff90a50f8170c0cc0cd5856a21fe1d084544de691652b5295cb758c8f82"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/helper.py",
+      "bytes": 14260,
+      "sha256": "c35007430238271bcf394cd7d870ae66ac0c92413babbddca64732db6ee7d356",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/helper.py",
+        "source_sha256": "c35007430238271bcf394cd7d870ae66ac0c92413babbddca64732db6ee7d356"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/import_utils.py",
+      "bytes": 3019,
+      "sha256": "1cfa2f06905d3fa0a32d08dc8973e32b6bcbf071a80f014d6371515b6b32a66f",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/import_utils.py",
+        "source_sha256": "1cfa2f06905d3fa0a32d08dc8973e32b6bcbf071a80f014d6371515b6b32a66f"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/logging.py",
+      "bytes": 4024,
+      "sha256": "0311934e4d0382950bf2f1c77435117f3f8ce673d1bfec62d46e8cd83d6b0610",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/logging.py",
+        "source_sha256": "0311934e4d0382950bf2f1c77435117f3f8ce673d1bfec62d46e8cd83d6b0610"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/lora_utils.py",
+      "bytes": 3575,
+      "sha256": "cc43360c66ec7062ee4302cd3bdd83771754b7cf2fc05af4694b8f820718b85d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/lora_utils.py",
+        "source_sha256": "cc43360c66ec7062ee4302cd3bdd83771754b7cf2fc05af4694b8f820718b85d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/model_utils.py",
+      "bytes": 2423,
+      "sha256": "fc4874db144ac2d21c5ead866c7b79151dbbf6e2d1b3998011f56bab23465d7c",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/model_utils.py",
+        "source_sha256": "fc4874db144ac2d21c5ead866c7b79151dbbf6e2d1b3998011f56bab23465d7c"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/moe_utils.py",
+      "bytes": 3234,
+      "sha256": "378054f52b2aac9c59459278dadfceb4acf78f4b21a6e7934cd518031ae2a66d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/moe_utils.py",
+        "source_sha256": "378054f52b2aac9c59459278dadfceb4acf78f4b21a6e7934cd518031ae2a66d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/normalize.py",
+      "bytes": 12438,
+      "sha256": "64020713950bcb27b3589c12219292ed1859a090c986c69fdc5b62e053fd5737",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/normalize.py",
+        "source_sha256": "64020713950bcb27b3589c12219292ed1859a090c986c69fdc5b62e053fd5737"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/process.py",
+      "bytes": 2338,
+      "sha256": "a50241f6408cb09fa6c6d633c21e32504826a16b275fe995f39d46a0f78fe1f3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/process.py",
+        "source_sha256": "a50241f6408cb09fa6c6d633c21e32504826a16b275fe995f39d46a0f78fe1f3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/recompute_utils.py",
+      "bytes": 4699,
+      "sha256": "efee9e750d0788f699e9de82da0a06caa7f961d26e748075457be2bc35430158",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/recompute_utils.py",
+        "source_sha256": "efee9e750d0788f699e9de82da0a06caa7f961d26e748075457be2bc35430158"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/lingbotvla/utils/seqlen_pos_transform_utils.py",
+      "bytes": 1917,
+      "sha256": "9db5f54ff91bcb8384ae8e88f8b430bfe018c2a7e07382f885cc2646894056d3",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/lingbotvla/utils/seqlen_pos_transform_utils.py",
+        "source_sha256": "9db5f54ff91bcb8384ae8e88f8b430bfe018c2a7e07382f885cc2646894056d3"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/pyproject.toml",
+      "bytes": 914,
+      "sha256": "89af0b07014aa2a0d4c5eb387181cda56cd3d21a98d360abf691dea4dc200549",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/pyproject.toml",
+        "source_sha256": "89af0b07014aa2a0d4c5eb387181cda56cd3d21a98d360abf691dea4dc200549"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/requirements-depth.txt",
+      "bytes": 133,
+      "sha256": "95333d7165ab18c2d31c62a0d07c93e8b20f024fa0c8488fe7f386038592400d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/requirements-depth.txt",
+        "source_sha256": "95333d7165ab18c2d31c62a0d07c93e8b20f024fa0c8488fe7f386038592400d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/requirements.txt",
+      "bytes": 742,
+      "sha256": "4bea8eca2e5e81107332947fe38d9a2787bc6a8fe4d3f875fa7e3d028f48993d",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/requirements.txt",
+        "source_sha256": "4bea8eca2e5e81107332947fe38d9a2787bc6a8fe4d3f875fa7e3d028f48993d"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/scripts/compute_norm_stats.py",
+      "bytes": 10259,
+      "sha256": "b0d7a332afa3a954f0ca41cad7921e5b7e96641414c1f5afc45577a0a7c67012",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/scripts/compute_norm_stats.py",
+        "source_sha256": "b0d7a332afa3a954f0ca41cad7921e5b7e96641414c1f5afc45577a0a7c67012"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/scripts/download_hf_data.py",
+      "bytes": 766,
+      "sha256": "174ee3af13e4facc7741cfef7cef1c42eecb13e681d2a857492e17c8da8c3f06",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/scripts/download_hf_data.py",
+        "source_sha256": "174ee3af13e4facc7741cfef7cef1c42eecb13e681d2a857492e17c8da8c3f06"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/scripts/download_hf_model.py",
+      "bytes": 798,
+      "sha256": "4635cef3206a0a26c6429d06c8f66de14f72a4453c5f6252153e2ad3a43c641b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/scripts/download_hf_model.py",
+        "source_sha256": "4635cef3206a0a26c6429d06c8f66de14f72a4453c5f6252153e2ad3a43c641b"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/scripts/open_loop_eval.py",
+      "bytes": 15549,
+      "sha256": "e60d63ca35b7a279f308f8f73319a72a0c50d3301c6f72f652b48aef0bb3e634",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/scripts/open_loop_eval.py",
+        "source_sha256": "e60d63ca35b7a279f308f8f73319a72a0c50d3301c6f72f652b48aef0bb3e634"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/setup.py",
+      "bytes": 1784,
+      "sha256": "11fdc0d257f4fe68cabf161355843632628807549db6df751a38f0ca2f949ba5",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/setup.py",
+        "source_sha256": "11fdc0d257f4fe68cabf161355843632628807549db6df751a38f0ca2f949ba5"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/tasks/vla/train_lingbotvla.py",
+      "bytes": 58741,
+      "sha256": "7896927842eea89793da4550cc7096e3c5f315e749f0bf8812cc51e1bae711d7",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/tasks/vla/train_lingbotvla.py",
+        "source_sha256": "7896927842eea89793da4550cc7096e3c5f315e749f0bf8812cc51e1bae711d7"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/tasks/vla/train_pi0.py",
+      "bytes": 39557,
+      "sha256": "437b3fb2b802beccd208b60086be1bbb2a00f396e11796d18803f913ec63f0f2",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/tasks/vla/train_pi0.py",
+        "source_sha256": "437b3fb2b802beccd208b60086be1bbb2a00f396e11796d18803f913ec63f0f2"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/tools/create_train_env.sh",
+      "bytes": 5334,
+      "sha256": "e95b5671c89f654cf2447f05d4dddf8be39d93e5b3d479f83381084b3a0639c9",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/tools/create_train_env.sh",
+        "source_sha256": "e95b5671c89f654cf2447f05d4dddf8be39d93e5b3d479f83381084b3a0639c9"
+      }
+    },
+    {
+      "path": "Code/lingbot-vla-v2/train.sh",
+      "bytes": 745,
+      "sha256": "a84bcd8043446435f02dbbeab0b1b2d3dca4cadb86e484b2a048c019edc72cef",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/repos/lingbot-vla-v2/train.sh",
+        "source_sha256": "a84bcd8043446435f02dbbeab0b1b2d3dca4cadb86e484b2a048c019edc72cef"
+      }
+    },
+    {
+      "path": "Data/Provenance/clean_episodes.manifest.json",
+      "bytes": 1752984,
+      "sha256": "4a3d8889720dbfff26743243831752c8cab7101efd96f5513bfb9ca3126ec2d4",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/configs/clean_episodes.manifest.json",
+        "source_sha256": "4a3d8889720dbfff26743243831752c8cab7101efd96f5513bfb9ca3126ec2d4"
+      }
+    },
+    {
+      "path": "Data/README.md",
+      "bytes": 1924,
+      "sha256": "f584c23c53d06a73845ae14ce70f61a563d62cc625d0124f723a5c9a415f8045",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Data/clean_archives.manifest.json",
+      "bytes": 13219,
+      "sha256": "bdd6197e88944eed41fea78daaaadf25659ac147ca129638e2f40df61c308eab",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/configs/clean_archives.manifest.json",
+        "source_sha256": "bdd6197e88944eed41fea78daaaadf25659ac147ca129638e2f40df61c308eab"
+      }
+    },
+    {
+      "path": "Data/tasks.txt",
+      "bytes": 821,
+      "sha256": "72f8b1d930f0a79554c6c2fcbd0d34747f697b79823851b37114b12d84992f83",
+      "origin": "task names derived from clean_archives.manifest.json"
+    },
+    {
+      "path": "Evaluation/README.md",
+      "bytes": 961,
+      "sha256": "158e99de1e94f0666bdf83a262fdd80a6f2deb0f25eddd26144088a1fd493391",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Evaluation/simulation_assets.manifest.json",
+      "bytes": 1022,
+      "sha256": "455e0d8c2597d428b2e7ab58158cf1166dc359b08f8e00218e6194e52bd31405",
+      "origin": "extracted unchanged JSON section: reference configs/assets.manifest.json.simulation_assets"
+    },
+    {
+      "path": "Provenance/Public/dataset_files.json",
+      "bytes": 133365,
+      "sha256": "c6bbfcc54a4fa375b8e1b3cf6e66119c707854a68d2b0ccbf34ba7598d20bab5",
+      "origin": {
+        "copied_from": "/tmp/lingbot-official-source-check-20261020/dataset_files.response",
+        "source_sha256": "c6bbfcc54a4fa375b8e1b3cf6e66119c707854a68d2b0ccbf34ba7598d20bab5"
+      }
+    },
+    {
+      "path": "Provenance/Public/dataset_info.json",
+      "bytes": 33744,
+      "sha256": "c195afd62cc74e8ea8d43a26d44c17739817945f6ed0791069d77adeb2ef234f",
+      "origin": {
+        "copied_from": "/tmp/lingbot-official-source-check-20261020/dataset_info.response",
+        "source_sha256": "c195afd62cc74e8ea8d43a26d44c17739817945f6ed0791069d77adeb2ef234f"
+      }
+    },
+    {
+      "path": "Provenance/Public/github_commit.json",
+      "bytes": 9086,
+      "sha256": "5aa61a9fd2414e6c87c82965103e947b14772ade01be1db26cdcace53cad4dfa",
+      "origin": {
+        "copied_from": "/tmp/lingbot-official-source-check-20261020/github_commit.response",
+        "source_sha256": "5aa61a9fd2414e6c87c82965103e947b14772ade01be1db26cdcace53cad4dfa"
+      }
+    },
+    {
+      "path": "Provenance/Public/model_files.json",
+      "bytes": 4582,
+      "sha256": "a4ce7495ab2bbe5bfa086ee548326df8fb343ba8bd5f2c00c60427cfca856335",
+      "origin": {
+        "copied_from": "/tmp/lingbot-official-source-check-20261020/model_files.response",
+        "source_sha256": "a4ce7495ab2bbe5bfa086ee548326df8fb343ba8bd5f2c00c60427cfca856335"
+      }
+    },
+    {
+      "path": "Provenance/Public/model_info.json",
+      "bytes": 1625,
+      "sha256": "328caa96c1b68187ed4e6da564c2c263e741094177962685c65166c970399943",
+      "origin": {
+        "copied_from": "/tmp/lingbot-official-source-check-20261020/model_info.response",
+        "source_sha256": "328caa96c1b68187ed4e6da564c2c263e741094177962685c65166c970399943"
+      }
+    },
+    {
+      "path": "Provenance/Public/upstream_tree.json",
+      "bytes": 118958,
+      "sha256": "1e304996ee3e04463139f8acd0b31c0291c657b7ee079c41e6c66e3e8bbee49b",
+      "origin": {
+        "copied_from": "/tmp/lingbot-official-source-check-20261020/upstream_tree.response",
+        "source_sha256": "1e304996ee3e04463139f8acd0b31c0291c657b7ee079c41e6c66e3e8bbee49b"
+      }
+    },
+    {
+      "path": "Provenance/README.md",
+      "bytes": 992,
+      "sha256": "cbc227efcbfdaeba9df825b5bb3a073a87eb2a5fb35ff3335e215fe74d0895a4",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Provenance/public-source-checks.json",
+      "bytes": 4369,
+      "sha256": "41098117e1c3056c31aaadcf8323cf6fdd3155d0245317db7d7ea453f06bc9ae",
+      "origin": "project-generated metadata"
+    },
+    {
+      "path": "Provenance/reference_export.json",
+      "bytes": 494,
+      "sha256": "c7ab446c911af520dc3dc9a434604690115d7c48eaa3cd65f65c6f1633f1d79b",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/docs/github_export_provenance.json",
+        "source_sha256": "c7ab446c911af520dc3dc9a434604690115d7c48eaa3cd65f65c6f1633f1d79b"
+      }
+    },
+    {
+      "path": "Provenance/upstream_source_sha256.json",
+      "bytes": 45969,
+      "sha256": "f26fae6720a6bc0f8a66d31b1226903291062e3e973bc58215cbeda04e78cd96",
+      "origin": {
+        "copied_from": "references/Lingbot_Challenge_Training-data_augment/docs/upstream_source_sha256.json",
+        "source_sha256": "f26fae6720a6bc0f8a66d31b1226903291062e3e973bc58215cbeda04e78cd96"
+      }
+    },
+    {
+      "path": "README.md",
+      "bytes": 2537,
+      "sha256": "dae31fa46da200b769431eb8ff9a2b7bf068f0ce9420c3fe6e12dbf698ce30c6",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Rules/README.md",
+      "bytes": 2103,
+      "sha256": "ba0a268e1d821a4fc743461315838ad16d0147301682e339f7801ed10e855344",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Rules/competition-guide.md",
+      "bytes": 2738,
+      "sha256": "fa00a1b2e2a34dd7bfb3891ccc2dd8e76d92550b7ddf1d9c55bd54a9facf8f9e",
+      "origin": "project-authored navigation / summary"
+    },
+    {
+      "path": "Rules/simulation-rules.md",
+      "bytes": 1076,
+      "sha256": "4cffffbbb02072ed49ca613d1daf339be3b1df8eaee8a640ff92a9b6a4d9ed59",
+      "origin": "project-authored paraphrased summary of public Tianchi post 1081761; full article at linked official source"
+    },
+    {
+      "path": "Rules/simulation-rules.source.json",
+      "bytes": 1253,
+      "sha256": "7d95af915891001bfa0a3c486f1d00d242c90206fc06baf0c3890d636a60c30f",
+      "origin": "project-generated metadata"
+    },
+    {
+      "path": "Rules/submission.md",
+      "bytes": 1695,
+      "sha256": "955abe549aaad32573330b4059292bffc84c9829171fd3ab7feabc2d9429953f",
+      "origin": "project-authored navigation / summary"
+    }
+  ]
+}

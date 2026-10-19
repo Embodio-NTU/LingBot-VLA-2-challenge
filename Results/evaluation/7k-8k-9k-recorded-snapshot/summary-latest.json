@@ -1,0 +1,64 @@
+{
+  "updated": "2026-10-17 15:24:58 +0800",
+  "completed": 44,
+  "planned": 3000,
+  "rows": [
+    {
+      "model": "7k",
+      "clean_seen": {
+        "completed": 9,
+        "planned": 500,
+        "successes": 9,
+        "success_rate": 1.0,
+        "final": false,
+        "seconds": 949.9975452423096
+      },
+      "random_unseen": {
+        "completed": 5,
+        "planned": 500,
+        "successes": 5,
+        "success_rate": 1.0,
+        "final": false,
+        "seconds": 506.6132743358612
+      }
+    },
+    {
+      "model": "8k",
+      "clean_seen": {
+        "completed": 9,
+        "planned": 500,
+        "successes": 9,
+        "success_rate": 1.0,
+        "final": false,
+        "seconds": 948.2667405605316
+      },
+      "random_unseen": {
+        "completed": 4,
+        "planned": 500,
+        "successes": 4,
+        "success_rate": 1.0,
+        "final": false,
+        "seconds": 411.28807282447815
+      }
+    },
+    {
+      "model": "9k",
+      "clean_seen": {
+        "completed": 10,
+        "planned": 500,
+        "successes": 10,
+        "success_rate": 1.0,
+        "final": false,
+        "seconds": 1108.6643521785736
+      },
+      "random_unseen": {
+        "completed": 7,
+        "planned": 500,
+        "successes": 7,
+        "success_rate": 1.0,
+        "final": false,
+        "seconds": 803.7688689231873
+      }
+    }
+  ]
+}

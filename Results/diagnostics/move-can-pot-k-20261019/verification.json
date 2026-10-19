@@ -1,0 +1,91 @@
+{
+  "first_noise_sha256": "339996eb32dc351a89a0949ffb09a5fdbbc35510b311096de13d76e638a28749",
+  "host": "lyg2084",
+  "checkpoint": "8k",
+  "H": 50,
+  "scene_seed": 0,
+  "policy_seed": 0,
+  "setting": "demo_randomized",
+  "first_images_states_exact_equal": true,
+  "first_action_max_abs_difference_vs_k5": [
+    0.0,
+    0.014763057231903076,
+    0.007381558418273926,
+    0.007381558418273926
+  ],
+  "full_decode": true,
+  "rows": [
+    {
+      "k": 5,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 80,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "move_can_pot_random_8k_H50_k05_seed0.mp4",
+      "bytes": 1794908,
+      "sha256": "a49d1c3427bd597a0627ec6a2365c5f1f1962dd48cffb2c4cb27e86419edbdc8",
+      "case_sha256": "a97d2684d3265964d7c969d09438e564130f4942212ba0fe3e7fb903e5cd6ddc"
+    },
+    {
+      "k": 20,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 20,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "move_can_pot_random_8k_H50_k20_seed0.mp4",
+      "bytes": 2049560,
+      "sha256": "fea1a18814366022d0d0ad2bb1f6c285fd2915a13247f2331146411f47ec8cb7",
+      "case_sha256": "a97d2684d3265964d7c969d09438e564130f4942212ba0fe3e7fb903e5cd6ddc"
+    },
+    {
+      "k": 35,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 12,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "move_can_pot_random_8k_H50_k35_seed0.mp4",
+      "bytes": 1656579,
+      "sha256": "0812e6e29ccd4974c5aad070eb7d63d237f16b407fbe012ed08269ff802da203",
+      "case_sha256": "a97d2684d3265964d7c969d09438e564130f4942212ba0fe3e7fb903e5cd6ddc"
+    },
+    {
+      "k": 50,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 8,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "move_can_pot_random_8k_H50_k50_seed0.mp4",
+      "bytes": 1955072,
+      "sha256": "138c536ee4cb4a69d04ad6a7af52fb55a7306207cc8b170228d7f72f82c755d2",
+      "case_sha256": "a97d2684d3265964d7c969d09438e564130f4942212ba0fe3e7fb903e5cd6ddc"
+    }
+  ]
+}

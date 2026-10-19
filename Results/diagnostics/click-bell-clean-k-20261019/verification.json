@@ -1,0 +1,91 @@
+{
+  "first_noise_sha256": "339996eb32dc351a89a0949ffb09a5fdbbc35510b311096de13d76e638a28749",
+  "host": "lyg2084",
+  "checkpoint": "8k",
+  "H": 50,
+  "scene_seed": 0,
+  "policy_seed": 0,
+  "setting": "demo_clean",
+  "first_images_states_exact_equal": true,
+  "first_action_max_abs_difference_vs_k5": [
+    0.0,
+    0.005966070108115673,
+    0.007856813259422779,
+    0.007856813259422779
+  ],
+  "full_decode": true,
+  "rows": [
+    {
+      "k": 5,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 80,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "click_bell_clean_8k_H50_k05_seed0.mp4",
+      "bytes": 1302536,
+      "sha256": "205021e65868b037fa846c0debba6028220c30ea702f024162cef4d62c9b66fe",
+      "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc"
+    },
+    {
+      "k": 20,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 20,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "click_bell_clean_8k_H50_k20_seed0.mp4",
+      "bytes": 1216784,
+      "sha256": "07c5d82b431d331cbdc826b9d4b5eaf02bb8481e6108e96e752b3246945d7623",
+      "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc"
+    },
+    {
+      "k": 35,
+      "success": 1,
+      "steps": 65,
+      "inference_calls": 2,
+      "frames": 66,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "66"
+      },
+      "file": "click_bell_clean_8k_H50_k35_seed0.mp4",
+      "bytes": 214299,
+      "sha256": "bd3fdc482f3820f4697279ec811bb39f2b7aeb0a4c4690537c3dc9e74576b114",
+      "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc"
+    },
+    {
+      "k": 50,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 8,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "click_bell_clean_8k_H50_k50_seed0.mp4",
+      "bytes": 1211180,
+      "sha256": "d9876da73b33b3f46a557db967c415b00bd6c3090445dff3d7bef4bca549f583",
+      "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc"
+    }
+  ]
+}

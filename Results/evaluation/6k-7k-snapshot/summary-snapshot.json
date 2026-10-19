@@ -1,0 +1,45 @@
+{
+  "updated": "2026-10-16 22:37:17 +0800",
+  "completed": 309,
+  "planned": 2000,
+  "rows": [
+    {
+      "model": "6k",
+      "clean_seen": {
+        "completed": 80,
+        "planned": 500,
+        "successes": 59,
+        "success_rate": 0.7375,
+        "final": false,
+        "seconds": 5970.396825313568
+      },
+      "random_unseen": {
+        "completed": 69,
+        "planned": 500,
+        "successes": 24,
+        "success_rate": 0.34782608695652173,
+        "final": false,
+        "seconds": 6383.041918039322
+      }
+    },
+    {
+      "model": "7k",
+      "clean_seen": {
+        "completed": 86,
+        "planned": 500,
+        "successes": 68,
+        "success_rate": 0.7906976744186046,
+        "final": false,
+        "seconds": 6830.917346715927
+      },
+      "random_unseen": {
+        "completed": 74,
+        "planned": 500,
+        "successes": 27,
+        "success_rate": 0.36486486486486486,
+        "final": false,
+        "seconds": 7412.724232673645
+      }
+    }
+  ]
+}

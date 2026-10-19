@@ -1,0 +1,18 @@
+{
+  "url": "https://tianchi.aliyun.com/forum/post/1081761",
+  "api_url": "https://tianchi.aliyun.com/forum/api/forum/post/details?postId=1081761&seo=false",
+  "retrieved_at_utc": "2026-10-19T16:25:19.558994+00:00",
+  "title": "初赛仿真必做任务赛题规则解读",
+  "author_display_name": "miracle-techlink",
+  "race_id": 532514,
+  "published_at_as_returned": "2026-09-29 19:34:28",
+  "modified_at_as_returned": "2026-10-19 22:22:49",
+  "server_timestamp_timezone": "not specified by API",
+  "api_response_sha256": "073a3c5d05ed1d5801395bb963d941eb1461ca30f2c456bf6249989b8368f619",
+  "association": "rule interpretation linked in competition information supplied by user",
+  "editorial_note": "Public article contains old cross-references, an incomplete row in 3.4, and tension between BC-only wording and conditional offline-RL allowance. The local summary flags these issues without resolving them.",
+  "retrieved_body_field": "originalBody",
+  "retrieved_original_body_sha256": "f3fd0e763377118a474f002f4d30f716ce8f9880be6b7557db03f77267d3aacf",
+  "local_file_kind": "project-authored paraphrased summary; full public article not redistributed",
+  "local_summary_sha256": "4cffffbbb02072ed49ca613d1daf339be3b1df8eaee8a640ff92a9b6a4d9ed59"
+}

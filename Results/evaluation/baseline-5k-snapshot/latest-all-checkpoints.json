@@ -1,0 +1,163 @@
+{
+  "updated": "2026-10-17 00:33:49 +0800",
+  "completed": 6584,
+  "planned": 8000,
+  "rows": [
+    {
+      "model": "baseline",
+      "clean_seen": {
+        "completed": 397,
+        "planned": 500,
+        "successes": 37,
+        "success_rate": 0.09319899244332494,
+        "final": false,
+        "seconds": 69013.30083298683
+      },
+      "random_unseen": {
+        "completed": 396,
+        "planned": 500,
+        "successes": 37,
+        "success_rate": 0.09343434343434344,
+        "final": false,
+        "seconds": 74905.7626068592
+      }
+    },
+    {
+      "model": "1k",
+      "clean_seen": {
+        "completed": 353,
+        "planned": 500,
+        "successes": 126,
+        "success_rate": 0.35694050991501414,
+        "final": false,
+        "seconds": 31196.71794295311
+      },
+      "random_unseen": {
+        "completed": 354,
+        "planned": 500,
+        "successes": 77,
+        "success_rate": 0.2175141242937853,
+        "final": false,
+        "seconds": 37299.966653347015
+      }
+    },
+    {
+      "model": "2k",
+      "clean_seen": {
+        "completed": 349,
+        "planned": 500,
+        "successes": 180,
+        "success_rate": 0.5157593123209169,
+        "final": false,
+        "seconds": 24362.026958465576
+      },
+      "random_unseen": {
+        "completed": 350,
+        "planned": 500,
+        "successes": 94,
+        "success_rate": 0.26857142857142857,
+        "final": false,
+        "seconds": 32854.3804063797
+      }
+    },
+    {
+      "model": "3k",
+      "clean_seen": {
+        "completed": 402,
+        "planned": 500,
+        "successes": 265,
+        "success_rate": 0.6592039800995025,
+        "final": false,
+        "seconds": 23130.291803598404
+      },
+      "random_unseen": {
+        "completed": 393,
+        "planned": 500,
+        "successes": 140,
+        "success_rate": 0.356234096692112,
+        "final": false,
+        "seconds": 32783.88010549545
+      }
+    },
+    {
+      "model": "4k",
+      "clean_seen": {
+        "completed": 413,
+        "planned": 500,
+        "successes": 284,
+        "success_rate": 0.6876513317191283,
+        "final": false,
+        "seconds": 21327.547182559967
+      },
+      "random_unseen": {
+        "completed": 416,
+        "planned": 500,
+        "successes": 141,
+        "success_rate": 0.3389423076923077,
+        "final": false,
+        "seconds": 32574.205720186234
+      }
+    },
+    {
+      "model": "5k",
+      "clean_seen": {
+        "completed": 381,
+        "planned": 500,
+        "successes": 277,
+        "success_rate": 0.7270341207349081,
+        "final": false,
+        "seconds": 17449.02039718628
+      },
+      "random_unseen": {
+        "completed": 380,
+        "planned": 500,
+        "successes": 132,
+        "success_rate": 0.3473684210526316,
+        "final": false,
+        "seconds": 28104.248992919922
+      }
+    },
+    {
+      "model": "6k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 355,
+        "success_rate": 0.71,
+        "final": true,
+        "seconds": 43098.0864443779
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 180,
+        "success_rate": 0.36,
+        "final": true,
+        "seconds": 54028.19346141815
+      }
+    },
+    {
+      "model": "7k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 374,
+        "success_rate": 0.748,
+        "final": true,
+        "seconds": 44251.459104299545
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 182,
+        "success_rate": 0.364,
+        "final": true,
+        "seconds": 54542.22650742531
+      }
+    }
+  ],
+  "sources": [
+    "/var/tmp/chenyuhong/robotwin2/evaluations/lingbot_vla2_0to5k_distributed_20261017_10ep",
+    "/var/tmp/chenyuhong/robotwin2/evaluations/lingbot_vla2_6k7k_20261016_10ep"
+  ]
+}

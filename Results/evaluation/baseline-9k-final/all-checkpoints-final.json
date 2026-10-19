@@ -1,0 +1,202 @@
+{
+  "updated": "2026-10-17 12:59:19 +0800",
+  "completed": 10000,
+  "planned": 10000,
+  "rows": [
+    {
+      "model": "baseline",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 53,
+        "success_rate": 0.106,
+        "final": true,
+        "seconds": 92704.18168330193
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 53,
+        "success_rate": 0.106,
+        "final": true,
+        "seconds": 99764.17615747452
+      }
+    },
+    {
+      "model": "1k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 172,
+        "success_rate": 0.344,
+        "final": true,
+        "seconds": 50989.11930131912
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 114,
+        "success_rate": 0.228,
+        "final": true,
+        "seconds": 58186.69500994682
+      }
+    },
+    {
+      "model": "2k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 249,
+        "success_rate": 0.498,
+        "final": true,
+        "seconds": 44657.67125034332
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 147,
+        "success_rate": 0.294,
+        "final": true,
+        "seconds": 54640.271200180054
+      }
+    },
+    {
+      "model": "3k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 332,
+        "success_rate": 0.664,
+        "final": true,
+        "seconds": 32673.555683851242
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 176,
+        "success_rate": 0.352,
+        "final": true,
+        "seconds": 46475.487268686295
+      }
+    },
+    {
+      "model": "4k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 354,
+        "success_rate": 0.708,
+        "final": true,
+        "seconds": 28621.2032020092
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 176,
+        "success_rate": 0.352,
+        "final": true,
+        "seconds": 42198.641694545746
+      }
+    },
+    {
+      "model": "5k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 370,
+        "success_rate": 0.74,
+        "final": true,
+        "seconds": 28586.197741746902
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 176,
+        "success_rate": 0.352,
+        "final": true,
+        "seconds": 42513.94446706772
+      }
+    },
+    {
+      "model": "6k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 355,
+        "success_rate": 0.71,
+        "final": true,
+        "seconds": 43098.0864443779
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 180,
+        "success_rate": 0.36,
+        "final": true,
+        "seconds": 54028.19346141815
+      }
+    },
+    {
+      "model": "7k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 374,
+        "success_rate": 0.748,
+        "final": true,
+        "seconds": 44251.459104299545
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 182,
+        "success_rate": 0.364,
+        "final": true,
+        "seconds": 54542.22650742531
+      }
+    },
+    {
+      "model": "8k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 393,
+        "success_rate": 0.786,
+        "final": true,
+        "seconds": 41283.03517746925
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 186,
+        "success_rate": 0.372,
+        "final": true,
+        "seconds": 51940.84905576706
+      }
+    },
+    {
+      "model": "9k",
+      "clean_seen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 384,
+        "success_rate": 0.768,
+        "final": true,
+        "seconds": 41057.29195642471
+      },
+      "random_unseen": {
+        "completed": 500,
+        "planned": 500,
+        "successes": 182,
+        "success_rate": 0.364,
+        "final": true,
+        "seconds": 52031.31346774101
+      }
+    }
+  ],
+  "sources": [
+    "/var/tmp/chenyuhong/robotwin2/evaluations/lingbot_vla2_0to5k_distributed_20261017_10ep",
+    "/var/tmp/chenyuhong/robotwin2/evaluations/lingbot_vla2_6k7k_20261016_10ep",
+    "/var/tmp/chenyuhong/robotwin2/evaluations/lingbot_vla2_8k9k_20261017_10ep"
+  ]
+}

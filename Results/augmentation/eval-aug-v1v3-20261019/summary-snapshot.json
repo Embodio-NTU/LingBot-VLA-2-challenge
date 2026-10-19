@@ -1,0 +1,129 @@
+{
+  "time": "2026-10-19T13:27:15+0800",
+  "summary": {
+    "updated": "2026-10-19T13:27:15+0800",
+    "root": "/mnt/cyh/lingbot_eval_aug_v1v3_k35_20261019",
+    "phase": "fine",
+    "k": 35,
+    "episodes_per_task_setting": 10,
+    "planned": 3000,
+    "completed": 87,
+    "runtime_error": 0,
+    "groups": [
+      {
+        "id": "fine-v1_9000-k35-clean",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v1_9000",
+        "k": 35,
+        "setting": "clean",
+        "n": 10,
+        "planned": 500,
+        "completed": 15,
+        "valid": 15,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 12,
+        "success_rate": 0.8
+      },
+      {
+        "id": "fine-v1_9000-k35-randomized",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v1_9000",
+        "k": 35,
+        "setting": "randomized",
+        "n": 10,
+        "planned": 500,
+        "completed": 14,
+        "valid": 14,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 4,
+        "success_rate": 0.2857142857142857
+      },
+      {
+        "id": "fine-v3_ORACLE_9000-k35-clean",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v3_ORACLE_9000",
+        "k": 35,
+        "setting": "clean",
+        "n": 10,
+        "planned": 500,
+        "completed": 15,
+        "valid": 15,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 13,
+        "success_rate": 0.8666666666666667
+      },
+      {
+        "id": "fine-v3_ORACLE_9000-k35-randomized",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v3_ORACLE_9000",
+        "k": 35,
+        "setting": "randomized",
+        "n": 10,
+        "planned": 500,
+        "completed": 15,
+        "valid": 15,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 9,
+        "success_rate": 0.6
+      },
+      {
+        "id": "fine-v3_ORACLE_10000-k35-clean",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v3_ORACLE_10000",
+        "k": 35,
+        "setting": "clean",
+        "n": 10,
+        "planned": 500,
+        "completed": 15,
+        "valid": 15,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 15,
+        "success_rate": 1.0
+      },
+      {
+        "id": "fine-v3_ORACLE_10000-k35-randomized",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v3_ORACLE_10000",
+        "k": 35,
+        "setting": "randomized",
+        "n": 10,
+        "planned": 500,
+        "completed": 13,
+        "valid": 13,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 6,
+        "success_rate": 0.46153846153846156
+      }
+    ],
+    "states": [
+      {
+        "state": "done",
+        "n": 87
+      },
+      {
+        "state": "pending",
+        "n": 2867
+      },
+      {
+        "state": "running",
+        "n": 46
+      }
+    ],
+    "paused": null,
+    "repair": [],
+    "not_for_submission": true,
+    "denominator": "status=valid only; runtime_error and invalid_env separate; identical to current k framework"
+  }
+}

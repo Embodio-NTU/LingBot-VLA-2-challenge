@@ -1,0 +1,35 @@
+--- a/lingbotvla/checkpoint/checkpointer.py
++++ b/lingbotvla/checkpoint/checkpointer.py
+@@ -434,15 +434,14 @@
+             )
+ 
+             optimizer_dir = os.path.join(checkpoint_dir, _OPTIMIZER_DIR)
+-            try:
+-                dcp.load(
+-                    state_dict={"state": OptimizerState(model=state["model"], optimizer=state["optimizer"])}, # 1043
+-                    storage_reader=FileSystemReader(optimizer_dir), # 1027
+-                    planner = DefaultLoadPlanner(allow_partial_load=True),
+-                    process_group=process_group,
+-                )
+-            except:
+-                logger.info_rank0(f"Skip loading Optimizer from {checkpoint_dir}")
++            # Competition runs require complete optimizer restoration.
++            dcp.load(
++                state_dict={"state": OptimizerState(model=state["model"], optimizer=state["optimizer"])},
++                storage_reader=FileSystemReader(optimizer_dir),
++                planner=DefaultLoadPlanner(allow_partial_load=False),
++                process_group=process_group,
++            )
++            logger.info_rank0("STRICT_OPTIMIZER_RESTORED")
+         else:
+             model_dir = os.path.join(checkpoint_dir, _MODEL_DIR)
+             dcp.load(
+@@ -457,7 +456,7 @@
+             os.makedirs(extra_state_dir, exist_ok=True)
+             extra_state_path = os.path.join(extra_state_dir, _EXTRA_STATE_FORMAT.format(dist.get_rank()))
+             state["extra_state"] = torch.load(
+-                extra_state_path,
++                extra_state_path, weights_only=False,  # trusted, locally produced full training state
+             )
+ 
+         logger.info_rank0(f"Loaded checkpoint from {checkpoint_dir}")

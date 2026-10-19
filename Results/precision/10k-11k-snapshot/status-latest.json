@@ -1,0 +1,11 @@
+{
+  "root": "/mnt/cyh/lingbot_eval_10k11k_precision_20261018",
+  "checkpoint_exports": {"10k": {"tensors": 1708, "shards": 7}, "11k": {"tensors": 1708, "shards": 7}},
+  "groups": 8,
+  "planned_episodes": 4000,
+  "latest_remote_status": "2026-10-18T02:48+08:00",
+  "completed": 57,
+  "running": 11,
+  "runtime_errors": 0,
+  "note": "95 initial infrastructure-only jobs and 7 a1 missing-assets jobs were audited and returned to pending; not model results."
+}

@@ -1,0 +1,32 @@
+{
+  "n": 238,
+  "tasks": 50,
+  "excluded": [
+    {
+      "task": "adjust_bottle",
+      "seed": 0,
+      "mismatched_fields": [
+        "case_sha256"
+      ]
+    }
+  ],
+  "successes": {
+    "10": 157,
+    "35": 213,
+    "50": 202
+  },
+  "k35_vs10": {
+    "gain": 64,
+    "loss": 8,
+    "up_tasks": 25,
+    "down_tasks": 3,
+    "same_tasks": 22
+  },
+  "k50_vs10": {
+    "gain": 56,
+    "loss": 11,
+    "up_tasks": 24,
+    "down_tasks": 5,
+    "same_tasks": 21
+  }
+}

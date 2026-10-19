@@ -1,0 +1,97 @@
+{
+  "time": "2026-10-19T23:42:40+0800",
+  "summary": {
+    "updated": "2026-10-19T23:42:35+0800",
+    "root": "/mnt/cyh/lingbot_eval_aug_v2b_k35_20261019",
+    "phase": "fine",
+    "k": 35,
+    "episodes_per_task_setting": 10,
+    "planned": 2000,
+    "completed": 301,
+    "runtime_error": 0,
+    "groups": [
+      {
+        "id": "fine-v2b_9000-k35-clean",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v2b_9000",
+        "k": 35,
+        "setting": "clean",
+        "n": 10,
+        "planned": 500,
+        "completed": 72,
+        "valid": 72,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 60,
+        "success_rate": 0.8333333333333334
+      },
+      {
+        "id": "fine-v2b_9000-k35-randomized",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v2b_9000",
+        "k": 35,
+        "setting": "randomized",
+        "n": 10,
+        "planned": 500,
+        "completed": 71,
+        "valid": 71,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 40,
+        "success_rate": 0.5633802816901409
+      },
+      {
+        "id": "fine-v2b_10000-k35-clean",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v2b_10000",
+        "k": 35,
+        "setting": "clean",
+        "n": 10,
+        "planned": 500,
+        "completed": 81,
+        "valid": 81,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 71,
+        "success_rate": 0.8765432098765432
+      },
+      {
+        "id": "fine-v2b_10000-k35-randomized",
+        "study": "k",
+        "phase": "fine",
+        "ckpt": "v2b_10000",
+        "k": 35,
+        "setting": "randomized",
+        "n": 10,
+        "planned": 500,
+        "completed": 77,
+        "valid": 77,
+        "runtime_error": 0,
+        "invalid_env": 0,
+        "successes": 38,
+        "success_rate": 0.4935064935064935
+      }
+    ],
+    "states": [
+      {
+        "state": "done",
+        "n": 301
+      },
+      {
+        "state": "pending",
+        "n": 1653
+      },
+      {
+        "state": "running",
+        "n": 46
+      }
+    ],
+    "paused": null,
+    "repair": [],
+    "not_for_submission": true,
+    "denominator": "status=valid only; runtime_error and invalid_env separate; identical to current k framework"
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "archived_at": "2026-10-19T16:08:37.585836+00:00",
+  "scope": "Existing local files only; no remote refresh; sources preserved.",
+  "files": [
+    {
+      "source": "Operations/eval05/latest-all-checkpoints.json",
+      "destination": "Results/evaluation/baseline-5k-snapshot/latest-all-checkpoints.json",
+      "source_sha256": "fa412f256a0480e61671f21bd882628a0e4602af394f1588231ce0944e4c2e47",
+      "archived_sha256": "fa412f256a0480e61671f21bd882628a0e4602af394f1588231ce0944e4c2e47",
+      "bytes": 3925,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/eval05/latest-all-checkpoints.md",
+      "destination": "Results/evaluation/baseline-5k-snapshot/latest-all-checkpoints.md",
+      "source_sha256": "20340f438ce4d4d614fc47ef236d025d15224aa73c295bbd5bd9ecb7b22b904f",
+      "archived_sha256": "20340f438ce4d4d614fc47ef236d025d15224aa73c295bbd5bd9ecb7b22b904f",
+      "bytes": 719,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/eval67/summary-snapshot.json",
+      "destination": "Results/evaluation/6k-7k-snapshot/summary-snapshot.json",
+      "source_sha256": "515fdac671b524eda48083d0930f78ad5a2c0ddbdda4b0528dc87ebebfa1e43d",
+      "archived_sha256": "515fdac671b524eda48083d0930f78ad5a2c0ddbdda4b0528dc87ebebfa1e43d",
+      "bytes": 1001,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/eval89/all-checkpoints-final.json",
+      "destination": "Results/evaluation/baseline-9k-final/all-checkpoints-final.json",
+      "source_sha256": "404cb517817a7b726960233d4f43a0c78a507c8fdd36396b36491bc225bc3af7",
+      "archived_sha256": "404cb517817a7b726960233d4f43a0c78a507c8fdd36396b36491bc225bc3af7",
+      "bytes": 4702,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/eval789saved/summary-latest.json",
+      "destination": "Results/evaluation/7k-8k-9k-recorded-snapshot/summary-latest.json",
+      "source_sha256": "8493f706b0b05680981dcc3f3b4a9d9f41dd2ddac995af2dcb87a00dfbb9e727",
+      "archived_sha256": "8493f706b0b05680981dcc3f3b4a9d9f41dd2ddac995af2dcb87a00dfbb9e727",
+      "bytes": 1368,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/eval1011/status-latest.json",
+      "destination": "Results/precision/10k-11k-snapshot/status-latest.json",
+      "source_sha256": "e0c169acec6077ebc98f4eb1a4e61fe9b88ef0c2d2d11b8b150c39a44bf4bb31",
+      "archived_sha256": "e0c169acec6077ebc98f4eb1a4e61fe9b88ef0c2d2d11b8b150c39a44bf4bb31",
+      "bytes": 457,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/precision_task_review_20261018_222254/analysis.json",
+      "destination": "Results/precision/task-review-20261018/analysis.json",
+      "source_sha256": "f0498b5e840a701340ffac0566e311b6a17bbfa6917cabf757f4acbb15ed0a01",
+      "archived_sha256": "f0498b5e840a701340ffac0566e311b6a17bbfa6917cabf757f4acbb15ed0a01",
+      "bytes": 15115,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/precision_task_review_20261018_222254/pairs.json",
+      "destination": "Results/precision/task-review-20261018/pairs.json",
+      "source_sha256": "c4bd1e097618607a7c672c4b017c6b930ce670300b5c811d290b1c5eca5ba032",
+      "archived_sha256": "c4bd1e097618607a7c672c4b017c6b930ce670300b5c811d290b1c5eca5ba032",
+      "bytes": 56652,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/precision_task_review_20261018_222254/report.md",
+      "destination": "Results/precision/task-review-20261018/report.md",
+      "source_sha256": "05c63ea28598850726d07e2165864d3ef52863dd94f973549cdb7d34aaedb564",
+      "archived_sha256": "05c63ea28598850726d07e2165864d3ef52863dd94f973549cdb7d34aaedb564",
+      "bytes": 3004,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/precision_task_review_20261018_222254/snapshot.json",
+      "destination": "Results/precision/task-review-20261018/snapshot.json",
+      "source_sha256": "6de58940bcade3aa9ad9507eda132c64ae1c1844a547895cdacee89ffc8fcb23",
+      "archived_sha256": "6de58940bcade3aa9ad9507eda132c64ae1c1844a547895cdacee89ffc8fcb23",
+      "bytes": 359270,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/analysis.json",
+      "destination": "Results/ablation/8k-k10-k35-k50/analysis.json",
+      "source_sha256": "ce98b16c47d594bedd7a8a132d1f0f640d2e6925d5dc4d9cd717aeb8b223fc3e",
+      "archived_sha256": "ce98b16c47d594bedd7a8a132d1f0f640d2e6925d5dc4d9cd717aeb8b223fc3e",
+      "bytes": 40135,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/analyze.py",
+      "destination": "Results/ablation/8k-k10-k35-k50/analyze.py",
+      "source_sha256": "c079bab88e52fdb2085777e43bff6c58205023dbc79fd1ad48a0ccd64a6dd588",
+      "archived_sha256": "c079bab88e52fdb2085777e43bff6c58205023dbc79fd1ad48a0ccd64a6dd588",
+      "bytes": 5726,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/coarse-k10-matched-tasks.csv",
+      "destination": "Results/ablation/8k-k10-k35-k50/coarse-k10-matched-tasks.csv",
+      "source_sha256": "8f633a67ae6d4dcf0d6565123bf3f463dfab38edcf2ea65a3d3abcb40b16b6b0",
+      "archived_sha256": "8f633a67ae6d4dcf0d6565123bf3f463dfab38edcf2ea65a3d3abcb40b16b6b0",
+      "bytes": 2002,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/k10-fine-common-episodes.csv",
+      "destination": "Results/ablation/8k-k10-k35-k50/k10-fine-common-episodes.csv",
+      "source_sha256": "28d2e0c814c1b46d4cdf17291b75ebe4a835536d69b3a4d8d84e51ddacede0ce",
+      "archived_sha256": "28d2e0c814c1b46d4cdf17291b75ebe4a835536d69b3a4d8d84e51ddacede0ce",
+      "bytes": 6116,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/k10-fine-common-tasks.csv",
+      "destination": "Results/ablation/8k-k10-k35-k50/k10-fine-common-tasks.csv",
+      "source_sha256": "7ef6285e22c6d0b36e563814aa88e4a30a3833c6f8ba2e4d908d86f45da38ac4",
+      "archived_sha256": "7ef6285e22c6d0b36e563814aa88e4a30a3833c6f8ba2e4d908d86f45da38ac4",
+      "bytes": 2005,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/matched-k10-summary.json",
+      "destination": "Results/ablation/8k-k10-k35-k50/matched-k10-summary.json",
+      "source_sha256": "dd0455588eaf46dfe0cd10bfb72ee0b39776c96b5930ac62bd7634d1e01fdea7",
+      "archived_sha256": "dd0455588eaf46dfe0cd10bfb72ee0b39776c96b5930ac62bd7634d1e01fdea7",
+      "bytes": 464,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/paired-episodes.csv",
+      "destination": "Results/ablation/8k-k10-k35-k50/paired-episodes.csv",
+      "source_sha256": "12b342686c22d500d8d69a040920496584440baa6aef1b4b084582890bf1f21b",
+      "archived_sha256": "12b342686c22d500d8d69a040920496584440baa6aef1b4b084582890bf1f21b",
+      "bytes": 101354,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/report.md",
+      "destination": "Results/ablation/8k-k10-k35-k50/report.md",
+      "source_sha256": "9409dd0332ddd07bf4ee764e7fba6514bf11998b7154f71b770c7011a2c5dfa8",
+      "archived_sha256": "9409dd0332ddd07bf4ee764e7fba6514bf11998b7154f71b770c7011a2c5dfa8",
+      "bytes": 9888,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/report.py",
+      "destination": "Results/ablation/8k-k10-k35-k50/report.py",
+      "source_sha256": "98e131dcebfe16ae222d8248ee8eb6933f36fcb3c5472fe6731b8194fbadabb8",
+      "archived_sha256": "98e131dcebfe16ae222d8248ee8eb6933f36fcb3c5472fe6731b8194fbadabb8",
+      "bytes": 4754,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/source.json",
+      "destination": "Results/ablation/8k-k10-k35-k50/source.json",
+      "source_sha256": "dbabc6350933104f58042c0d0a18ced376d6b4dc3c33afaea8810b68b83db024",
+      "archived_sha256": "dbabc6350933104f58042c0d0a18ced376d6b4dc3c33afaea8810b68b83db024",
+      "bytes": 2576383,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/analysis-8k-k35-k50-k10/task-comparison.csv",
+      "destination": "Results/ablation/8k-k10-k35-k50/task-comparison.csv",
+      "source_sha256": "2b4307c881000f627adc0ace6923d6e19979a1276613392620d56f28484bc515",
+      "archived_sha256": "2b4307c881000f627adc0ace6923d6e19979a1276613392620d56f28484bc515",
+      "bytes": 5016,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/v2/refine33343637/before.json",
+      "destination": "Results/ablation/k30-k35-k40-k50-before-refinement/groups.json",
+      "source_sha256": "fa5d17a94cd14aadcc7fa9e2122b2e7ff690c7601ecfe2ef15dcd9f54c860d05",
+      "archived_sha256": "02011d03fe9e576356f5da57e4a5468cd25fe32a735c816d94cd6a5cc69e9968",
+      "bytes": 8178,
+      "method": "json_fields",
+      "fields": [
+        "groups"
+      ]
+    },
+    {
+      "source": "Operations/eval-aug-v1v3-20261019/monitor-latest.json",
+      "destination": "Results/augmentation/eval-aug-v1v3-20261019/summary-snapshot.json",
+      "source_sha256": "879495cd060a77c8e9e61a34dbcb7da0c032f6c5a0f6f549b65ee61dee795bb9",
+      "archived_sha256": "d6ef89b0e938d321c0b59809521f91706f929d13ef8799c2a961c1d5c2e1a9c3",
+      "bytes": 3062,
+      "method": "json_fields",
+      "fields": [
+        "time",
+        "summary"
+      ]
+    },
+    {
+      "source": "Operations/eval-aug-v2b-20261019/monitor-latest.json",
+      "destination": "Results/augmentation/eval-aug-v2b-20261019/summary-snapshot.json",
+      "source_sha256": "c367b80d3783264bb93a668b541750fe13ac26324b04908bc80f1667297b0c72",
+      "archived_sha256": "8fc1ba8c3e137ea54b1b225b580aed4fabbccf80b8159a10e0c4fface1396b89",
+      "bytes": 2282,
+      "method": "json_fields",
+      "fields": [
+        "time",
+        "summary"
+      ]
+    },
+    {
+      "source": "Operations/ablation/v2/taskready/cabinet-failure-analysis.csv",
+      "destination": "Results/diagnostics/cabinet/cabinet-failure-analysis.csv",
+      "source_sha256": "16291b04df1d8d26897c89f745371054df7272cd2b8bd047c05fad92155fb362",
+      "archived_sha256": "16291b04df1d8d26897c89f745371054df7272cd2b8bd047c05fad92155fb362",
+      "bytes": 32354,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/v2/taskready/cabinet-failure-analysis.json",
+      "destination": "Results/diagnostics/cabinet/cabinet-failure-analysis.json",
+      "source_sha256": "98992d76db1a25cbaadd71d7da8126294aeb8408fb8a6bba1d4ed5b07851be53",
+      "archived_sha256": "98992d76db1a25cbaadd71d7da8126294aeb8408fb8a6bba1d4ed5b07851be53",
+      "bytes": 232345,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/v2/taskready/cabinet-failure-analysis.md",
+      "destination": "Results/diagnostics/cabinet/cabinet-failure-analysis.md",
+      "source_sha256": "4d7c07693e948bf5976a2c8b80959c0ede627e88d66a747a070a56f403e3d819",
+      "archived_sha256": "4d7c07693e948bf5976a2c8b80959c0ede627e88d66a747a070a56f403e3d819",
+      "bytes": 769,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/ablation/v2/taskready/cabinet-before.json",
+      "destination": "Results/diagnostics/cabinet/cabinet-before.json",
+      "source_sha256": "682dd842a5f87bbcd0793dff5b8f20a7cea70568c46ea8e22e0e261364e2e055",
+      "archived_sha256": "682dd842a5f87bbcd0793dff5b8f20a7cea70568c46ea8e22e0e261364e2e055",
+      "bytes": 384352,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/lift-pot-k-20261019/README.md",
+      "destination": "Results/diagnostics/lift-pot-k-20261019/README.md",
+      "source_sha256": "43e030fbfdc63fcd8ae3ce957b1688775d0c8d9193d5df5f2ac96c150ba1e150",
+      "archived_sha256": "43e030fbfdc63fcd8ae3ce957b1688775d0c8d9193d5df5f2ac96c150ba1e150",
+      "bytes": 2346,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/lift-pot-k-20261019/verification.json",
+      "destination": "Results/diagnostics/lift-pot-k-20261019/verification.json",
+      "source_sha256": "f6b72d5da8223e49a7b014bf95f4c8bb729fcb3f194025536677a396725eb5c9",
+      "archived_sha256": "f6b72d5da8223e49a7b014bf95f4c8bb729fcb3f194025536677a396725eb5c9",
+      "bytes": 2565,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/lift-pot-k-20261019/preview.png",
+      "destination": "Results/diagnostics/lift-pot-k-20261019/preview.png",
+      "source_sha256": "40a6ab8b2b23706b06bd74ac92132be931efec255fedd325f8ca529bc9e8b472",
+      "archived_sha256": "40a6ab8b2b23706b06bd74ac92132be931efec255fedd325f8ca529bc9e8b472",
+      "bytes": 206597,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/move-can-pot-k-20261019/README.md",
+      "destination": "Results/diagnostics/move-can-pot-k-20261019/README.md",
+      "source_sha256": "2685648c5a58a70daf21edbfc6a2daf8d8abd9f3741a34fe6d8dfd60ec3837d6",
+      "archived_sha256": "2685648c5a58a70daf21edbfc6a2daf8d8abd9f3741a34fe6d8dfd60ec3837d6",
+      "bytes": 1647,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/move-can-pot-k-20261019/verification.json",
+      "destination": "Results/diagnostics/move-can-pot-k-20261019/verification.json",
+      "source_sha256": "f8aa7bf70c8b3cad1a497ab185728086bec5faed5e620c8722379b43209abfac",
+      "archived_sha256": "f8aa7bf70c8b3cad1a497ab185728086bec5faed5e620c8722379b43209abfac",
+      "bytes": 2583,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/move-can-pot-k-20261019/preview.png",
+      "destination": "Results/diagnostics/move-can-pot-k-20261019/preview.png",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/move-can-pot-k-20261019/preview-complete.png",
+      "destination": "Results/diagnostics/move-can-pot-k-20261019/preview-complete.png",
+      "source_sha256": "9e92640a099bd2452fc46e54e42a554559c7ea1111bb2bc09fed80be39e52237",
+      "archived_sha256": "9e92640a099bd2452fc46e54e42a554559c7ea1111bb2bc09fed80be39e52237",
+      "bytes": 293966,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/click-bell-clean-k-20261019/README.md",
+      "destination": "Results/diagnostics/click-bell-clean-k-20261019/README.md",
+      "source_sha256": "e3d69841a4dcbec2aa1dedb409328847f6feae2c0e51cabb29b0b18a729ec017",
+      "archived_sha256": "e3d69841a4dcbec2aa1dedb409328847f6feae2c0e51cabb29b0b18a729ec017",
+      "bytes": 1491,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/click-bell-clean-k-20261019/verification.json",
+      "destination": "Results/diagnostics/click-bell-clean-k-20261019/verification.json",
+      "source_sha256": "91b35ea519814d9185906fce0b1a90dfb4d49483abf848de5ea34d6a87640f36",
+      "archived_sha256": "91b35ea519814d9185906fce0b1a90dfb4d49483abf848de5ea34d6a87640f36",
+      "bytes": 2561,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/click-bell-clean-k-20261019/preview.png",
+      "destination": "Results/diagnostics/click-bell-clean-k-20261019/preview.png",
+      "source_sha256": "87f67bdcc2dd00ddfc969f3280b50e01f010686ea4d7e6597371ab496ddeba79",
+      "archived_sha256": "87f67bdcc2dd00ddfc969f3280b50e01f010686ea4d7e6597371ab496ddeba79",
+      "bytes": 33037,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/video-8k-k10-35-50-20261019/one-scene/final-manifest.json",
+      "destination": "Results/diagnostics/8k-k10-k35-k50-video/final-manifest.json",
+      "source_sha256": "be1b4a3c1d28e5d95447e5a507a6ac5c8c713d55dc71e396f4903ccede93571e",
+      "archived_sha256": "be1b4a3c1d28e5d95447e5a507a6ac5c8c713d55dc71e396f4903ccede93571e",
+      "bytes": 4960,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "Operations/video-8k-k10-35-50-20261019/one-scene/final-preview.png",
+      "destination": "Results/diagnostics/8k-k10-k35-k50-video/final-preview.png",
+      "source_sha256": "30734a79139613937d9aa48548a7e56457a8e520255de8d1826f752d80f7b8f1",
+      "archived_sha256": "30734a79139613937d9aa48548a7e56457a8e520255de8d1826f752d80f7b8f1",
+      "bytes": 585978,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/reproduction/step2000/evidence/REPORT.md",
+      "destination": "Results/evaluation/step2000-historical/REPORT.md",
+      "source_sha256": "d05758c756ce6d24ac395e70e66c44612fd384863dad4520b039572ccc80fbe7",
+      "archived_sha256": "d05758c756ce6d24ac395e70e66c44612fd384863dad4520b039572ccc80fbe7",
+      "bytes": 3632,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/reproduction/step2000/evidence/inference_config_provenance.json",
+      "destination": "Results/evaluation/step2000-historical/inference_config_provenance.json",
+      "source_sha256": "3e0248e9974c92695b8456a4d5e315961c0a2d0d61c87d46b912cc842a6be361",
+      "archived_sha256": "3e0248e9974c92695b8456a4d5e315961c0a2d0d61c87d46b912cc842a6be361",
+      "bytes": 736,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/reproduction/step2000/evidence/export_verified.json",
+      "destination": "Results/evaluation/step2000-historical/export_verified.json",
+      "source_sha256": "4f902af9f6e92c29b7e8fd9c9f9c4188478708f88108a08d09004ac84bb78931",
+      "archived_sha256": "4f902af9f6e92c29b7e8fd9c9f9c4188478708f88108a08d09004ac84bb78931",
+      "bytes": 3484,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/benchmarks/full_finetune_actual_20261014/REPORT.md",
+      "destination": "Results/benchmarks/full-finetune-20261014/REPORT.md",
+      "source_sha256": "70be2f008ef728afd145231058aa3d9c4c6632b40f0a652e1fefd5f6ee0232c9",
+      "archived_sha256": "70be2f008ef728afd145231058aa3d9c4c6632b40f0a652e1fefd5f6ee0232c9",
+      "bytes": 6718,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/benchmarks/full_finetune_actual_20261014/summary.json",
+      "destination": "Results/benchmarks/full-finetune-20261014/summary.json",
+      "source_sha256": "f3d703a192be935a0ff13076ca4550b7b5cdd2c99e75722f5c19cf596b9cf7e8",
+      "archived_sha256": "f3d703a192be935a0ff13076ca4550b7b5cdd2c99e75722f5c19cf596b9cf7e8",
+      "bytes": 3908,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/benchmarks/full_finetune_actual_20261014/a10080_mb1_gbs1_expandable/training_metrics_verified.json",
+      "destination": "Results/benchmarks/full-finetune-20261014/a10080_mb1_gbs1_expandable/training_metrics_verified.json",
+      "source_sha256": "e75901ef204568388a1d703a565869139b9f1ab3d9f6b136179a794a80bbe710",
+      "archived_sha256": "e75901ef204568388a1d703a565869139b9f1ab3d9f6b136179a794a80bbe710",
+      "bytes": 3079,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/benchmarks/full_finetune_actual_20261014/a10080_mb1_gbs1_expandable/memory_rank_0.json",
+      "destination": "Results/benchmarks/full-finetune-20261014/a10080_mb1_gbs1_expandable/memory_rank_0.json",
+      "source_sha256": "3c08d9b5aaa524cfccc1d55939a74ad0c72a4ebbe63b7bdd553e6baf518021a0",
+      "archived_sha256": "3c08d9b5aaa524cfccc1d55939a74ad0c72a4ebbe63b7bdd553e6baf518021a0",
+      "bytes": 309,
+      "method": "byte_copy",
+      "fields": null
+    },
+    {
+      "source": "references/Lingbot_Challenge_Training-data_augment/benchmarks/full_finetune_actual_20261014/a10080_mb1_gbs1_expandable/config_provenance.json",
+      "destination": "Results/benchmarks/full-finetune-20261014/a10080_mb1_gbs1_expandable/config_provenance.json",
+      "source_sha256": "b5dcf343a7f1e0b1fb47238352fc9a690250fd388fce929650c52ddda1102aca",
+      "archived_sha256": "b5dcf343a7f1e0b1fb47238352fc9a690250fd388fce929650c52ddda1102aca",
+      "bytes": 7609,
+      "method": "byte_copy",
+      "fields": null
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "augmentation_tests": {
+    "count": 26,
+    "passed": true,
+    "log_sha256": "369a5e47bc9df258b3587ef51d8d594ac6178f0f753e861c4c96777c7279ed0a"
+  },
+  "real_data": {
+    "real_camera_alias_bitwise_equal": true,
+    "forced_v2b_augmentation": true,
+    "mp4_decoded_shape": [
+      3,
+      480,
+      640
+    ]
+  },
+  "path_guards": {
+    "passed": [
+      "existing_directory_refused",
+      "invalid_resume_refused",
+      "stop_before_resume_refused"
+    ]
+  },
+  "distractors": {
+    "cutouts": 500,
+    "source": "release_clean_first_head_frames",
+    "all_sha256_verified": true,
+    "manifest_sha256": "8e4f666988879b6cff13639792abe1540f1deafdd1c38012c132e43621f23207"
+  },
+  "official_source": {
+    "files": 358,
+    "original_hashes_unchanged": true
+  },
+  "profile_parameter_comparison": [
+    {
+      "profile": "baseline_initial",
+      "unchanged_except_paths_stop_and_resume_guards": true
+    },
+    {
+      "profile": "baseline_resume1k",
+      "unchanged_except_paths_stop_and_resume_guards": true
+    },
+    {
+      "profile": "baseline_10k",
+      "unchanged_except_paths_stop_and_resume_guards": true
+    },
+    {
+      "profile": "finetune_v2b",
+      "unchanged_except_paths_stop_and_resume_guards": true
+    }
+  ]
+}

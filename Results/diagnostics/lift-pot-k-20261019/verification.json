@@ -1,0 +1,91 @@
+{
+  "first_noise_sha256": "339996eb32dc351a89a0949ffb09a5fdbbc35510b311096de13d76e638a28749",
+  "host": "lyg2084",
+  "checkpoint": "8k",
+  "H": 50,
+  "scene_seed": 1,
+  "policy_seed": 0,
+  "setting": "demo_randomized",
+  "first_images_states_exact_equal": true,
+  "first_action_max_abs_difference_vs_k5": [
+    0.0,
+    0.01044062152504921,
+    0.00868678092956543,
+    0.005966071039438248
+  ],
+  "full_decode": true,
+  "rows": [
+    {
+      "k": 5,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 80,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "lift_pot_random_8k_H50_k05_seed1.mp4",
+      "bytes": 2346998,
+      "sha256": "eea89a5a595d163e8b58153d7404cadb3bb5c914e5455a6ecae1c831f95f2278",
+      "case_sha256": "5eddf4501c5cf03be74996a0973bde8cacf61b8d2333da5a95e878b7ad790369"
+    },
+    {
+      "k": 20,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 20,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "lift_pot_random_8k_H50_k20_seed1.mp4",
+      "bytes": 1960188,
+      "sha256": "096d1012a3243b0273f97c0630ad6a8b189cb98a1c7a2df0d60d8c96827dfaf2",
+      "case_sha256": "5eddf4501c5cf03be74996a0973bde8cacf61b8d2333da5a95e878b7ad790369"
+    },
+    {
+      "k": 35,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 12,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "lift_pot_random_8k_H50_k35_seed1.mp4",
+      "bytes": 1878576,
+      "sha256": "2e372ba8a2f9077506d0caafc6a71c5456eb0a6da2138647421657a7fa4ed966",
+      "case_sha256": "5eddf4501c5cf03be74996a0973bde8cacf61b8d2333da5a95e878b7ad790369"
+    },
+    {
+      "k": 50,
+      "success": 0,
+      "steps": 400,
+      "inference_calls": 8,
+      "frames": 401,
+      "video": {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 240,
+        "r_frame_rate": "20/1",
+        "nb_read_frames": "401"
+      },
+      "file": "lift_pot_random_8k_H50_k50_seed1.mp4",
+      "bytes": 1875935,
+      "sha256": "30cdb18de9ff8603f18f0630c90ed8c27c3deec631cc0195fb6cb3ac9d23a05e",
+      "case_sha256": "5eddf4501c5cf03be74996a0973bde8cacf61b8d2333da5a95e878b7ad790369"
+    }
+  ]
+}
