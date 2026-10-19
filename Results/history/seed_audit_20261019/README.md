@@ -13,3 +13,5 @@ Manifest SHA256：`146775b0a9d25f4bf153813f4587892f57bf423ef12a27824b2753c2fb078
 逐场景清单、指令、哈希和重叠：[audit.json](audit.json)。审计前的代码曾错误假设r001含randomized键，失败日志保留于`seed_wait_v1.log`；修复只影响重叠报告，不更改清单或有效性门槛。
 
 RTC随后追加了PROVENANCE_CORRECTION.json及SHA256SUMS.addendum，修正provenance中把原r004哈希误标为直接父版本哈希的问题；清单及场景内容未改。新增文件哈希另行验证通过，见[补充审计](seed_addendum_audit.json)。主审计已通过实际读取父manifest核验了正确的直接父版本。
+
+RTC A现已冻结：v1索引0–19、click_bell/lift_pot/move_can_pot/click_alarmclock/place_can_basket/hanging_mug、两设置。与本C的前四个共同任务每设置各10个seed重叠，总80个task×setting×seed；click_bell clean共享raw seeds10–19。C独有press_stapler/stamp_seal无RTC A交集；D0–9与C仍完全分离。精确映射见[RTC A交集](seed_rtc_overlap_summary.json)，未改任一路线seed。

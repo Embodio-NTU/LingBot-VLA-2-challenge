@@ -116,3 +116,7 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 ## 2026-10-19 21:52 UTC：训练中段健康
 
 历史/对照到8263/8261步，已完成窗口比0.99963、1.00014，均未触发1.5阈值；原8k基线128/1000有效、runtime_error0。共享C清单已审计，B完成即进入编排流程。
+
+## 2026-10-19 22:02 UTC：RTC A交集已核验
+
+按协调文件冻结的RTC A v1索引0–19，核验manifest SHA与逐task/setting raw seeds。C的四个共同任务每设置10seed重叠，总80个场景；bell clean共享10–19。C的press/stamp无RTC A交集。D与C仍无交集，不为增加跨路线重叠更改清单。证据Results/history/seed_audit_20261019/seed_rtc_overlap_summary.json。
