@@ -67,11 +67,32 @@ def main(a):
                 write(directory/'job.json', job)
                 childenv = dict(env, RTC_JOB=str(directory))
                 with (directory/'episode.log').open('x') as episode_log:
-                    child = subprocess.run(['bash', str(Path(config['code'])/'RTC/run_episode.sh'),
+                    child = subprocess.Popen(['bash', str(Path(config['code'])/'RTC/run_episode.sh'),
                         '--job', str(directory/'job.json'), '--port', str(port)],
-                        env=childenv, stdout=episode_log, stderr=subprocess.STDOUT, timeout=1800)
+                        env=childenv, stdout=episode_log, stderr=subprocess.STDOUT, start_new_session=True)
+                    episode_started = time.monotonic()
+                    try:
+                        child.wait(timeout=config.get('episode_timeout', 1800))
+                    except subprocess.TimeoutExpired:
+                        (run/'STOP').touch(exist_ok=True)
+                        os.killpg(child.pid, signal.SIGTERM)
+                        try:
+                            child.wait(timeout=20)
+                        except subprocess.TimeoutExpired:
+                            os.killpg(child.pid, signal.SIGKILL)
+                            child.wait(timeout=10)
+                        write(directory/'timeout.json', dict(seconds=time.monotonic()-episode_started,
+                              pid=child.pid, args=child.args))
                 resultpath = directory/'result.json'
                 if child.returncode or not resultpath.exists():
+                    if not resultpath.exists():
+                        write(resultpath, dict(job, status='runtime_error', success=0,
+                            job_dir=str(directory), hostname=socket.gethostname(),
+                            error=f'Episode process failed/timeout: returncode={child.returncode}',
+                            nonfinite=False, num_inference_calls=0, executed_counts=[],
+                            inference_seconds=[], sample_seconds=[], boundary_rmse=[], overlap_rmse=[],
+                            gripper_switches=[0,0], gripper_total_variation=[0.,0.],
+                            wall_time_s=time.monotonic()-episode_started))
                     write(run/f'failed-{index:05d}.json', dict(index=index, code=child.returncode,
                                                             job_dir=str(directory)))
                     (run/'STOP').touch(exist_ok=True)

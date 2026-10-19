@@ -61,3 +61,9 @@ a7固定18回合已完成13、未提交5，全部原记录保留。跨节点直�
 本地复用AntiDataGen既有numpy环境，不改共享环境。统计与gate汇总6项测试通过：已知exact McNemar、task等权、scene跨checkpoint聚类、缺失/异常/重复/hash防护、clean门槛、gate beta与每pair每种内核10步覆盖。B1真实单回合smoke成功导出episode CSV及JSON报告；该1/1退化CI仅用于验证导出，不作性能结论。后续组不静默保留重复重跑结果。
 
 B1完整18回合已有13 valid；在独立rtc-real-gate-20261019T210154Z启动等待器，完整后冻结并运行beta5，未提前进入A。a6旧回合00009仍在初始化，STOP已禁止新任务，等待既定1800s超时；不按旧PID终止未知进程。v1p1六任务扩30仍在筛选。B6/B7禁用，a7留给历史路线。
+
+## 2026-10-19T21:05Z：替代节点就绪与超时处理（D010）
+
+a1/lyg2051与a5/lyg2056在既有仿真安装通过headless physics/render probe；a5 GPU1未知负载不碰，两节点GPU0均排除。本地盘各约33GiB，先跑单episode smoke并根据产物增长限量派发；不搬大资产经RBS。B8/a4无已知本地仿真安装，不复制或更新共享环境。
+
+后续worker对episode使用独立进程组；1800s超时只终止自己创建的episode组，保留timeout.json，明确runtime_error并停止新派发。不覆盖任何原结果；a6旧run仍按其原代码等待自然超时。此修正防止shell超时留下仿真子进程或错误缺失分母。
