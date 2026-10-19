@@ -12,6 +12,7 @@ See `docs/history_design.md` and `docs/decision_log.md` for the contract and aut
 - `export.py`: full DCP validation, exact inference export and history rank consistency.
 - `evaluation/`: synchronous isolated sessions, executed-target capture, off/shuffle, frozen paired queues and bootstrap/McNemar reports.
 - `train_watchdog.py`: own-process-only preregistered recovery, new timestamped attempts, resource/start-time guards.
+- `resource_audit.py`: independent observer of this route's own GPU process lifetimes, with explicit sampling and coverage limits; no process control.
 
 CPU verification in an existing PyTorch/SciPy environment:
 
