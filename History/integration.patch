@@ -1,0 +1,102 @@
+--- a/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla.py
++++ b/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla.py
+@@ -1123,13 +1123,17 @@
+                 ) # 1, bs_img*(768+48)
+         return embs, pad_masks, att_masks
+ 
+-    def embed_suffix(self, state, noisy_actions, timestep): # (torch.Size([state_bs, 32]), torch.Size([1, state_bs*50, 32]), torch.Size([1]))
++    def embed_suffix(self, state, noisy_actions, timestep, state_residual=None): # (torch.Size([state_bs, 32]), torch.Size([1, state_bs*50, 32]), torch.Size([1]))
+         bsize = state.shape[0] # state_bs = img_bs
+         device = state.device
+         dtype = state.dtype
+         _fp32 = getattr(self.config, 'action_fp32', False)
+         # embed state
+         state_emb = self._fp32_linear(self.state_proj, state) if _fp32 else self.state_proj(state)
++        if state_residual is not None:
++            if state_residual.shape != state_emb.shape:
++                raise ValueError("History residual must match the state projection shape")
++            state_emb = state_emb + state_residual.to(state_emb.dtype)
+ 
+         # embed timestep using sine-cosine positional encoding with sensitivity in the range [0, 1]
+         time_emb = create_sinusoidal_pos_embedding( # 1, 1024
+--- a/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py
++++ b/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py
+@@ -781,6 +781,7 @@
+         future_video_targets=None,
+         future_video_cls_targets=None,
+         future_video_current_patch=None,
++        state_residual=None,
+     ) -> Tensor:
+         dtype = state.dtype
+         device = state.device
+@@ -808,7 +809,7 @@
+             image_grid_thw=image_grid_thw,
+         )
+         time_embs, suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(
+-            state, x_t, time
++            state, x_t, time, state_residual=state_residual
+         )
+ 
+         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+@@ -913,6 +914,13 @@
+         seq_wise_loss, router_z_loss, moe_metrics = self._moe_losses_and_metrics(
+             router_logits_list, losses
+         )
++        if state_residual is not None:
++            with torch.no_grad():
++                token = self._fp32_linear(self.state_proj, state) if getattr(self.config, "action_fp32", False) else self.state_proj(state)
++                ratio = state_residual.float().norm(dim=-1) / token.float().norm(dim=-1).clamp_min(1e-12)
++                moe_metrics.update({"history/residual_ratio_mean": ratio.mean(),
++                                    "history/residual_ratio_p95": torch.quantile(ratio, .95),
++                                    "history/residual_ratio_max": ratio.max()})
+         if align_metrics:
+             moe_metrics.update(align_metrics)
+         return losses, loss_depth, loss_future_depth, loss_future_video, depth_preds, seq_wise_loss, router_z_loss, moe_metrics, future_depth_preds, future_video_preds, current_video_preds
+@@ -926,6 +934,7 @@
+         state,
+         noise=None,
+         image_grid_thw=None,
++        state_residual=None,
+     ) -> Tensor:
+         """Do a full Qwen3-VL inference forward and compute the action."""
+         bsize = state.shape[0]
+@@ -994,6 +1003,7 @@
+                 x_t,
+                 expanded_time,
+                 prefix_position_ids=prefix_position_ids,
++                state_residual=state_residual,
+             )
+ 
+             x_t += dt * v_t
+@@ -1009,6 +1019,7 @@
+         x_t,
+         timestep,
+         prefix_position_ids=None,
++        state_residual=None,
+     ):
+         """Predict velocity at time t using cached Qwen3-VL prefix states."""
+         if prefix_position_ids is None:
+@@ -1018,6 +1029,7 @@
+             state,
+             x_t,
+             timestep,
++            state_residual=state_residual,
+         )
+ 
+         suffix_len = suffix_pad_masks.shape[1]
+@@ -1251,6 +1263,7 @@
+         future_video_targets=None,
+         future_video_cls_targets=None,
+         future_video_current_patch=None,
++        state_residual=None,
+         **kwargs
+     ) -> tuple[Tensor, dict[str, Tensor]]:
+         loss_dict = {}
+@@ -1285,6 +1298,7 @@
+             future_video_targets=future_video_targets,
+             future_video_cls_targets=future_video_cls_targets,
+             future_video_current_patch=future_video_current_patch,
++            state_residual=state_residual,
+         )
+ 
+         if joint_mask is not None:

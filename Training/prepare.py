@@ -51,6 +51,9 @@ def prepare(a):
     shutil.copytree(REPO / 'Competition/Code/lingbot-vla-v2', source, ignore=shutil.ignore_patterns('.git', '__pycache__'))
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Augmentation/integration.patch')], cwd=source, check=True)
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Training/checkpoint.patch')], cwd=source, check=True)
+    if a.profile in ('history_8k', 'control_8k'):
+        subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'History/integration.patch')], cwd=source, check=True)
+    shutil.copytree(REPO / 'History', source / 'History', ignore=shutil.ignore_patterns('__pycache__'))
     shutil.copy2(REPO / 'Augmentation/augment.py', source / 'lingbotvla/data/vla_data/augment.py')
     robot = run / 'robot_configs'
     robot.mkdir()
@@ -73,7 +76,7 @@ def prepare(a):
     (view / 'data/clean_raw/extracted').symlink_to(env['RAW_DATA'], target_is_directory=True)
     (run / 'config.yaml').write_text(yaml.safe_dump(cfg, sort_keys=False))
     hashes = {}
-    for base in ('Training', 'Augmentation'):
+    for base in ('Training', 'Augmentation', 'History'):
         for p in sorted((REPO / base).rglob('*')):
             if p.is_file() and '__pycache__' not in p.parts:
                 hashes[str(p.relative_to(REPO))] = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -88,7 +91,7 @@ def prepare(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b'], required=True)
+    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b', 'history_8k', 'control_8k'], required=True)
     p.add_argument('--run-dir', required=True)
     p.add_argument('--stop-step', type=int)
     p.add_argument('--resume-step', type=int)

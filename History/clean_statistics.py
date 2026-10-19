@@ -13,7 +13,7 @@ import torch
 from History.memory import OFFSETS, quaternion_matrix, relative_features
 
 
-def compute(manifest_path, raw_root, robot_config, output):
+def compute(manifest_path, raw_root, robot_config, output, pose_offsets=(0., 0.)):
     import yaml
     manifest_bytes = Path(manifest_path).read_bytes()
     manifest = json.loads(manifest_bytes)
@@ -41,8 +41,14 @@ def compute(manifest_path, raw_root, robot_config, output):
         frames += len(p)-1
         if not torch.isfinite(p).all():
             raise ValueError(f'Nonfinite clean data: {task}/{episode}; investigate before training')
-        t = torch.arange(30, len(p)-1)
-        features = relative_features(p[t], p[t[:, None]-torch.tensor(OFFSETS)], base)[..., :18].reshape(-1, 18)
+        from History.alignment_corrections import interpolate_pose
+        start = 31 if min(pose_offsets) < 0 else 30
+        t = torch.arange(start, len(p)-1)
+        current, past = [], []
+        for arm in range(2):
+            current.append(torch.from_numpy(interpolate_pose(p[:,arm].numpy(),t.numpy()+pose_offsets[arm])))
+            past.append(torch.from_numpy(interpolate_pose(p[:,arm].numpy(),(t[:,None]-torch.tensor(OFFSETS)).flatten().numpy()+pose_offsets[arm])).reshape(-1,10,7))
+        features = relative_features(torch.stack(current,1),torch.stack(past,2),base)[..., :18].reshape(-1,18)
         count += len(features); total += features.sum(0); squares += features.square().sum(0)
         provenance.append(dict(task=task, episode=episode, raw_frames=len(p), eligible_training_frames=len(t),
              pose_array_float64_sha256=hashlib.sha256(p.numpy().tobytes()).hexdigest(),
@@ -51,7 +57,7 @@ def compute(manifest_path, raw_root, robot_config, output):
     raw_std = (squares/count-mean.square()).clamp_min(0).sqrt()
     data = dict(mean=mean.tolist(), std=raw_std.clamp_min(1e-6).tolist(), raw_std=raw_std.tolist(),
                 normalization='population moments across clean training frames and history slots; age unchanged',
-                reference='current t; base-axis translation; relative rotation columns', offsets=list(OFFSETS),
+                reference='current t; base-axis translation; relative rotation columns', offsets=list(OFFSETS), pose_offsets=list(pose_offsets),
                 manifest_sha256=hashlib.sha256(manifest_bytes).hexdigest(),
                 robot_config_sha256=hashlib.sha256(Path(robot_config).read_bytes()).hexdigest(),
                 training_frames=frames, eligible_training_frames=count//10, feature_observations=count,
@@ -64,4 +70,5 @@ if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--manifest', required=True); p.add_argument('--raw-root', required=True)
     p.add_argument('--robot-config', required=True); p.add_argument('--output', required=True)
-    a=p.parse_args(); compute(a.manifest, a.raw_root, a.robot_config, a.output)
+    p.add_argument('--pose-offsets', nargs=2, type=float, default=[0.,0.])
+    a=p.parse_args(); compute(a.manifest, a.raw_root, a.robot_config, a.output, a.pose_offsets)

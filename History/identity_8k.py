@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Real8k fixed-noise full-action identity against the original embed_suffix."""
+import argparse,ast,hashlib,json,os,pickle,types
+from pathlib import Path
+import numpy as np
+import torch
+import yaml
+from History.memory import HistoryEncoder
+from History.target_memory import target_features,ARM_INDICES
+
+
+def main(a):
+    out=Path(a.output);out.mkdir(exist_ok=False)
+    cfg=yaml.safe_load(Path(a.config).read_text());cfg['data']['robot_config_root']=str(out/'configs/robot_configs')
+    (out/'configs/robot_configs').mkdir(parents=True)
+    robot=yaml.safe_load(Path(a.robot_config).read_text());robot['norm_stats']=a.norm
+    (out/'configs/robot_configs/robotwin.yaml').write_text(yaml.safe_dump(robot))
+    config=out/'inference.yaml';config.write_text(yaml.safe_dump(cfg));os.environ['EVAL_CONFIG']=str(config)
+    os.chdir(out)
+    from History.evaluation.inference_policy import LingbotVLAv2Server
+    server=LingbotVLAv2Server(path_to_pi_model=a.weights,robot_norm_path=a.norm,use_length=50,chunk_ret=True,use_bf16=a.precision=='bf16',use_fp32=a.precision=='fp32',use_compile=False)
+    server.reset('robotwin')
+    dtype=torch.bfloat16 if a.precision=='bf16' else torch.float32
+    flow=server.vla.model
+    # Execute original pristine method on identical loaded weights for baseline.
+    source=Path(a.original_model).read_text();tree=ast.parse(source)
+    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='FlowMatching')
+    method=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='embed_suffix')
+    namespace=dict(flow.embed_suffix.__func__.__globals__)
+    exec(compile(ast.Module(body=[method],type_ignores=[]),a.original_model,'exec'),namespace)
+    original=namespace['embed_suffix'];patched=flow.embed_suffix
+    def baseline(self,state,noisy_actions,timestep,state_residual=None):
+        if state_residual is not None:raise AssertionError('Baseline must not receive history')
+        return original(self,state,noisy_actions,timestep)
+    base=types.MethodType(baseline,flow)
+    stats=json.loads(Path(a.history_norm).read_text());encoder=HistoryEncoder(stats['mean'],stats['std']).to('cuda').eval()
+    records=[]
+    for task,cache in [('click_bell',a.bell_cache),('lift_pot',a.lift_cache),('move_can_pot',a.move_cache)]:
+        frames=[]
+        for t in [60]+list(range(57,29,-3)):
+            with (Path(cache)/f'{t}.pkl').open('rb') as f:frames.append(pickle.load(f))
+        row=frames[0]
+        obs={'observation.images.cam_high':row['observation']['head_camera']['rgb'],
+             'observation.images.cam_left_wrist':row['observation']['left_camera']['rgb'],
+             'observation.images.cam_right_wrist':row['observation']['right_camera']['rgb'],
+             'observation.state':row['joint_action']['vector'],'task':task.replace('_',' ')}
+        prepared=server._prepare_model_input(obs)
+        def batch(k):
+            x=prepared[k];return x.unsqueeze(0).cuda()
+        args=[batch('images').to(dtype),batch('img_masks'),batch('lang_tokens'),batch('lang_masks'),batch('state').to(dtype)]
+        grid=prepared.get('image_grid_thw');grid=None if grid is None else grid.cuda().long()
+        raw=torch.tensor(np.stack([v['joint_action']['vector'][list(ARM_INDICES)] for v in frames]),dtype=torch.float32,device='cuda')[None]
+        token=torch.zeros(1,768,device='cuda',dtype=dtype)
+        with torch.inference_mode(): _,residual=encoder(target_features(raw),torch.ones(1,device='cuda',dtype=torch.bool),token)
+        noise=torch.randn((1,50,55),generator=torch.Generator().manual_seed(42)).to(device='cuda',dtype=dtype)
+        def infer(method,res=None):
+            flow.embed_suffix=method
+            with torch.inference_mode():return flow.sample_actions(*args,noise=noise.clone(),image_grid_thw=grid,state_residual=res).float().cpu()
+        old=infer(base);repeat=infer(base);new=infer(patched,residual)
+        diff=float((old-new).abs().max());selfdiff=float((old-repeat).abs().max())
+        original_actions=server._unapply_batched_actions([prepared],old)['action']
+        new_actions=server._unapply_batched_actions([prepared],new)['action']
+        physical=float(np.max(np.abs(original_actions-new_actions)))
+        threshold=1e-3 if a.precision=='bf16' else 1e-6
+        record=dict(task=task,max_abs_normalized=diff,max_abs_physical=physical,baseline_repeat_max=selfdiff,threshold=threshold,passed=diff<=threshold and selfdiff<=threshold)
+        records.append(record);print(record,flush=True)
+        with (out/(task+'_outputs.npz')).open('xb') as f:np.savez_compressed(f,baseline=old.numpy(),history=new.numpy(),physical_baseline=original_actions,physical_history=new_actions)
+    flow.embed_suffix=patched
+    report=dict(precision=a.precision,weights=a.weights,original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
+    (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+    if not report['passed']:raise RuntimeError('Real8k zero-initialization identity failed')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    for name in ['output','config','robot-config','norm','weights','original-model','history-norm','bell-cache','lift-cache','move-cache']:p.add_argument('--'+name,required=True)
+    p.add_argument('--precision',choices=['bf16','fp32'],required=True);main(p.parse_args())

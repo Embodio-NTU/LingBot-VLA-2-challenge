@@ -1,4 +1,6 @@
 import json
+from History.training import HistoryTraining, base_clip_function
+from History.dataset import HistoryDataset
 import os
 import re
 import random
@@ -119,6 +121,9 @@ def get_moe_param_groups(model: "torch.nn.Module", args_train) -> Optional[List[
 
 @dataclass
 class MyTrainingArguments(TrainingArguments):
+    history_sidecars: str = field(default="")
+    history_dropout: float = field(default=0.4)
+    history_lr_multiplier: float = field(default=10.0)
     freeze_vit: bool = field(
         default=False,
         metadata={"help": "Whether or not to freeze the vit parameters."},
@@ -443,6 +448,8 @@ def main():
         if args.data.datasets_type == 'vla':
             args.data.chunk_size = args.train.chunk_size
             train_dataset = build_vla_dataset(dataset_config=args.data, model_config=args.model, config=model.config, processor=processor, use_depth_align=use_depth_align)
+            if args.train.history_sidecars:
+                train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
             args.train.compute_train_steps(args.data.max_seq_len, args.data.train_size, len(train_dataset))
         
         train_dataloader = build_dataloader(
@@ -639,6 +646,7 @@ def main():
         empty_cache_steps=args.train.empty_cache_steps,
     )
 
+    history = HistoryTraining(args.train)
     load_checkpoint_path = None
     candidates = []
     if args.train.load_checkpoint_path or args.train.enable_resume:
@@ -684,6 +692,7 @@ def main():
                 environ_meter.load_state_dict(state["extra_state"]["environ_meter"])
                 torch.set_rng_state(state["extra_state"]["torch_rng_state"])
                 extra = state["extra_state"]
+                history.load(extra, global_step)
                 if "cuda_rng_state" in extra:
                     torch.cuda.set_rng_state(extra["cuda_rng_state"])
                     random.setstate(extra["python_rng_state"])
@@ -816,6 +825,7 @@ def main():
                             future_video_target_rgb = future_pil_images
                         depth_forward_time = time.time() - depth_start_time
 
+                history.prepare(micro_batch)
                 with model_fwd_context:
                     model_outputs = model(
                         **micro_batch,
@@ -854,6 +864,11 @@ def main():
                     router_z_loss = loss_log.get("router_z_loss", loss_log.get("moe_zloss/weighted", 0))
                     avg_lang_length = micro_batch['lang_masks'].sum(dim=-1).float().mean()
 
+                history.note_loss(loss_log)
+                finite_loss = torch.isfinite(loss.detach()).to(torch.int32)
+                dist.all_reduce(finite_loss, op=dist.ReduceOp.MIN)
+                if not finite_loss:
+                    raise FloatingPointError("NONFINITE_TRAINING_LOSS")
                 with model_bwd_context:
                     loss.backward()
 
@@ -907,13 +922,8 @@ def main():
                 max_grad_norm = args.train.decayed_max_grad_norm
             else:
                 max_grad_norm = args.train.max_grad_norm
-            if args.train.data_parallel_mode == "fsdp1":
-                grad_norm = model.clip_grad_norm_(max_grad_norm).item()
-            elif hasattr(model, '_ep_param_set'):
-                from lingbotvla.distributed.fsdp2.clip_grad_norm import ep_fsdp2_clip_grad_norm
-                grad_norm = ep_fsdp2_clip_grad_norm(model, max_grad_norm)
-            else:
-                grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm, foreach=True)
+            grad_norm = history.synchronize_and_clip(base_clip_function(model, args.train), max_grad_norm)
+            history.step(min(lr_scheduler.get_last_lr()), global_step)
 
             optimizer.step()
             lr_scheduler.step()
@@ -1136,6 +1146,7 @@ def main():
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
+                        "history": history.state_dict(),
                     },
                 }
                 if args.train.global_rank == 0:
@@ -1184,6 +1195,7 @@ def main():
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
+                        "history": history.state_dict(),
                     },
                 }
                 assert __import__("shutil").disk_usage(args.train.output_dir).free > 200 * 1024**3, "CHECKPOINT_SPACE_LOW"
@@ -1217,6 +1229,7 @@ def main():
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
+                        "history": history.state_dict(),
                 },
             }
             Checkpointer.save(args.train.save_checkpoint_path, state, global_steps=global_step)

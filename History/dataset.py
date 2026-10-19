@@ -1,0 +1,24 @@
+"""Attach immutable same-frame memory sidecars after original image processing."""
+from pathlib import Path
+import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+
+class HistoryDataset(Dataset):
+    def __init__(self, original, sidecars):
+        self.original=original;self.sidecars=Path(sidecars);self.tables=[]
+        for taskpath,ds in zip(original.repo_ids,original._datasets):
+            task=Path(taskpath).name
+            x=np.load(self.sidecars/f'{task}.npy',mmap_mode='r');v=np.load(self.sidecars/f'{task}.valid.npy',mmap_mode='r')
+            if len(x)!=len(ds) or len(v)!=len(ds):raise ValueError(f'History/sample length mismatch {task}')
+            self.tables.append((x,v))
+    def __len__(self):return len(self.original)
+    def __getitem__(self,index):
+        item=self.original[index]
+        if not isinstance(item,dict):raise TypeError('Expected original VLA dict')
+        ds=int(np.searchsorted(self.original.dataset_start_index,index,side='right')-1)
+        local=index-self.original.dataset_start_index[ds];x,v=self.tables[ds]
+        item['history_raw']=torch.from_numpy(np.array(x[local],copy=True))
+        item['history_valid']=torch.tensor(bool(v[local]))
+        return item
