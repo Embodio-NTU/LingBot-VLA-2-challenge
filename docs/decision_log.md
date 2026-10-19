@@ -128,3 +128,7 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 ## 2026-10-19 22:31 UTC：第四个100步窗口
 
 8301–8400历史/对照loss比0.9994，双方有限；累计四窗均在1.002以内，健康状态稳定。
+
+## 2026-10-19 22:42 UTC：原8k配对基线首个异常率检查
+
+原8k同内核k35冻结D清单已尝试209/1000回合，209 valid、0 runtime_error、0 invalid_env；runtime_error/(valid+runtime_error)=0%，达到至少200回合的检查分母，未触发2%基础设施重跑规则。检查仅用于健康判定，不据此提前选择k或报告模型效果。冻结plan SHA及原始健康快照保存在Results/history/stage_b_20261019/original8k_runtime200.json；后续仍检查全部1000回合。
