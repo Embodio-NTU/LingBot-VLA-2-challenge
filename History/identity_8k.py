@@ -23,6 +23,11 @@ def main(a):
     server.reset('robotwin')
     dtype=torch.bfloat16 if a.precision=='bf16' else torch.float32
     flow=server.vla.model
+    from lingbotvla.models.vla.lingbot_vla import qwen2_action_expert as moe_module
+    original_moe=moe_module.robby_moe_forward
+    if a.moe_backend=='fixed_order':
+        from History.deterministic_moe import install
+        install()
     # Execute original pristine method on identical loaded weights for baseline.
     source=Path(a.original_model).read_text();tree=ast.parse(source)
     cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='FlowMatching')
@@ -57,17 +62,38 @@ def main(a):
         def infer(method,res=None):
             flow.embed_suffix=method
             with torch.inference_mode():return flow.sample_actions(*args,noise=noise.clone(),image_grid_thw=grid,state_residual=res).float().cpu()
+        # Capture an actual first-layer input, then isolate the repeated MoE call.
+        captured=[]
+        first=next(m for m in flow.modules() if isinstance(m,moe_module.Qwen2TokenMoeBlock))
+        def capture(module,inputs):
+            if not captured:captured.append(inputs[0].detach().clone())
+        hook=first.register_forward_pre_hook(capture)
         old=infer(base);repeat=infer(base);new=infer(patched,residual)
+        hook.remove()
+        moe_diagnostic={}
+        selected_backend=moe_module.robby_moe_forward
+        with torch.inference_mode():
+            for label,backend in [('original_atomic',original_moe),('selected',selected_backend)]:
+                moe_module.robby_moe_forward=backend
+                reference=first(captured[0])[0].clone()
+                errors=[float((reference-first(captured[0])[0]).abs().max()) for _ in range(10)]
+                moe_diagnostic[label]=dict(repeats=10,max_abs=max(errors),errors=errors)
+        moe_module.robby_moe_forward=selected_backend
+        with torch.inference_mode():
+            t=torch.ones(1,device='cuda',dtype=dtype)
+            before=base(args[4],noise,t)
+            after=patched(args[4],noise,t,state_residual=residual)
+        suffix_diff=float((before[0]-after[0]).abs().max())
         diff=float((old-new).abs().max());selfdiff=float((old-repeat).abs().max())
         original_actions=server._unapply_batched_actions([prepared],old)['action']
         new_actions=server._unapply_batched_actions([prepared],new)['action']
         physical=float(np.max(np.abs(original_actions-new_actions)))
         threshold=1e-3 if a.precision=='bf16' else 1e-6
-        record=dict(task=task,max_abs_normalized=diff,max_abs_physical=physical,baseline_repeat_max=selfdiff,threshold=threshold,passed=diff<=threshold and selfdiff<=threshold)
+        record=dict(task=task,max_abs_normalized=diff,max_abs_physical=physical,baseline_repeat_max=selfdiff,suffix_max_abs=suffix_diff,moe_diagnostic=moe_diagnostic,threshold=threshold,passed=diff<=threshold and selfdiff<=threshold and suffix_diff==0)
         records.append(record);print(record,flush=True)
         with (out/(task+'_outputs.npz')).open('xb') as f:np.savez_compressed(f,baseline=old.numpy(),history=new.numpy(),physical_baseline=original_actions,physical_history=new_actions)
     flow.embed_suffix=patched
-    report=dict(precision=a.precision,weights=a.weights,original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
+    report=dict(precision=a.precision,moe_backend=a.moe_backend,weights=a.weights,original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
     (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     if not report['passed']:raise RuntimeError('Real8k zero-initialization identity failed')
 
@@ -75,4 +101,5 @@ def main(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for name in ['output','config','robot-config','norm','weights','original-model','history-norm','bell-cache','lift-cache','move-cache']:p.add_argument('--'+name,required=True)
+    p.add_argument('--moe-backend',choices=['original','fixed_order'],default='original')
     p.add_argument('--precision',choices=['bf16','fp32'],required=True);main(p.parse_args())
