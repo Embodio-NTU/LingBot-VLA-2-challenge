@@ -46,3 +46,9 @@
 实际client的bell clean/randomized各一回合完成（67/64执行行，均1/2推理使用历史）；仅接入验收，不用于选择/成功率结论。WebSocket缺字段错误、warmup逐位旁路、noise/session隔离、off/shuffle计数和非零已训练动作影响均通过。14项CPU回归通过。报告：Results/history/stage_a_resume_20261019/README.md。
 
 B使用后备目标轨迹记忆，均从同一原8k完整checkpoint开始，不继承A试跑。B6历史/B7对照，各2000步，9k/10k完整保存。最早20:29:26.563564 UTC（北京时间次日04:29:26）且节点空闲/空间≥300GiB才启动；保留RTC协调，无终止对方任务。训练监控已实现finite loss、第50步梯度、三连续100步loss比值、一次减半LR恢复/20倍梯度重启规则，所有尝试独立时间戳。
+
+## 2026-10-19 20:26 UTC：评测编排设施修复，不改变执行器
+
+队列烟测v1服务端口19530已被占用，改为OS分配空闲端口，不触碰原监听。v2在B7未进入策略推理，发现旧simulator的curobo_left/right.yml内有B6本地绝对资产路径；直接client曾在B6通过，未暴露跨节点路径问题。保留invalid_env和完整失败堆栈，暂停尚未广泛派发的原8k D队列并保留其目录。
+
+替代方案是在每个新episode目录生成私有embodiment配置视图：只改两项资产路径（urdf_path/collision_spheres）到已存在共享同一资产，所有非路径YAML值逐项相同；URDF/mesh/srdf原文件只读symlink。官方RoboTwin执行器和他人路径均未改。修复后新目录重跑队列烟测与原8k D；原记录不覆盖。这是运行路径修复，不是对seed/动作/成功判定的改动。

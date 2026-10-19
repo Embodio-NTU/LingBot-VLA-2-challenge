@@ -74,7 +74,9 @@ def run(a):
                    save_data=False,collect_data=False,eval_video_log=False,need_plan=True,eval_mode=True,
                    save_path=str(out/'scratch'))
         robot=root/'assets/embodiments/aloha-agilex';rc=yaml.safe_load((robot/'config.yml').read_text())
-        cfg.update(left_robot_file=str(robot),right_robot_file=str(robot),dual_arm_embodied=True,
+        from History.evaluation.embodiment import prepare_view
+        robot_view=prepare_view(robot,out/'embodiment')
+        cfg.update(left_robot_file=str(robot_view),right_robot_file=str(robot_view),dual_arm_embodied=True,
                    left_embodiment_config=rc,right_embodiment_config=rc)
         stage='initialization';random.seed(job['seed'])
         env=getattr(importlib.import_module('envs.'+job['task']),job['task'])()
