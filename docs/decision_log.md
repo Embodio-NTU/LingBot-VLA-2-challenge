@@ -79,3 +79,9 @@ a1/lyg2051与a5/lyg2056在既有仿真安装通过headless physics/render probe�
 B1完整18/18基线回合冻结40 pair，manifest SHA256 d5b0bb3a289e7f8deae2ac81ca39ef0c664a968be33f0e4e2472fdc4abf33544。beta5同内核weighted MSE下降16.33%、boundary RMSE下降6.91%，两项差值CI上界均<0但不足20%硬线；NaN/Inf=0，不进入A。复核论文原式2–5（本地冻结HTML）：lambda换元、v−lambda*g符号、W一次均一致；逐pair实际e=35、输入step差、块/noise/归一化hash校验通过。初步解释为真实expert的去噪估计对噪声Jacobian弱、BF16与10步有限引导限制，尚不能作因果结论。
 
 预先登记第1轮受限复测：保持全部40 pair和manifest字节不变，仅beta5→10（用户允许上限），其他网格、dtype、权重与模型不变。新增gate_worker显式复用fixture并核对SHA，避免重复freeze修改manifest生成时间。若仍不足20%，不放宽阈值、不硬覆盖；按自动回退完成组合基线。原beta5报告保留。a6旧run已自然退出，GPU全空，但由于初始化故障不提交新任务；a5缺失资产不提交；B6/B7与a7仍排除。
+
+## 2026-10-19T21:25Z：真实门槛复测失败，执行组合基线回退（D013）
+
+beta10对同40pair完成，weighted overlap MSE下降23.10%，boundary RMSE下降11.11%，NaN/Inf0；均有负paired delta CI，但边界未达20%硬线。按D012已经登记的复测出口，停止RTC条件，不扩大beta、不改变权重/dtype/grid、不硬覆盖。硬性单元与内核测试通过不抵消真实门槛失败。此轮只调beta，不声称修复已发现bug；最大2轮不是必须耗尽。详细报告Results/rtc/real-gate-20261019。
+
+后续A为original/combined ×k20/35×六任务×两设置×20=960回合；RTC10及grad_zero随RTC移除。B的RTC参数网格不适用，记录跳过而非伪造B成功率；A选择combined k后仍做original37/combined37复核，k*按既定clean门槛与分支规则进入C。六任务不换，后三个只称k敏感泛化任务，不虚称已经视频确认抖动。无新seed替换。B6/B7/a7继续排除，计划B1+a1已通过smoke的GPU1–7；启动前再次读协调与资源。

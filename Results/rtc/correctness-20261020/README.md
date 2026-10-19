@@ -19,3 +19,5 @@ CPU第二轮12/12通过：同内核零引导一致、VJP解析/有限差分、�
 证据（完整JSON/日志不进Git）：a4 `/var/tmp/chenyuhong/rtc-correctness-20261019T2000Z/` 下 `unit-round2.log`、`codec-round2.json`、`diagnostics-round1/`、`profile-round2/report.json`；本地完整profile副本 `Operations/rtc/profile-20261019T2000Z/report.json`。
 
 真实连续推理验收仍待补采/冻结与测量。这一门槛通过后才能进入阶段A。共享seed-v1仍在a3筛选。B6/B7不使用。
+
+更新：真实连续pair验收β5/10均未通过双指标20%门槛，RTC退出闭环实验；见[验收报告](../real-gate-20261019/README.md)。先前“待真实验收”属于历史进度。
