@@ -91,3 +91,10 @@ beta10对同40pair完成，weighted overlap MSE下降23.10%，boundary RMSE下�
 v1p1已发布、1282原始hash全部核验，1280case，新增120valid/45invalid无基础设施故障；全部v1前缀不变，六任务两设置30，协调已登记。provenance错误用独立只读校正JSON和hash附录处理，不覆写原文件，详见Results/rtc/shared-seeds-v1p1-20261019。a3筛选释放。
 
 A960job已按v1冻结，先派8个：bell/alarmclock randomized，original/combined k20，indices0/1；它们属于A而非额外选样，剩余952不重复。B1/a1各GPU1/2，经派发器hostname/GPU/disk/coord重新核查。小批验证进程隔离及组合基线，并用于失败录像试标；rubric冻结后再发余下任务。此次小批失败不会替换seed或从A统计中丢弃。
+
+
+## 2026-10-19T21:42:17.078652+00:00：试标冻结与组合基线阶段推进（D015）
+
+A小批8/8 valid，原始/组合各2成功2失败，所有小批行完整计入A。4失败全部查看头/腕部均匀帧与疑似反复的密集帧，固定docs/rtc_failure_rubric_v1.md（SHA256 8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed）：各1铃反复接近撤回、1闹钟停滞证据不确定。试标不声称双盲/人类独立评审；小样本不作效果结论。未观察类别不补齐，未观看录像明确unreviewed。
+
+a3完整组合smoke valid/success1，GPU1–7已释放筛选，加入B1/a1的余下952回合派发。A精确计划：冻结v1各六任务clean/randomized前20（indices0–19），4条件original/combined×k20/35，无替换。计划SHA256 f78f455b541f8b15202da65c42db2c2b56fe7ef68a73a31dee7a9e8c9471e60e。B不适用；k37复核及clean门槛决定全量C，不把RTC门槛失败伪称RTC生效。

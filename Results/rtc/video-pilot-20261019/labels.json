@@ -1,0 +1,202 @@
+[
+  {
+    "review_id": "pilot-alarm-original",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00001/result.json",
+    "hostname": "lyg2024",
+    "condition": "original",
+    "task": "click_alarmclock",
+    "seed": 1,
+    "k": 20,
+    "setting": "randomized",
+    "case_sha256": "d1e50e306bda88f03b0ff8ab2a36bec30ffdc5b4789bcd5322e53551fc299556",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00001/artifacts/three_views.mp4",
+    "video_sha256": "f4a5938ab8b839bcb4f5734995e1d112f9380aacfc0c31b8bdacd58ac9bca84e",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "timestamps": [
+      {
+        "frame": 17,
+        "video_seconds": 0.85
+      },
+      {
+        "frame": 35,
+        "video_seconds": 1.75
+      },
+      {
+        "frame": 70,
+        "video_seconds": 3.5
+      },
+      {
+        "frame": 104,
+        "video_seconds": 5.2
+      },
+      {
+        "frame": 209,
+        "video_seconds": 10.45
+      },
+      {
+        "frame": 400,
+        "video_seconds": 20.0
+      }
+    ],
+    "evidence": "头部全程与0–90密集帧显示双臂接近后长期停留，左腕视角可见目标形状附近但接触关系不清；右腕含细长物体，无法仅凭画面确定其任务角色，未确认操作干扰物。证据不足以区分按压偏差与停滞，保守归其他/不确定。",
+    "reviewed_sheets": [
+      "alarm-original/head",
+      "alarm-original/left_wrist",
+      "alarm-original-dense/head"
+    ]
+  },
+  {
+    "review_id": "pilot-bell-original",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00000/result.json",
+    "hostname": "lyg2051",
+    "condition": "original",
+    "task": "click_bell",
+    "seed": 1,
+    "k": 20,
+    "setting": "randomized",
+    "case_sha256": "8e044301571a737f0dc9ad13ce74d66889ce3491cdd9d361f137847f0bcbb593",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00000/artifacts/three_views.mp4",
+    "video_sha256": "e403ce4b78c64ba8f17be1276bfcf1e078110f45f6aaec00fd7843f36b76783d",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "oscillation_intent",
+    "uncertain": false,
+    "timestamps": [
+      {
+        "frame": 38,
+        "video_seconds": 1.9
+      },
+      {
+        "frame": 43,
+        "video_seconds": 2.15
+      },
+      {
+        "frame": 58,
+        "video_seconds": 2.9
+      },
+      {
+        "frame": 60,
+        "video_seconds": 3.0
+      },
+      {
+        "frame": 66,
+        "video_seconds": 3.3
+      },
+      {
+        "frame": 80,
+        "video_seconds": 4.0
+      },
+      {
+        "frame": 86,
+        "video_seconds": 4.3
+      }
+    ],
+    "evidence": "全程头视图确认铃位置未变，腕视图密集帧显示夹爪附近的铃反复靠近/远离：原始约38–43、58–66、80–86；组合约38–43、60–72、94–100。未见完成下压。归为可见重复接近撤回，不据此证明策略内部意图切换。",
+    "reviewed_sheets": [
+      "bell-original/head",
+      "bell-original/left_wrist",
+      "bell-original-dense/left_wrist"
+    ]
+  },
+  {
+    "review_id": "pilot-bell-combined",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00002/result.json",
+    "hostname": "lyg2051",
+    "condition": "combined",
+    "task": "click_bell",
+    "seed": 1,
+    "k": 20,
+    "setting": "randomized",
+    "case_sha256": "8e044301571a737f0dc9ad13ce74d66889ce3491cdd9d361f137847f0bcbb593",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00002/artifacts/three_views.mp4",
+    "video_sha256": "764b9d91e7e2c991c060ea51d5da87deb5523aed75b7e560614d31e9f71ca846",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "oscillation_intent",
+    "uncertain": false,
+    "timestamps": [
+      {
+        "frame": 38,
+        "video_seconds": 1.9
+      },
+      {
+        "frame": 43,
+        "video_seconds": 2.15
+      },
+      {
+        "frame": 60,
+        "video_seconds": 3.0
+      },
+      {
+        "frame": 63,
+        "video_seconds": 3.15
+      },
+      {
+        "frame": 72,
+        "video_seconds": 3.6
+      },
+      {
+        "frame": 94,
+        "video_seconds": 4.7
+      },
+      {
+        "frame": 100,
+        "video_seconds": 5.0
+      }
+    ],
+    "evidence": "全程头视图确认铃位置未变，腕视图密集帧显示夹爪附近的铃反复靠近/远离：原始约38–43、58–66、80–86；组合约38–43、60–72、94–100。未见完成下压。归为可见重复接近撤回，不据此证明策略内部意图切换。",
+    "reviewed_sheets": [
+      "bell-combined/head",
+      "bell-combined/left_wrist",
+      "bell-combined-dense/left_wrist"
+    ]
+  },
+  {
+    "review_id": "pilot-alarm-combined",
+    "source_result": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00003/result.json",
+    "hostname": "lyg2051",
+    "condition": "combined",
+    "task": "click_alarmclock",
+    "seed": 1,
+    "k": 20,
+    "setting": "randomized",
+    "case_sha256": "d1e50e306bda88f03b0ff8ab2a36bec30ffdc5b4789bcd5322e53551fc299556",
+    "video": "/var/tmp/chenyuhong/rtc-20261019T212700Z-A-pilot/jobs/00003/artifacts/three_views.mp4",
+    "video_sha256": "abab3f979ea1bcb7c042170298de098fd3c8678858871905b6f29ee19d54bf44",
+    "rubric_sha256": "8c895d9bf438bb3b509e64cb45ed62d7f1fc8d1e4d6ade84541f6d36a60b08ed",
+    "failure_class": "other",
+    "uncertain": true,
+    "timestamps": [
+      {
+        "frame": 17,
+        "video_seconds": 0.85
+      },
+      {
+        "frame": 35,
+        "video_seconds": 1.75
+      },
+      {
+        "frame": 70,
+        "video_seconds": 3.5
+      },
+      {
+        "frame": 104,
+        "video_seconds": 5.2
+      },
+      {
+        "frame": 209,
+        "video_seconds": 10.45
+      },
+      {
+        "frame": 400,
+        "video_seconds": 20.0
+      }
+    ],
+    "evidence": "头部全程与0–90密集帧显示双臂接近后长期停留，左腕视角可见目标形状附近但接触关系不清；右腕含细长物体，无法仅凭画面确定其任务角色，未确认操作干扰物。证据不足以区分按压偏差与停滞，保守归其他/不确定。",
+    "reviewed_sheets": [
+      "alarm-combined/head",
+      "alarm-combined/right_wrist",
+      "alarm-combined-dense/head"
+    ]
+  }
+]
