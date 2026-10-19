@@ -11,18 +11,39 @@ def summarize(fixture_path, shards, output):
     import hashlib
     digest = hashlib.sha256(Path(fixture_path).read_bytes()).hexdigest()
     fixture = json.loads(Path(fixture_path).read_text())
-    pairs, steps, shard_numbers = [], [], []
+    pairs, steps, shard_numbers, betas = [], [], [], []
     for directory in map(Path, shards):
         complete = json.loads((directory/'complete.json').read_text())
         if complete['fixture_sha256'] != digest:
             raise ValueError('Shard fixture mismatch')
+        if complete['shards'] != len(shards):
+            raise ValueError('Shard count mismatch')
         shard_numbers.append(complete['shard'])
+        betas.append(complete['beta'])
         pairs.extend(json.loads(line) for line in (directory/'pairs.jsonl').read_text().splitlines())
+        own_pairs = [json.loads(line) for line in (directory/'pairs.jsonl').read_text().splitlines()]
+        if complete['pairs'] != len(own_pairs) or any(
+                p['pair_index'] % len(shards) != complete['shard'] for p in own_pairs):
+            raise ValueError('Shard pair assignment mismatch')
         steps.extend(json.loads(line) for line in (directory/'steps.jsonl').read_text().splitlines())
     if sorted(shard_numbers) != list(range(len(shards))):
         raise ValueError('Incomplete or duplicate shards')
     if sorted(p['pair_index'] for p in pairs) != list(range(len(fixture['pairs']))):
         raise ValueError('Incomplete or duplicate pairs')
+    if not pairs or len(set(betas + [p['beta'] for p in pairs])) != 1:
+        raise ValueError('Empty or mixed-beta gate')
+    coverage = defaultdict(int)
+    for record in steps:
+        key = (record['pair_index'], record['kind'])
+        coverage[key] += 1
+        if [s['step'] for s in record['steps']] != list(range(10)):
+            raise ValueError('Incomplete or duplicate denoising steps')
+        if any(not np.isfinite(s['ratio']) for s in record['steps']):
+            raise ValueError('Nonfinite guidance ratio')
+    expected_coverage = {(i, kind) for i in range(len(fixture['pairs']))
+                         for kind in ('original', 'grad_zero', 'rtc')}
+    if set(coverage) != expected_coverage or any(n != 1 for n in coverage.values()):
+        raise ValueError('Incomplete or duplicate pair diagnostics')
     episodes = defaultdict(list)
     for row in pairs:
         expected = fixture['pairs'][row['pair_index']]

@@ -55,3 +55,9 @@ a7固定18回合已完成13、未提交5，全部原记录保留。跨节点直�
 新代码将CUDA/import/hash/protocol错误明确记runtime_error（无论是否已开始推理），scene重建不匹配记invalid_env；fixture配置遇任何非valid结果即停派发。未修改官方执行器、成功判定、seed、环境。B1同一randomized click_bell seed0完整烟测通过（66步、2次推理、valid/success1、99.06秒），证明此前失败不需替换seed。接着在B1新目录重采完整同18回合；不挑选旧试跑成功回合拼接。B6/B7禁用，a7留给历史路线，GPU0不动。
 
 此前部分目录标签由手工命名，与精确启动时间可能相差数分钟；进程controller.started、文件元数据及UTC日志为实际时间证据。今后标签统一由datetime.now(timezone.utc)生成。
+
+## 2026-10-19T21:03Z：统计验证与真实门槛等待（D009）
+
+本地复用AntiDataGen既有numpy环境，不改共享环境。统计与gate汇总6项测试通过：已知exact McNemar、task等权、scene跨checkpoint聚类、缺失/异常/重复/hash防护、clean门槛、gate beta与每pair每种内核10步覆盖。B1真实单回合smoke成功导出episode CSV及JSON报告；该1/1退化CI仅用于验证导出，不作性能结论。后续组不静默保留重复重跑结果。
+
+B1完整18回合已有13 valid；在独立rtc-real-gate-20261019T210154Z启动等待器，完整后冻结并运行beta5，未提前进入A。a6旧回合00009仍在初始化，STOP已禁止新任务，等待既定1800s超时；不按旧PID终止未知进程。v1p1六任务扩30仍在筛选。B6/B7禁用，a7留给历史路线。
