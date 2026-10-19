@@ -1,8 +1,8 @@
 # Measured pose history (Stage A)
 
 This package is isolated from the pristine upstream source and from other worktrees.
-The approved contract is in `docs/history_design.md`. Stage B is gated on Stage A
-review. Nothing in this package launches substantive training.
+The approved contract is in `docs/history_design.md`. Stage B is gated on passing Stage A; the latest autonomous rules in
+`docs/decision_log.md` supersede earlier review checkpoints. Nothing in this package launches substantive training.
 
 - `memory.py`: current-relative/base-axis features, zero-output 70,336-parameter
   encoder, independent dropout decision, strict per-episode request contract.
