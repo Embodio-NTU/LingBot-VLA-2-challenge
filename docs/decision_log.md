@@ -73,3 +73,9 @@ a1/lyg2051与a5/lyg2056在既有仿真安装通过headless physics/render probe�
 新增阶段A/B/k37复核/全量C的冻结job生成器，所有任务保持manifest首N seed与case SHA256，固定调度shuffle RNG20261017，不改变各episode模型seed0。A为2160回合；仅RTC追加k10。B仍至多六组，若真实门槛选beta10则网格为{1,5,10}×{0.5,1}，不超过10。选择函数遵循clean门槛、randomized配对差和无显著差时clean/边界/耗时顺序；A的k10用original35参考，同k方法归因另报。选择结果是探索集决策，不作确认性非劣结论。
 
 派发器只在新私有目录写代码与任务，排除B6/B7/a7，启动前重新读hostname、GPU、磁盘与协调记录。a1完整同seed smoke valid/success1，a5完整smoke因/dev/shm资产链接缺失runtime_error而停止；不修共享安装、不在a5提交A。B1 fixture尚有最后一回合运行，真实gate仍等待，没有A策略结果。
+
+## 2026-10-19T21:15Z：真实门槛未达标，受限复测（D012）
+
+B1完整18/18基线回合冻结40 pair，manifest SHA256 d5b0bb3a289e7f8deae2ac81ca39ef0c664a968be33f0e4e2472fdc4abf33544。beta5同内核weighted MSE下降16.33%、boundary RMSE下降6.91%，两项差值CI上界均<0但不足20%硬线；NaN/Inf=0，不进入A。复核论文原式2–5（本地冻结HTML）：lambda换元、v−lambda*g符号、W一次均一致；逐pair实际e=35、输入step差、块/noise/归一化hash校验通过。初步解释为真实expert的去噪估计对噪声Jacobian弱、BF16与10步有限引导限制，尚不能作因果结论。
+
+预先登记第1轮受限复测：保持全部40 pair和manifest字节不变，仅beta5→10（用户允许上限），其他网格、dtype、权重与模型不变。新增gate_worker显式复用fixture并核对SHA，避免重复freeze修改manifest生成时间。若仍不足20%，不放宽阈值、不硬覆盖；按自动回退完成组合基线。原beta5报告保留。a6旧run已自然退出，GPU全空，但由于初始化故障不提交新任务；a5缺失资产不提交；B6/B7与a7仍排除。

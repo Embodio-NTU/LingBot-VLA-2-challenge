@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import time
@@ -22,8 +23,16 @@ def main(a):
             raise TimeoutError('Capture has not completed')
         time.sleep(10)
     frozen = run/'fixtures.json'
-    subprocess.run(['python3', str(code/'RTC/freeze_fixtures.py'), '--run', str(capture),
-                    '--output', str(frozen)], check=True)
+    if a.frozen_fixtures:
+        source = Path(a.frozen_fixtures)
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        if not a.fixture_sha256 or digest != a.fixture_sha256:
+            raise ValueError('Reused frozen fixture hash mismatch')
+        shutil.copyfile(source, frozen)
+        frozen.chmod(0o444)
+    else:
+        subprocess.run(['python3', str(code/'RTC/freeze_fixtures.py'), '--run', str(capture),
+                        '--output', str(frozen)], check=True)
     digest = hashlib.sha256(frozen.read_bytes()).hexdigest()
     gpus = a.gpus
     usage = subprocess.check_output(['nvidia-smi', '--query-gpu=index,memory.used',
@@ -67,6 +76,8 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     for key in ('capture', 'run', 'code'):
         p.add_argument('--'+key, required=True)
+    p.add_argument('--frozen-fixtures')
+    p.add_argument('--fixture-sha256')
     p.add_argument('--beta', type=float, default=5)
     p.add_argument('--gpus', type=int, nargs='+', default=[1,2,3,4,5,6])
     main(p.parse_args())
