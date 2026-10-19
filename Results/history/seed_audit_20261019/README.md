@@ -11,3 +11,5 @@ Manifest SHA256：`146775b0a9d25f4bf153813f4587892f57bf423ef12a27824b2753c2fb078
 - RTC验收用原r004前三个seed的18条fixture，与C无交集。RTC阶段A最终清单尚待其冻结后核对；已在协调文件请求记录，未要求更改任一路线seed。
 
 逐场景清单、指令、哈希和重叠：[audit.json](audit.json)。审计前的代码曾错误假设r001含randomized键，失败日志保留于`seed_wait_v1.log`；修复只影响重叠报告，不更改清单或有效性门槛。
+
+RTC随后追加了PROVENANCE_CORRECTION.json及SHA256SUMS.addendum，修正provenance中把原r004哈希误标为直接父版本哈希的问题；清单及场景内容未改。新增文件哈希另行验证通过，见[补充审计](seed_addendum_audit.json)。主审计已通过实际读取父manifest核验了正确的直接父版本。
