@@ -19,3 +19,15 @@
 共享seed单样本测试：a3 GPU1 click_bell clean raw seed10 valid（20261019T193951Z目录）。批量启动两次在发起仿真前失败：第一次远端环境变量提前在本地展开、第二次独占创建目录保护；均保留日志，不计作seed。实际运行 `/var/tmp/chenyuhong/rtc-seed-v1-20261019T194525Z`，PID393794，代码独立 `/var/tmp/chenyuhong/rtc-seed-code-20261019T194525Z`，计划发布 `/mnt/cyh/lingbot-shared-seeds/20261019T194525Z`。任务内按raw seed升序，保留r004前十。第一轮已有7个筛选结果，无策略评测。
 
 独立RTC模块只调用官方模型接口，不修改快照或执行器；ΠGDM按代码负时间方向使用v−λg，W只用一次，prefix no_grad；全部正确性门槛与真实连续推理验收完成前不进入A。
+
+## 2026-10-19T20:02Z：硬测试第一轮（D004）
+
+12个CPU测试11通过，outer inference_mode边界失败：cotangent在detach前被autograd临时记录，导致inference tensor不能保存到backward。修复为no_grad内构造cotangent，保持同一VJP公式与阈值。真实codec测试初次未进入数值断言：测试脚手架用SimpleNamespace漏掉模型配置默认max_action_dim；改用部署同一LingbotVLAV2Config。后续以第二轮新日志记录，不覆盖第一轮。
+
+本轮再次只读核查：a1/a4/a5/a6/a7有空闲GPU；其robotwin2共享链接指向不存在的本机/var/tmp安装，未视为仿真就绪。a4可用既有lingbotvla环境做CPU测试/模型profile；不更新环境。B6/B7不使用，a2主机密钥异常继续跳过。a3正在筛选，不抢占。
+
+## 2026-10-19T20:05Z：CPU门槛第二轮通过（D005）
+
+12/12单元测试通过。真实FeatureTransform/部署norm往返也通过：14维有效索引0–11、28、29；原始与融合块round-trip最大绝对误差均2.384185791015625e-7（门槛2e-6）。padding不可能从14维物理块反推，比较明确仅有效维。第一轮错误已修复，没有放宽阈值、硬覆盖或改执行器。远端证据 /var/tmp/chenyuhong/rtc-correctness-20261019T2000Z/{unit-round1.log,unit-round2.log,codec-round1.log,codec-round2.json}。
+
+下一步a4 GPU1做真实模型内核回归/性能测试；合成观测仅用于内核和性能，不用于真实连续pair验收。真实pair仍需从基线闭环补采。复核本地保存的论文HTML公式2–5，与当前负时间符号/标量lambda/soft mask一致。
