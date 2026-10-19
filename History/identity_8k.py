@@ -10,6 +10,7 @@ from History.target_memory import target_features,ARM_INDICES
 
 
 def main(a):
+    a.original_model=str(Path(a.original_model).resolve())
     out=Path(a.output);out.mkdir(exist_ok=False)
     cfg=yaml.safe_load(Path(a.config).read_text());cfg['data']['robot_config_root']=str(out/'configs/robot_configs')
     (out/'configs/robot_configs').mkdir(parents=True)

@@ -7,7 +7,8 @@ from torch.utils.data import Dataset
 
 class HistoryDataset(Dataset):
     def __init__(self, original, sidecars):
-        self.original=original;self.sidecars=Path(sidecars);self.tables=[]
+        self.original=original;self.sidecars=Path(sidecars) if sidecars else None;self.tables=[]
+        if self.sidecars is None:return
         for taskpath,ds in zip(original.repo_ids,original._datasets):
             task=Path(taskpath).name
             x=np.load(self.sidecars/f'{task}.npy',mmap_mode='r');v=np.load(self.sidecars/f'{task}.valid.npy',mmap_mode='r')
@@ -15,7 +16,9 @@ class HistoryDataset(Dataset):
             self.tables.append((x,v))
     def __len__(self):return len(self.original)
     def __getitem__(self,index):
-        item=self.original[index]
+        # Never let upstream retry a different frame while keeping this history.
+        item=self.original.getdata(index)
+        if self.sidecars is None:return item
         if not isinstance(item,dict):raise TypeError('Expected original VLA dict')
         ds=int(np.searchsorted(self.original.dataset_start_index,index,side='right')-1)
         local=index-self.original.dataset_start_index[ds];x,v=self.tables[ds]

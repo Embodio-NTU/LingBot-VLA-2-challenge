@@ -448,8 +448,7 @@ def main():
         if args.data.datasets_type == 'vla':
             args.data.chunk_size = args.train.chunk_size
             train_dataset = build_vla_dataset(dataset_config=args.data, model_config=args.model, config=model.config, processor=processor, use_depth_align=use_depth_align)
-            if args.train.history_sidecars:
-                train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
+            train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
             args.train.compute_train_steps(args.data.max_seq_len, args.data.train_size, len(train_dataset))
         
         train_dataloader = build_dataloader(
@@ -699,7 +698,11 @@ def main():
                     np.random.set_state(extra["numpy_rng_state"])
                     logger.info_rank0("STRICT_RESUME_RNG_VERIFIED torch_cpu,cuda,python,numpy")
                 else:
-                    logger.info_rank0("LEGACY_CHECKPOINT_RNG: only torch CPU RNG was saved by the original entry")
+                    # Original checkpoint lacks these RNGs: initialize both arms identically.
+                    torch.cuda.manual_seed(args.train.seed + args.train.global_rank)
+                    random.seed(args.train.seed + args.train.global_rank)
+                    np.random.seed(args.train.seed + args.train.global_rank)
+                    logger.info_rank0("LEGACY_CHECKPOINT_RNG: only torch CPU RNG saved; CUDA/Python/NumPy seeded identically in both arms")
                 if start_step == 0:  # resume at the end of epoch
                     iter(train_dataloader)  # clear resume state and prefetch data
                 dist.barrier()
@@ -769,6 +772,13 @@ def main():
                 assert all(batch["state"].shape[0] == args.train.micro_batch_size for batch in micro_batches), "RESUME_MICRO_BATCH_MISMATCH"
                 logger.info_rank0(f"STRICT_RESUME_BATCH_VERIFIED step={global_step} mbs={args.train.micro_batch_size} accumulation={len(micro_batches)}")
 
+            if global_step <= resume_initial_step + 3:
+                import hashlib
+                digest = hashlib.sha256()
+                for batch in micro_batches:
+                    for key in ('state', 'actions', 'lang_tokens'):
+                        digest.update(batch[key].contiguous().numpy().tobytes())
+                logger.info(f"BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={digest.hexdigest()}")
             if global_step == 1:
                 helper.print_example(example=micro_batches[0], rank=args.train.local_rank)
 
