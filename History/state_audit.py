@@ -3,6 +3,7 @@ import hashlib
 import json
 import numpy as np
 import torch
+from PIL import Image
 
 
 def fingerprint(value):
@@ -15,6 +16,9 @@ def fingerprint(value):
             x = x.detach().cpu().contiguous()
             digest.update(f'torch:{x.dtype}:{tuple(x.shape)}'.encode())
             digest.update(x.reshape(-1).view(torch.uint8).numpy().tobytes())
+        elif isinstance(x, Image.Image):
+            digest.update(f'PIL:{x.mode}:{x.size}'.encode())
+            digest.update(x.tobytes())
         elif isinstance(x, np.ndarray):
             digest.update(f'numpy:{x.dtype}:{x.shape}'.encode())
             digest.update(x.tobytes())

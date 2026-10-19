@@ -44,6 +44,14 @@ def prepare(a):
     cfg['train']['expected_resume_step'] = expected
     if a.stop_step is not None:
         cfg['train']['max_steps'] = a.stop_step
+    if a.history_lr_multiplier is not None:
+        if a.profile != 'history_8k' or a.history_lr_multiplier <= 0:
+            raise ValueError('History LR multiplier requires a positive history profile value')
+        cfg['train']['history_lr_multiplier'] = a.history_lr_multiplier
+    if a.history_dropout is not None:
+        if a.profile != 'history_8k' or not 0 <= a.history_dropout <= 1:
+            raise ValueError('Invalid history dropout override')
+        cfg['train']['history_dropout'] = a.history_dropout
     if cfg['train']['max_steps'] <= expected:
         raise ValueError('Stop step must exceed resume step')
     run.mkdir(parents=True, exist_ok=False)
@@ -95,4 +103,6 @@ if __name__ == '__main__':
     p.add_argument('--run-dir', required=True)
     p.add_argument('--stop-step', type=int)
     p.add_argument('--resume-step', type=int)
+    p.add_argument('--history-lr-multiplier', type=float)
+    p.add_argument('--history-dropout', type=float)
     prepare(p.parse_args())

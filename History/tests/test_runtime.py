@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 import torch
+from PIL import Image
 from History.memory import HistoryEncoder
 from History.target_memory import TargetEpisodeHistory
 from History.evaluation.runtime import SessionMemory
@@ -39,6 +40,8 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(assert_same(x,x,'same'),fingerprint(x))
         y=dict(x,tensor=x['tensor']+1)
         with self.assertRaisesRegex(ValueError,'MISMATCH'):assert_same(x,y,'corrupt')
+        image=Image.fromarray(np.zeros((2,2,3),dtype=np.uint8))
+        self.assertEqual(fingerprint(image),fingerprint(image.copy()))
 
 
 if __name__=='__main__':unittest.main()
