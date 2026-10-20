@@ -8,6 +8,31 @@ from History.evaluation.health import snapshot
 from History.evaluation.statistics import paired,setting_summary,C_TASKS,select_k,select_k10_extension,dependency_warning
 
 
+def reuse_provenance(root):
+    """Keep imported evidence distinguishable and reject post-audit mutation."""
+    root=Path(root);contract_path=root/'REUSE_CONTRACT.json'
+    if not contract_path.exists():return None
+    proof_path=root/'REUSE_VERIFIED.json'
+    if not proof_path.exists():raise ValueError('Reused cohort is not yet verified')
+    contract=json.loads(contract_path.read_text());proof=json.loads(proof_path.read_text())
+    sha=hashlib.sha256(contract_path.read_bytes()).hexdigest()
+    if proof.get('contract_sha256')!=sha:raise ValueError('Reuse contract changed after verification')
+    entries=proof['episodes'];expected=contract['selection']
+    if len(entries)!=len(expected) or {e['id'] for e in entries}!=set(expected):
+        raise ValueError('Reuse proof does not cover the frozen cohort')
+    for entry in entries:
+        selected=expected[entry['id']]
+        if any(entry[k]!=selected[k] for k in ['source','episode']):raise ValueError('Reuse source changed')
+        path=Path(entry['episode'])/'result.json'
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=entry['result_sha256']:
+            raise ValueError('Reused result changed after verification')
+    return dict(kind=contract['kind'],contract_sha256=sha,
+                verification_sha256=hashlib.sha256(proof_path.read_bytes()).hexdigest(),
+                counts={s:sum(e['source']==s for e in entries) for s in ['prior_valid','fixed_fill']},
+                source_rule=contract['source_rule'],timeout_interpretation=contract['timeout_interpretation'],
+                protocol_audit=contract['protocol_audit'],protocol_audit_sha256=contract['protocol_audit_sha256'])
+
+
 def collect(roots,groups=None,require_complete=True):
     rows=[];sources=[];planned={}
     for root in map(Path,roots):
@@ -22,7 +47,10 @@ def collect(roots,groups=None,require_complete=True):
         for path in sorted(root.glob('workers/*/episodes/*/result.json')):
             row=json.loads(path.read_text())
             if row['group'] in selected:rows.append(row)
-        sources.append(dict(root=str(root),plan_sha256=hashlib.sha256((root/'plan.json').read_bytes()).hexdigest()))
+        source=dict(root=str(root),plan_sha256=hashlib.sha256((root/'plan.json').read_bytes()).hexdigest())
+        reuse=reuse_provenance(root)
+        if reuse:source['reuse']=reuse
+        sources.append(source)
     if groups is not None and set(planned)!=set(groups):raise ValueError('Requested group is absent')
     keys=[(r['group'],r['setting'],r['task'],r['seed']) for r in rows]
     if len(set(keys))!=len(keys):raise ValueError('Duplicate result rows')
@@ -80,6 +108,12 @@ def write_report(out,rows,sources,health,decision=None):
         content.append(f"| {r['a']} − {r['b']} | {r['setting']} | {'C six' if r['exclude_c_tasks'] else 'none'} | {r['n']} | {100*r['delta']:+.1f} {interval(r['delta_ci'])} | {r['mcnemar_exact_p']:.5g} |")
     content+=['','1000 pooled paired task-seed bootstrap draws, seed20261017; task-stratified sensitivity intervals remain in JSON. '+
               'Non-significance means no detected degradation, not proven non-inferiority. All statuses and denominators remain in episodes.csv.']
+    for source in sources:
+        reuse=source.get('reuse')
+        if reuse:
+            content+=['',f"Reused evidence: {reuse['counts']['prior_valid']} previously completed valid episodes + "
+                      f"{reuse['counts']['fixed_fill']} frozen missing-episode fills. "+reuse['source_rule']+'. '+
+                      reuse['timeout_interpretation']+' Original result bytes and paths are retained and reverified.']
     if decision:content+=['','```json',json.dumps(decision,indent=2),'```']
     (out/'README.md').write_text('\n'.join(content)+'\n')
     return report

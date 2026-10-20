@@ -1,0 +1,704 @@
+{
+  "time_utc": "2026-10-20T05:23:04.749974+00:00",
+  "complete_observed_processes": false,
+  "sources": [
+    {
+      "folder": "/mnt/cyh/lingbot-history-resume-20261019_192900/resource_audit_20261019T234118Z/lyg2112",
+      "hostname": "lyg2112",
+      "snapshot_utc": "2026-10-20T05:22:56.689626+00:00",
+      "sampling_seconds": 30,
+      "first_event_epoch": 1792453301.7879121,
+      "status_sha256": "87addb5b5085d7bdcef5dad0d82177087cdb211080318d8949d16bc3df24fd1c",
+      "events_sha256": "73b285d4583ed73448b3fed3a4ae981f76dc7e079141ed55a7d00ccbeba390de"
+    },
+    {
+      "folder": "/mnt/cyh/lingbot-history-resume-20261019_192900/resource_audit_20261019T234118Z/lyg2120",
+      "hostname": "lyg2120",
+      "snapshot_utc": "2026-10-20T05:22:52.616790+00:00",
+      "sampling_seconds": 30,
+      "first_event_epoch": 1792453303.7231774,
+      "status_sha256": "9cfa53705ff373a66555be6f464a739a80d4f657247407256bd396ff2a8584c2",
+      "events_sha256": "4eacea727de02c79d97c64b93b710abc87d15f219a1c3d6e81ab57c87df70bc6"
+    },
+    {
+      "folder": "/mnt/cyh/lingbot-history-resume-20261019_192900/resource_audit_20261019T234118Z/lyg2111",
+      "hostname": "lyg2111",
+      "snapshot_utc": "2026-10-20T05:22:48.392919+00:00",
+      "sampling_seconds": 30,
+      "first_event_epoch": 1792453304.027602,
+      "status_sha256": "8bda8cdfa86ef78de790f7eab81ed718716bb6f2e2095b6d9a17c1f882b70f90",
+      "events_sha256": "362330a1d6d6e5a92e62a2712a0bbe2606de7c51565e7506c1b0a297bfdcd1ea"
+    },
+    {
+      "folder": "/mnt/cyh/lingbot-history-resume-20261019_192900/resource_audit_20261019T234118Z/lyg2121",
+      "hostname": "lyg2121",
+      "snapshot_utc": "2026-10-20T05:22:39.483834+00:00",
+      "sampling_seconds": 30,
+      "first_event_epoch": 1792460098.8101616,
+      "status_sha256": "e0f416f3b15b101bb3d47c0902d3db1b2559b51c15feb2f7f8bbd7546512071e",
+      "events_sha256": "af94d236199589699c379d353f56b7e74e3497a64c47578f7e24465a755fe035"
+    },
+    {
+      "folder": "/mnt/cyh/lingbot-history-resume-20261019_192900/resource_audit_20261019T234118Z/lyg2108",
+      "hostname": "lyg2108",
+      "snapshot_utc": "2026-10-20T05:22:51.686090+00:00",
+      "sampling_seconds": 30,
+      "first_event_epoch": 1792460104.1477823,
+      "status_sha256": "68c44b60b91a570799aea876f5151449a9f02afa3e75ffe8cd2adf0e2edc9e69",
+      "events_sha256": "dff474a29388fd4163300da0852426497f411fa258e8ec1b2b28259e0f645a73"
+    },
+    {
+      "folder": "/mnt/cyh/lingbot-history-resume-20261019_192900/resource_audit_20261019T234118Z/lyg2024",
+      "hostname": "lyg2024",
+      "snapshot_utc": "2026-10-20T05:22:34.495956+00:00",
+      "sampling_seconds": 30,
+      "first_event_epoch": 1792472816.472152,
+      "status_sha256": "89f3b8d2c9180b7438ca2d804deb633eb6ac81bbc6bb7ec24a351a25a17b2a3d",
+      "events_sha256": "5b3d2c96df52f80ba1f2806b68dd89ca4437b2e0f40e7a221b1250268586678c"
+    }
+  ],
+  "usage": {
+    "all": {
+      "gpu_hours_lower": 227.79873196005815,
+      "gpu_hours_upper": 228.1253901398844,
+      "devices": [
+        {
+          "hostname": "lyg2024",
+          "gpu_uuid": "GPU-355d1afa-ef6b-61e1-77ce-35c9bed16067",
+          "processes": 9,
+          "gpu_hours_lower": 0.14580814368195005,
+          "gpu_hours_upper": 0.16257164948516423
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-264d41c6-3bd3-9843-9491-44aea6712e07",
+          "processes": 15,
+          "gpu_hours_lower": 1.0953787778483497,
+          "gpu_hours_upper": 1.1003516917096243
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-51ad1096-5149-adb2-b397-9a955c052624",
+          "processes": 18,
+          "gpu_hours_lower": 1.1875371607806948,
+          "gpu_hours_upper": 1.209409459564421
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-65cb5d9c-e5c4-332d-7823-f43135e7aaa7",
+          "processes": 15,
+          "gpu_hours_lower": 1.100393358402782,
+          "gpu_hours_upper": 1.100393358402782
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-b20b2f53-df45-6b9a-d929-e8a78b9ee158",
+          "processes": 16,
+          "gpu_hours_lower": 1.0949731331401402,
+          "gpu_hours_upper": 1.1003433583842384
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-ddd8ebcb-a565-870b-9300-248815e61350",
+          "processes": 18,
+          "gpu_hours_lower": 1.1748918687634997,
+          "gpu_hours_upper": 1.2000227055284711
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-e139ee90-dc13-1a6f-1a55-82ca699b5ecf",
+          "processes": 16,
+          "gpu_hours_lower": 1.0997863099972407,
+          "gpu_hours_upper": 1.1003350250588524
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-f5757492-5475-6009-0b6d-fb4b86afb229",
+          "processes": 14,
+          "gpu_hours_lower": 1.1003878028525247,
+          "gpu_hours_upper": 1.1003878028525247
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-0205da95-ac8f-d31a-1e8f-2ff60f44c366",
+          "processes": 76,
+          "gpu_hours_lower": 8.772379994591077,
+          "gpu_hours_upper": 8.786635067595375
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-6f975de3-296a-15c6-888e-f859a0b25626",
+          "processes": 70,
+          "gpu_hours_lower": 8.78736189895206,
+          "gpu_hours_upper": 8.803628588649962
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-8f42bb08-29d0-e56e-d134-1aa036fd2f24",
+          "processes": 77,
+          "gpu_hours_lower": 8.800066183076964,
+          "gpu_hours_upper": 8.803584144181675
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-9265e40a-2289-e192-4a18-8a708d16fd6c",
+          "processes": 74,
+          "gpu_hours_lower": 8.766945618126128,
+          "gpu_hours_upper": 8.783728922406832
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-c517ebfa-1cb7-afa8-a447-e042a5d08555",
+          "processes": 73,
+          "gpu_hours_lower": 8.75327895535363,
+          "gpu_hours_upper": 8.765281366374758
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-c8e3a17e-252e-42a3-a9de-448307882caa",
+          "processes": 75,
+          "gpu_hours_lower": 8.83571050994926,
+          "gpu_hours_upper": 8.84185636639595
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-cd0c5eae-1ad4-dec3-3172-801a33f7ba23",
+          "processes": 66,
+          "gpu_hours_lower": 8.750445706778102,
+          "gpu_hours_upper": 8.764971490502358
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-f04cd33a-0067-39be-f40b-ed0583084aff",
+          "processes": 81,
+          "gpu_hours_lower": 8.917357727620336,
+          "gpu_hours_upper": 8.93479277531306
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-0419be60-8ab3-b9e8-b45f-3d3b7b73c78f",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-118acfd5-34c4-25b1-7710-92d16f5b09c8",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-37a20b80-10dd-66c1-19e9-ce4f9700a624",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-95f084ec-608e-e0cc-405d-5a3dd4824ea1",
+          "processes": 1,
+          "gpu_hours_lower": 8.890886007348696,
+          "gpu_hours_upper": 8.890886007348696
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-9e0aae25-5746-a693-24a4-e887236b14d5",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-e941bed1-f38a-3aa6-ea21-c7fc04a84d62",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-ee5dbc94-acab-d3c9-7c03-aa162253e6cd",
+          "processes": 1,
+          "gpu_hours_lower": 8.890886007348696,
+          "gpu_hours_upper": 8.890886007348696
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-f0e3684d-d641-3b1a-1688-679222c9a36f",
+          "processes": 1,
+          "gpu_hours_lower": 8.890886007348696,
+          "gpu_hours_upper": 8.890886007348696
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-5e57b37b-c963-ee04-1c7c-1a95bb3f0989",
+          "processes": 10,
+          "gpu_hours_lower": 8.70150334265497,
+          "gpu_hours_upper": 8.709914298123783
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-6ac60e91-7061-a0fd-677f-4cecdbce40b6",
+          "processes": 8,
+          "gpu_hours_lower": 8.701378342641725,
+          "gpu_hours_upper": 8.709789298110538
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-88dc3b07-1303-e1d9-af47-62c2158f91ac",
+          "processes": 9,
+          "gpu_hours_lower": 8.701420009268654,
+          "gpu_hours_upper": 8.709830964737469
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-970132c5-5fe6-3798-5e72-4f8d10e3a48f",
+          "processes": 10,
+          "gpu_hours_lower": 8.701436675985654,
+          "gpu_hours_upper": 8.709847631454467
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-9c6afb4c-9514-fb4d-815a-118d2a079330",
+          "processes": 10,
+          "gpu_hours_lower": 8.701392231517367,
+          "gpu_hours_upper": 8.709803186986182
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-afbfaac9-e42e-ac0c-05d3-653c2d284f01",
+          "processes": 10,
+          "gpu_hours_lower": 8.701403342617883,
+          "gpu_hours_upper": 8.709814298086696
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-c3a109bb-d44a-25ff-3fba-7e558b935cdf",
+          "processes": 9,
+          "gpu_hours_lower": 8.701411675943268,
+          "gpu_hours_upper": 8.709822631412083
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-cc73c826-01b0-1c8d-e0ab-bb933c86dc19",
+          "processes": 10,
+          "gpu_hours_lower": 8.70136723154121,
+          "gpu_hours_upper": 8.709778187010023
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-36a74606-53f2-c389-57fa-01bdcbb865f6",
+          "processes": 11,
+          "gpu_hours_lower": 1.0799937260813184,
+          "gpu_hours_upper": 1.0883752249346839
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-3c232feb-6779-2741-a3a2-78b20949b451",
+          "processes": 15,
+          "gpu_hours_lower": 1.1281623046927982,
+          "gpu_hours_upper": 1.1532912374867332
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-6fd4aa34-51a6-866c-7f1c-4dec6419b418",
+          "processes": 11,
+          "gpu_hours_lower": 1.0967371761136584,
+          "gpu_hours_upper": 1.0967371761136584
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-a68ecd47-6342-6a10-d2c4-d92b68dd18a8",
+          "processes": 16,
+          "gpu_hours_lower": 1.096731620563401,
+          "gpu_hours_upper": 1.096731620563401
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-a79c5768-202e-73a9-bf13-3e4b97848c8a",
+          "processes": 16,
+          "gpu_hours_lower": 1.0715920242998336,
+          "gpu_hours_upper": 1.0799687261051603
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-a8ef7210-496a-71b5-7e54-2cd7cb26c436",
+          "processes": 17,
+          "gpu_hours_lower": 1.128232277697987,
+          "gpu_hours_upper": 1.1533663101991019
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-bc9d2710-531e-93c9-280c-0694b295b798",
+          "processes": 14,
+          "gpu_hours_lower": 1.0380824404292637,
+          "gpu_hours_upper": 1.0464618142445883
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-c526ac91-9cc0-5a0d-5ae7-cf48e5eb60d5",
+          "processes": 15,
+          "gpu_hours_lower": 1.0380824404292637,
+          "gpu_hours_upper": 1.0464618142445883
+        }
+      ]
+    },
+    "evaluation": {
+      "gpu_hours_lower": 90.71407669425012,
+      "gpu_hours_upper": 90.97344723032583,
+      "devices": [
+        {
+          "hostname": "lyg2024",
+          "gpu_uuid": "GPU-355d1afa-ef6b-61e1-77ce-35c9bed16067",
+          "processes": 9,
+          "gpu_hours_lower": 0.14580814368195005,
+          "gpu_hours_upper": 0.16257164948516423
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-264d41c6-3bd3-9843-9491-44aea6712e07",
+          "processes": 15,
+          "gpu_hours_lower": 1.0953787778483497,
+          "gpu_hours_upper": 1.1003516917096243
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-51ad1096-5149-adb2-b397-9a955c052624",
+          "processes": 18,
+          "gpu_hours_lower": 1.1875371607806948,
+          "gpu_hours_upper": 1.209409459564421
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-65cb5d9c-e5c4-332d-7823-f43135e7aaa7",
+          "processes": 15,
+          "gpu_hours_lower": 1.100393358402782,
+          "gpu_hours_upper": 1.100393358402782
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-b20b2f53-df45-6b9a-d929-e8a78b9ee158",
+          "processes": 16,
+          "gpu_hours_lower": 1.0949731331401402,
+          "gpu_hours_upper": 1.1003433583842384
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-ddd8ebcb-a565-870b-9300-248815e61350",
+          "processes": 18,
+          "gpu_hours_lower": 1.1748918687634997,
+          "gpu_hours_upper": 1.2000227055284711
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-e139ee90-dc13-1a6f-1a55-82ca699b5ecf",
+          "processes": 16,
+          "gpu_hours_lower": 1.0997863099972407,
+          "gpu_hours_upper": 1.1003350250588524
+        },
+        {
+          "hostname": "lyg2108",
+          "gpu_uuid": "GPU-f5757492-5475-6009-0b6d-fb4b86afb229",
+          "processes": 14,
+          "gpu_hours_lower": 1.1003878028525247,
+          "gpu_hours_upper": 1.1003878028525247
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-0205da95-ac8f-d31a-1e8f-2ff60f44c366",
+          "processes": 76,
+          "gpu_hours_lower": 8.772379994591077,
+          "gpu_hours_upper": 8.786635067595375
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-6f975de3-296a-15c6-888e-f859a0b25626",
+          "processes": 70,
+          "gpu_hours_lower": 8.78736189895206,
+          "gpu_hours_upper": 8.803628588649962
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-8f42bb08-29d0-e56e-d134-1aa036fd2f24",
+          "processes": 77,
+          "gpu_hours_lower": 8.800066183076964,
+          "gpu_hours_upper": 8.803584144181675
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-9265e40a-2289-e192-4a18-8a708d16fd6c",
+          "processes": 74,
+          "gpu_hours_lower": 8.766945618126128,
+          "gpu_hours_upper": 8.783728922406832
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-c517ebfa-1cb7-afa8-a447-e042a5d08555",
+          "processes": 73,
+          "gpu_hours_lower": 8.75327895535363,
+          "gpu_hours_upper": 8.765281366374758
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-c8e3a17e-252e-42a3-a9de-448307882caa",
+          "processes": 75,
+          "gpu_hours_lower": 8.83571050994926,
+          "gpu_hours_upper": 8.84185636639595
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-cd0c5eae-1ad4-dec3-3172-801a33f7ba23",
+          "processes": 66,
+          "gpu_hours_lower": 8.750445706778102,
+          "gpu_hours_upper": 8.764971490502358
+        },
+        {
+          "hostname": "lyg2111",
+          "gpu_uuid": "GPU-f04cd33a-0067-39be-f40b-ed0583084aff",
+          "processes": 81,
+          "gpu_hours_lower": 8.917357727620336,
+          "gpu_hours_upper": 8.93479277531306
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-5e57b37b-c963-ee04-1c7c-1a95bb3f0989",
+          "processes": 9,
+          "gpu_hours_lower": 0.45680744177765314,
+          "gpu_hours_upper": 0.45680744177765314
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-6ac60e91-7061-a0fd-677f-4cecdbce40b6",
+          "processes": 7,
+          "gpu_hours_lower": 0.4566852195395364,
+          "gpu_hours_upper": 0.4566852195395364
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-88dc3b07-1303-e1d9-af47-62c2158f91ac",
+          "processes": 8,
+          "gpu_hours_lower": 0.4567241083913379,
+          "gpu_hours_upper": 0.4567241083913379
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-970132c5-5fe6-3798-5e72-4f8d10e3a48f",
+          "processes": 9,
+          "gpu_hours_lower": 0.4567407751083374,
+          "gpu_hours_upper": 0.4567407751083374
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-9c6afb4c-9514-fb4d-815a-118d2a079330",
+          "processes": 9,
+          "gpu_hours_lower": 0.4566991084151798,
+          "gpu_hours_upper": 0.4566991084151798
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-afbfaac9-e42e-ac0c-05d3-653c2d284f01",
+          "processes": 9,
+          "gpu_hours_lower": 0.4567102195156945,
+          "gpu_hours_upper": 0.4567102195156945
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-c3a109bb-d44a-25ff-3fba-7e558b935cdf",
+          "processes": 8,
+          "gpu_hours_lower": 0.45671855284108054,
+          "gpu_hours_upper": 0.45671855284108054
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-cc73c826-01b0-1c8d-e0ab-bb933c86dc19",
+          "processes": 9,
+          "gpu_hours_lower": 0.4566741084390216,
+          "gpu_hours_upper": 0.4566741084390216
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-36a74606-53f2-c389-57fa-01bdcbb865f6",
+          "processes": 11,
+          "gpu_hours_lower": 1.0799937260813184,
+          "gpu_hours_upper": 1.0883752249346839
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-3c232feb-6779-2741-a3a2-78b20949b451",
+          "processes": 15,
+          "gpu_hours_lower": 1.1281623046927982,
+          "gpu_hours_upper": 1.1532912374867332
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-6fd4aa34-51a6-866c-7f1c-4dec6419b418",
+          "processes": 11,
+          "gpu_hours_lower": 1.0967371761136584,
+          "gpu_hours_upper": 1.0967371761136584
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-a68ecd47-6342-6a10-d2c4-d92b68dd18a8",
+          "processes": 16,
+          "gpu_hours_lower": 1.096731620563401,
+          "gpu_hours_upper": 1.096731620563401
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-a79c5768-202e-73a9-bf13-3e4b97848c8a",
+          "processes": 16,
+          "gpu_hours_lower": 1.0715920242998336,
+          "gpu_hours_upper": 1.0799687261051603
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-a8ef7210-496a-71b5-7e54-2cd7cb26c436",
+          "processes": 17,
+          "gpu_hours_lower": 1.128232277697987,
+          "gpu_hours_upper": 1.1533663101991019
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-bc9d2710-531e-93c9-280c-0694b295b798",
+          "processes": 14,
+          "gpu_hours_lower": 1.0380824404292637,
+          "gpu_hours_upper": 1.0464618142445883
+        },
+        {
+          "hostname": "lyg2121",
+          "gpu_uuid": "GPU-c526ac91-9cc0-5a0d-5ae7-cf48e5eb60d5",
+          "processes": 15,
+          "gpu_hours_lower": 1.0380824404292637,
+          "gpu_hours_upper": 1.0464618142445883
+        }
+      ]
+    },
+    "training": {
+      "gpu_hours_lower": 137.08465526580815,
+      "gpu_hours_upper": 137.15194290955864,
+      "devices": [
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-0419be60-8ab3-b9e8-b45f-3d3b7b73c78f",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-118acfd5-34c4-25b1-7710-92d16f5b09c8",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-37a20b80-10dd-66c1-19e9-ce4f9700a624",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-95f084ec-608e-e0cc-405d-5a3dd4824ea1",
+          "processes": 1,
+          "gpu_hours_lower": 8.890886007348696,
+          "gpu_hours_upper": 8.890886007348696
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-9e0aae25-5746-a693-24a4-e887236b14d5",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-e941bed1-f38a-3aa6-ea21-c7fc04a84d62",
+          "processes": 1,
+          "gpu_hours_lower": 8.890888785123826,
+          "gpu_hours_upper": 8.890888785123826
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-ee5dbc94-acab-d3c9-7c03-aa162253e6cd",
+          "processes": 1,
+          "gpu_hours_lower": 8.890886007348696,
+          "gpu_hours_upper": 8.890886007348696
+        },
+        {
+          "hostname": "lyg2112",
+          "gpu_uuid": "GPU-f0e3684d-d641-3b1a-1688-679222c9a36f",
+          "processes": 1,
+          "gpu_hours_lower": 8.890886007348696,
+          "gpu_hours_upper": 8.890886007348696
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-5e57b37b-c963-ee04-1c7c-1a95bb3f0989",
+          "processes": 1,
+          "gpu_hours_lower": 8.244695900877316,
+          "gpu_hours_upper": 8.25310685634613
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-6ac60e91-7061-a0fd-677f-4cecdbce40b6",
+          "processes": 1,
+          "gpu_hours_lower": 8.244693123102188,
+          "gpu_hours_upper": 8.253104078571
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-88dc3b07-1303-e1d9-af47-62c2158f91ac",
+          "processes": 1,
+          "gpu_hours_lower": 8.244695900877316,
+          "gpu_hours_upper": 8.25310685634613
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-970132c5-5fe6-3798-5e72-4f8d10e3a48f",
+          "processes": 1,
+          "gpu_hours_lower": 8.244695900877316,
+          "gpu_hours_upper": 8.25310685634613
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-9c6afb4c-9514-fb4d-815a-118d2a079330",
+          "processes": 1,
+          "gpu_hours_lower": 8.244693123102188,
+          "gpu_hours_upper": 8.253104078571
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-afbfaac9-e42e-ac0c-05d3-653c2d284f01",
+          "processes": 1,
+          "gpu_hours_lower": 8.244693123102188,
+          "gpu_hours_upper": 8.253104078571
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-c3a109bb-d44a-25ff-3fba-7e558b935cdf",
+          "processes": 1,
+          "gpu_hours_lower": 8.244693123102188,
+          "gpu_hours_upper": 8.253104078571
+        },
+        {
+          "hostname": "lyg2120",
+          "gpu_uuid": "GPU-cc73c826-01b0-1c8d-e0ab-bb933c86dc19",
+          "processes": 1,
+          "gpu_hours_lower": 8.244693123102188,
+          "gpu_hours_upper": 8.253104078571
+        }
+      ]
+    }
+  },
+  "interpretation": "Per-device union of process lifetimes; lower/upper bound only the observed exit interval",
+  "limitations": [
+    "Includes loading, idle gaps inside persistent services, and teardown; not CUDA compute hours",
+    "Start time is process creation, possibly before its first CUDA allocation",
+    "Earlier exited work (including Stage A) and sub-interval processes are not covered",
+    "Active processes are counted only through the snapshot time",
+    "Category hours may overlap; use the all-category union as the total"
+  ]
+}
