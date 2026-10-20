@@ -207,3 +207,11 @@ D031交付补记：ROG Windows桌面包及快捷方式已创建；目标端64文
 05:16:36UTC在新私有目录/var/tmp/chenyuhong/rtc-20261020T051636Z-rtc-k35派发：B1 GPU1–6为72回合、a1/a3 GPU1–7各84回合。启动前核验当前hostname、空闲、磁盘及协调记录。B1 GPU7已有历史路线任务，完全避开；B6/B7禁用，GPU0不处理。预计20–35episodeGPUh；本地Operations/rtc/rtc-success-k35-20261020T051621Z保留冻结计划及scope。
 
 独立监控只负责数值/异常/磁盘保护、收集和报告，不负责派发下一阶段。完整240覆盖验证后，报告同时核对精度/归一化/checkpoint proofs，列出逐任务clean/randomized成功率及对原始/组合的配对CI和exact检验。6项统计/收集回归通过。视觉判断继续由用户负责。
+
+## 2026-10-20：用户指定RTC240回合完成（D033）
+
+06:37UTC（北京时间14:37）完成240/240，所有valid、非有限/运行异常/无效场景均0，20.29824episodeGPUh。RTC8k/k35/beta10 clean101/120=84.17%，与原始/组合均相同；randomized37/120=30.83%，原始33/120=27.50%、组合38/120=31.67%。对原始randomized差+3.33pp CI[0,7.50]、5gained/1lost、p0.21875；对组合−0.83pp CI[−5,3.33]、p1。未证实成功率改善或优于组合，不将边界数值改善直接等同任务收益。
+
+报告Results/rtc/rtc-k35-requested-20261020T063709Z含逐任务表、配对CI/exact、720行（240新RTC+480既有参考）的CSV、完整数值审计摘要和配置。覆盖/scene与checkpoint元信息验证通过，原SHA256SUMS全部通过；解释另写interpretation.md不覆盖自动报告。原始录像不做新的代理视觉分类。
+
+查询确认B1/a1/a3本run complete72/84/84且无活跃进程，当前B1其他占用不处理。主campaign USER_REVIEW_HOLD保持，没有下一阶段派发。用户决定后续验收及推进。

@@ -1,0 +1,40 @@
+{
+  "created": "2026-10-20T05:16:21.455484+00:00",
+  "user_requested": "Six listed tasks; same 20 episodes per setting as prior table; RTC k35 actual success",
+  "planned_episodes": 240,
+  "tasks": [
+    "click_alarmclock",
+    "click_bell",
+    "hanging_mug",
+    "lift_pot",
+    "move_can_pot",
+    "place_can_basket"
+  ],
+  "checkpoint": "8k",
+  "k": 35,
+  "beta": 10,
+  "alpha": 1,
+  "d": 0,
+  "settings": [
+    "clean",
+    "randomized"
+  ],
+  "episodes_per_task_setting": 20,
+  "seed_manifest_sha256": "cd56ca2ec4038f21d632d539043143636fb5e776fb82194f786c0a485b2e6ae3",
+  "policy_seed": 0,
+  "precision": "bf16",
+  "vision_attention": "flash_attention_2",
+  "compile": false,
+  "H": 50,
+  "flow_steps": 10,
+  "baselines": "Existing original/combined k35 stage-A rows, identical paired case hashes",
+  "manual_demo_excluded": true,
+  "main_campaign_hold_unchanged": true,
+  "automatic_next_stage": false,
+  "visual_review": "user only",
+  "kernel_control": "No new grad_zero episodes in user-specified 240 RTC scope; compare deployed configurations, not pure guidance attribution",
+  "estimated_episode_gpu_hours": [
+    20,
+    35
+  ]
+}

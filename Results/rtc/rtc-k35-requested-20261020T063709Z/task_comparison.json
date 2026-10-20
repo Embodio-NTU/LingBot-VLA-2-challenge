@@ -1,0 +1,1034 @@
+{
+  "click_bell/clean": {
+    "success": {
+      "original": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 20
+      },
+      "combined": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 20
+      },
+      "rtc": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 20
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "click_bell/randomized": {
+    "success": {
+      "original": {
+        "estimate": 0.75,
+        "ci95": [
+          0.55,
+          0.95
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 15
+      },
+      "combined": {
+        "estimate": 0.8,
+        "ci95": [
+          0.6,
+          0.95
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 16
+      },
+      "rtc": {
+        "estimate": 0.75,
+        "ci95": [
+          0.55,
+          0.95
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 15
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": -0.05,
+        "ci95": [
+          -0.15,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "click_alarmclock/clean": {
+    "success": {
+      "original": {
+        "estimate": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 18
+      },
+      "combined": {
+        "estimate": 0.95,
+        "ci95": [
+          0.85,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 19
+      },
+      "rtc": {
+        "estimate": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 18
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": -0.05,
+        "ci95": [
+          -0.1512499999999999,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "click_alarmclock/randomized": {
+    "success": {
+      "original": {
+        "estimate": 0.55,
+        "ci95": [
+          0.34875000000000006,
+          0.75
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 11
+      },
+      "combined": {
+        "estimate": 0.6,
+        "ci95": [
+          0.35,
+          0.8
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 12
+      },
+      "rtc": {
+        "estimate": 0.6,
+        "ci95": [
+          0.4,
+          0.8
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 12
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 1,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.15,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 1,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "hanging_mug/clean": {
+    "success": {
+      "original": {
+        "estimate": 0.6,
+        "ci95": [
+          0.4,
+          0.8
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 12
+      },
+      "combined": {
+        "estimate": 0.75,
+        "ci95": [
+          0.55,
+          0.95
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 15
+      },
+      "rtc": {
+        "estimate": 0.6,
+        "ci95": [
+          0.35,
+          0.8
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 12
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.25,
+          0.20124999999999887
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 3,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": -0.15,
+        "ci95": [
+          -0.4,
+          0.1
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 2,
+        "lost": 5,
+        "mcnemar_p": 0.453125
+      }
+    }
+  },
+  "hanging_mug/randomized": {
+    "success": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 0
+      },
+      "combined": {
+        "estimate": 0.1,
+        "ci95": [
+          0.0,
+          0.25
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 2
+      },
+      "rtc": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 1,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": -0.05,
+        "ci95": [
+          -0.15,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "lift_pot/clean": {
+    "success": {
+      "original": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 20
+      },
+      "combined": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 20
+      },
+      "rtc": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 20
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "lift_pot/randomized": {
+    "success": {
+      "original": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      },
+      "combined": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      },
+      "rtc": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "move_can_pot/clean": {
+    "success": {
+      "original": {
+        "estimate": 0.85,
+        "ci95": [
+          0.7,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 17
+      },
+      "combined": {
+        "estimate": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 18
+      },
+      "rtc": {
+        "estimate": 0.85,
+        "ci95": [
+          0.7,
+          1.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 17
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": -0.05,
+        "ci95": [
+          -0.15,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "move_can_pot/randomized": {
+    "success": {
+      "original": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      },
+      "combined": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      },
+      "rtc": {
+        "estimate": 0.05,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 1
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 0,
+        "lost": 0,
+        "mcnemar_p": 1.0
+      }
+    }
+  },
+  "place_can_basket/clean": {
+    "success": {
+      "original": {
+        "estimate": 0.7,
+        "ci95": [
+          0.5,
+          0.9
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 14
+      },
+      "combined": {
+        "estimate": 0.45,
+        "ci95": [
+          0.25,
+          0.65
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 9
+      },
+      "rtc": {
+        "estimate": 0.7,
+        "ci95": [
+          0.5,
+          0.9
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 14
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.25,
+          0.25
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 3,
+        "mcnemar_p": 1.0
+      },
+      "combined": {
+        "estimate": 0.25,
+        "ci95": [
+          0.05,
+          0.5
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 6,
+        "lost": 1,
+        "mcnemar_p": 0.125
+      }
+    }
+  },
+  "place_can_basket/randomized": {
+    "success": {
+      "original": {
+        "estimate": 0.25,
+        "ci95": [
+          0.05,
+          0.45
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 5
+      },
+      "combined": {
+        "estimate": 0.3,
+        "ci95": [
+          0.1,
+          0.5
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 6
+      },
+      "rtc": {
+        "estimate": 0.35,
+        "ci95": [
+          0.15,
+          0.55
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "counts": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0
+        },
+        "attempts": 20,
+        "successes": 7
+      }
+    },
+    "paired": {
+      "original": {
+        "estimate": 0.1,
+        "ci95": [
+          -0.1,
+          0.3
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 1,
+        "mcnemar_p": 0.625
+      },
+      "combined": {
+        "estimate": 0.05,
+        "ci95": [
+          -0.1,
+          0.2
+        ],
+        "tasks": 1,
+        "scene_clusters": 20,
+        "pairs": 20,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 2,
+        "lost": 1,
+        "mcnemar_p": 1.0
+      }
+    }
+  }
+}
