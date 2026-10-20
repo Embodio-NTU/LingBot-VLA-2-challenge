@@ -89,4 +89,23 @@ class PipelineSafety(unittest.TestCase):
                 p.overlap_selected_d();start.assert_not_called()
 
 
+    def test_external_node_storage_and_environment_reach_queue(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pipeline=self.pipeline(directory)
+            pipeline.c.update(eval_nodes=dict(history=[dict(alias='remote',hostname='remote-host',gpus=[2],
+                output_base='/account-owned',env=dict(PATH='/ffmpeg/bin:/usr/bin',PYTHONDONTWRITEBYTECODE='1'))]),coord='/coord')
+            for key in ['simulator','runtime','sim_env','cuda','config']:pipeline.c[key]='/'+key
+            pipeline.s['jobs']['export_history']=dict(output='/export/history')
+            with patch('History.pipeline.remote',return_value=None) as remote,patch('History.pipeline.launch',side_effect=lambda *args,**kwargs:dict(pid=321,log='/log')) as launch:
+                pipeline.start_cohort('dependency','dependency',[35],dict(manifest='/manifest',sha256='sha',cases='/cases'),arms=('history',))
+            cohort=Path(pipeline.s['jobs']['dependency']['root']).name
+            queue=launch.call_args_list[0]
+            self.assertEqual(queue.args[0],'remote')
+            self.assertIn('/account-owned/'+cohort+'_queue_history',queue.args[1])
+            self.assertEqual(queue.args[4]['PATH'],'/ffmpeg/bin:/usr/bin')
+            self.assertEqual(queue.args[4]['PYTHONDONTWRITEBYTECODE'],'1')
+            self.assertEqual(queue.args[4]['PYTHONPATH'],'/immutable')
+            self.assertIn('/account-owned/'+cohort,remote.call_args_list[0].args[1])
+
+
 if __name__=='__main__':unittest.main()

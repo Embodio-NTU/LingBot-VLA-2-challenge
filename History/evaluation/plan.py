@@ -27,7 +27,12 @@ def placements(models,placement,gpus):
                 if not isinstance(gpu,int) or isinstance(gpu,bool) or gpu<0:raise ValueError('Invalid physical GPU index')
                 key=(hostname,gpu)
                 if key in occupied:raise ValueError('A physical GPU cannot serve two frozen workers')
-                occupied.add(key);slots[label].append(dict(hostname=hostname,gpu=gpu))
+                slot=dict(hostname=hostname,gpu=gpu)
+                if node.get('output_base'):
+                    base=Path(node['output_base'])
+                    if not base.is_absolute():raise ValueError('Worker output base must be absolute')
+                    slot['output_base']=str(base)
+                occupied.add(key);slots[label].append(slot)
         if not slots[label]:raise ValueError('Every model requires at least one GPU slot')
     return slots
 
@@ -66,7 +71,11 @@ def main(a):
                                      seed_manifest=str(manifest),seed_manifest_sha256=sha,case_path=str(case),case_sha256=case_sha)
                             slot=slots[model['label']][count%len(slots[model['label']])];count+=1
                             worker=f"{model['label']}-"+(slot['hostname']+'-' if 'hostname' in slot else '')+f"gpu{slot['gpu']}"
-                            if worker not in workers:workers[worker]=dict(**slot,model=model,jobs=[])
+                            if worker not in workers:
+                                worker_slot={key:value for key,value in slot.items() if key!='output_base'}
+                                if 'output_base' in slot:
+                                    worker_slot['output_dir']=str(Path(slot['output_base'])/'workers'/worker)
+                                workers[worker]=dict(**worker_slot,model=model,jobs=[])
                             workers[worker]['jobs'].append(job);jobs.append(job)
     timeout=getattr(a,'episode_timeout_seconds',7200)
     if timeout<1200:raise ValueError('Episode infrastructure timeout cannot be below 1200 seconds')
@@ -75,6 +84,12 @@ def main(a):
               precision='bf16',moe_backend='robby_fixed_order_v1',H=50,flow_steps=10,
               synchronous=True,temporal_ensemble=False,bootstrap_replicates=1000,bootstrap_seed=20261017)
     (root/'plan.json').write_text(json.dumps(plan,indent=2)+'\n')
+    for name,spec in workers.items():
+        if 'output_dir' not in spec:continue
+        destination=Path(spec['output_dir'])
+        if destination.exists():raise ValueError('External worker output already exists')
+        (root/'workers').mkdir(exist_ok=True)
+        (root/'workers'/name).symlink_to(destination,target_is_directory=True)
     print('PLAN_READY',root,len(jobs),len(workers),flush=True)
 
 

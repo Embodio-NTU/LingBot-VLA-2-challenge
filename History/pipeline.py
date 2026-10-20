@@ -164,7 +164,13 @@ class Pipeline:
         root=self.r/'evaluation'/(name+'_'+stamp())
         models=[self.model(a) for a in arms];modelsfile=str(root)+'_models.json'
         allocation={a:self.c.get('eval_nodes',{}).get(a,[self.c['nodes'][a]]) for a in arms}
-        placement={a+'10k':[dict(hostname=n['hostname'],gpus=n.get('gpus',list(range(8)))) for n in allocation[a]] for a in arms}
+        placement={}
+        for arm in arms:
+            placement[arm+'10k']=[]
+            for node in allocation[arm]:
+                entry=dict(hostname=node['hostname'],gpus=node.get('gpus',list(range(8))))
+                if node.get('output_base'):entry['output_base']=str(Path(node['output_base'])/root.name)
+                placement[arm+'10k'].append(entry)
         placementfile=str(root)+'_placement.json'
         script='from pathlib import Path\nimport json,subprocess,os\n'+\
                'with open('+repr(modelsfile)+',"x") as f:json.dump('+repr(models)+',f)\n'
@@ -183,12 +189,14 @@ class Pipeline:
         queue_jobs=[]
         for arm in arms:
             for node in allocation[arm]:
-                state=str(root)+'_queue_'+arm+'_'+node['hostname']
+                state=(str(Path(node['output_base'])/(root.name+'_queue_'+arm))
+                       if node.get('output_base') else str(root)+'_queue_'+arm+'_'+node['hostname'])
                 cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',arm+'10k',
                      '--repo',str(self.repo),'--hostname',node['hostname'],'--output',state]
                 for key in ['source','simulator','runtime','model_env','sim_env','cuda','config']:
                     cmd+=['--'+key.replace('_','-'),self.c[key]]
-                launched=launch(node['alias'],cmd,state+'.log',self.repo,dict(PYTHONPATH=str(self.repo)))
+                queue_env=dict(node.get('env',{}),PYTHONPATH=str(self.repo),PYTHONDONTWRITEBYTECODE='1')
+                launched=launch(node['alias'],cmd,state+'.log',self.repo,queue_env)
                 launched.update(node=node['alias'],output=state);queue_jobs.append(launched)
         health=str(root)+'_health'
         health_job=launch(self.primary,['/usr/bin/python3','-m','History.evaluation.health','--root',str(root),'--output',health,'--drain'],

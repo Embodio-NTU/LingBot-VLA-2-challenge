@@ -55,5 +55,37 @@ class FrozenPlacement(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'physical GPU'):placements(models,bad,8)
         with self.assertRaisesRegex(ValueError,'exactly'):placements(models,{'history':allocation['history']},8)
 
+    def test_external_output_links_preserve_episode_health_and_sources(self):
+        from History.evaluation.health import snapshot
+        from History.evaluation.report import collect
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            seeds={setting:{'click_bell':[0]} for setting in ('clean','randomized')}
+            manifest=root/'manifest.json';manifest.write_text(json.dumps(dict(seeds=seeds)))
+            for setting in seeds:
+                folder=root/'cases'/setting/'click_bell';folder.mkdir(parents=True)
+                (folder/'000.json').write_text(json.dumps(dict(seed=0,status='valid')))
+            models=root/'models.json';models.write_text(json.dumps([dict(label='history10k',has_history=True)]))
+            external=root/'account-owned'
+            placement=root/'placement.json';placement.write_text(json.dumps(
+                dict(history10k=[dict(hostname='remote',gpus=[1],output_base=str(external))])))
+            args=argparse.Namespace(output=str(root/'plan'),manifest=str(manifest),
+                sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),cases=str(root/'cases'),
+                models=str(models),phase='A',tasks='click_bell',modes='normal',k='35',start_index=0,
+                episodes=1,gpus=8,placement=str(placement))
+            main(args);plan=json.loads((root/'plan/plan.json').read_text())
+            worker,spec=next(iter(plan['workers'].items()));destination=Path(spec['output_dir'])
+            self.assertEqual(destination,external/'workers'/worker)
+            self.assertTrue((root/'plan/workers'/worker).is_symlink())
+            self.assertFalse(destination.exists())
+            for job in spec['jobs']:
+                episode=destination/'episodes'/job['id'];episode.mkdir(parents=True)
+                (episode/'result.json').write_text(json.dumps(dict(job,status='valid',success=0,job_dir=str(episode))))
+            (destination/'status.json').write_text(json.dumps(dict(state='complete')))
+            self.assertTrue(snapshot(root/'plan')['all_attempted'])
+            rows,_,_=collect([root/'plan'])
+            self.assertEqual(len(rows),2)
+            self.assertTrue(all(row['job_dir'].startswith(str(external)) for row in rows))
+
 
 if __name__=='__main__':unittest.main()
