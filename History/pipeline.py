@@ -67,9 +67,30 @@ class Pipeline:
         self.s['training']=statuses
         if any(s and s['status']=='needs_infrastructure_repair' for s in statuses.values()):
             raise RuntimeError('Stage B infrastructure failure requires diagnosis; no blind retry')
-        if not all(s and s['status'] in ('complete','history_abandoned') for s in statuses.values()):return
+        if not all(s and s['status'] in ('complete','history_abandoned') for s in statuses.values()):
+            self.start_reused_control_c()
+            return
         self.s['history_abandoned']=statuses['history']['status']=='history_abandoned'
         self.s['stage']='export';self.event('B_finished',history_abandoned=self.s['history_abandoned'])
+
+    def start_reused_control_c(self):
+        """A verified pre-existing control may evaluate while history trains."""
+        if not self.c.get('overlap_reused_control_c',False) or 'C_control' in self.s['jobs']:return
+        state=self.s.get('training',{}).get('control') or {}
+        if state.get('status')!='complete' or state.get('provenance',{}).get('kind')!='reused_existing_baseline10k':return
+        job=self.s['jobs'].get('export_control')
+        if not job:return
+        proof=read(self.primary,Path(job['output'])/'VERIFIED.json')
+        if not proof or proof.get('step')!=10000 or not proof.get('export_tensor_exact_match'):return
+        if proof.get('source')!=state['checkpoint']:raise RuntimeError('Reused control export source mismatch')
+        seed=self.shared()
+        if not seed:return
+        job['verified']=True
+        self.start_cohort('C_control','C',[20,35],seed,arms=('control',))
+        self.event('reused_control_C_overlaps_history_training',rule='same frozen C episodes; selection waits for both arms')
+
+    def c_roots(self):
+        return [self.s['jobs'][key]['root'] for key in ['C','C_control'] if key in self.s['jobs']]
 
     def export(self):
         done=True
@@ -227,7 +248,9 @@ class Pipeline:
             seed=self.shared()
             if self.s['history_abandoned'] or not seed:
                 self.start_cohort('D35','D',[35],self.c['d_seeds']);self.s['stage']='D35_before_C'
-            else:self.start_cohort('C','C',[20,35],seed);self.s['stage']='C'
+            else:
+                self.start_cohort('C','C',[20,35],seed,arms=('history',) if 'C_control' in self.s['jobs'] else ('history','control'))
+                self.s['stage']='C'
         elif stage=='D35_before_C':
             if self.finished('D35'):
                 self.report('D35',[self.s['jobs']['D35']['root']])
@@ -237,7 +260,8 @@ class Pipeline:
                 if seed:self.start_cohort('C','C',[20,35],seed);self.s['stage']='C'
         elif stage=='C':
             if not self.finished('C'):return
-            report=self.report('C',[self.s['jobs']['C']['root']],['--select'])
+            if 'C_control' in self.s['jobs'] and not self.finished('C_control'):return
+            report=self.report('C',self.c_roots(),['--select'])
             if not report:return
             self.s['selection']=report['decision'];self.event('C_completed',selection=report['decision'])
             if report['decision'].get('append_k10'):
@@ -245,7 +269,7 @@ class Pipeline:
             else:self.s['stage']='dependency_start'
         elif stage=='C10':
             if not self.finished('C10'):return
-            roots=[self.s['jobs']['C']['root'],self.s['jobs']['C10']['root']]
+            roots=self.c_roots()+[self.s['jobs']['C10']['root']]
             report=self.report('C10',roots,['--select','--initial-selection',self.s['jobs']['report_C']['output']+'/statistics.json'])
             if not report:return
             self.s['selection']=report['decision'];self.event('C10_completed',selection=report['decision']);self.s['stage']='dependency_start'
@@ -255,7 +279,7 @@ class Pipeline:
         elif stage=='dependency':
             self.overlap_selected_d()
             if not self.finished('dependency'):return
-            roots=[self.s['jobs']['C']['root'],self.s['jobs']['dependency']['root']]
+            roots=self.c_roots()+[self.s['jobs']['dependency']['root']]
             if 'C10' in self.s['jobs']:roots.append(self.s['jobs']['C10']['root'])
             report=self.report('dependency',roots,['--dependency-k',str(self.s['selection']['k'])])
             if not report:return

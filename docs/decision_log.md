@@ -226,3 +226,9 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 新增TensorBoard导入器只读取原事件8001–9000与9001–10000，各1000条，保留原float32精度、wall_time、来源SHA；完整性/重复/非有限值均硬失败，两项边界测试通过。导入文件不是新训练产物；control status显式provenance标记复用。历史健康监测继续原100步/1.5倍规则，改参照这2000条实际旧训练值，无补造缺失。C/D标签control10k指旧权重，其他推理、seed、成功规则保持。
 
 切换完成：实际停止step9710；新编排Operations/history-pipeline-20261020T050100Z PID3489381，repo17=e255c3c，B报告等待器3912880。旧baseline10k CPU严格导出PID2024280提前进行，历史训练watchdog读取真实旧事件适配后继续，8001–9700十七窗loss比0.9473–0.9785，未触发异常。Results/history/control_reuse_20261020保存来源、全部标量曲线与停止证据；不把较低训练loss解释成成功率收益。一次在适配切换完成前采集的远端loss_windows_initial.json误将新对照列名写成legacy；原文件保留并写audit_note澄清，正式归档使用明确来源校验后的loss_windows_legacy_confirmed.json。
+
+## 2026-10-20 04:55 UTC：已核验旧对照提前执行冻结C
+
+旧baseline10k严格导出1708张量，逐元素回读相同，7个权重分片及源DCP SHA保留；约169秒CPU工作。对照已独立完成训练，允许用空出的B7先跑其C480回合，与历史训练并行，a4队列仍等当前原8k回合/worker退出。不是按中间结果改变设计；两组C全部完成前不能选k。
+
+编排增加明确开关，仅control status有旧baseline来源、导出source匹配、10k张量校验通过、共享清单已审计时启动一次C_control。历史完成后单独C_history480；汇总/依赖诊断同时读取两个不可变根，保留全部960回合和相同placement/job字典。测试覆盖导出未就绪不派发、只派发一次、等双方完成再选择及联合根；训练/统计/种子/动作协议不变，不增加GPU小时预算。

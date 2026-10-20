@@ -28,6 +28,27 @@ class PipelineSafety(unittest.TestCase):
             p=self.pipeline(root);p.s['needs_diagnosis']='worker port failure';p.save()
             with self.assertRaisesRegex(RuntimeError,'module-specific repair'):self.pipeline(root)
 
+    def test_reused_control_c_requires_matching_export_and_frozen_seed(self):
+        with tempfile.TemporaryDirectory() as root:
+            p=self.pipeline(root);p.c['overlap_reused_control_c']=True
+            p.s['training']=dict(control=dict(status='complete',checkpoint='/old10k',provenance=dict(kind='reused_existing_baseline10k')))
+            p.s['jobs']['export_control']=dict(output='/export')
+            proof=dict(step=10000,export_tensor_exact_match=True,source='/old10k')
+            seed=dict(manifest='/frozen')
+            with patch('History.pipeline.read',return_value=None),patch.object(p,'start_cohort') as start:
+                p.start_reused_control_c();start.assert_not_called()
+            with patch('History.pipeline.read',return_value=proof),patch.object(p,'shared',return_value=seed),patch.object(p,'start_cohort') as start:
+                p.start_reused_control_c();start.assert_called_once_with('C_control','C',[20,35],seed,arms=('control',))
+                p.s['jobs']['C_control']=dict(root='/control');p.start_reused_control_c();self.assertEqual(start.call_count,1)
+
+    def test_split_c_waits_for_both_groups_and_combines_roots(self):
+        with tempfile.TemporaryDirectory() as root:
+            p=self.pipeline(root);p.s['stage']='C';p.s['jobs'].update(C=dict(root='/history'),C_control=dict(root='/control'))
+            with patch.object(p,'finished',side_effect=[True,False]),patch.object(p,'report') as report:
+                p.advance();report.assert_not_called()
+            with patch.object(p,'finished',return_value=True),patch.object(p,'report',return_value=None) as report:
+                p.advance();report.assert_called_once_with('C',['/history','/control'],['--select'])
+
     def test_drained_or_runtime_alarm_cohort_is_not_complete(self):
         with tempfile.TemporaryDirectory() as root:
             p=self.pipeline(root);p.s['jobs']['C']=dict(health='/health')
