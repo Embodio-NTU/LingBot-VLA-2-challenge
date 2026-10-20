@@ -202,6 +202,23 @@ class Pipeline:
             raise RuntimeError('Report exited without result: '+self.s['jobs'][key]['log'])
         return report
 
+    def overlap_selected_d(self):
+        """k is already frozen; control D may run during history diagnostics.
+
+        History D workers wait for their GPUs to be released. Require dependency
+        servers to have loaded first so the two queues cannot race at startup.
+        """
+        if not self.c.get('overlap_d_with_dependency',False):return
+        k=self.s['selection']['k'];name='D'+str(k)
+        if name in self.s['jobs']:return
+        health=read(self.primary,Path(self.s['jobs']['dependency']['health'])/'status.json')
+        if not health or not health.get('workers'):return
+        if not all(s and s['state'] in ('running','complete') for s in health['workers'].values()):return
+        if any(g['runtime_alarm'] or g['worker_errors'] or g['drain_requested'] for g in health['groups'].values()):return
+        self.start_cohort(name,'D',[k],self.c['d_seeds'])
+        self.event('selected_D_overlaps_dependency',k=k,
+                   rule='C selection is final; dependency warning continues D; history workers wait for idle GPU')
+
     def advance(self):
         stage=self.s['stage']
         if stage=='waiting_B':self.watch()
@@ -236,6 +253,7 @@ class Pipeline:
             self.start_cohort('dependency','dependency',[self.s['selection']['k']],self.shared(),modes='off,shuffle',arms=('history',))
             self.s['stage']='dependency'
         elif stage=='dependency':
+            self.overlap_selected_d()
             if not self.finished('dependency'):return
             roots=[self.s['jobs']['C']['root'],self.s['jobs']['dependency']['root']]
             if 'C10' in self.s['jobs']:roots.append(self.s['jobs']['C10']['root'])

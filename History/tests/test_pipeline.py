@@ -52,5 +52,20 @@ class PipelineSafety(unittest.TestCase):
             self.assertEqual(len(p.s['jobs']['C']['queues']),3)
             self.assertEqual([q['node'] for q in p.s['jobs']['C']['queues']],['h1','h2','c1'])
 
+    def test_d_overlap_waits_for_dependency_servers_and_keeps_selected_k(self):
+        with tempfile.TemporaryDirectory() as root:
+            p=self.pipeline(root);p.c.update(overlap_d_with_dependency=True,d_seeds=dict(manifest='/frozen'))
+            p.s.update(selection=dict(k=20));p.s['jobs']['dependency']=dict(health='/dep-health')
+            health=dict(workers=dict(w=dict(state='loading')),groups=dict(g=dict(runtime_alarm=False,worker_errors=[],drain_requested=False)))
+            with patch('History.pipeline.read',return_value=health),patch.object(p,'start_cohort') as start:
+                p.overlap_selected_d();start.assert_not_called()
+                health['workers']['w']['state']='running';p.overlap_selected_d()
+                start.assert_called_once_with('D20','D',[20],p.c['d_seeds'])
+                p.s['jobs']['D20']=dict(root='/already-frozen');p.overlap_selected_d()
+                self.assertEqual(start.call_count,1)
+            del p.s['jobs']['D20'];health['groups']['g']['runtime_alarm']=True
+            with patch('History.pipeline.read',return_value=health),patch.object(p,'start_cohort') as start:
+                p.overlap_selected_d();start.assert_not_called()
+
 
 if __name__=='__main__':unittest.main()
