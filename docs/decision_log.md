@@ -189,3 +189,9 @@ k37 旧复核在 28/480 后停滞；B1/a1/a3 各 7 个 episode 的子进程 `fc-
 运行前固定8k、clean、k35、RTC beta10/alpha1/d0；采用先前候选k35及已测上限beta10。每任务选v1首个有效seed（bell0、alarmclock1、basket0），两方法同初始场景/hash与policy_seed0；不按既有成功/失败挑选seed。完整录像保留初始帧及每高层动作后三视角，额外保存全部推理点RGB以便诊断。零裁剪录像、成功判定和官方执行器沿用原设置。
 
 核验B1/lyg2024旧队列完成及GPU1–6空闲、共享协调文件后，登记并在/var/tmp/chenyuhong/rtc-20261020T050304Z-demo启动；B6/B7和GPU0不使用。本地Operations/rtc/visual-demo-20261020T050250Z保存冻结任务和派发hash。ROG-Windows hostname核验CNS202640156122；桌面按交互用户注册表原始路径解析，避免SSH账户环境变量误导。新增离线HTML生成器支持并排同步播放、逐帧/速度/视角切换、用户观察记录导出；不预填视觉分类或效果判断。
+
+## 2026-10-20：六回合完成与离线播放器验证（D031）
+
+6/6 valid且成功，逐步非有限计数0；RTC/组合动作数为bell65/68、alarmclock61/60、basket225/228，两个条件各11次推理、110去噪步。无重跑或换seed，episode成本0.22862GPUh。B1 GPU1–6全部自然释放，原始结果不变，主campaign人工审批hold继续。
+
+浏览器逐帧烟测发现原始fragmented MP4从PTS0.1秒开始，时间0.05秒被clamp；新增完整stream-copy remux播放副本将时间轴移到0，逐packet哈希序列与原视频相同。原视频保留，不裁剪或重编码。修复后三任务6视频的加载、同步播放、逐帧和视角切换全部通过，无脚本异常；完整视频解码和动作数+1帧覆盖验证通过。桌面交付包包含原始视频、播放副本、结果、场景、每步日志、数值摘要和用户观察入口；不写代理视觉结论。报告Results/rtc/manual-visual-20261020。

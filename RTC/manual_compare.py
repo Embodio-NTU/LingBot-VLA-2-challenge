@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 
 TASKS = ('click_bell', 'click_alarmclock', 'place_can_basket')
@@ -27,10 +28,24 @@ def build(root):
                 raise ValueError('Incomplete or mismatched episode')
             if manifest['frames'] != row['episode_steps']+1:
                 raise ValueError('Video does not cover every high-level step')
+            # Fragmented recorder files begin at PTS=0.1s. A stream-copy remux
+            # gives the browser a zero origin without cutting/reencoding frames.
+            playback = directory/'playback.mp4'
+            if not playback.exists():
+                subprocess.run(['ffmpeg', '-v', 'error', '-n', '-i', str(video),
+                    '-map', '0:v:0', '-c', 'copy', '-movflags', '+faststart',
+                    str(playback)], check=True)
+            def packets(path):
+                return json.loads(subprocess.check_output(['ffprobe', '-v', 'error',
+                    '-show_packets', '-show_data_hash', 'sha256', '-show_entries',
+                    'packet=data_hash', '-of', 'json', str(path)]))['packets']
+            if packets(video) != packets(playback):
+                raise ValueError('Remux changed encoded video packets')
             frames = manifest['frames']
             methods.append(dict(condition=condition, success=row['success'],
                 frames=frames, fps=manifest['video_fps'], steps=row['episode_steps'],
-                video=video.relative_to(root).as_posix(),
+                video=playback.relative_to(root).as_posix(),
+                original_video=video.relative_to(root).as_posix(),
                 result=(directory/'result.json').relative_to(root).as_posix(),
                 calls=row['num_inference_calls'], nonfinite=row['nonfinite'],
                 wall_time_s=row['wall_time_s']))
