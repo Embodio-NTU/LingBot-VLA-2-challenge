@@ -7,6 +7,7 @@
 | `baseline_initial.yaml` | 官方基座 → 1000 | 4 × 32 |
 | `baseline_resume1k.yaml` | 1000 → 9000 | 16 × 8 |
 | `baseline_10k.yaml` | 9000 → 10000 | 16 × 8 |
+| `finetune_v6.yaml` | 原始 baseline 8000 → 9500，完整 V6 | 16 × 8 |
 | `finetune_v2b.yaml` | 原始 baseline 8000 → 16000 | 16 × 8 |
 
 均使用 8 GPU、global batch 1024、BF16、Muon、seed 42、compile，每 1000 步保存。**停止点与学习率周期分开：`scheduler_steps=50000` 始终保留历史 cosine 曲线。** 上表只是原训练阶段的可重启配置；不表示本次重新跑完了 10k/16k。
@@ -36,3 +37,14 @@ bash Training/launch_finetune.sh --run-dir /local/disk/v2b-8kto16k
 V2b 保留 `NOT_FOR_SUBMISSION` 实验标记，算法和正式训练参数没有因本轮路径整理而更改。归一化统计未重新计算；`normalization_provenance.json` 中的旧列表哈希是历史来源，新的绝对路径列表哈希写入每次运行的 provenance。
 
 `provenance.json` 记录结构提取时的原始文件及哈希，属于历史快照；路径重构后的版本以运行目录的文件哈希和 `../Results/smoke/` 验证记录为准。详细运维日志在 Git 忽略的 `../Operations/`。
+
+## 正式 V6 增强续训
+
+`finetune_v6` 使用原版完整 `regular_noise`（15 类程序图案，p0.3、alpha0.1–0.3），加颜色、几何、光度退化、Cutout 与 seen 指令替换；不含 line erasing 或 Copy-Paste。训练范围仍为 50×50 clean；从原 baseline 8000 完整 DCP 续训1500步，9500停止，每500步保存。学习率 horizon 仍50000。无需干扰物库。
+
+```bash
+export LINGBOT_PATHS_FILE=/absolute/path/to/paths.env
+bash Training/launch.sh --profile finetune_v6 --run-dir /absolute/new-v6-8000-9500
+```
+
+prepare 按 `data.aug.profile` 安装 V6 模块，来源与哈希写入每次运行 provenance。方案选择的规则解释见 [V6 决策](../Competition/Rules/v6-augmentation-decision.md)，不等同主办方认证。

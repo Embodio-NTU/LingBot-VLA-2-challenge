@@ -51,7 +51,8 @@ def prepare(a):
     shutil.copytree(REPO / 'Competition/Code/lingbot-vla-v2', source, ignore=shutil.ignore_patterns('.git', '__pycache__'))
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Augmentation/integration.patch')], cwd=source, check=True)
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Training/checkpoint.patch')], cwd=source, check=True)
-    shutil.copy2(REPO / 'Augmentation/augment.py', source / 'lingbotvla/data/vla_data/augment.py')
+    aug_source = REPO / ('Augmentation/V6/augment.py' if cfg['data'].get('aug', {}).get('profile') == 'v6' else 'Augmentation/augment.py')
+    shutil.copy2(aug_source, source / 'lingbotvla/data/vla_data/augment.py')
     robot = run / 'robot_configs'
     robot.mkdir()
     (robot / 'robotwin.yaml').write_text(Template((REPO / 'Training/data/robotwin.yaml').read_text()).substitute(env))
@@ -80,6 +81,8 @@ def prepare(a):
     (run / 'provenance.json').write_text(json.dumps(dict(profile=a.profile, expected_resume_step=expected,
         stop_step=cfg['train']['max_steps'], scheduler_steps=cfg['train']['scheduler_steps'],
         paths={k:env[k] for k in required}, train_list_sha256=hashlib.sha256(train_list.encode()).hexdigest(),
+        augmentation_source=str(aug_source.relative_to(REPO)),
+        augmentation_sha256=hashlib.sha256(aug_source.read_bytes()).hexdigest(),
         repo_files=hashes), indent=2) + '\n')
     if a.profile == 'finetune_v2b':
         shutil.copy2(REPO / 'Training/configs/finetune_v2b.NOT_FOR_SUBMISSION', run / 'NOT_FOR_SUBMISSION')
@@ -88,7 +91,7 @@ def prepare(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b'], required=True)
+    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b', 'finetune_v6'], required=True)
     p.add_argument('--run-dir', required=True)
     p.add_argument('--stop-step', type=int)
     p.add_argument('--resume-step', type=int)

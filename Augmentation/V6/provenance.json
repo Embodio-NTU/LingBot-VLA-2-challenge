@@ -1,0 +1,25 @@
+{
+  "source_repository": "https://github.com/Embodio-NTU/LingBot-VLA-2-challenge",
+  "source_commit": "1d71bde1c0facceea4810c15038c50bfca39aa31",
+  "source_file": "Augmentation/augment.py",
+  "source_sha256": "061d759aa987af401b3311a834fcc03e2c06ed8374142f7109e1a3de63b3de23",
+  "source_config_sha256": "0027f2278120040e38bee4ed7be4fc408a5d86195aaafb4b837ca728d9a2934a",
+  "implementation_sha256": "6b7eeb7b76abc315634f0186deb09370c6f97679b7dbd1e567dbdb094984575c",
+  "config_sha256": "1c6706e47ba43f2b0c4a784e7ac7df32daa8095a9bc86879441879ffc18afc92",
+  "verification": {
+    "smoke_samples": 28,
+    "smoke_png_checks": 84,
+    "synthetic_samples": 60,
+    "output_tensor_checks": 1056,
+    "random_state_checks": 176,
+    "field_checks": 600
+  },
+  "max_pixel_difference": 0,
+  "unit_tests_passed": 5,
+  "versions": {
+    "python": "3.11.15",
+    "torch": "2.7.0+cu128",
+    "opencv": "4.11.0",
+    "numpy": "1.26.0"
+  }
+}

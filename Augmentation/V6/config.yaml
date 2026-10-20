@@ -1,0 +1,91 @@
+# V6 规律噪声增强；像素运算与原预览保持一致。
+profile: v6
+teacher_uses_clean: true
+regular_noise:
+  p: 0.3
+  mode: global
+  source: procedural_v2
+  alpha:
+  - 0.1
+  - 0.3
+geometric:
+  p: 0.3
+  min_area: 0.9
+  max_shift: 0.04
+color:
+  p: 0.5
+  brightness:
+  - 0.75
+  - 1.1
+  contrast:
+  - 0.6
+  - 1.4
+  saturation:
+  - 0.5
+  - 1.5
+photometric:
+  temperature:
+    p: 0.3
+    shift:
+    - -0.15
+    - 0.15
+  motion_blur:
+    p: 0.15
+    length:
+    - 3
+    - 7
+    angle_deg:
+    - 0
+    - 180
+  jpeg:
+    p: 0.3
+    quality:
+    - 40
+    - 90
+occlusion:
+  p: 0.5
+  cameras:
+  - camera_top
+  - camera_wrist_left
+  - camera_wrist_right
+  count:
+  - 1
+  - 3
+  area:
+  - 0.02
+  - 0.1
+  aspect:
+  - 0.5
+  - 2.0
+  shapes:
+  - rect
+  - ellipse
+  - rounded_rect
+  rotation_deg: 15
+  fill:
+    mode_p:
+      dark: 0.7
+      noise: 0.3
+    dark_value:
+    - 0
+    - 60
+  bias:
+    idle_focus_p: 0.3
+    gripper_front_p: 0.3
+    head_region_y:
+    - 0.3
+    - 1.0
+    wrist_front_region:
+    - 0.3
+    - 0.15
+    - 0.95
+    - 0.85
+idle_arm:
+  arm_key: action.arm.position
+  gripper_key: action.effector.position
+  threshold: 0.05
+instruction_swap:
+  enabled: true
+state_noise:
+  enabled: false
+  std: 0.0

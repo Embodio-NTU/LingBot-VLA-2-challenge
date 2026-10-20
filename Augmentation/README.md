@@ -1,5 +1,7 @@
 # 当前 augmentation
 
+正式新增方案为 [V6 完整规律噪声增强](V6/README.md)，使用全图程序 `regular_noise`，不含 line erasing、背景分割或物体贴图。通过 `finetune_v6` 从原 baseline 8000 续训至 9500；方案判断与披露见 [V6 说明](../Competition/Rules/v6-augmentation-decision.md)。
+
 保留当前 V2b 部署算法：`d148a77a7b72c179c7503d3aa8719b603a009c20` 加相机键名前缀适配。正式参数在 [finetune_v2b.yaml](../Training/configs/finetune_v2b.yaml)。包含 procedural overlay、三相机干扰物、基于归一化动作的闲置手臂检测，teacher 仅做相同几何变换。
 
 | 文件 | 用途 |
