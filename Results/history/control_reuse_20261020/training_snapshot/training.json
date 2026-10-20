@@ -1,0 +1,159 @@
+{
+  "time_utc": "2026-10-20T04:51:15.141387+00:00",
+  "arms": {
+    "history": {
+      "status": "training",
+      "first_step": 8001,
+      "last_step": 9725,
+      "steps": 1725,
+      "finite": true,
+      "steady_step_seconds_median": 17.072094321250916,
+      "final_100_loss": 0.015009908676147462,
+      "checkpoints": [
+        {
+          "path": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/output/checkpoints/global_step_9000",
+          "step": 9000,
+          "model_shards": 128,
+          "optimizer_shards": 128,
+          "extra_states": 8
+        }
+      ],
+      "attempts": [
+        {
+          "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z",
+          "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z.log",
+          "resume_step": 8000,
+          "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+          "lr_multiplier": 10.0,
+          "pid": 2763976,
+          "started": 1792441766.7451353
+        }
+      ],
+      "events": [],
+      "provenance": null,
+      "history_first": {
+        "step": 8001,
+        "ranks": 8,
+        "output_weight_norm": 0.002111201174557209,
+        "history_lr": 9.690766700109659e-06,
+        "min_layer_grad_norm": 0.0,
+        "max_layer_grad_norm": 0.002197611378505826,
+        "residual_ratio_mean": 0.0,
+        "residual_ratio_micro_p95_mean": 0.0,
+        "residual_ratio_max": 0.0,
+        "valid_fraction": 0.8427734375,
+        "used_fraction": 0.490234375
+      },
+      "history_last": {
+        "step": 9725,
+        "ranks": 8,
+        "output_weight_norm": 1.705496907234192,
+        "history_lr": 0.0009547719925189762,
+        "min_layer_grad_norm": 7.524112152168527e-05,
+        "max_layer_grad_norm": 0.0002597274142317474,
+        "residual_ratio_mean": 0.0014371275901794434,
+        "residual_ratio_micro_p95_mean": 0.004761099815368652,
+        "residual_ratio_max": 0.024169921875,
+        "valid_fraction": 0.8603515625,
+        "used_fraction": 0.49609375
+      },
+      "gradient50": [
+        {
+          "step": 8050,
+          "ranks": 8,
+          "output_weight_norm": 0.10992424935102463,
+          "history_lr": 0.0004843524156136355,
+          "min_layer_grad_norm": 5.477789818542078e-05,
+          "max_layer_grad_norm": 0.0014025687705725431,
+          "residual_ratio_mean": 0.0006377547979354858,
+          "residual_ratio_micro_p95_mean": 0.002129793167114258,
+          "residual_ratio_max": 0.007781982421875,
+          "valid_fraction": 0.869140625,
+          "used_fraction": 0.5439453125
+        }
+      ]
+    },
+    "control": {
+      "status": "complete",
+      "first_step": 8001,
+      "last_step": 10000,
+      "steps": 2000,
+      "finite": true,
+      "steady_step_seconds_median": 17.77673053741455,
+      "final_100_loss": 0.015367631912231445,
+      "checkpoints": [
+        {
+          "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000",
+          "step": 10000,
+          "model_shards": 128,
+          "optimizer_shards": 128,
+          "extra_states": 8,
+          "reused": true
+        }
+      ],
+      "attempts": [
+        {
+          "kind": "legacy_event_import",
+          "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/control_reuse_20261020T044500Z/legacy_events",
+          "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/control_reuse_20261020T044500Z/legacy_events/PROVENANCE.json",
+          "resume_step": 8000,
+          "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000"
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-10-20T04:48:07.283222+00:00",
+          "kind": "user_authorized_existing_control_reuse"
+        },
+        {
+          "time": "2026-10-20T04:44:22Z",
+          "kind": "user_requested_stop_redundant_control",
+          "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000"
+        }
+      ],
+      "provenance": {
+        "kind": "reused_existing_baseline10k",
+        "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000",
+        "event_sources": [
+          {
+            "first": 8001,
+            "last": 9000,
+            "files": [
+              {
+                "path": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/runs/events.out.tfevents.1792054145.lyg2108.529949.0",
+                "sha256": "96e484e462ea32bbf2f04ef82c83fbb96610a5eaf2bd850bf4cdd61d3d345625",
+                "bytes": 30216262
+              }
+            ]
+          },
+          {
+            "first": 9001,
+            "last": 10000,
+            "files": [
+              {
+                "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/runs/events.out.tfevents.1792211828.lyg2108.2639077.0",
+                "sha256": "4050f4dbfffa2355b4dd11ac8cbb914e229e8d7c44740045e81a606192e9cbd2",
+                "bytes": 7553634
+              }
+            ]
+          }
+        ],
+        "scalar_precision": "original TensorBoard float32; no text rounding",
+        "batch_order_equivalence_verified": false,
+        "rng_equivalence_verified": false,
+        "limitation": "Same clean data and LR schedule; old continuation has a 9k restart and only CPU Torch RNG saved. Not an exactly paired stochastic continuation.",
+        "metrics_sha256": "a2110fdc9a1a8198657c27c309b11c38c332750f5a603c378f6263035c746eec"
+      }
+    }
+  },
+  "paired": {
+    "control__history": {
+      "batch_fingerprint_pairs": 0,
+      "batch_mismatches": []
+    }
+  },
+  "representation": "target trajectory memory",
+  "clean_training_only": true,
+  "final": false,
+  "divergent_windows": null
+}

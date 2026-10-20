@@ -1,0 +1,229 @@
+{
+  "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000",
+  "bytes": 52645004457,
+  "model_shards": 128,
+  "optimizer_shards": 128,
+  "source_files": [
+    {
+      "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/control/run_config.yaml",
+      "sha256": "70f7583143ebf8990e9c8a1ead2d82988df53855470c405824c8f2a38635f18f"
+    },
+    {
+      "path": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/config.yaml",
+      "sha256": "c6cd4e9cddb2e4e2c0c358bdf415272e34c453a93eae37c25948c8713fa344d8"
+    },
+    {
+      "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/control/train_strict_resume.py",
+      "sha256": "bc3f2aaa2440626014f2c5abd342917760612bf80ca2ac6b0888ad257006b1fd"
+    },
+    {
+      "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/control/launch.sh",
+      "sha256": "ac7b7118ef87991db0b2f682c8197e9c1a358effb78d8388dad297997361d578"
+    }
+  ],
+  "data": [
+    {
+      "field": "train_path",
+      "old": "/media/home/chenyuhong/lingbot/configs/train_clean.txt",
+      "new": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/train_clean.txt",
+      "old_sha256": "4db6ec3ff129ae693f0240f9aae21412924fd4b98dc8edf32b166155ce198925",
+      "new_sha256": "4db6ec3ff129ae693f0240f9aae21412924fd4b98dc8edf32b166155ce198925"
+    },
+    {
+      "field": "norm_stats_file",
+      "old": "/media/home/chenyuhong/lingbot/configs/clean_norm/robotwin.json",
+      "new": "/mnt/cyh/lingbot-history-resume-20261019_192900/deploy/repo7/Training/data/normalization.json",
+      "old_sha256": "bccf8d00c0bae955802c9d9522383b8f38761e568af6a49852b64184f095a4bc",
+      "new_sha256": "bccf8d00c0bae955802c9d9522383b8f38761e568af6a49852b64184f095a4bc"
+    }
+  ],
+  "model_configuration_equal": true,
+  "train_differences": {
+    "allow_partial_checkpoint": {
+      "old": null,
+      "new": false
+    },
+    "output_dir": {
+      "old": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run",
+      "new": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/output"
+    },
+    "resume_dataloader_state": {
+      "old": null,
+      "new": true
+    },
+    "scheduler_steps": {
+      "old": null,
+      "new": 50000
+    },
+    "history_lr_multiplier": {
+      "old": null,
+      "new": 10.0
+    },
+    "load_checkpoint_path": {
+      "old": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_9000",
+      "new": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000"
+    },
+    "expected_resume_step": {
+      "old": null,
+      "new": 8000
+    },
+    "max_steps": {
+      "old": 50000,
+      "new": 10000
+    },
+    "history_dropout": {
+      "old": null,
+      "new": 0.4
+    },
+    "history_sidecars": {
+      "old": null,
+      "new": "/mnt/cyh/lingbot-history-resume-20261019_192900/target_sidecars"
+    }
+  },
+  "extra_state": [
+    {
+      "file": "extra_state_rank_0.pt",
+      "sha256": "020bc05861f04c5bb4431b5b4eee98a0100447fb636c8fccbd579b534f8b95f4",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_1.pt",
+      "sha256": "526e99af03de000f5df7824dec2264d9739afb703012b7fbe965d5a7dd27d0c7",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_2.pt",
+      "sha256": "27f26f08a5ff8f3bae0f9de7d7ae1a0b68909a114a1699539e45b99e65f0de4f",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_3.pt",
+      "sha256": "54cfc6d47035b52ab1d989cce1d3da2117a3e69ba58327cedc511470d7958e02",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_4.pt",
+      "sha256": "5e255d1591b5c35ad00591f03e71f085f40e70a82a712ee6b067cce09d71985e",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_5.pt",
+      "sha256": "88497c4aeb381269f03344cd57a54da0f5190edf027a7a52e8c6cae8d82e0464",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_6.pt",
+      "sha256": "b51e6f0785a81935f1892c0c64a42edd90a4ae891d34185de2e73e47e0007a9f",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    },
+    {
+      "file": "extra_state_rank_7.pt",
+      "sha256": "84151bb50001b2aadb7974d1d9e0080c882f28db9b1d9ba4b5662fd6f587fbf5",
+      "keys": [
+        "global_step",
+        "lr_scheduler",
+        "train_dataloader",
+        "environ_meter",
+        "torch_rng_state"
+      ],
+      "global_step": 10000,
+      "scheduler_last_epoch": 10000,
+      "lr": [
+        9.522542485937369e-05,
+        0.0002693381746377327,
+        9.522542485937369e-05
+      ]
+    }
+  ]
+}
