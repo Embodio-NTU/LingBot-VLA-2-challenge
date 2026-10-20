@@ -142,27 +142,33 @@ class Pipeline:
         arms=[a for a in arms if not(a=='history' and self.s.get('history_abandoned'))]
         root=self.r/'evaluation'/(name+'_'+stamp())
         models=[self.model(a) for a in arms];modelsfile=str(root)+'_models.json'
+        allocation={a:self.c.get('eval_nodes',{}).get(a,[self.c['nodes'][a]]) for a in arms}
+        placement={a+'10k':[dict(hostname=n['hostname'],gpus=n.get('gpus',list(range(8)))) for n in allocation[a]] for a in arms}
+        placementfile=str(root)+'_placement.json'
         script='from pathlib import Path\nimport json,subprocess,os\n'+\
                'with open('+repr(modelsfile)+',"x") as f:json.dump('+repr(models)+',f)\n'
+        script+='with open('+repr(placementfile)+',"x") as f:json.dump('+repr(placement)+',f)\n'
         cmd=[self.python,'-m','History.evaluation.plan','--output',str(root),'--manifest',seed['manifest'],'--sha256',seed['sha256'],
              '--cases',seed['cases'],'--models',modelsfile,'--phase',phase,'--k',','.join(map(str,ks)),
              '--episodes','10' if phase=='D' else '20','--start-index','0' if phase=='D' else '10','--modes',modes]
+        cmd+=['--placement',placementfile]
         script+='p=subprocess.run('+repr(cmd)+',cwd='+repr(str(self.repo))+',env=dict(os.environ,**'+repr(self.env)+'),capture_output=True,text=True)\n'
         script+='assert p.returncode==0,(p.stdout,p.stderr)\nprint(json.dumps({"root":'+repr(str(root))+'}))\n'
         remote(self.primary,script)
         notice='\n## History evaluation queue — '+datetime.now(timezone.utc).isoformat()+'\n- '+name+': '+\
-               ', '.join(arm+' on '+self.c['nodes'][arm]['alias']+' GPU0–7' for arm in arms)+\
+               ', '.join(arm+' on '+node['alias']+' GPUs '+','.join(map(str,node.get('gpus',range(8)))) for arm in arms for node in allocation[arm])+\
                '; '+str(root)+'. Every worker checks for an idle GPU before starting; other processes are never stopped.\n'
         remote(self.primary,'import fcntl\nwith open('+repr(self.c['coord'])+',"a") as f:\n fcntl.flock(f,fcntl.LOCK_EX)\n f.write('+repr(notice)+')\nprint("null")\n')
         queue_jobs=[]
         for arm in arms:
-            node=self.c['nodes'][arm];state=str(root)+'_queue_'+arm
-            cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',arm+'10k',
-                 '--repo',str(self.repo),'--hostname',node['hostname'],'--output',state]
-            for key in ['source','simulator','runtime','model_env','sim_env','cuda','config']:
-                cmd+=['--'+key.replace('_','-'),self.c[key]]
-            launched=launch(node['alias'],cmd,state+'.log',self.repo,dict(PYTHONPATH=str(self.repo)))
-            launched.update(node=node['alias'],output=state);queue_jobs.append(launched)
+            for node in allocation[arm]:
+                state=str(root)+'_queue_'+arm+'_'+node['hostname']
+                cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',arm+'10k',
+                     '--repo',str(self.repo),'--hostname',node['hostname'],'--output',state]
+                for key in ['source','simulator','runtime','model_env','sim_env','cuda','config']:
+                    cmd+=['--'+key.replace('_','-'),self.c[key]]
+                launched=launch(node['alias'],cmd,state+'.log',self.repo,dict(PYTHONPATH=str(self.repo)))
+                launched.update(node=node['alias'],output=state);queue_jobs.append(launched)
         health=str(root)+'_health'
         health_job=launch(self.primary,['/usr/bin/python3','-m','History.evaluation.health','--root',str(root),'--output',health,'--drain'],
                           health+'.log',self.repo,dict(PYTHONPATH=str(self.repo)))

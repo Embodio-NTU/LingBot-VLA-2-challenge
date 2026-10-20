@@ -9,6 +9,29 @@ from History.evaluation.statistics import C_TASKS
 def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def placements(models,placement,gpus):
+    """Resolve physical GPU slots before freezing any episode assignment."""
+    labels=[m['label'] for m in models]
+    if len(labels)!=len(set(labels)):raise ValueError('Duplicate model label')
+    if placement is None:
+        if gpus<1:raise ValueError('At least one GPU is required')
+        return {label:[dict(gpu=i) for i in range(gpus)] for label in labels}
+    if set(placement)!=set(labels):raise ValueError('Placement must cover exactly the selected models')
+    slots={};occupied=set()
+    for label in labels:
+        slots[label]=[]
+        for node in placement[label]:
+            hostname=node['hostname']
+            if not hostname:raise ValueError('Placement requires a hostname')
+            for gpu in node['gpus']:
+                if not isinstance(gpu,int) or isinstance(gpu,bool) or gpu<0:raise ValueError('Invalid physical GPU index')
+                key=(hostname,gpu)
+                if key in occupied:raise ValueError('A physical GPU cannot serve two frozen workers')
+                occupied.add(key);slots[label].append(dict(hostname=hostname,gpu=gpu))
+        if not slots[label]:raise ValueError('Every model requires at least one GPU slot')
+    return slots
+
+
 def main(a):
     root=Path(a.output);root.mkdir(parents=True,exist_ok=False)
     manifest=Path(a.manifest).resolve();sha=digest(manifest)
@@ -18,6 +41,9 @@ def main(a):
     if a.tasks:tasks=a.tasks.split(',')
     if a.phase=='D' and len(tasks)!=50:raise ValueError('D requires all 50 tasks')
     models=json.loads(Path(a.models).read_text());workers={};cases={};jobs=[]
+    placement_path=getattr(a,'placement',None)
+    placement=json.loads(Path(placement_path).read_text()) if placement_path else None
+    slots=placements(models,placement,a.gpus)
     for model_index,model in enumerate(models):
         for mode in a.modes.split(','):
             if mode!='normal' and not model['has_history']:continue
@@ -38,9 +64,9 @@ def main(a):
                             job=dict(id=identifier,group=group,phase=a.phase,model=model['label'],has_history=model['has_history'],
                                      history_mode=mode,k=k,task=task,setting=setting,seed=seed,episode_index=index,
                                      seed_manifest=str(manifest),seed_manifest_sha256=sha,case_path=str(case),case_sha256=case_sha)
-                            gpu=count%a.gpus;count+=1
-                            worker=f"{model['label']}-gpu{gpu}"
-                            if worker not in workers:workers[worker]=dict(gpu=gpu,model=model,jobs=[])
+                            slot=slots[model['label']][count%len(slots[model['label']])];count+=1
+                            worker=f"{model['label']}-"+(slot['hostname']+'-' if 'hostname' in slot else '')+f"gpu{slot['gpu']}"
+                            if worker not in workers:workers[worker]=dict(**slot,model=model,jobs=[])
                             workers[worker]['jobs'].append(job);jobs.append(job)
     plan=dict(phase=a.phase,manifest=str(manifest),manifest_sha256=sha,cases=cases,workers=workers,total_jobs=len(jobs),
               precision='bf16',moe_backend='robby_fixed_order_v1',H=50,flow_steps=10,
@@ -54,4 +80,5 @@ if __name__=='__main__':
     for key in ['output','manifest','sha256','cases','models','phase','k']:p.add_argument('--'+key,required=True)
     p.add_argument('--episodes',type=int,required=True);p.add_argument('--start-index',type=int,default=0)
     p.add_argument('--gpus',type=int,default=8);p.add_argument('--modes',default='normal');p.add_argument('--tasks')
+    p.add_argument('--placement',help='Frozen model-label to hostname/GPU-list JSON mapping')
     main(p.parse_args())

@@ -10,13 +10,18 @@ import time
 from History.evaluation.health import load_if_complete
 
 
+def node_workers(plan,label,hostname):
+    workers={n:s for n,s in plan['workers'].items() if s['model']['label']==label and s.get('hostname',hostname)==hostname}
+    if not workers:raise ValueError('No workers for this model on this node')
+    if len({s['gpu'] for s in workers.values()})!=len(workers):raise ValueError('More than one worker per physical GPU')
+    return workers
+
+
 def main(a):
     if socket.gethostname()!=a.hostname:raise ValueError('Node identity mismatch')
     root=Path(a.root).resolve();repo=Path(a.repo).resolve()
     plan=json.loads((root/'plan.json').read_text())
-    workers={n:s for n,s in plan['workers'].items() if s['model']['label']==a.label}
-    if not workers:raise ValueError('No workers for this model')
-    if len({s['gpu'] for s in workers.values()})!=len(workers):raise ValueError('More than one worker per GPU')
+    workers=node_workers(plan,a.label,a.hostname)
     state_dir=Path(a.output).resolve();state_dir.mkdir(parents=True,exist_ok=False)
     state=dict(node=socket.gethostname(),pid=os.getpid(),label=a.label,started_utc=datetime.now(timezone.utc).isoformat(),workers={})
     children={}

@@ -14,6 +14,7 @@ import urllib.request
 def main(a):
     root=Path(a.root).resolve();plan=json.loads((root/'plan.json').read_text())
     spec=plan['workers'][a.worker];worker=root/'workers'/a.worker
+    if spec.get('hostname',socket.gethostname())!=socket.gethostname():raise ValueError('Frozen worker node identity mismatch')
     worker.mkdir(parents=True,exist_ok=False);(worker/'episodes').mkdir();(worker/'jobs').mkdir()
     repo=Path(a.repo).resolve();sim=Path(a.simulator).resolve();runtime=Path(a.runtime).resolve()
     model=spec['model'];gpu=spec['gpu'];port=a.port
