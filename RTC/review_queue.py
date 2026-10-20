@@ -8,14 +8,14 @@ from pathlib import Path
 import shlex
 import subprocess
 
-from RTC.classify import merge
+from RTC.classify import load_labels, merge
 
 
-def prepare(exports, labels, rubric, nodes, output, limit=12, count=24):
+def prepare(exports, labels, rubric, nodes, output, limit=12, count=24, corrections=()):
     root=Path(output);root.mkdir(parents=True,exist_ok=False)
     exports=[json.loads(Path(p).read_text()) for p in exports]
     rows=[r for e in exports for r in e['rows']]
-    reviewed=[r for p in labels for r in json.loads(Path(p).read_text())]
+    reviewed=load_labels(labels, corrections)
     rubric_sha=hashlib.sha256(Path(rubric).read_bytes()).hexdigest()
     remaining=[r for r in merge(rows,reviewed,rubric_sha) if r['review_state']=='unreviewed']
     # Stable pseudo-blind order independent of condition and success details.
@@ -71,6 +71,7 @@ for r in items:
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--exports',nargs='+',required=True);p.add_argument('--labels',nargs='*',default=[])
+    p.add_argument('--corrections',nargs='*',default=[])
     for key in ('rubric','nodes','output'):p.add_argument('--'+key,required=True)
     p.add_argument('--limit',type=int,default=12);p.add_argument('--count',type=int,default=24)
-    a=p.parse_args();prepare(a.exports,a.labels,a.rubric,a.nodes,a.output,a.limit,a.count)
+    a=p.parse_args();prepare(a.exports,a.labels,a.rubric,a.nodes,a.output,a.limit,a.count,a.corrections)

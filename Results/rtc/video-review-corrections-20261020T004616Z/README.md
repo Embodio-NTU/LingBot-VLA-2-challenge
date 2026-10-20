@@ -1,0 +1,5 @@
+# 失败录像标注修订
+
+批次16的01e1279e89d1ceee由distractor改为other/uncertain。原记录误把夹爪灰色部件当作夹持的长柄物；追加0–210密集头部/左腕复核撤回该主张。原labels.json不改写，corrections.json以原标签规范化SHA256关联完整替代证据，不改变回合success、seed、场景或rubric。
+
+后续使用RTC.classify.load_labels加载全部labels.json与corrections.json，再汇总；CLI传入--corrections。批次16修订后为1例distractor、4例明确other、7例other/uncertain。本次错误也说明代理视觉分类需要人工复核，不构成独立盲评。

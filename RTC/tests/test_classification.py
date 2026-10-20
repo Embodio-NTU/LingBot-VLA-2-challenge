@@ -1,6 +1,9 @@
 import unittest
+import json
+from pathlib import Path
+import tempfile
 
-from RTC.classify import classification_summary, merge
+from RTC.classify import classification_summary, label_digest, load_labels, merge
 
 
 def row(group, seed, success, ckpt='8k'):
@@ -19,6 +22,31 @@ def evidence(r):
 
 
 class ClassificationTests(unittest.TestCase):
+    def test_addendum_preserves_source_and_updates_paired_category(self):
+        a,b=row('original',0,0),row('combined',0,1)
+        old=evidence(a)
+        replacement=dict(old, failure_class='other', uncertain=True,
+                         evidence='Dense review does not confirm repeated reversals')
+        correction=dict(correction_id='20261020-001',review_id=old['review_id'],
+                        base_label_sha256=label_digest(old),reason='New dense evidence',
+                        replacement=replacement)
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)/'labels.json';addendum=Path(d)/'corrections.json'
+            source.write_text(json.dumps([old]));original_bytes=source.read_bytes()
+            addendum.write_text(json.dumps([correction]))
+            labels=load_labels([source],[addendum])
+            self.assertEqual(source.read_bytes(),original_bytes)
+            report=classification_summary([a,b],labels,'rubric-hash')
+            self.assertEqual(report['summaries']['8k/original']['counts']['other'],1)
+            self.assertEqual(report['comparisons']['8k/combined__vs__original']['transitions'],{'other -> success':1})
+            self.assertEqual(report['episodes'][0]['review_corrections'][0]['correction_id'],'20261020-001')
+            for bad in (dict(correction,base_label_sha256='wrong'),
+                        dict(correction,replacement=dict(replacement,video_sha256='different'))):
+                addendum.write_text(json.dumps([bad]))
+                with self.assertRaises(ValueError):load_labels([source],[addendum])
+            addendum.write_text(json.dumps([correction,correction]))
+            with self.assertRaises(ValueError):load_labels([source],[addendum])
+
     def test_unreviewed_is_not_other_and_transitions_are_paired(self):
         a,b,c,d=row('original',0,0),row('combined',0,1),row('original',1,0),row('combined',1,0)
         report=classification_summary([a,b,c,d],[evidence(a)],'rubric-hash')

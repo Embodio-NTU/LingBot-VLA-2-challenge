@@ -50,6 +50,40 @@ def validate_labels(rows):
     return rows
 
 
+def label_digest(label):
+    return hashlib.sha256(json.dumps(label, sort_keys=True, ensure_ascii=False,
+                                     separators=(',', ':')).encode()).hexdigest()
+
+
+def load_labels(paths, correction_paths=()):
+    """Apply explicit, hash-linked addenda without rewriting frozen evidence."""
+    labels = [r for p in paths for r in json.loads(Path(p).read_text())]
+    validate_labels(labels)
+    indexed = {r['review_id']:r for r in labels}
+    corrections = [r for p in correction_paths for r in json.loads(Path(p).read_text())]
+    seen = set()
+    mutable = {'failure_class', 'uncertain', 'evidence', 'timestamps',
+               'reviewed_sheets', 'reviewed_at', 'reviewer', 'correction_history'}
+    for correction in sorted(corrections, key=lambda c:c['correction_id']):
+        cid = correction['correction_id']
+        if cid in seen or not correction.get('reason'):
+            raise ValueError('Duplicate correction ID or missing reason')
+        seen.add(cid)
+        old = indexed.get(correction['review_id'])
+        if old is None or label_digest(old) != correction['base_label_sha256']:
+            raise ValueError('Correction source label/hash mismatch')
+        new = dict(correction['replacement'])
+        if {k:v for k,v in old.items() if k not in mutable} != {
+                k:v for k,v in new.items() if k not in mutable}:
+            raise ValueError('Correction cannot change episode/video/rubric identity')
+        new['correction_history'] = old.get('correction_history', []) + [dict(
+            correction_id=cid, base_label_sha256=correction['base_label_sha256'],
+            reason=correction['reason'])]
+        validate_labels([new])
+        indexed[new['review_id']] = new
+    return [indexed[r['review_id']] for r in labels]
+
+
 def merge(rows, labels, rubric_sha256):
     """Join reviewed evidence without inferring a class for an unseen video."""
     validate_labels(labels)
@@ -85,7 +119,8 @@ def merge(rows, labels, rubric_sha256):
                  'success' if row['success'] else item['failure_class'] if item else 'unreviewed')
         joined.append(dict(row, review_state=state,
                            review_uncertain=bool(item and item.get('uncertain')),
-                           review_id=item['review_id'] if item else None))
+                           review_id=item['review_id'] if item else None,
+                           review_corrections=item.get('correction_history', []) if item else []))
     return joined
 
 
@@ -131,9 +166,9 @@ def classification_summary(rows, labels, rubric_sha256):
         note='Classes describe visible behavior, not internal intent. Rates use all valid randomized episodes. Unreviewed is never filled as other. Pooled intervals preserve cross-checkpoint scene correlation.')
 
 
-def summarize(export_paths, label_paths, rubric, output):
+def summarize(export_paths, label_paths, rubric, output, correction_paths=()):
     rows = [r for p in export_paths for r in json.loads(Path(p).read_text())['rows']]
-    labels = [r for p in label_paths for r in json.loads(Path(p).read_text())]
+    labels = load_labels(label_paths, correction_paths)
     report = classification_summary(rows, labels, hashlib.sha256(Path(rubric).read_bytes()).hexdigest())
     root = Path(output); root.mkdir(parents=True, exist_ok=False)
     (root/'report.json').write_text(json.dumps(report, indent=2)+'\n')
@@ -154,8 +189,9 @@ if __name__=='__main__':
     s=sub.add_parser('validate');s.add_argument('--labels',required=True)
     s=sub.add_parser('summarize');s.add_argument('--exports',nargs='+',required=True)
     s.add_argument('--labels',nargs='*',default=[]);s.add_argument('--rubric',required=True)
+    s.add_argument('--corrections',nargs='*',default=[])
     s.add_argument('--output',required=True)
     a=p.parse_args()
     if a.command=='pilot':pilot(a.exports,a.output,a.per_condition)
     elif a.command=='validate':validate_labels(json.loads(Path(a.labels).read_text()));print('LABELS_VALID')
-    else:summarize(a.exports,a.labels,a.rubric,a.output)
+    else:summarize(a.exports,a.labels,a.rubric,a.output,a.corrections)
