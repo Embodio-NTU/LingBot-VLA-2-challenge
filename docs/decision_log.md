@@ -212,3 +212,7 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 这是对已观测执行截断的修复，不依据任何成功率挑选；原版与重跑分开报告。额外原8k全组约60–85GPU小时，总预计522–704（另有条件分支），时间不限授权内继续。a7/B8/a4仅本路线资源，启前复查；训练不变。官方执行器及他人进程不改。
 
 新原8k根evaluation/d8k35_timeoutfix_20261020T041800Z，23worker分配a7/B8各8卡、a4七卡（不含GPU4），逐GPU等旧worker退出；与旧计划全部1000个job字典逐项相同，没有遗漏或重复。新编排Operations/history-pipeline-20261020T042000Z、PID3431140、repo16=99ae013；未来C/D统一修复版本。报告等待器PID3839318，输出reports/original8k_timeoutfix_final_20261020T042100Z。旧等待器预期因drain断言退出，不恢复，不把旧组报告当最终基线。
+
+## 2026-10-20 04:36 UTC：旧原8k队列已自然排空
+
+旧d8k35_v2八个worker均drained，全部当前episode自然结束/按其既有超时退出，未外部中止；最终779已尝试=774valid+5runtime_error，221未执行。五条均randomized put_bottles_dustbin seeds7/10/15/16/18，日志末步1521–1652/1700，进一步支持墙钟截止诊断。完整状态及trace哈希存Results/history/capacity_20261020/original8k_1200s_drained.json，旧组不用于最终三方成功率。新7200秒完整组已开始，约77/1000全部valid，继续原冻结1000，不继承旧valid结果。
