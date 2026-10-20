@@ -19,6 +19,7 @@ def main(a):
     worker.mkdir(parents=True,exist_ok=False);(worker/'episodes').mkdir();(worker/'jobs').mkdir()
     repo=Path(a.repo).resolve();sim=Path(a.simulator).resolve();runtime=Path(a.runtime).resolve()
     model=spec['model'];gpu=spec['gpu'];port=a.port
+    episode_timeout=plan.get('episode_timeout_seconds',1200)
     # Detect pre-existing listeners without disturbing them. Port 0 asks the OS.
     with socket.socket() as reservation:
         try:reservation.bind(('127.0.0.1',port))
@@ -42,7 +43,7 @@ def main(a):
     if model['has_history']:command+=['--history',model['history']]
     with (worker/'server.log').open('xb') as f:
         server=subprocess.Popen(command,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
-    stats=dict(worker=a.worker,gpu=gpu,port=port,pid=os.getpid(),server_pid=server.pid,completed=0,skipped=0,planned=len(spec['jobs']))
+    stats=dict(worker=a.worker,gpu=gpu,port=port,pid=os.getpid(),server_pid=server.pid,completed=0,skipped=0,planned=len(spec['jobs']),episode_timeout_seconds=episode_timeout)
     def status(**kwargs):
         stats.update(kwargs);tmp=worker/'status.tmp';tmp.write_text(json.dumps(stats,indent=2));tmp.replace(worker/'status.json')
     status(state='loading')
@@ -84,7 +85,7 @@ def main(a):
                  '--simulator',str(sim),'--output',str(episode),'--job',str(jobfile),'--port',str(port)]
             with (worker/(job['id']+'.log')).open('xb') as f:
                 proc=subprocess.Popen(cmd,env=simenv,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
-                try:code=proc.wait(timeout=1200)
+                try:code=proc.wait(timeout=episode_timeout)
                 except subprocess.TimeoutExpired:
                     # Only this worker's own child; preserve all partial artifacts.
                     os.killpg(proc.pid,signal.SIGTERM)
@@ -98,6 +99,7 @@ def main(a):
                             error=f'episode process exit={code} without result',failure_stage='worker',
                             precision='bf16',moe_backend='robby_fixed_order_v1',H=50,flow_steps=10,policy_seed=0,
                             job_dir=str(episode),history_inferences=0,total_inferences=0)
+                result['episode_timeout_seconds']=episode_timeout
                 with (episode/'result.json').open('x') as f:json.dump(result,f,indent=2)
             stats['completed']+=1;status(state='running',current=None)
         else:status(state='drained' if stats['skipped'] else 'complete',current=None)

@@ -68,7 +68,10 @@ def main(a):
                             worker=f"{model['label']}-"+(slot['hostname']+'-' if 'hostname' in slot else '')+f"gpu{slot['gpu']}"
                             if worker not in workers:workers[worker]=dict(**slot,model=model,jobs=[])
                             workers[worker]['jobs'].append(job);jobs.append(job)
+    timeout=getattr(a,'episode_timeout_seconds',7200)
+    if timeout<1200:raise ValueError('Episode infrastructure timeout cannot be below 1200 seconds')
     plan=dict(phase=a.phase,manifest=str(manifest),manifest_sha256=sha,cases=cases,workers=workers,total_jobs=len(jobs),
+              episode_timeout_seconds=timeout,
               precision='bf16',moe_backend='robby_fixed_order_v1',H=50,flow_steps=10,
               synchronous=True,temporal_ensemble=False,bootstrap_replicates=1000,bootstrap_seed=20261017)
     (root/'plan.json').write_text(json.dumps(plan,indent=2)+'\n')
@@ -81,4 +84,5 @@ if __name__=='__main__':
     p.add_argument('--episodes',type=int,required=True);p.add_argument('--start-index',type=int,default=0)
     p.add_argument('--gpus',type=int,default=8);p.add_argument('--modes',default='normal');p.add_argument('--tasks')
     p.add_argument('--placement',help='Frozen model-label to hostname/GPU-list JSON mapping')
+    p.add_argument('--episode-timeout-seconds',type=int,default=7200)
     main(p.parse_args())

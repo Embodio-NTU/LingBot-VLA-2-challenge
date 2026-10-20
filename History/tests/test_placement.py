@@ -34,6 +34,8 @@ class FrozenPlacement(unittest.TestCase):
             self.assertEqual(jobs(single),jobs(cluster));self.assertEqual(len(jobs(cluster)),960)
             self.assertEqual(len({r['id'] for r in jobs(cluster)}),960)
             self.assertEqual(single['cases'],cluster['cases']);self.assertEqual(len(cluster['workers']),31)
+            self.assertEqual(single['episode_timeout_seconds'],7200)
+            self.assertEqual(cluster['episode_timeout_seconds'],7200)
             selected=set()
             for model,nodes in allocation.items():
                 for node in nodes:
