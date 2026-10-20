@@ -101,6 +101,12 @@ def registered_review(rows, selected):
 
 def run(a):
     root = Path(a.campaign).resolve()
+    hold = root/'USER_REVIEW_HOLD.json'
+    if hold.exists():
+        print(json.dumps(dict(action='USER_REVIEW_HOLD', record=str(hold),
+                              reason='User owns visual assessment and stage approval; no automatic launch')),
+              flush=True)
+        return
     nodes = Path(a.nodes).resolve() if a.nodes else root/'nodes.json'
     code = Path(__file__).resolve().parents[1]
     existing = [Path(x).resolve() for x in a.pilot_exports]
