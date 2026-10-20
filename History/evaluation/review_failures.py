@@ -17,34 +17,37 @@ CATEGORIES=('perception_wrong_target','distractor','position_offset','jitter_int
 def paired_categories(index,annotations,history_group,control_group):
     """Describe same-scene outcome transitions after blinded annotation is complete."""
     if history_group==control_group:raise ValueError('Two distinct groups are required')
-    by_id={a['review_id']:a for a in annotations}
+    by_id={annotation['review_id']:annotation for annotation in annotations}
     failures={(item['row']['group'],key(item['row'])):by_id[item['review_id']]['category']
               for item in index['failures']}
-    selected={g:[r for r in index['cohort'] if r['group']==g] for g in (history_group,control_group)}
+    selected={group:[row for row in index['cohort'] if row['group']==group]
+              for group in (history_group,control_group)}
     if not all(selected.values()):raise ValueError('Both comparison groups must be present')
-    if any(r['setting']!='randomized' or r['status']!='valid' for rr in selected.values() for r in rr):
+    if any(row['setting']!='randomized' or row['status']!='valid'
+           for group_rows in selected.values() for row in group_rows):
         raise ValueError('Failure review compares randomized valid episodes only')
-    maps={g:unique_valid(rr) for g,rr in selected.items()}
+    maps={group:unique_valid(group_rows) for group,group_rows in selected.items()}
     success=paired(selected[history_group],selected[control_group])
     if not success['n']:raise ValueError('No paired randomized scenes')
     labels={}
-    for group,rr in selected.items():
-        for row in rr:
+    for group,group_rows in selected.items():
+        for row in group_rows:
             identity=(group,key(row))
             label='success' if row['success'] else failures.get(identity)
             if label not in ('success',)+CATEGORIES:raise ValueError('Unannotated failed episode')
             labels[identity]=label
     outcomes=('success',)+CATEGORIES
-    transitions={c:{h:0 for h in outcomes} for c in outcomes}
+    transitions={control_label:{history_label:0 for history_label in outcomes} for control_label in outcomes}
     for scene in sorted(set(maps[history_group])&set(maps[control_group])):
         transitions[labels[control_group,scene]][labels[history_group,scene]]+=1
-    gains={c:transitions[c]['success'] for c in CATEGORIES}
-    losses={c:transitions['success'][c] for c in CATEGORIES}
+    gains={category:transitions[category]['success'] for category in CATEGORIES}
+    losses={category:transitions['success'][category] for category in CATEGORIES}
     if sum(gains.values())!=success['wins'] or sum(losses.values())!=success['losses']:
         raise ValueError('Category transitions disagree with paired success changes')
     changes={}
     for category in CATEGORIES:
-        encoded={g:[dict(r,success=int(labels[g,key(r)]==category)) for r in rr] for g,rr in selected.items()}
+        encoded={group:[dict(row,success=int(labels[group,key(row)]==category)) for row in group_rows]
+                 for group,group_rows in selected.items()}
         comparison=paired(encoded[history_group],encoded[control_group])
         changes[category]=dict(paired_n=comparison['n'],
             history_rate=comparison['a_success'],control_rate=comparison['b_success'],
