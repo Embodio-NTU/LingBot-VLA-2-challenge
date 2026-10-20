@@ -3,10 +3,36 @@ from pathlib import Path
 import tempfile
 import unittest
 from types import SimpleNamespace
-from History.evaluation.review_failures import pending_reviews,summarize
+from History.evaluation.review_failures import pending_reviews,summarize,paired_categories
 
 
 class ReviewCoverage(unittest.TestCase):
+    def test_paired_categories_keep_gains_losses_and_uncertain_failures(self):
+        cohort=[];failures=[];annotations=[]
+        outcomes={'control':['position_offset','success','other'],
+                  'history':['success','jitter_intent_switch','position_offset']}
+        for group,labels in outcomes.items():
+            for seed,label in enumerate(labels):
+                row=dict(group=group,task='task',seed=seed,setting='randomized',status='valid',
+                         success=int(label=='success'),case_sha256=str(seed),seed_manifest_sha256='frozen',
+                         precision='bf16',moe_backend='fixed',H=50,flow_steps=10,policy_seed=0)
+                cohort.append(row)
+                if label!='success':
+                    review_id=f'{group}-{seed}';failures.append(dict(review_id=review_id,row=row))
+                    annotations.append(dict(review_id=review_id,category=label,confidence='low' if label=='other' else 'high'))
+        index=dict(cohort=cohort,failures=failures)
+        r=paired_categories(index,annotations,'history','control')
+        self.assertEqual(r['paired_success']['n'],3)
+        self.assertEqual(r['paired_success']['delta'],0)
+        self.assertEqual(r['control_failures_becoming_success']['position_offset'],1)
+        self.assertEqual(r['control_successes_becoming_failure']['jitter_intent_switch'],1)
+        self.assertEqual(r['matrix_rows_control_columns_history']['other']['position_offset'],1)
+        self.assertAlmostEqual(r['history_minus_control_category_prevalence']['other']['delta'],-1/3)
+        self.assertEqual(sum(sum(v.values()) for v in r['matrix_rows_control_columns_history'].values()),3)
+        cohort[-1]['case_sha256']='changed-scene'
+        with self.assertRaisesRegex(ValueError,'case_sha256'):
+            paired_categories(index,annotations,'history','control')
+
     def test_batches_are_disjoint_and_incomplete_previous_is_rejected(self):
         index=[dict(review_id=str(i)) for i in range(10)]
         first,stats=pending_reviews(index,[],4)
