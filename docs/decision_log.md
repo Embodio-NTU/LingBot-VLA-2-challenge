@@ -215,3 +215,15 @@ D031交付补记：ROG Windows桌面包及快捷方式已创建；目标端64文
 报告Results/rtc/rtc-k35-requested-20261020T063709Z含逐任务表、配对CI/exact、720行（240新RTC+480既有参考）的CSV、完整数值审计摘要和配置。覆盖/scene与checkpoint元信息验证通过，原SHA256SUMS全部通过；解释另写interpretation.md不覆盖自动报告。原始录像不做新的代理视觉分类。
 
 查询确认B1/a1/a3本run complete72/84/84且无活跃进程，当前B1其他占用不处理。主campaign USER_REVIEW_HOLD保持，没有下一阶段派发。用户决定后续验收及推进。
+
+## 2026-10-20：用户结项、封装与 main 发布（D034）
+
+用户明确认为现有结论足够，要求跳过所有后续阶段，将RTC和组合推理封装commit/push到main，默认组合；dev/rtc保留GitHub备份。这一指令替代此前继续等待阶段审批的状态，不表示追认未过真实门槛或完成用户视觉验收。选择公开默认combined/k35/8k，RTC显式启用beta10/alpha1/d0，保持最近用户240回合与原始/组合直接对照配置。sampler、归一化、成功判定与官方执行器不变，不新增GPU回合。
+
+增加统一python -m RTC入口、显式路径模板、可嵌入ChunkClient；要求实际执行数反馈、块哈希一致、session清理、新运行目录与冻结seed哈希。服务reset缺省切为combined，历史实验显式condition不受影响。公开入口无自动下一阶段；主campaign与用户RTC240记录新增CAMPAIGN_CLOSED.json，历史hold和结果均保留，控制器入口遇关闭标记直接返回。
+
+40项CPU回归通过，覆盖6项公共入口/客户端检查和关闭后不可派发；shell语法与模板JSON验证通过。旧真实模型/性能证据原样保留，跨内核筛查失败、真实边界11.11%低于20%硬线、缺少RTC同内核闭环归因组均写入结项报告。默认组合是交付选择，不声称已证明总体提升或抖动减少。部署仍明确依赖已验证wrapper哈希、现有checkpoint/统计与运行环境，不静默重建基线或更新环境。
+
+只读收齐已结束k37复核480/480 valid、0运行异常/非有限、38.26239episodeGPUh；B1/a1/a3控制器均退出。组合k37 clean106/120=88.33%、randomized38/120=31.67%，原始101/120=84.17%、36/120=30.00%；配对差+4.17pp CI[-3.33,10.83],p=.332306和+1.67pp CI[-3.33,6.67],p=.753906。最终归档Results/rtc/review-k37-final-20261020，独立于字体故障旧尝试；不执行历史k37选择或后续全量。完整范围与局限见Results/rtc/final-20261020。
+
+主工作区存在其他路线未提交修改，不能直接checkout/merge或stash它们；使用独立集成worktree从origin/main合入dev/rtc，再非force推送main，同时推送dev/rtc。用户本次已明确授权main提交/push。源码、轻量CSV/JSON报告和更正链纳入Git；权重、视频、张量、本机路径与Operations不上传。RTC资源已释放，协调文件仅追加结项信息，不触碰其他路线任务。

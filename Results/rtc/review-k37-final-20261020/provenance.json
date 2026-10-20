@@ -1,0 +1,58 @@
+{
+  "collected_utc": "2026-10-20T07:14:00.708979+00:00",
+  "read_only_archive": true,
+  "planned": 480,
+  "completed": 480,
+  "plan_sha256": "436ca5118cdc76e4ac1cdd41d0ff9b91d10bd305a0ad847c6bd47a4468aae36c",
+  "dispatch_sha256": "94d89c84e89f11823df3e27811f618f0675fc66666e807522aac84d4f2a4e490",
+  "exports": [
+    {
+      "path": "Operations/rtc/closeout-20261020/review-exports/B1.json",
+      "sha256": "2fd591fd5574ffe5cbd7872a932fe1ccbc3f0b62900548eb2d6876018f0e9c01",
+      "ssh_host": "B1",
+      "worker_hostname": "lyg2024",
+      "run": "/var/tmp/chenyuhong/rtc-20261020T024205Z-review-fontfix1",
+      "expected": 161,
+      "completed": 161,
+      "controller_complete": {
+        "time": 1792471891.3808115,
+        "stopped": false,
+        "results": 161,
+        "expected": 161
+      },
+      "controller_alive": false
+    },
+    {
+      "path": "Operations/rtc/closeout-20261020/review-exports/a1.json",
+      "sha256": "64a484aeb3869f1109361a5130ceb1cc8ae8582e846a8ff17c89521c802dc18e",
+      "ssh_host": "a1",
+      "worker_hostname": "lyg2051",
+      "run": "/var/tmp/chenyuhong/rtc-20261020T024205Z-review-fontfix1",
+      "expected": 161,
+      "completed": 161,
+      "controller_complete": {
+        "time": 1792471554.9028559,
+        "stopped": false,
+        "results": 161,
+        "expected": 161
+      },
+      "controller_alive": false
+    },
+    {
+      "path": "Operations/rtc/closeout-20261020/review-exports/a3.json",
+      "sha256": "7f56f42beb12abd3eba1a16a5c40ece0366fac683116ae70e6eab4fd8eebd2d7",
+      "ssh_host": "a3",
+      "worker_hostname": "lyg2084",
+      "run": "/var/tmp/chenyuhong/rtc-20261020T024205Z-review-fontfix1",
+      "expected": 158,
+      "completed": 158,
+      "controller_complete": {
+        "time": 1792472038.606354,
+        "stopped": false,
+        "results": 158,
+        "expected": 158
+      },
+      "controller_alive": false
+    }
+  ]
+}

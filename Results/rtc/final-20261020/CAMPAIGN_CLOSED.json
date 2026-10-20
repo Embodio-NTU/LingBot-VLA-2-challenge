@@ -1,0 +1,10 @@
+{
+  "closed_utc": "2026-10-20T07:14:00.708979+00:00",
+  "reason": "User concluded evidence sufficient; skip all subsequent stages, package both modes and push main; combined is default.",
+  "default_mode": "combined",
+  "k": 35,
+  "checkpoint": "8k",
+  "new_evaluation_authorized": false,
+  "rtc_gpu_reservations": [],
+  "preserve_existing_results": true
+}
