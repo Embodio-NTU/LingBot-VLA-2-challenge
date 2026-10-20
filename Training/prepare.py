@@ -23,6 +23,11 @@ def prepare(a):
     if a.profile == 'finetune_v2b':
         required.append('DISTRACTOR_LIBRARY')
     original = yaml.safe_load(profile.read_text())
+    perturbation_file = getattr(a, 'input_perturbation', None)
+    if perturbation_file:
+        original['train']['input_perturbation'] = yaml.safe_load(Path(perturbation_file).read_text())
+    if getattr(a, 'initialize_input_perturbation', False):
+        original['train']['initialize_input_perturbation'] = True
     expected = a.resume_step if a.resume_step is not None else original['train']['expected_resume_step']
     if expected:
         required.append('RESUME_CHECKPOINT')
@@ -46,11 +51,15 @@ def prepare(a):
         cfg['train']['max_steps'] = a.stop_step
     if cfg['train']['max_steps'] <= expected:
         raise ValueError('Stop step must exceed resume step')
+    from input_perturbation.config import validate_training_config
+    validate_training_config(cfg)
     run.mkdir(parents=True, exist_ok=False)
     source = run / 'source'
     shutil.copytree(REPO / 'Competition/Code/lingbot-vla-v2', source, ignore=shutil.ignore_patterns('.git', '__pycache__'))
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Augmentation/integration.patch')], cwd=source, check=True)
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Training/checkpoint.patch')], cwd=source, check=True)
+    from input_perturbation.install import install as install_input_perturbation
+    install_input_perturbation(source)
     aug_source = REPO / ('Augmentation/V6/augment.py' if cfg['data'].get('aug', {}).get('profile') == 'v6' else 'Augmentation/augment.py')
     shutil.copy2(aug_source, source / 'lingbotvla/data/vla_data/augment.py')
     robot = run / 'robot_configs'
@@ -83,6 +92,8 @@ def prepare(a):
         paths={k:env[k] for k in required}, train_list_sha256=hashlib.sha256(train_list.encode()).hexdigest(),
         augmentation_source=str(aug_source.relative_to(REPO)),
         augmentation_sha256=hashlib.sha256(aug_source.read_bytes()).hexdigest(),
+        input_perturbation=cfg['train'].get('input_perturbation', {}),
+        initialize_input_perturbation=cfg['train'].get('initialize_input_perturbation', False),
         repo_files=hashes), indent=2) + '\n')
     if a.profile == 'finetune_v2b':
         shutil.copy2(REPO / 'Training/configs/finetune_v2b.NOT_FOR_SUBMISSION', run / 'NOT_FOR_SUBMISSION')
@@ -95,4 +106,7 @@ if __name__ == '__main__':
     p.add_argument('--run-dir', required=True)
     p.add_argument('--stop-step', type=int)
     p.add_argument('--resume-step', type=int)
+    p.add_argument('--input-perturbation', help='YAML options for training-only state / visual perturbations')
+    p.add_argument('--initialize-input-perturbation', action='store_true',
+                   help='One-time strict migration from DCP without the new learned vectors')
     prepare(p.parse_args())

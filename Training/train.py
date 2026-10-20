@@ -119,6 +119,10 @@ def get_moe_param_groups(model: "torch.nn.Module", args_train) -> Optional[List[
 
 @dataclass
 class MyTrainingArguments(TrainingArguments):
+    input_perturbation: Dict[str, Any] = field(default_factory=dict,
+        metadata={"help": "Training-only normalized state, visual masking and feature noise"})
+    initialize_input_perturbation: bool = field(default=False,
+        metadata={"help": "Initialize only new perturbation vectors while strictly resuming a legacy DCP"})
     freeze_vit: bool = field(
         default=False,
         metadata={"help": "Whether or not to freeze the vit parameters."},
@@ -335,6 +339,8 @@ class Arguments:
 
 def main():
     args = parse_args(Arguments)
+    from lingbotvla.models.vla.lingbot_vla.input_perturbation_config import validate_training_config
+    validate_training_config({'train': vars(args.train), 'data': vars(args.data)})
     logger.info(f"Process rank: {args.train.global_rank}, world size: {args.train.world_size}")
     logger.info_rank0(json.dumps(asdict(args), indent=2))
     torch.cuda.set_device(f"cuda:{args.train.local_rank}")
@@ -667,7 +673,15 @@ def main():
         for cp in candidates:
             state = {"model": model, "ema": None, "optimizer": optimizer, "extra_state": {}}  # cannot be None
             try:
-                Checkpointer.load(cp, state, allow_partial_load=getattr(args.train, 'allow_partial_checkpoint', False))
+                if args.train.initialize_input_perturbation:
+                    from lingbotvla.checkpoint.input_perturbation import load_legacy_checkpoint
+                    load_legacy_checkpoint(cp, state)
+                    logger.info_rank0("INPUT_PERTURBATION_INITIALIZED: new vectors only; legacy model/optimizer restored strictly")
+                else:
+                    Checkpointer.load(cp, state, allow_partial_load=getattr(args.train, 'allow_partial_checkpoint', False))
+                saved_perturbation = state["extra_state"].get("input_perturbation")
+                if not args.train.initialize_input_perturbation and saved_perturbation is not None and saved_perturbation != args.train.input_perturbation:
+                    raise ValueError("RESUME_INPUT_PERTURBATION_CONFIG_MISMATCH")
                 if state["extra_state"].get("scheduler_steps", 50000) != args.train.scheduler_steps:
                     raise ValueError("RESUME_SCHEDULER_HORIZON_MISMATCH")
                 global_step = state["extra_state"]["global_step"]
@@ -1131,6 +1145,7 @@ def main():
                         "lr_scheduler": lr_scheduler.state_dict(),
                         "train_dataloader": train_dataloader.state_dict(),
                         "environ_meter": environ_meter.state_dict(),
+                        "input_perturbation": args.train.input_perturbation,
                         "torch_rng_state": torch.get_rng_state(),
                         "cuda_rng_state": torch.cuda.get_rng_state(),
                         "python_rng_state": random.getstate(),
@@ -1179,6 +1194,7 @@ def main():
                         "lr_scheduler": lr_scheduler.state_dict(),
                         "train_dataloader": train_dataloader.state_dict(),
                         "environ_meter": environ_meter.state_dict(),
+                        "input_perturbation": args.train.input_perturbation,
                         "torch_rng_state": torch.get_rng_state(),
                         "cuda_rng_state": torch.cuda.get_rng_state(),
                         "python_rng_state": random.getstate(),
@@ -1212,6 +1228,7 @@ def main():
                     "lr_scheduler": lr_scheduler.state_dict(),
                     "train_dataloader": train_dataloader.state_dict(),
                     "environ_meter": environ_meter.state_dict(),
+                    "input_perturbation": args.train.input_perturbation,
                     "torch_rng_state": torch.get_rng_state(),
                         "cuda_rng_state": torch.cuda.get_rng_state(),
                         "python_rng_state": random.getstate(),

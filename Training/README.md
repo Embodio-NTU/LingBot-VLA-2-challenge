@@ -48,3 +48,9 @@ bash Training/launch.sh --profile finetune_v6 --run-dir /absolute/new-v6-8000-95
 ```
 
 prepare 按 `data.aug.profile` 安装 V6 模块，来源与哈希写入每次运行 provenance。方案选择的规则解释见 [V6 决策](../Competition/Rules/v6-augmentation-decision.md)，不等同主办方认证。
+
+## 状态 / 视觉 token / 特征噪声
+
+统一入口支持三项独立的模型内训练扰动：归一化关节高斯噪声与可学习空状态替换、保留 mRoPE 位置的可学习视觉 patch 掩码、按特征 RMS 缩放的视觉高斯噪声。视觉遮挡同步覆盖 DeepStack；推理 `.eval()` 全部关闭。
+
+通过 `--input-perturbation Training/input_perturbation/default.yaml` 启用，示例参数为关节 std 0.03、状态丢弃 25%、patch 遮挡 10–30%、特征相对噪声 5–10%。首次从旧 DCP 启用新增向量时加 `--initialize-input-perturbation`；从新 checkpoint 重启时去掉该选项。已有配置默认关闭，详细参数、旧 checkpoint 迁移与验证范围见 [使用说明](input_perturbation/README.md)。

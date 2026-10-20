@@ -9,6 +9,7 @@
 
 | 路径 | 内容与状态 |
 | --- | --- |
+| [smoke/input-perturbation-20261021/](smoke/input-perturbation-20261021/README.md) | 状态噪声/丢弃、视觉 token 掩码、相对特征噪声；16 项新增 CPU 测试与 5 项 V6 回归通过，含单进程 DCP 迁移；尚未进行 8 卡训练验证 |
 | [rtc/](rtc/README.md) | RTC/组合推理结项：六任务 A 960回合、k37复核480回合、用户指定RTC240回合；默认组合k35，后续阶段跳过 |
 | `smoke/path-refactor-20261020/` | 路径重构后的 26 项 CPU 回归与五段 8×A100 训练/保存/恢复烟测，全部通过；非策略评测 |
 | `evaluation/baseline-9k-final/` | baseline–9k 汇总，原快照 10000/10000；不是完整逐 episode 原始数据 |
