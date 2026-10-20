@@ -216,3 +216,11 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 ## 2026-10-20 04:36 UTC：旧原8k队列已自然排空
 
 旧d8k35_v2八个worker均drained，全部当前episode自然结束/按其既有超时退出，未外部中止；最终779已尝试=774valid+5runtime_error，221未执行。五条均randomized put_bottles_dustbin seeds7/10/15/16/18，日志末步1521–1652/1700，进一步支持墙钟截止诊断。完整状态及trace哈希存Results/history/capacity_20261020/original8k_1200s_drained.json，旧组不用于最终三方成功率。新7200秒完整组已开始，约77/1000全部valid，继续原冻结1000，不继承旧valid结果。
+
+## 2026-10-20 04:45 UTC：依用户指示复用既有 baseline10k
+
+最新用户明确无需再续训对照，改用旧baseline10k同推理方式比较。核验其完整DCP：model/optimizer各128分片、两份metadata、8rank extra_state均step/scheduler=10000，文件总52645004457bytes。训练清单与原state norm和本轮SHA完全一致，LR/50000horizon、batch、clean-only、Muon等一致；旧9k续训入口明确恢复model/optimizer/scheduler/dataloader/Torch CPU RNG。9k重启且缺CUDA/Python/NumPy恢复意味着不能声称严格随机/样本顺序配对，最终报告披露此限制。
+
+在核验UID、PID命令行、进程组及本路线目录后停止本轮对照watchdog1494179和训练组1503510，保留全部9k/部分日志，历史训练未受影响。停止时对照约9710，约1710/2000已发生训练费用保留，预计减少11–15GPU小时。停止本路线waiting_B协调器与旧B报告等待器，避免旧假设导致历史组在10k等待已取消的对照或报告“严格配对”误述。所有旧状态/停止证据保存在control_reuse_20261020T044500Z。
+
+新增TensorBoard导入器只读取原事件8001–9000与9001–10000，各1000条，保留原float32精度、wall_time、来源SHA；完整性/重复/非有限值均硬失败，两项边界测试通过。导入文件不是新训练产物；control status显式provenance标记复用。历史健康监测继续原100步/1.5倍规则，改参照这2000条实际旧训练值，无补造缺失。C/D标签control10k指旧权重，其他推理、seed、成功规则保持。

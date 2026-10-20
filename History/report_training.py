@@ -56,7 +56,14 @@ def main(a):
         h=report['arms'][label]=dict(status=state['status'],first_step=min(steps),last_step=max(steps),steps=len(rr),
             finite=all(np.isfinite(r['loss']) for r in rr),
             steady_step_seconds_median=float(np.median([r['step_seconds'] for r in rr[-100:]])),
-            final_100_loss=float(np.mean([r['loss'] for r in rr[-100:]])),checkpoints=[],attempts=state['attempts'],events=state['events'])
+            final_100_loss=float(np.mean([r['loss'] for r in rr[-100:]])),checkpoints=[],attempts=state['attempts'],events=state['events'],
+            provenance=state.get('provenance'))
+        if state.get('provenance',{}).get('kind')=='reused_existing_baseline10k':
+            cp=Path(state['checkpoint'])
+            if complete_checkpoint(cp):
+                h['checkpoints'].append(dict(path=str(cp),step=10000,
+                    model_shards=len(list((cp/'model').glob('*.distcp'))),
+                    optimizer_shards=len(list((cp/'optimizer').glob('*.distcp'))),extra_states=8,reused=True))
         for at in state['attempts']:
             for p in sorted((Path(at['run'])/'output/checkpoints').glob('global_step_*')):
                 if complete_checkpoint(p):
@@ -115,7 +122,10 @@ def main(a):
     fig.savefig(out/'training_curves.png',dpi=140);fig.savefig(out/'training_curves.svg');plt.close(fig)
     (out/'training.json').write_text(json.dumps(report,indent=2)+'\n')
     (out/'README.md').write_text('# Training '+('final evidence' if report['final'] else 'progress snapshot')+'\n\n'+
-        'Clean-only, original full 8k checkpoint → 10k, target trajectory memory versus matched continuation. '+
+        ('Clean-only, target trajectory memory from 8k → 10k versus reused existing baseline10k. '+
+         'Legacy control curves come from original TensorBoard events. Matching batch order/RNG is unverified; this is not an exactly paired stochastic continuation. '
+         if any(s.get('provenance',{}).get('kind')=='reused_existing_baseline10k' for s in states.values()) else
+         'Clean-only, original full 8k checkpoint → 10k, target trajectory memory versus matched continuation. ')+
         'This report does not estimate policy success rates.\n\n![Curves](training_curves.png)\n\n'+
         '| Arm | Status | Step | Logged updates | Last ≤100 loss mean |\n| --- | --- | ---: | ---: | ---: |\n'+
         ''.join(f"| {label} | {r['status']} | {r['last_step']} | {r['steps']} | {r['final_100_loss']:.7f} |\n" for label,r in report['arms'].items())+
