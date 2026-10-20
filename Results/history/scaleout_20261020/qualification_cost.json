@@ -1,0 +1,258 @@
+{
+  "rows": [
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2110/smoke/workers/original8k-lyg2110-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 91.4342520236969,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2110/smoke/workers/original8k-lyg2110-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 96.80603337287903,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2051/smoke/workers/original8k-lyg2051-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 81.50529646873474,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2051/smoke/workers/original8k-lyg2051-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 90.22657656669617,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2083/smoke/workers/original8k-lyg2083-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 82.93202209472656,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2083/smoke/workers/original8k-lyg2083-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 90.33732867240906,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128/smoke/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 75.9678566455841,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128/smoke/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 83.62476634979248,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1113/smoke/workers/original8k-lyg1113-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 75.85846710205078,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1113/smoke/workers/original8k-lyg1113-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 84.23182892799377,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1149/smoke/workers/original8k-lyg1149-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 83.84886407852173,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1149/smoke/workers/original8k-lyg1149-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 89.98839068412781,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1160/smoke/workers/original8k-lyg1160-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 79.82054781913757,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1160/smoke/workers/original8k-lyg1160-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 88.26179337501526,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0290/smoke/workers/original8k-lyg0290-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 88.41295433044434,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0290/smoke/workers/original8k-lyg0290-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 97.63436555862427,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0294/smoke/workers/original8k-lyg0294-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 81.92291498184204,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0294/smoke/workers/original8k-lyg0294-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 90.73865556716919,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0300/smoke/workers/original8k-lyg0300-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 86.4021110534668,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0300/smoke/workers/original8k-lyg0300-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 94.7150628566742,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0305/smoke/workers/original8k-lyg0305-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "invalid_env",
+      "wall_time_s": 6.778903961181641,
+      "error": "OSError('libGL.so.1: cannot open shared object file: No such file or directory')"
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0305/smoke/workers/original8k-lyg0305-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "invalid_env",
+      "wall_time_s": 6.599592447280884,
+      "error": "OSError('libGL.so.1: cannot open shared object file: No such file or directory')"
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2084/smoke/workers/original8k-lyg2084-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 90.24698257446289,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2084/smoke/workers/original8k-lyg2084-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 96.87695860862732,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2056/smoke/workers/original8k-lyg2056-gpu2/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 83.43834781646729,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2056/smoke/workers/original8k-lyg2056-gpu2/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 91.04634666442871,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2080/smoke/workers/original8k-lyg2080-gpu2/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 156.97316551208496,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2080/smoke/workers/original8k-lyg2080-gpu2/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 297.45535135269165,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2098/smoke/workers/original8k-lyg2098-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 88.2088782787323,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2098/smoke/workers/original8k-lyg2098-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 96.33587574958801,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2131/smoke/workers/original8k-lyg2131-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 97.04251146316528,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2131/smoke/workers/original8k-lyg2131-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 97.02055644989014,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2139/smoke/workers/original8k-lyg2139-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 78.34848546981812,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2139/smoke/workers/original8k-lyg2139-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 87.68363285064697,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/capacity_external_20261020T071900Z/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "setting": "clean",
+      "status": "valid",
+      "wall_time_s": 70.70381259918213,
+      "error": null
+    },
+    {
+      "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/capacity_external_20261020T071900Z/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "setting": "randomized",
+      "status": "valid",
+      "wall_time_s": 83.29813313484192,
+      "error": null
+    }
+  ],
+  "episode_gpu_hours": 0.9063132287396325,
+  "limitation": "Episode wall-time sum only; excludes model load, gaps, shutdown and earlier completed GPU processes. New production observers record GPU process-lifetime unions."
+}
