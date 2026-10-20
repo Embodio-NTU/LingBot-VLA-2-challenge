@@ -266,3 +266,9 @@ B4/lyg2103目前八卡空闲，UID3122、共享目录与既有环境可用。固
 归档Results原始fine/8k/k35的1000条valid，保留旧manifest revision、case SHA和job路径。新增补充报告仅在1000任务/seed/case全部匹配后建立当前r004映射；旧内核仍标记robby_atomic_legacy。主paired默认严格拒绝不同内核，只有显式supplemental_kernel_comparison才允许并在输出中记录两侧内核，其他场景/精度/噪声协议检查不放宽。此补充不替代统一fixed-order三方主比较，也不把差值全归因于历史。
 
 编排已交接到Operations/history-pipeline-20261020T053600Z（PID3571064），只新增未来history的B4分配。既有不可变repo18、训练watchdog、活动C_control和补测队列均不改。
+
+## 2026-10-20 05:50 UTC：将补测后释放的a7用于未来对照评测
+
+当前C对照约141/480、原8k补测51/226均无错误，历史9931/10000且无恢复事件。重新只读检查B2/B3/B5/B9仍被活动任务占用，不使用。a7身份lyg2111/UID3122，既有跨节点动作验收已通过；仅在其当前原8k补测worker自然退出、逐GPU再次确认空闲后，供未来C10（若触发）/D对照使用。未来历史24卡（B6/B8/B4）、对照23卡（B7/a4七卡/a7），减少两组完成时间不均；不改变episode数和GPU小时预算。
+
+核验本地协调器UID/完整命令/stage=waiting_B后，仅停止CPU协调器3571064并交接到Operations/history-pipeline-20261020T055039Z、PID3593676；repo18不变、活动训练/C_control/补测计划不变。资源文件已登记。若依赖诊断触发history60，仍须一小时通知并等a7当前对照评测释放，不能抢占。当前没有触发或提前启动额外训练。
