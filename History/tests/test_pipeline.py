@@ -36,5 +36,21 @@ class PipelineSafety(unittest.TestCase):
             with patch('History.pipeline.read',return_value=health):
                 with self.assertRaisesRegex(RuntimeError,'fresh group rerun'):p.finished('C')
 
+    def test_multi_node_cohort_dispatches_each_model_only_to_its_slots(self):
+        with tempfile.TemporaryDirectory() as root:
+            p=self.pipeline(root)
+            p.c.update(nodes=dict(history=dict(alias='h1',hostname='host-h1'),control=dict(alias='c1',hostname='host-c1')),
+                       eval_nodes=dict(history=[dict(alias='h1',hostname='host-h1',gpus=[0,1]),dict(alias='h2',hostname='host-h2',gpus=[0])],
+                                       control=[dict(alias='c1',hostname='host-c1',gpus=[0,1])]),coord='/coord')
+            for key in ['simulator','runtime','sim_env','cuda','config']:p.c[key]='/'+key
+            p.s['jobs'].update(export_history=dict(output='/export/h'),export_control=dict(output='/export/c'))
+            with patch('History.pipeline.remote',return_value=None),patch('History.pipeline.launch',side_effect=lambda *a,**k:dict(pid=123,log='/log')) as launch:
+                p.start_cohort('C','C',[20,35],dict(manifest='/manifest',sha256='sha',cases='/cases'))
+            calls=launch.call_args_list
+            self.assertEqual([c.args[0] for c in calls],['h1','h2','c1','history-node'])
+            self.assertEqual([c.args[1][c.args[1].index('--label')+1] for c in calls[:-1]],['history10k','history10k','control10k'])
+            self.assertEqual(len(p.s['jobs']['C']['queues']),3)
+            self.assertEqual([q['node'] for q in p.s['jobs']['C']['queues']],['h1','h2','c1'])
+
 
 if __name__=='__main__':unittest.main()
