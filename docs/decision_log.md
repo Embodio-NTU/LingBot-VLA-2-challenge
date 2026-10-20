@@ -164,3 +164,9 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 只读重探B8/lyg2121全部8张A100空闲、a4/lyg2108除GPU4之外7张空闲；同UID3122。a4 GPU4存在计算进程，严格排除，不触碰。先在新目录做两节点各clean/randomized bell一回合容量烟测；不将这些回合并入C/D，不为等待训练提前占用其余GPU。未来正式派发仍须复查协调记录、hostname与GPU空闲。
 
 为缩短已授权长评测的墙钟时间，plan新增可选显式hostname/物理GPU分配，node_queue只取本节点/本模型的冻结worker；禁止跨模型重用同一物理GPU。既有无placement计划和活动训练/原8k队列不变。测试验证单节点16worker与多节点31worker计划的全部960回合字典、seed、case哈希逐项完全一致、无重复/遗漏；跨模型GPU冲突必须报错，另有编排/统计原11项验收通过。变动只涉及分发，执行/观测/内核/成功判定/统计不变；GPU小时总预算只增加额外加载与容量烟测开销，最终按资源审计报告。待真实烟测通过才切换尚未开始C的编排部署。
+
+## 2026-10-20 01:39 UTC：容量烟测定位NVRTC临时路径长度错误
+
+两节点四回合均在第一次策略推理前初始化失败，日志明确NVRTC `name of directory for temporary files is too long`；新hostname worker名使TMPDIR变长。不是无效专家场景，也无策略效果含义。原invalid_env标签按既有首推理前规则保留，failure_stage=initialization与完整日志保留在evaluation/capacity_20261020T013500Z。B6/B7与a7旧部署未改且健康。
+
+修复仅worker的编译临时目录：mkdtemp生成短的本地/tmp/lh-UID-随机名，每worker隔离，路径记录status并保留目录；正式checkpoint/视频/报告仍在授权共享根，执行器/环境包/编译选项不改。新不可变部署和新容量目录重跑相同四个冻结回合，旧目录不覆写。未来C命名同样可能触发此问题，故在正式C前验证修复。

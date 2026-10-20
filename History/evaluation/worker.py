@@ -7,6 +7,7 @@ import signal
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -56,6 +57,10 @@ def main(a):
             if ready:break
             time.sleep(5)
         if not ready:raise RuntimeError('Model server readiness timeout')
+        # NVRTC rejects long TMPDIR paths even when the filesystem accepts them.
+        # Retain this private local directory and record it for failure diagnosis.
+        sim_tmpdir=tempfile.mkdtemp(prefix=f'lh-{os.getuid()}-',dir='/tmp')
+        stats['sim_tmpdir']=sim_tmpdir
         simenv=dict(env,CONDA_PREFIX=a.sim_env,CUDA_HOME=a.cuda,
             PATH=str(Path(a.sim_env)/'bin')+':'+str(Path(a.cuda)/'bin')+':'+str(runtime/'sim-local/usr/bin')+':'+os.environ['PATH'],
             LD_LIBRARY_PATH=str(runtime/'sim-local/usr/lib/x86_64-linux-gnu')+':'+str(Path(a.sim_env)/'lib'),
@@ -63,8 +68,8 @@ def main(a):
             PYTHONPATH=':'.join(map(str,[repo,sim,sim/'envs/curobo/src',sim/'XPolicyLab',Path(a.source)])),
             OMP_NUM_THREADS='4',MKL_NUM_THREADS='4',MAX_JOBS='4',
             TORCH_EXTENSIONS_DIR=str(worker/'sim_cache/torch_extensions'),XDG_CACHE_HOME=str(worker/'sim_cache'),
-            TMPDIR=str(worker/'sim_cache/tmp'))
-        Path(simenv['TMPDIR']).mkdir(parents=True);Path(simenv['TORCH_EXTENSIONS_DIR']).mkdir(parents=True)
+            TMPDIR=sim_tmpdir)
+        Path(simenv['TORCH_EXTENSIONS_DIR']).mkdir(parents=True)
         for job in spec['jobs']:
             # Coordinator can drain a group after a >=200-episode runtime alarm.
             drain=root/'drain_groups'/job['group']
