@@ -170,3 +170,9 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 两节点四回合均在第一次策略推理前初始化失败，日志明确NVRTC `name of directory for temporary files is too long`；新hostname worker名使TMPDIR变长。不是无效专家场景，也无策略效果含义。原invalid_env标签按既有首推理前规则保留，failure_stage=initialization与完整日志保留在evaluation/capacity_20261020T013500Z。B6/B7与a7旧部署未改且健康。
 
 修复仅worker的编译临时目录：mkdtemp生成短的本地/tmp/lh-UID-随机名，每worker隔离，路径记录status并保留目录；正式checkpoint/视频/报告仍在授权共享根，执行器/环境包/编译选项不改。新不可变部署和新容量目录重跑相同四个冻结回合，旧目录不覆写。未来C命名同样可能触发此问题，故在正式C前验证修复。
+
+## 2026-10-20 01:44 UTC：跨节点容量验收通过并移交编排
+
+相同四回合全部valid/场景hash相同。B8与a4各自与a7主原8k对应回合比较：clean两次推理65动作、randomized三次推理73动作，完整50×14预测动作所有调用max abs=0，flow初始噪声hash全部相同。证据归档Results/history/capacity_20261020；只是容量验收，不计入主效果评估。
+
+旧本路线协调器在waiting_B且尚无子job状态下，核验PID/cmdline/cwd后平滑退出，保留原Operations状态/日志；新Operations/history-pipeline-20261020T014500Z继承状态并记录handover，部署repo14=204e83d。训练repo7和a7基线repo9不动。C/D历史使用B6+B8共16卡，对照B7+a4共15卡（a4 GPU4排除）；提前在协调文件告知预期B结束后占用，每worker启前复查空闲，绝不终止其他进程。B8/a4在等待B时释放GPU。额外两节点资源审计已开启，最终资源并集合计需覆盖五节点。
