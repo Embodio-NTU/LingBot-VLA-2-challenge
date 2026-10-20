@@ -8,8 +8,12 @@ rule interpretation post §2.1.1 (https://tianchi.aliyun.com/forum/post/1081761,
 gripper (occlusion.bias.gripper_front_p). If the organizer does not allow it, set both
 probabilities to 0; occlusion then stays uniform Cutout at the same per-camera rate p.
 
+The photometric degradations (colour temperature, slight motion blur, JPEG compression
+artefacts) are listed on the same whitelist and are not part of this question.
+
 Also to be confirmed: resume 8000 -> stop 16000 is copied from V2b. No training or
 evaluation has been run with this profile.
 
 待主办方确认：Cutout 本身在白名单内（§2.1.1）；偏向闲置手和夹爪前方的放置是否允许尚未确认。
 若不允许，将 occlusion.bias 的 idle_focus_p 与 gripper_front_p 设为 0 即可。
+色温、轻微运动模糊、JPEG 压缩伪影同在白名单内，不属于待确认事项。

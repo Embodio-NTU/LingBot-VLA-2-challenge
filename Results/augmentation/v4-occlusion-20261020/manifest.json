@@ -1,50 +1,639 @@
 {
-  "augment_py_sha256": "00b3b3b4d4ddd810ae823eb386c0cf0a0802e2aa9ea1edc52358586703fc9835",
-  "config_sha256": "3b561cbbcced34175884c819dc49c0a1d199c18e680685124d3ddaad5a111694",
-  "preview_overrides": {
+  "augment_py_sha256": "d4867f5f5d924fc64b7c4fe2959da0d50b1331372a56fe7f2990c62f338853b8",
+  "config_sha256": "addf0f5c6f38b206a23fad15d880dd002a93287280690968d50c46505acc7c5a",
+  "placement_overrides": {
     "occlusion.p": 1,
     "occlusion.bias.idle_focus_p": 1,
     "color.p": 0,
-    "geometric.p": 0
+    "geometric.p": 0,
+    "photometric": "off"
   },
+  "pipeline": "YAML values unchanged; idle_arm set per group; sample indices 100*group+0..5",
+  "single": "one operation at p=1, others off; photometric at range extremes; sample index = group",
   "seed": 42,
   "epoch": 0,
   "groups": [
     {
       "file": "group1_beat_block_hammer_episode_0000000_t038.png",
+      "pipeline": "pipeline_group1_beat_block_hammer_episode_0000000_t038.png",
+      "single": "single_group1_beat_block_hammer_episode_0000000_t038.png",
       "task": "beat_block_hammer",
       "episode": "episode_0000000.hdf5",
       "frame": 38,
       "frames": 116,
+      "idle_arm": "left",
       "sample_index": 1,
-      "source_sha256": "519a7fe8cb47ab0d0e83e82df97e6494e75f2f34410db50bad8bcdc98192f349"
+      "source_sha256": "519a7fe8cb47ab0d0e83e82df97e6494e75f2f34410db50bad8bcdc98192f349",
+      "pipeline_samples": [
+        {
+          "sample_index": 100,
+          "geom": false,
+          "color": false,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_wrist_left"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 101,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "jpeg": 54
+          },
+          "occluded_cameras": [
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": "left"
+        },
+        {
+          "sample_index": 102,
+          "geom": true,
+          "color": true,
+          "photometric": {
+            "temperature": -0.1453227708665259
+          },
+          "occluded_cameras": [
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 103,
+          "geom": false,
+          "color": false,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_top"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 104,
+          "geom": true,
+          "color": true,
+          "photometric": {
+            "temperature": 0.08229066420880898
+          },
+          "occluded_cameras": [
+            "camera_wrist_left"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 105,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "jpeg": 66
+          },
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_right"
+          ],
+          "idle_focus": null
+        }
+      ],
+      "single_rows": [
+        {
+          "operation": "geometric",
+          "geom": [
+            0.9797248881408681,
+            0.9871082792811654,
+            0.12904695527682186,
+            0.020837450615411507,
+            -0.012105634521117601
+          ],
+          "color": null,
+          "photometric": {}
+        },
+        {
+          "operation": "color",
+          "geom": null,
+          "color": [
+            1.095487897748408,
+            0.7032375642214574,
+            1.260468132692644,
+            -1,
+            1.6521896715352118,
+            0.2235478896094938
+          ],
+          "photometric": {}
+        },
+        {
+          "operation": "temperature-",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": -0.15
+          }
+        },
+        {
+          "operation": "temperature+",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": 0.15
+          }
+        },
+        {
+          "operation": "motion_blur",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "motion_blur": [
+              7,
+              127.53949436016175
+            ]
+          }
+        },
+        {
+          "operation": "jpeg",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "jpeg": 40
+          }
+        },
+        {
+          "operation": "occlusion",
+          "geom": null,
+          "color": null,
+          "photometric": {}
+        }
+      ]
     },
     {
       "file": "group2_beat_block_hammer_episode_0000001_t040.png",
+      "pipeline": "pipeline_group2_beat_block_hammer_episode_0000001_t040.png",
+      "single": "single_group2_beat_block_hammer_episode_0000001_t040.png",
       "task": "beat_block_hammer",
       "episode": "episode_0000001.hdf5",
       "frame": 40,
       "frames": 112,
+      "idle_arm": "right",
       "sample_index": 2,
-      "source_sha256": "71358b473db849b1e7e1886ffabe00be14d336faf04733d5b5b8866082b76cf7"
+      "source_sha256": "71358b473db849b1e7e1886ffabe00be14d336faf04733d5b5b8866082b76cf7",
+      "pipeline_samples": [
+        {
+          "sample_index": 200,
+          "geom": false,
+          "color": true,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": "right"
+        },
+        {
+          "sample_index": 201,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "temperature": -0.07839673137379452,
+            "jpeg": 43
+          },
+          "occluded_cameras": [
+            "camera_top"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 202,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "jpeg": 90
+          },
+          "occluded_cameras": [
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": "right"
+        },
+        {
+          "sample_index": 203,
+          "geom": false,
+          "color": true,
+          "photometric": {
+            "temperature": -0.13362709916867474,
+            "motion_blur": [
+              5,
+              97.69974465896456
+            ]
+          },
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 204,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "jpeg": 71
+          },
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_right"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 205,
+          "geom": false,
+          "color": false,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left"
+          ],
+          "idle_focus": null
+        }
+      ],
+      "single_rows": [
+        {
+          "operation": "geometric",
+          "geom": [
+            0.9616465266717761,
+            0.2879041548632736,
+            0.514558034099533,
+            -0.010000845560567156,
+            0.031695783623633116
+          ],
+          "color": null,
+          "photometric": {}
+        },
+        {
+          "operation": "color",
+          "geom": null,
+          "color": [
+            0.8507664542021458,
+            1.0116464272796264,
+            0.8749894304929106,
+            -4,
+            1.8789904954255265,
+            0.4567056389988903
+          ],
+          "photometric": {}
+        },
+        {
+          "operation": "temperature-",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": -0.15
+          }
+        },
+        {
+          "operation": "temperature+",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": 0.15
+          }
+        },
+        {
+          "operation": "motion_blur",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "motion_blur": [
+              7,
+              40.485458067938914
+            ]
+          }
+        },
+        {
+          "operation": "jpeg",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "jpeg": 40
+          }
+        },
+        {
+          "operation": "occlusion",
+          "geom": null,
+          "color": null,
+          "photometric": {}
+        }
+      ]
     },
     {
       "file": "group3_click_bell_episode_0000000_t030.png",
+      "pipeline": "pipeline_group3_click_bell_episode_0000000_t030.png",
+      "single": "single_group3_click_bell_episode_0000000_t030.png",
       "task": "click_bell",
       "episode": "episode_0000000.hdf5",
       "frame": 30,
       "frames": 79,
+      "idle_arm": "right",
       "sample_index": 3,
-      "source_sha256": "ce4c9da409cb91f1b8ff01eb94eaf4c4b50ffaa678d8af56fd540f726f3f36be"
+      "source_sha256": "ce4c9da409cb91f1b8ff01eb94eaf4c4b50ffaa678d8af56fd540f726f3f36be",
+      "pipeline_samples": [
+        {
+          "sample_index": 300,
+          "geom": false,
+          "color": false,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left"
+          ],
+          "idle_focus": "right"
+        },
+        {
+          "sample_index": 301,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "temperature": -0.14514963552030227
+          },
+          "occluded_cameras": [
+            "camera_top"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 302,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "jpeg": 57
+          },
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": "right"
+        },
+        {
+          "sample_index": 303,
+          "geom": false,
+          "color": false,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 304,
+          "geom": false,
+          "color": true,
+          "photometric": {
+            "motion_blur": [
+              6,
+              41.96793392424158
+            ]
+          },
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 305,
+          "geom": true,
+          "color": true,
+          "photometric": {
+            "jpeg": 49
+          },
+          "occluded_cameras": [
+            "camera_top",
+            "camera_wrist_left"
+          ],
+          "idle_focus": "right"
+        }
+      ],
+      "single_rows": [
+        {
+          "operation": "geometric",
+          "geom": [
+            0.9815566006077435,
+            0.9389652239703994,
+            0.18723880477277222,
+            -0.02230840479920543,
+            -0.004882258453119306
+          ],
+          "color": null,
+          "photometric": {}
+        },
+        {
+          "operation": "color",
+          "geom": null,
+          "color": [
+            1.0786378283896398,
+            0.7497910438182177,
+            0.7211449400099321,
+            -3,
+            0.010927870569633624,
+            0.017390001729057525
+          ],
+          "photometric": {}
+        },
+        {
+          "operation": "temperature-",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": -0.15
+          }
+        },
+        {
+          "operation": "temperature+",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": 0.15
+          }
+        },
+        {
+          "operation": "motion_blur",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "motion_blur": [
+              7,
+              105.56065026987754
+            ]
+          }
+        },
+        {
+          "operation": "jpeg",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "jpeg": 40
+          }
+        },
+        {
+          "operation": "occlusion",
+          "geom": null,
+          "color": null,
+          "photometric": {}
+        }
+      ]
     },
     {
       "file": "group4_click_bell_episode_0000001_t030.png",
+      "pipeline": "pipeline_group4_click_bell_episode_0000001_t030.png",
+      "single": "single_group4_click_bell_episode_0000001_t030.png",
       "task": "click_bell",
       "episode": "episode_0000001.hdf5",
       "frame": 30,
       "frames": 75,
+      "idle_arm": "left",
       "sample_index": 4,
-      "source_sha256": "ea8f23474f2ae601ab578985899fe1edab6d54433687206a7bb188f9f46dd017"
+      "source_sha256": "ea8f23474f2ae601ab578985899fe1edab6d54433687206a7bb188f9f46dd017",
+      "pipeline_samples": [
+        {
+          "sample_index": 400,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "temperature": 0.11354761437861136
+          },
+          "occluded_cameras": [],
+          "idle_focus": "left"
+        },
+        {
+          "sample_index": 401,
+          "geom": true,
+          "color": false,
+          "photometric": {},
+          "occluded_cameras": [],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 402,
+          "geom": true,
+          "color": true,
+          "photometric": {
+            "temperature": -0.056131962620998566
+          },
+          "occluded_cameras": [
+            "camera_wrist_left",
+            "camera_wrist_right"
+          ],
+          "idle_focus": "left"
+        },
+        {
+          "sample_index": 403,
+          "geom": true,
+          "color": true,
+          "photometric": {
+            "motion_blur": [
+              6,
+              124.16700281191349
+            ]
+          },
+          "occluded_cameras": [
+            "camera_wrist_right"
+          ],
+          "idle_focus": null
+        },
+        {
+          "sample_index": 404,
+          "geom": false,
+          "color": true,
+          "photometric": {},
+          "occluded_cameras": [
+            "camera_wrist_right"
+          ],
+          "idle_focus": "left"
+        },
+        {
+          "sample_index": 405,
+          "geom": false,
+          "color": false,
+          "photometric": {
+            "jpeg": 40
+          },
+          "occluded_cameras": [],
+          "idle_focus": "left"
+        }
+      ],
+      "single_rows": [
+        {
+          "operation": "geometric",
+          "geom": [
+            0.9957291269704199,
+            0.974407696651232,
+            0.6694902475326431,
+            0.029310477171751982,
+            -0.027680107658562606
+          ],
+          "color": null,
+          "photometric": {}
+        },
+        {
+          "operation": "color",
+          "geom": null,
+          "color": [
+            1.0910426938279314,
+            1.1355921980261146,
+            1.3663809646468998,
+            2,
+            1.3260474164124862,
+            0.07358156435226282
+          ],
+          "photometric": {}
+        },
+        {
+          "operation": "temperature-",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": -0.15
+          }
+        },
+        {
+          "operation": "temperature+",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "temperature": 0.15
+          }
+        },
+        {
+          "operation": "motion_blur",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "motion_blur": [
+              7,
+              44.696828063015026
+            ]
+          }
+        },
+        {
+          "operation": "jpeg",
+          "geom": null,
+          "color": null,
+          "photometric": {
+            "jpeg": 40
+          }
+        },
+        {
+          "operation": "occlusion",
+          "geom": null,
+          "color": null,
+          "photometric": {}
+        }
+      ]
     }
   ],
   "outputs": {
@@ -52,6 +641,15 @@
     "group2_beat_block_hammer_episode_0000001_t040.png": "b57d92a64de684d3063ba0f9e2530824cad43da2ffb0dd53fa08a7c4e02650ba",
     "group3_click_bell_episode_0000000_t030.png": "46b433866df1467ab4f9082992155a889e6f51efc6e23cf7c8f1fdaae5262221",
     "group4_click_bell_episode_0000001_t030.png": "2f6efdae53610fd0ac8d7031912b3f2c244957d753890587040677d2a4a92373",
+    "photometric-detail-zoom.png": "5f460541d385f3581104ae6eef841c9af9e617ad201404aad1ef6c95383e6c27",
+    "pipeline_group1_beat_block_hammer_episode_0000000_t038.png": "902f713efc2c34f900ce51b747b7f02f909a65e22c3e7e16dc2611681e6be770",
+    "pipeline_group2_beat_block_hammer_episode_0000001_t040.png": "8d39542a2d79d8bdbad3e240d3509db7344c5f7fdeb0bc8292b2acb83e85a553",
+    "pipeline_group3_click_bell_episode_0000000_t030.png": "01e3649f71ea1a2d8cb85f81838ee8f348b3d8130a67783afb5107b3ee2ea044",
+    "pipeline_group4_click_bell_episode_0000001_t030.png": "1c6f43df6a711d907dbbbafab94b961d42bd606d365252f34316294d20ea6b04",
+    "single_group1_beat_block_hammer_episode_0000000_t038.png": "ec49f548caa00f8a81637fffcf999d5256fab2883774d04107529b7d6e71bb5f",
+    "single_group2_beat_block_hammer_episode_0000001_t040.png": "554eee84eb1958b53e26d2fbca580d4b0f37dc42f3b6a0f2ebb20de0a8e6bd5e",
+    "single_group3_click_bell_episode_0000000_t030.png": "862e1ace45459373ea4ad3ac6d63288b4df137772a1351f93804dfd3bbf60883",
+    "single_group4_click_bell_episode_0000001_t030.png": "9b1f5f12c83ede94e826e954f84777b493958a7c1317b5199cee22d4f137f014",
     "wrist-region-check.png": "4fe5ccdb0b0d5527f726851edc501577268b55d13d0231ee41b70836b1b5f7c6"
   },
   "wrist_region": {

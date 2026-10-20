@@ -1,4 +1,5 @@
-# V4 occlusion: V2b colour/geometry + Cutout; texture and distractors off.
+# V4 occlusion: V2b colour/geometry + colour temperature / slight motion blur / JPEG
+# + Cutout (all rules §2.1.1 whitelist); texture and distractors off.
 # PENDING organizer confirmation of the placement bias, see
 # finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION. Not trained or evaluated.
 # Resume 8000 -> stop 16000 copied from V2b, still to be confirmed.
@@ -124,6 +125,25 @@ data:
         - 0.15
         - 0.95
         - 0.85
+    photometric:  # after colour, before occlusion (rules §2.1.1 whitelist)
+      temperature:  # R x (1+t), B x (1-t), G unchanged
+        p: 0.3
+        shift:
+        - -0.15
+        - 0.15
+      motion_blur:  # linear kernel; length in px at 320 px width
+        p: 0.15
+        length:
+        - 3
+        - 7
+        angle_deg:
+        - 0
+        - 180
+      jpeg:
+        p: 0.3
+        quality:
+        - 40
+        - 90
     instruction_swap:  # seen-pool swap as in V2b (rules §2.1); wording question in README (V4)
       enabled: true
     state_noise:

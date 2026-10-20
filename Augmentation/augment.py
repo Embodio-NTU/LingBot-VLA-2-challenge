@@ -350,6 +350,10 @@ class SampleAugment:
                 raise ValueError(f'{operation}.p must be in [0,1]')
         # V4 Cutout; None when absent. Pure validation, consumes no random numbers.
         self.occlusion = occlusion_config(config.get('occlusion'))
+        # V4 temperature / motion blur / JPEG: one parameter set per sample from its own stream.
+        self.photometric = photometric_config(config.get('photometric'))
+        self.degradation = (photometric_params(self.photometric, sample_rng(seed, epoch, index, 'photometric'))
+                            if self.photometric else {})
         if config.get('profile') == 'v2' and config.get('texture',{}).get('source') == 'robotwin_seen':
             texture_files(config['texture']['seen_dir'])
         if config.get('texture',{}).get('source') == ORACLE_SOURCE:
@@ -414,10 +418,10 @@ class SampleAugment:
                 raise ValueError("Ambiguous camera aliases")
             canonical_current = {short: current[key] for short, key in names.items()}
             canonical_future = {key.removeprefix(prefix): value for key, value in (future or {}).items()}
-            outputs = self.apply_pair(canonical_current, canonical_future or None)  # occludes once
+            outputs = self.apply_pair(canonical_current, canonical_future or None)  # degrades and occludes once
             return tuple({names[key]: value for key, value in images.items()} for images in outputs)
         if self.v2b_enabled():
-            return self._occlude(*self._apply_pair_v2b(current, future))
+            return self._occlude(*self._degrade(*self._apply_pair_v2b(current, future)))
         students, teachers, future_students, future_teachers = {},{},{},{}
         colors = episode_colors(self.raw_path) if self.textures or self.distractor_on else {}
         for camera, tensor in current.items():
@@ -446,7 +450,7 @@ class SampleAugment:
                     student = color_image(student,self.color,self.noise_seed)
                 a,b = (students,teachers) if i==0 else (future_students,future_teachers)
                 a[camera],b[camera] = tensor_image(student,tensor),tensor_image(teacher,tensor)
-        return self._occlude(students,teachers,future_students,future_teachers)
+        return self._occlude(*self._degrade(students,teachers,future_students,future_teachers))
 
     def _apply_pair_v2b(self, current, future=None):
         """V2b path. Texture: 'mask' (as before) or 'overlay' (segmentation-free).
@@ -511,6 +515,16 @@ class SampleAugment:
                     student = color_image(student, self.color, self.noise_seed)
                 a, b = (students, teachers) if i == 0 else (future_students, future_teachers)
                 a[camera], b[camera] = tensor_image(student, tensor), tensor_image(teacher, tensor)
+        return students, teachers, future_students, future_teachers
+
+    def _degrade(self, students, teachers, future_students, future_teachers):
+        """V4 photometric degradations after geometry/colour and before Cutout, students only;
+        the per-sample parameters are shared by every camera and the future frame."""
+        if not self.degradation:
+            return students, teachers, future_students, future_teachers
+        for images in (students, future_students):
+            for camera, tensor in images.items():
+                images[camera] = tensor_image(degrade(uint8_hwc(tensor), self.degradation), tensor)
         return students, teachers, future_students, future_teachers
 
     def occlusion_focus(self):
@@ -799,19 +813,19 @@ def _section(section, allowed, name):
     return section
 
 
-def _number(value, name, lo, hi, integer=False):
+def _number(value, name, lo, hi, integer=False, section='occlusion'):
     kinds = (int,) if integer else (int, float)
     if isinstance(value, bool) or not isinstance(value, kinds) or not lo <= value <= hi:
-        raise ValueError(f'occlusion.{name} must be {"an integer" if integer else "a number"} in [{lo},{hi}]')
+        raise ValueError(f'{section}.{name} must be {"an integer" if integer else "a number"} in [{lo},{hi}]')
     return int(value) if integer else float(value)
 
 
-def _interval(value, name, lo, hi, integer=False, strict=False):
+def _interval(value, name, lo, hi, integer=False, strict=False, section='occlusion'):
     if not isinstance(value, (list, tuple)) or len(value) != 2:
-        raise ValueError(f'occlusion.{name} must be [min, max]')
-    a, b = (_number(x, name, lo, hi, integer) for x in value)
+        raise ValueError(f'{section}.{name} must be [min, max]')
+    a, b = (_number(x, name, lo, hi, integer, section) for x in value)
     if a > b or (strict and a == b):
-        raise ValueError(f'occlusion.{name} must be increasing')
+        raise ValueError(f'{section}.{name} must be increasing')
     return a, b
 
 
@@ -935,4 +949,86 @@ def occlude(image, blocks):
         fill = (np.float32(value) if mode == 'dark'
                 else np.random.default_rng(seed).integers(0, 256, alpha.shape[:2] + image.shape[2:]).astype(np.float32))
         out[box] = np.clip(np.rint(out[box] * (1 - alpha) + fill * alpha), 0, 255).astype(np.uint8)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# V4: photometric degradations (rule interpretation 2.1.1 whitelist: colour temperature,
+# slight motion blur, JPEG compression artefacts). Pixel-level only; no flare, lens glare or
+# relighting (not whitelisted; relighting is blacklisted in 2.1.2). Applied after geometry and
+# colour and before Cutout, so occlusion fill values stay exact.
+# ---------------------------------------------------------------------------
+PHOTOMETRIC = {'temperature': ('p', 'shift'), 'motion_blur': ('p', 'length', 'angle_deg'), 'jpeg': ('p', 'quality')}
+
+
+def photometric_config(pc):
+    """Validated V4 degradations; None when absent or all off, so V1/V2/V2b stay bitwise unchanged.
+    A listed operation must give its own p; omitted operations are off."""
+    if pc is None:
+        return None
+    pc = _section(pc, PHOTOMETRIC, 'photometric')
+    ops = {op: _section(pc.get(op, {'p': 0}), keys, f'photometric.{op}') for op, keys in PHOTOMETRIC.items()}
+    for op, section in ops.items():
+        if 'p' not in section:
+            raise ValueError(f'photometric.{op}.p is required')
+    t, m, j = ops['temperature'], ops['motion_blur'], ops['jpeg']
+    config = {
+        'temperature': {'p': _number(t['p'], 'temperature.p', 0, 1, section='photometric'),
+                        'shift': _interval(t.get('shift', (-0.15, 0.15)), 'temperature.shift', -0.5, 0.5, section='photometric')},
+        # length in pixels at 320 px width; capped at 15 px to stay a slight blur
+        'motion_blur': {'p': _number(m['p'], 'motion_blur.p', 0, 1, section='photometric'),
+                        'length': _interval(m.get('length', (3, 7)), 'motion_blur.length', 1, 15, integer=True, section='photometric'),
+                        'angle_deg': _interval(m.get('angle_deg', (0, 180)), 'motion_blur.angle_deg', 0, 180, section='photometric')},
+        'jpeg': {'p': _number(j['p'], 'jpeg.p', 0, 1, section='photometric'),
+                 'quality': _interval(j.get('quality', (40, 90)), 'jpeg.quality', 1, 100, integer=True, section='photometric')},
+    }
+    return config if any(op['p'] > 0 for op in config.values()) else None
+
+
+def photometric_params(pc, rng):
+    """Fired operations of one sample in pipeline order. Every operation draws its values whether
+    or not it fires, so one probability never shifts another operation's parameters."""
+    t, m, j = pc['temperature'], pc['motion_blur'], pc['jpeg']
+    draws = (('temperature', rng.random() < t['p'], float(rng.uniform(*t['shift']))),
+             ('motion_blur', rng.random() < m['p'],
+              (int(rng.integers(m['length'][0], m['length'][1] + 1)), float(rng.uniform(*m['angle_deg'])))),
+             ('jpeg', rng.random() < j['p'], int(rng.integers(j['quality'][0], j['quality'][1] + 1))))
+    return {op: value for op, on, value in draws if on}
+
+
+def motion_kernel(taps, angle_deg):
+    """Linear motion-blur kernel: `taps` points 1 px apart through the centre along angle_deg
+    (0 = horizontal, 90 = vertical), bilinearly splatted and normalised to sum 1."""
+    r = (taps - 1) / 2
+    c = math.ceil(r) + 1
+    kernel = np.zeros((2 * c + 1, 2 * c + 1), np.float64)
+    dx, dy = round(math.cos(math.radians(angle_deg)), 12), round(-math.sin(math.radians(angle_deg)), 12)
+    for s in np.arange(taps) - r:
+        x, y = c + s * dx, c + s * dy
+        x0, y0 = math.floor(x), math.floor(y)
+        fx, fy = x - x0, y - y0
+        kernel[y0:y0 + 2, x0:x0 + 2] += np.outer((1 - fy, fy), (1 - fx, fx))
+    return (kernel / kernel.sum()).astype(np.float32)
+
+
+def jpeg_roundtrip(image, quality):
+    """Encode and decode at `quality`; OpenCV codecs are BGR, so convert both ways."""
+    ok, data = cv2.imencode('.jpg', cv2.cvtColor(image, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, int(quality)])
+    if not ok:
+        raise ValueError('JPEG encoding failed')
+    return cv2.cvtColor(cv2.imdecode(data, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+
+
+def degrade(image, params):
+    """Fired V4 degradations on one RGB uint8 image: temperature -> motion blur -> JPEG."""
+    out = np.ascontiguousarray(image)
+    if 'temperature' in params:  # t > 0 warmer: R x (1+t), B x (1-t), G unchanged
+        t = params['temperature']
+        out = np.clip(np.rint(out * np.float32([1 + t, 1, 1 - t])), 0, 255).astype(np.uint8)
+    if 'motion_blur' in params:  # length is given at 320 px width
+        length, angle = params['motion_blur']
+        taps = max(1, int(length * out.shape[1] / 320 + 0.5))
+        out = cv2.filter2D(out, -1, motion_kernel(taps, angle), borderType=cv2.BORDER_REFLECT_101)
+    if 'jpeg' in params:
+        out = jpeg_roundtrip(out, params['jpeg'])
     return out

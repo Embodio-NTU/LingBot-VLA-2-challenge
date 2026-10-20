@@ -4,4 +4,4 @@
 
 - [eval-aug-v1v3-20261019](eval-aug-v1v3-20261019/)
 - [eval-aug-v2b-20261019](eval-aug-v2b-20261019/)
-- [v4-occlusion-20261020](v4-occlusion-20261020/README.md)：V4 遮挡块预览，不是评测快照
+- [v4-occlusion-20261020](v4-occlusion-20261020/README.md)：V4 遮挡块与像素级退化预览，不是评测快照

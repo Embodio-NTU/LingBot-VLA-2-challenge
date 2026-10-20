@@ -1,13 +1,13 @@
 # 当前 augmentation
 
-保留当前 V2b 部署算法：`d148a77a7b72c179c7503d3aa8719b603a009c20` 加相机键名前缀适配。正式参数在 [finetune_v2b.yaml](../Training/configs/finetune_v2b.yaml)。包含 procedural overlay、三相机干扰物、基于归一化动作的闲置手臂检测，teacher 仅做相同几何变换。新增 V4 遮挡块见[下节](#v4-遮挡块cutout--random-erasing)；没有 `occlusion` 键的配置（V1/V2/V2b）输出逐位不变。
+保留当前 V2b 部署算法：`d148a77a7b72c179c7503d3aa8719b603a009c20` 加相机键名前缀适配。正式参数在 [finetune_v2b.yaml](../Training/configs/finetune_v2b.yaml)。包含 procedural overlay、三相机干扰物、基于归一化动作的闲置手臂检测，teacher 仅做相同几何变换。新增 V4 遮挡块与像素级退化见[下节](#v4-遮挡块cutout--random-erasing)；没有 `occlusion`、`photometric` 键的配置（V1/V2/V2b）输出逐位不变。
 
 | 文件 | 用途 |
 | --- | --- |
 | `augment.py` | 当前增强实现，保留部署版本的兼容分支 |
 | `integration.patch` | 对固定官方源码的六文件接入补丁（V4 未改动） |
 | `build_distractors.py` | 从 SHA256 校验的 clean 轨迹首帧构建干扰物库 |
-| `test_augmentation.py` | 34 项 CPU 回归（含 8 项 V4），包括 2500 条轨迹映射、动作标签及 teacher 一致性 |
+| `test_augmentation.py` | 40 项 CPU 回归（含 14 项 V4），包括 2500 条轨迹映射、动作标签及 teacher 一致性 |
 
 `Training/prepare.py` 自动复制官方源码、应用补丁并放入 `augment.py`，不依赖旧 reference 或旧 package。外部 clean 数据通过生成的 `data-view/` 接入，因此 episode 清单及原始数据哈希不需要改写。干扰物库路径由 `DISTRACTOR_LIBRARY` 显式配置；程序生成纹理不需要 seen/unseen 纹理目录。V2b 保留 `NOT_FOR_SUBMISSION` 标记。
 
@@ -35,7 +35,7 @@ python Augmentation/build_distractors.py \
 
 > 本仓库的 V4 **只指这里的像素遮挡块**。`H-river/Lingbot_Challenge_Training` 仓库里也有 V4/V5，那是程序生成的干扰物，属于规则禁止的"插入物体"（§2.1.2），不搬进本仓库，两者无关。
 
-配置为 [finetune_v4_occlusion.yaml](../Training/configs/finetune_v4_occlusion.yaml)：保留 V2b 的颜色与几何变换，关闭纹理和干扰物，加入遮挡块。⚠️ 偏置放置尚待主办方确认，见 [PENDING_ORGANIZER_CONFIRMATION](../Training/configs/finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION)。该配置**尚未训练或评测**。预览图见 [Results/augmentation/v4-occlusion-20261020](../Results/augmentation/v4-occlusion-20261020/)。
+配置为 [finetune_v4_occlusion.yaml](../Training/configs/finetune_v4_occlusion.yaml)：保留 V2b 的颜色与几何变换，关闭纹理和干扰物，加入色温、轻微运动模糊、JPEG 压缩伪影三项[像素级退化](#像素级退化色温轻微运动模糊jpeg-压缩伪影)和遮挡块。⚠️ 偏置放置尚待主办方确认，见 [PENDING_ORGANIZER_CONFIRMATION](../Training/configs/finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION)。该配置**尚未训练或评测**。预览图见 [Results/augmentation/v4-occlusion-20261020](../Results/augmentation/v4-occlusion-20261020/)。
 
 ### 做法
 
@@ -43,7 +43,7 @@ python Augmentation/build_distractors.py \
 - 块的形状为矩形、椭圆/圆或圆角矩形，可旋转。块内是 R=G=B 的单一深色，或逐像素均匀随机噪声（每通道 0–255）。不做明暗、高光、阴影或纹理叠加，边缘只有 1 px 覆盖率抗锯齿（4×4 超采样；`cv2.LINE_AA` 会糊约 2 px，故不用）。
 - 面积按画面比例取样，整块留在画面内。
 - 位置默认在整幅画面内均匀随机，可以盖住桌面、墙、机械臂和目标物体。不用桌面 mask，不调用 `episode_colors`、`region_mask`，不刻意靠近或避开物体。
-- 遮挡在几何与颜色变换之后最后施加，填充值不会再被扰动。
+- 遮挡在几何、颜色和像素级退化之后最后施加，填充值不会再被扰动。
 - 只作用于学生图像。教师图像（深度/视频蒸馏输入）不遮挡。当前帧与未来帧使用同一组块，噪声也相同。
 - 相机键名前缀适配分支会递归调用 `apply_pair`，遮挡只在内层施加一次。
 - `policy_eval` 下 `aug_context` 被置空，完全不生效。labels、state、prompt 不受影响。
@@ -66,6 +66,33 @@ python Augmentation/build_distractors.py \
 | `bias.wrist_front_region` | [0.30, 0.15, 0.95, 0.85] | 夹爪前方区域（归一化 x0, y0, x1, y1），依据见下 |
 
 以下情况在构造 `SampleAugment` 时报 `ValueError`：未知键、未知形状、区间顺序错误、范围或概率越界、`mode_p` 和不为 1。缺省 `occlusion` 键或 `p: 0` 时完全不生效；缺省 `bias` 时没有偏置。
+
+### 像素级退化（色温、轻微运动模糊、JPEG 压缩伪影）
+
+三项分别对应 §2.1.1 白名单的"亮度、对比度、饱和度、**色温**等色彩抖动""高斯模糊、**轻微运动模糊**""**JPEG 压缩伪影**"，不在待确认范围内。
+
+管线顺序：几何 → 现有 color → 色温 → 运动模糊 → JPEG → 遮挡块。遮挡块保持最后，所以块内填充值精确不变（有测试覆盖）。
+
+| 参数 | V4 值 | 做法与合法范围 |
+| --- | --- | --- |
+| `temperature.p` / `shift` | 0.3 / [-0.15, 0.15] | 在区间内均匀取 t：R 乘 (1+t)，B 乘 (1-t)，G 不变；取整后截断到 0–255。t>0 偏暖。`shift` 须在 [-0.5, 0.5] 内 |
+| `motion_blur.p` / `length` / `angle_deg` | 0.15 / [3, 7] / [0, 180] | 长度取整数，以 320 px 宽为基准，按实际宽度缩放后四舍五入为抽头数。线性核：抽头间隔 1 px、过中心，按角度双线性分配权重，归一化到和为 1；`cv2.filter2D`，边界 `REFLECT_101`。`length` 为 1–15 的整数（上限保证是"轻微"），角度在 [0, 180] 内 |
+| `jpeg.p` / `quality` | 0.3 / [40, 90] | 质量取整数，RGB→BGR 后 `cv2.imencode('.jpg')`，`imdecode` 后再转回 RGB。`quality` 为 1–100 的整数 |
+
+- 随机数用独立流 `sample_rng(seed, epoch, index, 'photometric')`，不消耗 `self.rng`，也不碰遮挡块的 `occlusion:*` 流。三项不论是否触发都按固定顺序抽取参数，所以改动其中一项的 `p` 不会改变另外两项的参数。
+- 每个样本只有一套参数，三个相机、当前帧和未来帧都相同，与现有 color 的做法一致。
+- 只作用于学生图像，教师仍只做几何变换。`policy_eval` 下 `aug_context` 被置空，完全不生效。labels、state、prompt 不受影响。相机键名前缀分支只在内层施加一次。
+- 配置里没有 `photometric`、为 `{}` 或三项 `p` 都为 0 时完全不执行，V1/V2/V2b/finetune_v2b 和只有遮挡块的 V4 逐位不变。列出的每一项必须写明 `p`。未知键（例如 `flare`）、越界、区间顺序错误都会在构造 `SampleAugment` 时报 `ValueError`。
+- 在 320×240 图像上，三项全部触发时一张图约 1.2 ms（本机 CPU）。
+- 亮度范围保持现有的 0.75–1.1，未改动。
+
+**没有加入的效果**：炫光、镜头光晕、光照重绘等不在 §2.1.1 白名单内。其中"重光照：改变光源位置、重新渲染阴影"属于 §2.1.2 黑名单，炫光和光晕则处于灰区，因此都不加。
+
+预览中看到的情况（[预览目录](../Results/augmentation/v4-occlusion-20261020/)）：
+
+- 色温 ±0.15 在近白背景上会带出明显的偏蓝或偏桃色。R 或 B 在 255 处饱和，所以近白区域主要表现为另一通道下降。
+- 物体颜色也会跟着偏移：click_bell ep1 的蓝色铃在 t=+0.15 时偏向银灰色。如果某些指令依赖物体颜色，这一点值得留意。
+- 7 px 运动模糊在 320 px 宽的画面上清晰可见；JPEG q40 在放大图里有块效应和振铃，q90 与原图几乎看不出差别。
 
 ### 偏置放置（⚠️ 待主办方确认）
 
@@ -125,7 +152,7 @@ V4 保持 V2b 的 `instruction_swap.enabled: true`。
 
 ### 已知局限
 
-- 遮挡块能否削弱"夹爪前有非白色物体 → 动作"这类 shortcut 尚未验证，需要训练后用评测确认。
+- 遮挡块能否削弱"夹爪前有非白色物体 → 动作"这类 shortcut 尚未验证，需要训练后用评测确认。像素级退化对成功率的影响同样未验证。
 - 均匀 Cutout 也可能遮住完成任务所需的关键物体，对成功率的影响未知。
 - `wrist_front_region` 只基于 2 个任务的本地帧确定。
 
@@ -133,20 +160,28 @@ V4 保持 V2b 的 `instruction_swap.enabled: true`。
 
 本机 ROG 上运行，使用独立 venv：Python 3.12.3、torch 2.8.0+cpu，其余依赖按官方 requirements 固定版本，lerobot 为 0.4.1（`--no-deps` 安装）。未改动任何共享或已有 conda 环境。按上文命令运行 `test_augmentation.py`（`AUG_SOURCE` 为按 `prepare.py` 步骤组装的源码树）：
 
-- 共 34 项，33 项通过。
+- 共 40 项，39 项通过。
 - `test_all_2500` 未运行：本机没有 `data-view`，`LINGBOT_ROOT` 未设置，报 `KeyError`。需要在有 clean 数据的节点上补跑。
 
-新增 8 项 V4 测试：
+新增 14 项 V4 测试，其中 8 项遮挡块、6 项像素级退化：
 
 | 测试 | 内容 |
 | --- | --- |
-| 逐位回归 | 与 `main`（`a03df8e`，固定 commit）旧版 `augment.py` 比较 V1、V1 默认概率、V2（mask 纹理 + v1 干扰物）、finetune_v2b（含闲置手和前缀键）；学生、教师、未来帧、指令抽取和随机状态全部相同 |
+| 逐位回归 | 与 `main`（`a03df8e`，固定 commit）旧版 `augment.py` 比较 V1、V1 默认概率、V2（mask 纹理 + v1 干扰物）、finetune_v2b（含闲置手和前缀键），以及 `photometric` 三项 `p` 为 0 或为 `{}` 的配置；另与 `539b284`（只有遮挡块的 V4）比较去掉 `photometric` 的 V4 配置。学生、教师、未来帧、指令抽取和随机状态全部相同 |
 | 填充 / 形状 / 面积 | 纯色或噪声填充、形状、面积范围、≤1 px 抗锯齿、旋转范围、块数 |
 | 学生 / 教师 / 时序 | 教师不变，前后帧一致，不调用 `episode_colors`、`region_mask` 和干扰物库 |
 | policy_eval 与标签 | `policy_eval` 无效；labels、state、prompt、深度教师不变 |
 | 随机数隔离 | 加遮挡前后各判定相同，遮挡是纯后处理 |
 | 偏置区域 | 闲置左/右手、无偏置、仅夹爪前方，以及"偏置只移动" |
 | 非法配置 | 30 种非法配置报错 |
-| 配置差异 | V4 与 V2b 配置的差异集合 |
+| 配置差异 | V4 与 V2b 配置的差异集合（含 `photometric` 取值、亮度范围不变） |
+| 色温 | 灰色输入的 R/B 比随 t 变化、G 不变；渐变图上截断到 0–255 而不回绕；抽样范围与触发率 |
+| 运动模糊 | 核和为 1、居中、沿角度方向、长度符合抽头数；0°/90° 精确为一行/一列；按宽度缩放；抽样范围；同一样本两次运行及 0/2 个 DataLoader worker 逐位相同 |
+| JPEG | 质量范围与触发率；形状、dtype 不变；颜色通道顺序正确（纯红仍为红，R 通道纹理比 B 通道保留得多）；q40 失真大于 q90；逐位可复现 |
+| 顺序 / 时序 / policy_eval | 用基本操作逐步复算"几何 → color → 色温 → 模糊 → JPEG → 遮挡"并逐位比较，V1 与 V4 两条路径都覆盖；教师只做几何；前后帧一致；前缀键只施加一次；深色块填充值精确；`policy_eval` 无效，labels/state/prompt 不变 |
+| 随机数隔离 | 开关 `photometric` 不影响 geom、color、noise、干扰物、闲置手、遮挡块和指令抽取；固定使用 `photometric` 流；改一项 `p` 不改变其他项参数 |
+| 非法配置 | 24 种非法配置报错，`None`/`{}`/全 0 视为关闭 |
 
 另外在副本上故意注入 11 种错误（消耗 `self.rng`、遮挡教师、前后帧块不同、左右半边颠倒、活动手腕被偏置、填充值偏移、改用 `LINE_AA`、偏置改变出现率、V4 不计算闲置手、取消形状校验等），每一种都被至少一项测试捕获。
+
+像素级退化另注入 22 种错误（消耗 `self.rng`、复用遮挡流、JPEG 与模糊顺序颠倒、放到遮挡之后、教师也退化、未来帧不退化、每相机不同参数、R/B 颠倒、G 被缩放、回绕不截断、JPEG 不转或只单向转 BGR、核不归一化、不按宽度缩放、忽略角度、按是否触发决定抽取、全 0 不返回 None、`p` 可省略、长度上限放开、接受未知操作、不检查质量范围、前缀分支退化两次），全部被捕获。

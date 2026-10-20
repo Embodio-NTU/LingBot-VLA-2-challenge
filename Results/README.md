@@ -22,7 +22,7 @@
 | `ablation/k30-k35-k40-k50-before-refinement/` | 从追加 k33/34/36/37 前快照中提取分组汇总；保留原 groups 全部条目 |
 | `augmentation/eval-aug-v1v3-20261019/` | 从本地监控提取 time/summary，阶段快照；即使其他记录称已完成，也不冒充最终汇总 |
 | `augmentation/eval-aug-v2b-20261019/` | 从本地监控提取 time/summary，阶段快照 |
-| [augmentation/v4-occlusion-20261020/](augmentation/v4-occlusion-20261020/README.md) | V4 遮挡块前后对比预览与腕部区域核对；本地 clean smoke 帧，非 release 数据，非训练/评测 |
+| [augmentation/v4-occlusion-20261020/](augmentation/v4-occlusion-20261020/README.md) | V4 遮挡块与像素级退化（色温、运动模糊、JPEG）预览、完整管线抽样与腕部区域核对；本地 clean smoke 帧，非 release 数据，非训练/评测 |
 | `diagnostics/cabinet/` | 柜子任务失败分析，区分原始日志与诊断复测证据 |
 | `diagnostics/*-k-20261019/` | lift_pot、move_can_pot、click_bell 单场景对比报告、验证结果和预览 |
 | `diagnostics/8k-k10-k35-k50-video/` | 三任务 9 回合视频诊断清单与预览；MP4 本体仍在远端/Windows |

@@ -387,6 +387,7 @@ class Contracts(unittest.TestCase):
 # ----------------------------- V4 occlusion -----------------------------
 REPO=Path(__file__).resolve().parent.parent
 PRE_V4='a03df8e5cb98ec09f8b5283d74b5349bd7ec94ff'   # main at the V4 branch point (augment.py blob 5601d51)
+V4_OCCLUSION='539b28412669e7a11d17416335eca0b4d523fdcf'   # V4 Cutout before the photometric degradations
 CAMS=('camera_top','camera_wrist_left','camera_wrist_right')
 
 
@@ -411,7 +412,14 @@ def feature_harness(utils):
     return f
 
 
-class V4Occlusion(unittest.TestCase):
+def git_module(commit,name,root):
+    import subprocess
+    text=subprocess.run(['git','-C',str(REPO),'show',f'{commit}:Augmentation/augment.py'],check=True,capture_output=True).stdout
+    (root/f'{name}.py').write_bytes(text);return module(name,root/f'{name}.py')
+
+
+class V4Case(unittest.TestCase):
+    """Shared fixtures for the V4 tests (no tests of its own)."""
     @classmethod
     def setUpClass(cls):
         cls.tmp=tempfile.TemporaryDirectory();cls.addClassCleanup(cls.tmp.cleanup)
@@ -445,17 +453,23 @@ class V4Occlusion(unittest.TestCase):
             if prefixed:cur,fut=({f'observation.images.{k}':v for k,v in d.items()} for d in (cur,fut))
             return obj,swap,obj.apply_pair(cur,fut)
 
+
+class V4Occlusion(V4Case):
     def test_v4_bitwise_pre_v4_configs(self):
         import subprocess
-        try:text=subprocess.run(['git','-C',str(REPO),'show',f'{PRE_V4}:Augmentation/augment.py'],check=True,capture_output=True).stdout
+        try:old,occ=git_module(PRE_V4,'aug_pre_v4',self.root),git_module(V4_OCCLUSION,'aug_v4_occlusion',self.root)
         except (OSError,subprocess.CalledProcessError) as e:self.fail(f'pre-V4 augment.py required for bitwise regression: {e}')
-        (self.root/'augment_pre_v4.py').write_bytes(text);old=module('aug_pre_v4',self.root/'augment_pre_v4.py')
         v2=config('v2');v2.update(color={'p':.5},geometric={'p':.5},texture={'p':.5,'source':'procedural'},distractor={'p':.5,'library_dir':str(self.root),'max_count':2})
-        for name,cfg,n in (('v1',config('v1'),24),('v1-defaults',{'profile':'v1'},24),('v2',v2,16),('finetune_v2b',self.v2b,30)):
+        off={op:{'p':0} for op in ('temperature','motion_blur','jpeg')}
+        occlusion_only={k:v for k,v in self.v4.items() if k!='photometric'}
+        cases=(('v1',config('v1'),24,old),('v1-defaults',{'profile':'v1'},24,old),('v2',v2,16,old),('finetune_v2b',self.v2b,30,old),
+               ('v1+photometric-off',dict(config('v1'),photometric=off),12,old),('finetune_v2b+photometric-empty',dict(self.v2b,photometric={}),12,old),
+               ('v4-occlusion-only',occlusion_only,18,occ))                  # photometric absent: V4 Cutout unchanged too
+        for name,cfg,n,reference in cases:
             seen=set()
             for i in range(n):
-                kind=('left','right','none')[i%3];prefixed=name=='finetune_v2b' and i%2==1
-                a,sa,oa=self.run_pair(old,cfg,i,kind,prefixed);b,sb,ob=self.run_pair(aug,cfg,i,kind,prefixed)
+                kind=('left','right','none')[i%3];prefixed=name.startswith(('finetune_v2b','v4')) and i%2==1
+                a,sa,oa=self.run_pair(reference,cfg,i,kind,prefixed);b,sb,ob=self.run_pair(aug,cfg,i,kind,prefixed)
                 self.assertEqual((sa,a.idle_arm,a.geom,a.color,a.distractor_on,sorted(a.textures)),(sb,b.idle_arm,b.geom,b.color,b.distractor_on,sorted(b.textures)),(name,i))
                 for x,y in zip(oa,ob):                                       # students, teachers, future students, future teachers
                     self.assertEqual(set(x),set(y))
@@ -463,6 +477,7 @@ class V4Occlusion(unittest.TestCase):
                 self.assertEqual(a.rng.bit_generator.state,b.rng.bit_generator.state)
                 seen|={f for f,on in (('geom',b.geom),('color',b.color),('texture',b.textures),('distractor',b.distractor_on),('idle',b.idle_arm)) if on}
             if name=='finetune_v2b':self.assertEqual(seen,{'geom','color','texture','distractor','idle'})
+            if name=='v4-occlusion-only':self.assertTrue({'geom','color','idle'}<=seen)
 
     def test_v4_fill_shape_area(self):
         import cv2
@@ -596,7 +611,7 @@ class V4Occlusion(unittest.TestCase):
         self.assertIsNone(aug.occlusion_config(None));self.assertIsNone(aug.occlusion_config(dict(good,p=0)))
         self.assertIsNotNone(aug.occlusion_config(good))
 
-    def test_v4_profile_differs_only_in_occlusion(self):
+    def test_v4_profile_differs_only_in_v4_keys(self):
         import yaml
         from string import Template
         def flat(d,prefix=''):
@@ -605,7 +620,7 @@ class V4Occlusion(unittest.TestCase):
             return out
         v2b,v4=flat(profile('finetune_v2b')),flat(profile('finetune_v4_occlusion'))
         diff={k for k in v2b.keys()|v4.keys() if v2b.get(k,KeyError)!=v4.get(k,KeyError)}
-        occ={k for k in diff if k.startswith('data.aug.occlusion.')}
+        occ={k for k in diff if k.startswith(('data.aug.occlusion.','data.aug.photometric.'))}
         # Besides texture.p and distractor.p, V2b idle focus pastes objects even at distractor.p=0 and
         # library_dir would require DISTRACTOR_LIBRARY, so both are disabled as well.
         self.assertEqual(diff-occ,{'data.aug.texture.p','data.aug.distractor.p','data.aug.distractor.idle_focus_p','data.aug.distractor.library_dir'})
@@ -615,12 +630,210 @@ class V4Occlusion(unittest.TestCase):
             {'p':.5,'cameras':list(CAMS),'count':[1,3],'area':[.02,.1],'aspect':[.5,2.],'shapes':['rect','ellipse','rounded_rect'],'rotation_deg':15,
              'fill':{'mode_p':{'dark':.7,'noise':.3},'dark_value':[0,60]},
              'bias':{'idle_focus_p':.3,'gripper_front_p':.3,'head_region_y':[.3,1.],'wrist_front_region':[.3,.15,.95,.85]}})
-        self.assertIsNotNone(aug.occlusion_config(self.v4['occlusion']))
+        self.assertEqual(profile('finetune_v4_occlusion')['data']['aug']['photometric'],
+            {'temperature':{'p':.3,'shift':[-.15,.15]},'motion_blur':{'p':.15,'length':[3,7],'angle_deg':[0,180]},'jpeg':{'p':.3,'quality':[40,90]}})
+        self.assertEqual(v4['data.aug.color.brightness'],[.75,1.1])
+        self.assertIsNotNone(aug.occlusion_config(self.v4['occlusion']));self.assertIsNotNone(aug.photometric_config(self.v4['photometric']))
         self.assertNotIn('DISTRACTOR_LIBRARY',(REPO/'Training/configs/finetune_v4_occlusion.yaml').read_text())
         env={k:'/x' for k in ('MODEL_PATH','TOKENIZER_PATH','MOGE_PATH','RESUME_CHECKPOINT','REPO_ROOT','RUN_DIR')}
         Template(yaml.safe_dump(profile('finetune_v4_occlusion'))).substitute(env)                        # prepare.py expansion
         self.assertTrue((REPO/'Training/configs/finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION').is_file())
         self.assertIn("'finetune_v4_occlusion'",(REPO/'Training/prepare.py').read_text())
+
+
+
+# ----------------------------- V4 photometric -----------------------------
+OPS=('temperature','motion_blur','jpeg')
+
+
+class Degraded(Dataset):
+    """Photometric-only V1 samples for the worker determinism check (fork inherits cfg)."""
+    def __init__(self,cfg):self.cfg=cfg
+    def __len__(self):return 8
+    def __getitem__(self,index):
+        image=torch.from_numpy(np.random.default_rng(index).integers(0,256,(3,120,160)).astype(np.uint8))
+        return aug.SampleAugment(copy.deepcopy(self.cfg),42,3,index,'unused','task').apply_pair({'camera_top':image})[0]['camera_top']
+
+
+class V4Photometric(V4Case):
+    def only(self,op,**params):
+        """V1 config with one degradation always on and nothing else."""
+        return {'profile':'v1','color':{'p':0},'geometric':{'p':0},'photometric':{op:dict(self.v4['photometric'][op],p=1,**params)}}
+
+    def sampled(self,n=400):
+        return [aug.SampleAugment(copy.deepcopy(self.v4),42,0,i,'unused','task').degradation for i in range(n)]
+
+    def deterministic(self,cfg):
+        """Same sample twice in-process and through 0/2 DataLoader workers is bitwise identical."""
+        image=self.frames(0)
+        a,b=(aug.SampleAugment(copy.deepcopy(cfg),42,3,5,'unused','task').apply_pair(image) for _ in range(2))
+        for x,y in zip(a,b):self.assertTrue(all(torch.equal(x[k],y[k]) for k in x))
+        self.assertFalse(torch.equal(a[0]['camera_top'],image['camera_top']))
+        runs=[torch.cat(list(DataLoader(Degraded(cfg),batch_size=2,num_workers=w)),0) for w in (0,2)]
+        self.assertTrue(torch.equal(*runs))
+
+    def test_v4p_temperature(self):
+        grey=np.full((24,32,3),128,np.uint8)
+        for t in (-.15,-.07,0.,.05,.15):
+            out=aug.degrade(grey,{'temperature':t})
+            self.assertTrue(np.array_equal(out[...,1],grey[...,1]) and np.all(out==out[0,0]))          # G unchanged, uniform
+            r,b=(int(out[0,0,k]) for k in (0,2))
+            self.assertEqual((r,b),(round(128*(1+t)),round(128*(1-t))))
+            self.assertAlmostEqual(r/b,(1+t)/(1-t),delta=.02)                                          # R/B follows t
+        ramp=np.repeat(np.arange(256,dtype=np.uint8)[None,:,None],3,2)
+        warm,cool=aug.degrade(ramp,{'temperature':.15}),aug.degrade(ramp,{'temperature':-.15})
+        for out in (warm,cool):self.assertTrue(out.dtype==np.uint8 and np.array_equal(out[...,1],ramp[...,1]))
+        self.assertTrue(np.array_equal(warm,np.clip(np.rint(ramp*np.float32([1.15,1,.85])),0,255).astype(np.uint8)))
+        self.assertEqual((int(warm[0,-1,0]),int(cool[0,-1,2])),(255,255))                             # saturates, never wraps
+        self.assertTrue(np.all(warm[...,0]>=ramp[...,0]) and np.all(warm[...,2]<=ramp[...,2]))
+        self.assertTrue(np.all(cool[...,0]<=ramp[...,0]) and np.all(cool[...,2]>=ramp[...,2]))
+        shifts=[d['temperature'] for d in self.sampled() if 'temperature' in d]
+        self.assertTrue(.22<len(shifts)/400<.38 and -.15<=min(shifts)<-.13 and .13<max(shifts)<=.15)
+
+    def test_v4p_motion_blur(self):
+        for taps in range(1,16):
+            for angle in (0.,17.,45.,90.,123.4,179.9):
+                k=aug.motion_kernel(taps,angle).astype(np.float64);c=k.shape[0]//2
+                self.assertTrue(k.shape[0]==k.shape[1] and k.shape[0]%2==1 and np.all(k>=0))
+                self.assertAlmostEqual(k.sum(),1,places=6)                                               # normalised
+                ys,xs=np.mgrid[:k.shape[0],:k.shape[1]]-c
+                self.assertAlmostEqual((k*xs).sum(),0,places=5);self.assertAlmostEqual((k*ys).sum(),0,places=5)
+                a=np.radians(angle);along,across=xs*np.cos(a)-ys*np.sin(a),xs*np.sin(a)+ys*np.cos(a)
+                var=(k*along**2).sum();self.assertTrue((taps**2-1)/12-1e-6<=var<=(taps**2-1)/12+.5,(taps,angle))   # length
+                self.assertLessEqual((k*across**2).sum(),.25+1e-6)                                     # a line, not a disc
+                if taps>2:self.assertGreater(var,4*(k*across**2).sum())                                # along the angle
+        for taps in (3,5,7):
+            for angle,line in ((0.,lambda k:k[k.shape[0]//2]),(90.,lambda k:k[:,k.shape[0]//2])):
+                k=aug.motion_kernel(taps,angle);self.assertAlmostEqual(float(line(k).sum()),1,places=6)
+                self.assertTrue(np.allclose(line(k)[line(k)>0],1/taps) and (line(k)>0).sum()==taps)
+        for width,taps in ((320,5),(160,3),(640,10)):                                                  # length scales with width
+            dot=np.zeros((48,width,3),np.uint8);dot[24,width//2]=250
+            row=aug.degrade(dot,{'motion_blur':(5,0.)})[24,:,0]
+            self.assertEqual(int((row>0).sum()),taps+1-taps%2)                                         # even: half-weight ends
+            self.assertTrue(np.array_equal(aug.degrade(dot,{'motion_blur':(5,0.)}),
+                                           __import__('cv2').filter2D(dot,-1,aug.motion_kernel(taps,0.),borderType=4)))
+        draws=[d['motion_blur'] for d in self.sampled() if 'motion_blur' in d]
+        self.assertTrue(.09<len(draws)/400<.21)
+        self.assertEqual({length for length,_ in draws},{3,4,5,6,7})
+        self.assertTrue(all(0<=angle<180 for _,angle in draws) and max(a for _,a in draws)>150 and min(a for _,a in draws)<30)
+        self.deterministic(self.only('motion_blur'))
+
+    def test_v4p_jpeg(self):
+        import cv2
+        qualities=[d['jpeg'] for d in self.sampled() if 'jpeg' in d]
+        self.assertTrue(.22<len(qualities)/400<.38 and all(isinstance(q,int) for q in qualities))
+        self.assertTrue(min(qualities)>=40 and max(qualities)<=90 and min(qualities)<45 and max(qualities)>85)
+        image=np.random.default_rng(1).integers(0,256,(120,160,3)).astype(np.uint8)
+        for q in (40,65,90):
+            out=aug.degrade(image,{'jpeg':q})
+            self.assertEqual((out.shape,out.dtype),(image.shape,np.uint8));self.assertFalse(np.array_equal(out,image))
+            self.assertTrue(np.array_equal(out,aug.degrade(image,{'jpeg':q})))
+        red=np.zeros((48,64,3),np.uint8);red[:]=(200,30,30)
+        self.assertTrue(np.all(np.abs(aug.jpeg_roundtrip(red,40).mean((0,1))-(200,30,30))<4))              # R stays R
+        def residual(channel):                                                                          # chroma is subsampled:
+            im=np.full((64,64,3),128,np.uint8);im[...,channel]=np.where(np.indices((64,64)).sum(0)%2,200,56)
+            return np.abs(aug.jpeg_roundtrip(im,90)[...,channel].astype(int)-im[...,channel]).mean()
+        self.assertLess(residual(0)+5,residual(2))                                                      # R carries more luma than B
+        coarse=lambda q:np.abs(aug.degrade(image,{'jpeg':q}).astype(int)-image).mean()
+        self.assertGreater(coarse(40),coarse(90))
+        self.deterministic(self.only('jpeg'))
+
+    def test_v4p_order_students_temporal_policy_eval(self):
+        from unittest.mock import patch
+        from lingbotvla.data.vla_data import utils
+        on={op:dict(self.v4['photometric'][op],p=1) for op in OPS}
+        v4=dict(copy.deepcopy(self.v4),color={**self.v4['color'],'p':1},geometric={**self.v4['geometric'],'p':1},photometric=on)
+        v4['occlusion']['p']=1
+        v1=dict(config('v1'),photometric=on,occlusion=v4['occlusion'])
+        image=np.random.default_rng(2).integers(0,256,(120,160,3)).astype(np.uint8)
+        warm=np.clip(np.rint(image*np.float32([1.1,1,.9])),0,255).astype(np.uint8)
+        blurred=__import__('cv2').filter2D(warm,-1,aug.motion_kernel(4,30.),borderType=4)              # 7 px at 320 -> 4 taps at 160
+        self.assertTrue(np.array_equal(aug.degrade(image,{'temperature':.1,'motion_blur':(7,30.),'jpeg':50}),aug.jpeg_roundtrip(blurred,50)))
+        for name,cfg in (('v1',v1),('v4',v4)):
+            for i in range(9):
+                obj,_,(s,t,fs,ft)=self.run_pair(aug,cfg,i,('left','right','none')[i%3])
+                self.assertEqual(set(obj.degradation),set(OPS))
+                focus,cur,fut=obj.occlusion_focus(),self.frames(0),self.frames(4)
+                for c in CAMS:
+                    blocks=obj.occlusion_blocks(c,120,160,focus)
+                    for frame,student,teacher in ((cur,s,t),(fut,fs,ft)):
+                        geom=aug.geometry(aug.uint8_hwc(frame[c]),obj.geom)
+                        # geometry -> colour -> temperature -> motion blur -> JPEG -> Cutout
+                        expected=aug.occlude(aug.degrade(aug.color_image(geom,obj.color,obj.noise_seed),obj.degradation),blocks)
+                        self.assertTrue(torch.equal(student[c],aug.tensor_image(expected,frame[c])),(name,i,c))
+                        self.assertTrue(torch.equal(teacher[c],aug.tensor_image(geom,frame[c])))     # teacher: geometry only
+                    later=np.zeros((120,160),bool)
+                    for outline,mode,value,_ in blocks[::-1]:                                        # fill exact after degradation
+                        alpha=aug.occlusion_alpha(outline,120,160)
+                        if mode=='dark':self.assertTrue(np.all(aug.uint8_hwc(s[c])[(alpha==1)&~later]==value))
+                        later|=alpha>0
+                obj=aug.SampleAugment(copy.deepcopy(cfg),42,3,i,'unused','task');same=self.frames(0)
+                s,_,fs,_=obj.apply_pair(same,{k:v.clone() for k,v in same.items()})
+                self.assertTrue(all(torch.equal(s[c],fs[c]) for c in CAMS))                          # one parameter set per sample
+                prefixed=aug.SampleAugment(copy.deepcopy(cfg),42,3,i,'unused','task').apply_pair({f'observation.images.{k}':v for k,v in same.items()})[0]
+                self.assertTrue(all(torch.equal(s[c],prefixed[f'observation.images.{c}']) for c in CAMS))   # applied once
+        cfg=dict(copy.deepcopy(self.v4),color={'p':0},geometric={'p':0},photometric=on);cfg['occlusion']['p']=0
+        item={'action.arm':torch.full((2,2),2.),'observation.state.arm':torch.ones(2),'action.arm_is_pad':torch.zeros(2),'task':'original'}
+        def context():
+            c=aug.SampleAugment(copy.deepcopy(cfg),42,1,2,'unused','task');c.seen=['original'];return c
+        with patch.object(utils,'compute_image_token_count',return_value=10), patch.object(utils,'prepare_language',side_effect=lambda model,tokenizer,b:(b['prompt'],None)):
+            baseline=feature_harness(utils).apply(copy.deepcopy(item),policy_eval=True)
+            evaluated=feature_harness(utils).apply(copy.deepcopy(item),policy_eval=True,aug_context=context())
+            for key in ('images','pil_images','state'):self.assertTrue(torch.equal(baseline[key],evaluated[key]),key)
+            clean=feature_harness(utils).apply(copy.deepcopy(item))
+            trained=feature_harness(utils).apply(copy.deepcopy(item),aug_context=context())
+        for key in ('actions','state','pil_images'):self.assertTrue(torch.equal(clean[key],trained[key]),key)     # labels, state, depth teacher
+        self.assertEqual((evaluated['lang_tokens'],trained['lang_tokens']),('original','original'))
+        self.assertFalse(torch.equal(clean['images'],trained['images']))                                          # student degraded
+
+    def test_v4p_rng_isolation(self):
+        on={op:dict(self.v4['photometric'][op],p=1) for op in OPS}
+        bases=(('v1',config('v1')),('finetune_v2b',self.v2b),('v4',{k:v for k,v in self.v4.items() if k!='photometric'}))
+        for name,base in bases:
+            for i in range(12):
+                kind=('left','right','none')[i%3]
+                a,sa,oa=self.run_pair(aug,base,i,kind);b,sb,ob=self.run_pair(aug,dict(base,photometric=on),i,kind)
+                self.assertEqual((sa,a.idle_arm,a.geom,a.color,a.noise_seed,a.distractor_on,sorted(a.textures)),
+                                 (sb,b.idle_arm,b.geom,b.color,b.noise_seed,b.distractor_on,sorted(b.textures)),(name,i))
+                self.assertEqual(a.rng.bit_generator.state,b.rng.bit_generator.state)
+                self.assertEqual((a.degradation,set(b.degradation)),({},set(OPS)))
+                self.assertEqual(b.degradation,aug.photometric_params(aug.photometric_config(on),aug.sample_rng(42,3,i,'photometric')))   # own stream
+                if a.occlusion is not None:
+                    self.assertEqual(a.occlusion_focus(),b.occlusion_focus())
+                    for c in CAMS:
+                        x,y=a.occlusion_blocks(c,120,160,a.occlusion_focus()),b.occlusion_blocks(c,120,160,b.occlusion_focus())
+                        self.assertEqual([f for _,*f in x],[f for _,*f in y])
+                        self.assertTrue(all(np.array_equal(u[0],v[0]) for u,v in zip(x,y)))
+                for c in CAMS:
+                    self.assertTrue(torch.equal(oa[1][c],ob[1][c]) and torch.equal(oa[3][c],ob[3][c]))           # teachers identical
+                    if a.occlusion is None:                                                                  # degradation is a pure post-process
+                        for x,y in ((oa[0][c],ob[0][c]),(oa[2][c],ob[2][c])):
+                            self.assertTrue(torch.equal(aug.tensor_image(aug.degrade(aug.uint8_hwc(x),b.degradation),x),y))
+        full=[aug.photometric_params(aug.photometric_config(on),aug.sample_rng(42,0,i,'photometric')) for i in range(200)]
+        for p in (.3,.7):                                                                                     # one p never shifts another op
+            cfg={op:dict(on[op],p=p if op=='temperature' else on[op]['p']) for op in OPS}
+            for f,d in zip(full,(aug.photometric_params(aug.photometric_config(cfg),aug.sample_rng(42,0,i,'photometric')) for i in range(200))):
+                self.assertEqual({k:v for k,v in f.items() if k!='temperature'},{k:v for k,v in d.items() if k!='temperature'})
+                if 'temperature' in d:self.assertEqual(d['temperature'],f['temperature'])
+
+    def test_v4p_invalid_config_rejected(self):
+        good=self.v4['photometric']
+        bad=[{'temperature':{'p':1.5}},{'temperature':{'p':-.1}},{'temperature':{'p':True}},{'temperature':{'shift':[-.15,.15]}},
+             {'temperature':{'p':.3,'shift':[.15,-.15]}},{'temperature':{'p':.3,'shift':[-.6,.1]}},{'temperature':{'p':.3,'shift':[-.1]}},
+             {'temperature':{'p':.3,'gain':.1}},{'temperature':.3},
+             {'motion_blur':{'p':.15,'length':[0,7]}},{'motion_blur':{'p':.15,'length':[3,40]}},{'motion_blur':{'p':.15,'length':[3.5,7]}},
+             {'motion_blur':{'p':.15,'length':[7,3]}},{'motion_blur':{'p':.15,'angle_deg':[-10,180]}},{'motion_blur':{'p':.15,'angle_deg':[0,270]}},
+             {'motion_blur':{'p':.15,'angle_deg':[90,0]}},{'motion_blur':{'p':.15,'kernel':'box'}},
+             {'jpeg':{'p':.3,'quality':[0,90]}},{'jpeg':{'p':.3,'quality':[40,101]}},{'jpeg':{'p':.3,'quality':[90,40]}},
+             {'jpeg':{'p':.3,'quality':[40.5,90]}},{'jpeg':{'p':2}},{'flare':{'p':.1}},{'gamma':{'p':.1}}]
+        for change in bad:
+            c=dict(copy.deepcopy(good),**change)
+            with self.assertRaises(ValueError,msg=change):aug.photometric_config(c)
+            with self.assertRaises(ValueError,msg=change):aug.SampleAugment({'profile':'v1','photometric':c},1,0,0,'unused','task')
+        with self.assertRaises(ValueError):aug.photometric_config(['jpeg'])
+        for empty in (None,{},{op:{'p':0} for op in OPS}):self.assertIsNone(aug.photometric_config(empty))
+        self.assertIsNotNone(aug.photometric_config({'jpeg':{'p':.3}}))
+        self.assertEqual(aug.SampleAugment({'profile':'v1','photometric':{}},1,0,0,'unused','task').degradation,{})
 
 
 if __name__=='__main__':unittest.main(verbosity=2)
