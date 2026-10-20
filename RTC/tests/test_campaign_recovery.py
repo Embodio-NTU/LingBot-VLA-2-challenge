@@ -4,10 +4,22 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from RTC.fallback_campaign import stage, stopped
+from RTC.fallback_campaign import run, stage, stopped
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_closed_campaign_cannot_dispatch_even_without_other_inputs(self):
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            record = root/'CAMPAIGN_CLOSED.json'
+            record.write_text('{"reason":"user ended experiments"}')
+            with patch('RTC.fallback_campaign.launch') as launch, patch('RTC.fallback_campaign.watch') as watch:
+                run(SimpleNamespace(campaign=str(root)))
+            launch.assert_not_called()
+            watch.assert_not_called()
+            self.assertEqual(record.read_text(), '{"reason":"user ended experiments"}')
+
     def test_retry_keeps_old_dispatch_and_original_plan(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)

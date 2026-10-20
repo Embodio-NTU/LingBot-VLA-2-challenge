@@ -5,7 +5,7 @@ set -euo pipefail
 export ROBOTWIN_INSTALL="$RTC_INSTALL"
 export ROBOTWIN_ROOT="$RTC_INSTALL/RoboTwin"
 export CONDA_PREFIX="$RTC_INSTALL/env"
-export CUDA_HOME="${RTC_CUDA_HOME:-/media/home/chenyuhong/lingbot/envs/cuda128-build}"
+export CUDA_HOME="${RTC_CUDA_HOME:-${CUDA_HOME:?Set CUDA_HOME or RTC_CUDA_HOME to the existing toolkit}}"
 export PATH="$CONDA_PREFIX/bin:$CUDA_HOME/bin:$RTC_INSTALL/local/usr/bin:$PATH"
 export LD_LIBRARY_PATH="$RTC_INSTALL/local/usr/lib/x86_64-linux-gnu:$CONDA_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export VK_ICD_FILENAMES="$RTC_INSTALL/local/vulkan/nvidia_icd.json"

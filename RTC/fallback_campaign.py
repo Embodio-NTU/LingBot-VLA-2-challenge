@@ -101,6 +101,10 @@ def registered_review(rows, selected):
 
 def run(a):
     root = Path(a.campaign).resolve()
+    closed = root/'CAMPAIGN_CLOSED.json'
+    if closed.exists():
+        print(json.dumps(dict(action='CAMPAIGN_CLOSED', record=str(closed))), flush=True)
+        return
     hold = root/'USER_REVIEW_HOLD.json'
     if hold.exists():
         print(json.dumps(dict(action='USER_REVIEW_HOLD', record=str(hold),

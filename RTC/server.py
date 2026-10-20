@@ -7,6 +7,7 @@ import torch
 
 from RTC.runtime import Sessions, load_baseline, sha
 from RTC.sampler import RTCConfig
+from RTC.config import DEFAULT_MODE, DEFAULT_BETA, MODES
 
 
 def main(a):
@@ -25,12 +26,12 @@ def main(a):
                     norm_sha256=sha(Path(a.deployment)/'configs/robotwin_norm.json'),
                     code_sha256=__import__('hashlib').sha256(json.dumps(code_hashes, sort_keys=True).encode()).hexdigest(),
                     code_files_sha256=code_hashes, checkpoint_proofs_sha256=checkpoint_proofs,
-                    source='RTC.server', conditions=Sessions.conditions,
+                    source='RTC.server', conditions=Sessions.conditions, default_condition=a.mode,
                     beta=a.beta, alpha=a.alpha, d=a.d, async_inference=False,
                     policy_action_interpolation=False, exec_steps_on_client=True)
     (output/'metadata.json').write_text(json.dumps(metadata, indent=2))
     policy = Sessions(base, Path(a.deployment)/'configs/robotwin_norm.json',
-                      output/'inference', RTCConfig(a.beta, a.alpha, a.d))
+                      output/'inference', RTCConfig(a.beta, a.alpha, a.d), default_condition=a.mode)
     print('RTC_SERVER_READY', json.dumps(metadata), flush=True)
     WebsocketPolicyServer(policy, host='127.0.0.1', port=a.port,
                           metadata=metadata).serve_forever()
@@ -42,7 +43,8 @@ if __name__ == '__main__':
         p.add_argument('--'+k, required=True)
     p.add_argument('--checkpoint', choices=['7k', '8k', '9k'], default='8k')
     p.add_argument('--port', type=int, required=True)
-    p.add_argument('--beta', type=float, default=5)
+    p.add_argument('--mode', choices=MODES, default=DEFAULT_MODE)
+    p.add_argument('--beta', type=float, default=DEFAULT_BETA)
     p.add_argument('--alpha', type=float, default=1)
     p.add_argument('--d', type=int, default=0)
     main(p.parse_args())

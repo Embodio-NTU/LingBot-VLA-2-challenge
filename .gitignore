@@ -3,6 +3,7 @@
 
 # Per-machine paths and generated training products
 Training/paths.env
+RTC/paths.json
 __pycache__/
 *.py[cod]
 /checkpoints/

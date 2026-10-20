@@ -11,6 +11,7 @@ import numpy as np
 import torch
 
 from RTC.chunks import ActionCodec, ChunkState, block_hash, crossfade
+from RTC.config import DEFAULT_MODE, MODES
 from RTC.sampler import RTCConfig, overlap_weights, sample_actions, sample_original
 
 
@@ -56,10 +57,13 @@ def model_inputs(base, applied):
 
 
 class Sessions:
-    conditions = ('original', 'combined', 'rtc', 'grad_zero')
+    conditions = MODES
 
-    def __init__(self, base, norm_path, log_dir, config=RTCConfig()):
+    def __init__(self, base, norm_path, log_dir, config=RTCConfig(), default_condition=DEFAULT_MODE):
+        if default_condition not in self.conditions:
+            raise ValueError('Invalid default inference mode')
         self.base = base
+        self.default_condition = default_condition
         self.config = config
         self.codec = ActionCodec(base.vla.feature_transform, sha(norm_path))
         self.sessions = {}
@@ -74,7 +78,7 @@ class Sessions:
             self.sessions.pop(sid, None)
             return {'closed': True}
         if obs.pop('reset', False):
-            condition = obs.get('condition', 'original')
+            condition = obs.get('condition', self.default_condition)
             if condition not in self.conditions or obs.get('robo_name') != 'robotwin':
                 raise ValueError('Invalid condition or robot')
             if 'path_to_pi_model' in obs:

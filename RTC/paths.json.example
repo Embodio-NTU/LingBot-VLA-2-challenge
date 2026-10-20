@@ -1,0 +1,10 @@
+{
+  "source": "/absolute/path/to/lingbot-vla-v2",
+  "model_env": "/absolute/path/to/existing/lingbotvla-environment",
+  "deployment": "/absolute/path/to/verified/baseline-deployment",
+  "tokenizer": "/absolute/path/to/Qwen3-VL-4B-Instruct-config",
+  "cuda": "/absolute/path/to/cuda-toolkit",
+  "sim_install": "/absolute/path/to/existing/robotwin-install",
+  "seed_root": "/absolute/path/to/frozen/shared-seeds-v1",
+  "seed_manifest_sha256": "cd56ca2ec4038f21d632d539043143636fb5e776fb82194f786c0a485b2e6ae3"
+}
