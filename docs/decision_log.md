@@ -181,3 +181,11 @@ k37 旧复核在 28/480 后停滞；B1/a1/a3 各 7 个 episode 的子进程 `fc-
 不再新增代理视觉标签；第3批12例保留未标注，已有标签/更正链仅作待用户复核的代理草稿。建立人工帧图入口（349个A失败、28个k37失败）及1433个已完成回合的原始视频位置表，含成功和失败，便于按同seed比较。资料不预填代理类别，不将用户接管视作对既有草稿的认可。
 
 04:45UTC冻结快照：复核473/480全valid，7未完成，NaN/Inf与runtime_error均0，37.5699episodeGPUh；不以部分结果判clean门槛或选择k。交接报告Results/rtc/supervision-handoff-20261020列出真实RTC边界门槛未通过、跨内核筛查未通过、人工验收未完成、完整复核待收齐及全量未开始。阶段名称按设计文档统一：C=k37复核（代码review），D=全量（代码C-*），避免旧命名误导。
+
+## 2026-10-20T05:03Z：用户指定六回合视觉对比（D030）
+
+用户明确要求 RTC/组合基线分别跑 click_bell、click_alarmclock、place_can_basket 各1回合，保存完整录像并交付ROG Windows桌面HTML。独立manual_visual范围，共6回合，不解除主campaign的USER_REVIEW_HOLD，不自动认定RTC真实门槛通过或进入全量。
+
+运行前固定8k、clean、k35、RTC beta10/alpha1/d0；采用先前候选k35及已测上限beta10。每任务选v1首个有效seed（bell0、alarmclock1、basket0），两方法同初始场景/hash与policy_seed0；不按既有成功/失败挑选seed。完整录像保留初始帧及每高层动作后三视角，额外保存全部推理点RGB以便诊断。零裁剪录像、成功判定和官方执行器沿用原设置。
+
+核验B1/lyg2024旧队列完成及GPU1–6空闲、共享协调文件后，登记并在/var/tmp/chenyuhong/rtc-20261020T050304Z-demo启动；B6/B7和GPU0不使用。本地Operations/rtc/visual-demo-20261020T050250Z保存冻结任务和派发hash。ROG-Windows hostname核验CNS202640156122；桌面按交互用户注册表原始路径解析，避免SSH账户环境变量误导。新增离线HTML生成器支持并排同步播放、逐帧/速度/视角切换、用户观察记录导出；不预填视觉分类或效果判断。

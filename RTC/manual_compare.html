@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RTC 与组合基线 · 三任务录像对比</title>
+<style>
+:root{color-scheme:dark;--bg:#0c111b;--card:#151e2d;--line:#2b3a50;--text:#e7eef9;--muted:#a5b4c9;--blue:#73b7ff;--green:#68d8b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1600px;margin:auto;padding:28px}h1{font-size:27px;margin:0 0 8px}p{margin:6px 0}.muted{color:var(--muted)}nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 16px}button,select,textarea{font:inherit;color:var(--text);background:#1b283b;border:1px solid var(--line);border-radius:8px;padding:9px 14px}button{cursor:pointer}button:hover{border-color:var(--blue)}button.active{background:#21476d;border-color:var(--blue)}button:disabled{opacity:.4;cursor:wait}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);padding:14px;border:1px solid var(--line);border-radius:12px;margin:14px 0}input[type=range]{flex:1;min-width:220px;accent-color:var(--blue)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}.cardhead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}.tag{border-radius:6px;padding:2px 10px;font-size:13px;background:#26364d}.good{color:var(--green)}.bad{color:#ffba9a}.viewport{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}.viewport video{display:block;width:300%;max-width:none;height:100%;transform:translateX(0)}.viewport[data-view=left] video{transform:translateX(-33.333333%)}.viewport[data-view=right] video{transform:translateX(-66.666667%)}.viewport[data-view=all]{aspect-ratio:4/1}.viewport[data-view=all] video{width:100%;transform:none}.foot{padding:12px 16px;font-size:13px;color:var(--muted)}a{color:var(--blue)}.note{margin-top:20px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}textarea{display:block;width:100%;min-height:88px;margin:10px 0;resize:vertical}.error{color:#ffa49e}kbd{padding:1px 5px;border:1px solid var(--line);border-radius:4px}details{margin-top:16px}summary{cursor:pointer}.caption{font-size:13px;color:var(--muted);margin-top:8px}@media(max-width:850px){main{padding:16px}.pair{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+<main>
+<h1>RTC 与组合基线</h1>
+<p class="muted">三个任务 · 每种方法各一回合 · 同任务使用相同 seed 和初始场景</p>
+<nav id="tasks" aria-label="选择任务"></nav>
+<div id="config"></div><p id="instruction" class="muted"></p>
+<div class="toolbar">
+<button id="play" disabled>同步播放</button><button id="restart" disabled>回到起点</button>
+<button id="prev" disabled title="左方向键">前一帧</button><button id="next" disabled title="右方向键">后一帧</button>
+<label>速度 <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<label>视角 <select id="view"><option value="head">头部</option><option value="left">左腕</option><option value="right">右腕</option><option value="all">完整三视角</option></select></label>
+</div>
+<div class="toolbar"><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="共同录像进度"><output id="clock">正在加载录像…</output></div>
+<div class="pair" id="pair"></div>
+<p class="caption">录像含初始画面及每个高层动作后的画面，20 fps；两侧按相同动作帧同步。录像时间不等于仿真时间，也不反映推理等待。较早结束的一侧停留在末帧。</p>
+<p id="error" class="error" role="alert"></p>
+<div class="note"><b>你的观察记录</b><p class="muted">可记录抖动、接近／撤回、抓取和放置差异。页面不预填视觉结论。</p><textarea id="notes" placeholder="写下这个任务的观察…"></textarea><button id="save">导出观察记录 JSON</button><span id="noteStatus" class="muted"></span></div>
+<details><summary>运行说明与原始结果</summary><p>本次是你指定的单回合人工对比，不用于估计成功率。RTC 此前真实推理边界误差下降 11.11%，未达原定 20% 门槛；这次录像不自动改变验收结论。组合基线为固定初始噪声＋归一化重叠段线性交叉渐变，两种方法均不重新训练。</p><p>RTC 与组合基线还存在动作专家内核差异；本页比较两种实际运行方式，不能单独分离引导、噪声和融合的贡献。</p><p>每个完整原始三视角 MP4 与结果 JSON 可从卡片链接打开；逐回合汇总：<a href="results.csv">results.csv</a>，配置：<a href="comparison.json">comparison.json</a>。键盘：<kbd>空格</kbd> 播放／暂停，<kbd>←</kbd>／<kbd>→</kbd> 逐帧。</p></details>
+</main>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id), FPS=20;
+let index=0,videos=[],maxTime=0,current=0,playing=false,anchor=0,anchorTime=0,ticket=0,observations={};
+const storageKey='rtc-manual-'+location.pathname;
+try{observations=JSON.parse(localStorage.getItem(storageKey)||'{}')}catch(e){}
+function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function persist(){observations[DATA[index].task]=$('notes').value;try{localStorage.setItem(storageKey,JSON.stringify(observations));$('noteStatus').textContent=' 已保存在此浏览器；可导出备份'}catch(e){$('noteStatus').textContent=' 请导出备份'}}
+function pause(){playing=false;cancelAnimationFrame(ticket);videos.forEach(v=>v.pause());$('play').textContent='同步播放'}
+function setTime(t){current=Math.max(0,Math.min(t,maxTime));videos.forEach(v=>{if(Number.isFinite(v.duration))v.currentTime=Math.min(current,Math.max(0,v.duration-1/FPS))});$('seek').value=current;showClock()}
+function showClock(){$('clock').textContent=`${current.toFixed(2)} / ${maxTime.toFixed(2)} 秒 · 动作帧 ${Math.round(current*FPS)}`}
+function frame(){if(!playing)return;current=Math.min(maxTime,anchorTime+(performance.now()-anchor)/1000*Number($('speed').value));for(const v of videos){const end=Math.max(0,v.duration-1/FPS);if(current>=end){v.pause();if(Math.abs(v.currentTime-end)>.06)v.currentTime=end}else if(Math.abs(v.currentTime-current)>.15){v.currentTime=current}}$('seek').value=current;showClock();if(current>=maxTime){pause();return}ticket=requestAnimationFrame(frame)}
+async function play(){if(playing){pause();return}if(current>=maxTime-.02)setTime(0);anchorTime=current;anchor=performance.now();playing=true;$('play').textContent='暂停';try{await Promise.all(videos.map(v=>{v.playbackRate=Number($('speed').value);return current<v.duration-1/FPS?v.play():Promise.resolve()}));ticket=requestAnimationFrame(frame)}catch(e){pause();$('error').textContent='播放未启动，请点击各卡片的完整视频链接检查浏览器支持。'}}
+function camera(){document.querySelectorAll('.viewport').forEach(e=>e.dataset.view=$('view').value)}
+function ready(){if(!videos.length||!videos.every(v=>Number.isFinite(v.duration)&&v.duration>0))return;maxTime=Math.max(...videos.map(v=>v.duration))-1/FPS;$('seek').max=maxTime;['play','restart','prev','next'].forEach(id=>$(id).disabled=false);setTime(0)}
+function load(i){pause();index=i;current=0;maxTime=0;videos=[];$('error').textContent='';$('pair').replaceChildren();$('clock').textContent='正在加载录像…';['play','restart','prev','next'].forEach(id=>$(id).disabled=true);const d=DATA[i];$('config').textContent=`${d.task} · ${d.setting} · seed ${d.seed} · checkpoint ${d.checkpoint} · k=${d.k} · H=50 · flow=10`;$('instruction').textContent=d.instruction;document.querySelectorAll('#tasks button').forEach((b,j)=>b.classList.toggle('active',j===i));for(const m of d.methods){const card=node('article',undefined,'card'),head=node('div',undefined,'cardhead');head.append(node('b',m.condition==='rtc'?`RTC · β=${d.beta}，α=${d.alpha}，d=${d.d}`:'组合基线 · 固定噪声＋交叉渐变'),node('span',m.success?'成功':'未成功','tag '+(m.success?'good':'bad')));const viewport=node('div',undefined,'viewport'),v=node('video');v.preload='auto';v.muted=true;v.playsInline=true;v.src=m.video;v.onloadedmetadata=ready;v.onerror=()=>{$('error').textContent='录像加载失败：'+m.video+'。请保留 index.html 与 episodes 文件夹的相对位置。'};viewport.append(v);videos.push(v);const foot=node('div',undefined,'foot');foot.append(node('div',`${m.steps} 个动作 · ${m.calls} 次推理 · ${m.frames} 帧 · NaN/Inf ${m.nonfinite?'有':'0'}`));const link=node('a','打开完整三视角视频');link.href=m.video;link.target='_blank';const result=node('a','结果 JSON');result.href=m.result;result.target='_blank';foot.append(link,document.createTextNode('　'),result);card.append(head,viewport,foot);$('pair').append(card)}camera();$('notes').value=observations[d.task]||'';$('noteStatus').textContent=''}
+DATA.forEach((d,i)=>{const b=node('button',d.task);b.onclick=()=>{persist();load(i)};$('tasks').append(b)});
+$('play').onclick=play;$('restart').onclick=()=>{pause();setTime(0)};$('prev').onclick=()=>{pause();setTime(current-1/FPS)};$('next').onclick=()=>{pause();setTime(current+1/FPS)};$('seek').oninput=()=>{pause();setTime(Number($('seek').value))};$('speed').onchange=()=>{const wasPlaying=playing;pause();if(wasPlaying)play()};$('view').onchange=camera;$('notes').oninput=persist;
+$('save').onclick=()=>{persist();const blob=new Blob([JSON.stringify({created:new Date().toISOString(),config:DATA,observations},null,2)],{type:'application/json'}),a=node('a');a.href=URL.createObjectURL(blob);a.download='my-visual-review-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.addEventListener('keydown',e=>{if(['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)||$('play').disabled)return;if(e.code==='Space'){e.preventDefault();play()}if(e.code==='ArrowLeft'){e.preventDefault();$('prev').click()}if(e.code==='ArrowRight'){e.preventDefault();$('next').click()}});
+load(0);
+</script>
+</html>
