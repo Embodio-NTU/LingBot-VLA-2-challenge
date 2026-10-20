@@ -1,0 +1,594 @@
+{
+  "click_alarmclock/clean/combined_k20__vs__original_k20": {
+    "estimate": 0.3,
+    "ci95": [
+      0.1,
+      0.5
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 6,
+    "lost": 0,
+    "mcnemar_p": 0.03125
+  },
+  "click_alarmclock/clean/combined_k35__vs__original_k35": {
+    "estimate": 0.05,
+    "ci95": [
+      0.0,
+      0.15124999999999886
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 1,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "click_alarmclock/randomized/combined_k20__vs__original_k20": {
+    "estimate": -0.05,
+    "ci95": [
+      -0.15,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 1,
+    "mcnemar_p": 1.0
+  },
+  "click_alarmclock/randomized/combined_k35__vs__original_k35": {
+    "estimate": 0.05,
+    "ci95": [
+      0.0,
+      0.15
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 1,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "click_bell/clean/combined_k20__vs__original_k20": {
+    "estimate": 0.55,
+    "ci95": [
+      0.35,
+      0.75
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 11,
+    "lost": 0,
+    "mcnemar_p": 0.0009765625
+  },
+  "click_bell/clean/combined_k35__vs__original_k35": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "click_bell/randomized/combined_k20__vs__original_k20": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "click_bell/randomized/combined_k35__vs__original_k35": {
+    "estimate": 0.05,
+    "ci95": [
+      0.0,
+      0.15
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 1,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "hanging_mug/clean/combined_k20__vs__original_k20": {
+    "estimate": 0.25,
+    "ci95": [
+      -0.05,
+      0.5
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 7,
+    "lost": 2,
+    "mcnemar_p": 0.1796875
+  },
+  "hanging_mug/clean/combined_k35__vs__original_k35": {
+    "estimate": 0.15,
+    "ci95": [
+      -0.05,
+      0.35
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 4,
+    "lost": 1,
+    "mcnemar_p": 0.375
+  },
+  "hanging_mug/randomized/combined_k20__vs__original_k20": {
+    "estimate": 0.0,
+    "ci95": [
+      -0.15,
+      0.15
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 1,
+    "lost": 1,
+    "mcnemar_p": 1.0
+  },
+  "hanging_mug/randomized/combined_k35__vs__original_k35": {
+    "estimate": 0.1,
+    "ci95": [
+      0.0,
+      0.25
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 2,
+    "lost": 0,
+    "mcnemar_p": 0.5
+  },
+  "lift_pot/clean/combined_k20__vs__original_k20": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "lift_pot/clean/combined_k35__vs__original_k35": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "lift_pot/randomized/combined_k20__vs__original_k20": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "lift_pot/randomized/combined_k35__vs__original_k35": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "move_can_pot/clean/combined_k20__vs__original_k20": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "move_can_pot/clean/combined_k35__vs__original_k35": {
+    "estimate": 0.05,
+    "ci95": [
+      0.0,
+      0.15
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 1,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "move_can_pot/randomized/combined_k20__vs__original_k20": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "move_can_pot/randomized/combined_k35__vs__original_k35": {
+    "estimate": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 0,
+    "lost": 0,
+    "mcnemar_p": 1.0
+  },
+  "place_can_basket/clean/combined_k20__vs__original_k20": {
+    "estimate": -0.05,
+    "ci95": [
+      -0.25,
+      0.2
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 2,
+    "lost": 3,
+    "mcnemar_p": 1.0
+  },
+  "place_can_basket/clean/combined_k35__vs__original_k35": {
+    "estimate": -0.25,
+    "ci95": [
+      -0.55,
+      0.05
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 2,
+    "lost": 7,
+    "mcnemar_p": 0.1796875
+  },
+  "place_can_basket/randomized/combined_k20__vs__original_k20": {
+    "estimate": 0.05,
+    "ci95": [
+      -0.1,
+      0.2
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 2,
+    "lost": 1,
+    "mcnemar_p": 1.0
+  },
+  "place_can_basket/randomized/combined_k35__vs__original_k35": {
+    "estimate": 0.05,
+    "ci95": [
+      -0.15,
+      0.25
+    ],
+    "tasks": 1,
+    "scene_clusters": 20,
+    "pairs": 20,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "success",
+    "gained": 3,
+    "lost": 2,
+    "mcnemar_p": 1.0
+  },
+  "all/clean/k20/gripper_switches": {
+    "estimate": -0.025000000000000005,
+    "ci95": [
+      -0.15,
+      0.13333333333333333
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "gripper_switches"
+  },
+  "all/clean/k20/num_inference_calls": {
+    "estimate": -3.3249999999999997,
+    "ci95": [
+      -5.150833333333334,
+      -1.448958333333334
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "num_inference_calls"
+  },
+  "all/clean/k20/inference_total_s": {
+    "estimate": -3.43622163531545,
+    "ci95": [
+      -5.597925466389133,
+      -1.210976804595824
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "inference_total_s"
+  },
+  "all/clean/k20/boundary_mean": {
+    "estimate": -0.01563466961941965,
+    "ci95": [
+      -0.016274461763273917,
+      -0.015002175575943308
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "boundary_mean"
+  },
+  "all/randomized/k20/gripper_switches": {
+    "estimate": -0.25833333333333336,
+    "ci95": [
+      -0.5583333333333332,
+      8.673617379876147e-20
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "gripper_switches"
+  },
+  "all/randomized/k20/num_inference_calls": {
+    "estimate": 0.03333333333333336,
+    "ci95": [
+      -0.9170833333333334,
+      0.975
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "num_inference_calls"
+  },
+  "all/randomized/k20/inference_total_s": {
+    "estimate": 0.29767476979662505,
+    "ci95": [
+      -1.1215750948092562,
+      1.7771029993590002
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "inference_total_s"
+  },
+  "all/randomized/k20/boundary_mean": {
+    "estimate": -0.019968676960510523,
+    "ci95": [
+      -0.020906333404138135,
+      -0.019077289188798714
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "boundary_mean"
+  },
+  "all/clean/k35/gripper_switches": {
+    "estimate": -0.3333333333333333,
+    "ci95": [
+      -0.5916666666666667,
+      -0.09979166666666686
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "gripper_switches"
+  },
+  "all/clean/k35/num_inference_calls": {
+    "estimate": 0.10833333333333324,
+    "ci95": [
+      -0.7833333333333333,
+      0.9833333333333333
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "num_inference_calls"
+  },
+  "all/clean/k35/inference_total_s": {
+    "estimate": -4.652132435389866e-05,
+    "ci95": [
+      -1.1045299850518253,
+      1.0437765610234295
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "inference_total_s"
+  },
+  "all/clean/k35/boundary_mean": {
+    "estimate": -0.018080862581837238,
+    "ci95": [
+      -0.020028217871989874,
+      -0.016035501776456202
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "boundary_mean"
+  },
+  "all/randomized/k35/gripper_switches": {
+    "estimate": 0.4000000000000001,
+    "ci95": [
+      -0.1,
+      0.8918749999999999
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "gripper_switches"
+  },
+  "all/randomized/k35/num_inference_calls": {
+    "estimate": -0.5750000000000001,
+    "ci95": [
+      -1.225,
+      0.04187499999999983
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "num_inference_calls"
+  },
+  "all/randomized/k35/inference_total_s": {
+    "estimate": -0.7677196417653857,
+    "ci95": [
+      -1.5788665481998758,
+      0.0033144157201362126
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "inference_total_s"
+  },
+  "all/randomized/k35/boundary_mean": {
+    "estimate": -0.0231487822033509,
+    "ci95": [
+      -0.024585080008416076,
+      -0.021739065013166522
+    ],
+    "tasks": 6,
+    "scene_clusters": 120,
+    "pairs": 120,
+    "excluded": [],
+    "excluded_pairs": 0,
+    "metric": "boundary_mean"
+  }
+}
