@@ -1,0 +1,16 @@
+NOT FOR SUBMISSION: V4b global texture overlay (finetune_v4b_global_texture.yaml).
+
+The rule interpretation post (https://tianchi.aliyun.com/forum/post/1081761, modified
+2026-10-19 22:22:49) §2.1.2 blacklists background texture replacement, including style
+transfer. V4b blends one procedural texture over the whole frame of every camera. It may
+be judged as background texture replacement or style transfer under §2.1.2. Until the
+organizer confirms in writing that it is allowed, this run and every model derived from
+it must not be submitted. If the organizer does not allow it, use V4
+(finetune_v4_occlusion.yaml, texture.p 0) instead.
+
+V4b also inherits V4's pending questions (occlusion placement bias, resume 8000 -> 16000),
+see finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION. No training or evaluation has
+been run with this profile.
+
+不得提交：全局纹理叠加可能被判为 §2.1.2 的背景纹理替换或风格迁移。在主办方书面确认允许之前，
+这个 run 及其衍生模型不得提交；如果确认不允许，直接用 V4（finetune_v4_occlusion.yaml）。

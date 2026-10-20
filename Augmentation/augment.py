@@ -229,9 +229,9 @@ def perlin_noise(rng, size=256, cells=8):
     return ((1-v)*((1-u)*dot(0,0)+u*dot(1,0))+v*((1-u)*dot(0,1)+u*dot(1,1))).astype(np.float32)
 
 
-def procedural_texture(rng, size=256):
+def procedural_texture(rng, size=256, kind=None):
     y, x = np.mgrid[:size,:size].astype(np.float32)/size
-    kind = int(rng.integers(8))
+    kind = int(rng.integers(8)) if kind is None else kind
     noise = cv2.resize(rng.random((16,16)).astype(np.float32), (size,size), interpolation=cv2.INTER_CUBIC)
     patterns = [np.sin(x*70+noise*8), np.sin((x+y)*25+noise*10),
                 np.sin(x*200)*np.sin(y*200), ((x*8)%1>.08)*((y*8)%1>.08),
@@ -311,6 +311,11 @@ def make_texture(config, rng):
     source = config.get('source', 'procedural')
     if source == 'procedural':
         tile = procedural_texture(rng)
+    elif source == 'procedural_v2':
+        kind = int(rng.integers(8 + len(PROCEDURAL_V2)))
+        if kind >= 8:  # new families: full frame at their own scale and not seamless, so not tiled
+            return np.ascontiguousarray(np.rot90(PROCEDURAL_V2[kind - 8](rng), int(rng.integers(4))))
+        tile = procedural_texture(rng, kind=kind)
     elif source == 'robotwin_seen':
         paths = texture_files(config['seen_dir'])
         tile = read_texture(paths[int(rng.integers(len(paths)))])
@@ -348,6 +353,8 @@ class SampleAugment:
             probability=config.get(operation,{}).get('p',.5 if operation=='color' else .3)
             if not 0 <= probability <= 1:
                 raise ValueError(f'{operation}.p must be in [0,1]')
+        if config.get('texture', {}).get('mode') == 'global':
+            check_global_texture(config['texture'])
         # V4 Cutout; None when absent. Pure validation, consumes no random numbers.
         self.occlusion = occlusion_config(config.get('occlusion'))
         # V4 temperature / motion blur / JPEG: one parameter set per sample from its own stream.
@@ -381,7 +388,10 @@ class SampleAugment:
         # Every operation gets its own Bernoulli decision, including inactive V1 operations.
         tc, dc = config.get('texture',{}), config.get('distractor',{})
         texture_on, self.distractor_on = rng.random() < tc.get('p',.3), rng.random() < dc.get('p',.3)
-        if config['profile'] == 'v2' and texture_on:
+        # V4b global overlay: the on/off draw above stays on self.rng, the textures come from
+        # per-camera streams so self.rng (instruction swap) matches V4 sample by sample.
+        self.global_texture = config['profile'] == 'v2' and texture_on and tc.get('mode') == 'global'
+        if config['profile'] == 'v2' and texture_on and not self.global_texture:
             self.textures = {region:make_texture(tc,rng) for region in tc.get('regions',['table','wall'])}
         self.distractor_on &= config['profile'] == 'v2'
         if not config.get('teacher_uses_clean',True):
@@ -406,7 +416,7 @@ class SampleAugment:
             self.idle_arm = detect_idle_arm(item, dc.get('idle_arm', {}))
 
     def v2b_enabled(self):
-        return (self.config.get('texture', {}).get('mode', 'mask') == 'overlay'
+        return (self.config.get('texture', {}).get('mode', 'mask') in ('overlay', 'global')
                 or self.config.get('distractor', {}).get('placement', 'v1') == 'v2b')
 
     def apply_pair(self, current, future=None):
@@ -453,7 +463,7 @@ class SampleAugment:
         return self._occlude(*self._degrade(students,teachers,future_students,future_teachers))
 
     def _apply_pair_v2b(self, current, future=None):
-        """V2b path. Texture: 'mask' (as before) or 'overlay' (segmentation-free).
+        """V2b path. Texture: 'mask' (as before), 'overlay' (segmentation-free) or 'global' (V4b).
         Distractors: 'v1' (head only) or 'v2b' (all cameras, near objects, idle-arm focus,
         contact shadow). Order for overlay: distractors -> texture overlay (so pasted objects
         are textured like real ones) -> geometry -> colour. Teacher: geometry only."""
@@ -489,6 +499,7 @@ class SampleAugment:
                     placements = plan_distractors(dc, self.task, masks, self.rng)
             ov = overlay_params(sample_rng(*self._key, f'overlay:{camera}'), camera, tc.get('overlay', {})) \
                 if (self.textures and overlay) else None
+            gt = self.global_texture_params(camera) if self.global_texture else None
             for i, im in enumerate(images):
                 teacher = geometry(im, self.geom) if self.geom else im.copy()
                 student = im.copy()
@@ -509,6 +520,8 @@ class SampleAugment:
                     student = paste_distractors(student, [p[:3] for p in placements])
                 if ov is not None:
                     student = overlay_texture(student, self.textures, ov)
+                elif gt is not None:  # one texture over the whole frame: no wall/table line, objects included
+                    student = overlay_texture(student, {'table': gt[0]}, (None, 0.0, gt[1], 0.0))
                 if self.geom:
                     student = geometry(student, self.geom)
                 if self.color:
@@ -516,6 +529,13 @@ class SampleAugment:
                 a, b = (students, teachers) if i == 0 else (future_students, future_teachers)
                 a[camera], b[camera] = tensor_image(student, tensor), tensor_image(teacher, tensor)
         return students, teachers, future_students, future_teachers
+
+    def global_texture_params(self, camera):
+        """V4b: this camera's texture and alpha from its own stream, shared by current and future frames."""
+        tc = self.config['texture']
+        rng = sample_rng(*self._key, f'global_texture:{camera}')
+        alpha = float(rng.uniform(*tc.get('alpha', GLOBAL_ALPHA)))
+        return make_texture(tc, rng), alpha
 
     def _degrade(self, students, teachers, future_students, future_teachers):
         """V4 photometric degradations after geometry/colour and before Cutout, students only;
@@ -1032,3 +1052,144 @@ def degrade(image, params):
     if 'jpeg' in params:
         out = jpeg_roundtrip(out, params['jpeg'])
     return out
+
+
+# ---------------------------------------------------------------------------
+# V4b: global texture overlay. NOT FOR SUBMISSION until the organizer confirms in writing:
+# rules 2.1.2 blacklists background texture replacement and style transfer, and a global
+# overlay may be judged as either. One procedural texture per camera is blended over the
+# WHOLE frame (no wall/table line, objects and arms included) with overlay_texture's
+# luminance-preserving formula; enabling it requires texture.global_ack.
+# ---------------------------------------------------------------------------
+GLOBAL_ACK = 'PENDING_ORGANIZER_CONFIRMATION'
+GLOBAL_ALPHA = (0.1, 0.3)
+GLOBAL_SOURCES = ('procedural', 'procedural_v2')   # never asset folders
+
+
+def check_global_texture(tc):
+    """texture.mode global: procedural sources only, and p > 0 only with the explicit ack."""
+    if tc.get('source', 'procedural') not in GLOBAL_SOURCES:
+        raise ValueError(f'texture.mode global only supports sources {GLOBAL_SOURCES}')
+    _interval(tc.get('alpha', GLOBAL_ALPHA), 'alpha', 0, 1, section='texture')
+    if tc.get('p', .3) > 0 and tc.get('global_ack') != GLOBAL_ACK:
+        raise ValueError(f'texture.mode global with p > 0 requires texture.global_ack: {GLOBAL_ACK} '
+                         '(may count as rules 2.1.2 texture replacement; not for submission)')
+
+
+# Hand-set colour ranges (RGB, darkest to lightest) for common table and wall finishes;
+# not fitted to any dataset.
+LIGHT = ((215, 214, 208), (250, 250, 247))
+GREY = ((105, 106, 108), (195, 195, 195))
+BEIGE = ((190, 172, 140), (238, 228, 208))
+WOOD = (((92, 58, 34), (140, 94, 58)), ((150, 104, 62), (205, 160, 110)), ((205, 172, 130), (236, 212, 176)))
+FABRIC = (((38, 46, 78), (72, 84, 124)), ((88, 92, 58), (130, 130, 88)), ((98, 40, 44), (142, 70, 70)), GREY, BEIGE)
+CHIPS = (((55, 55, 55), (95, 95, 95)), ((228, 228, 222), (250, 250, 246)), ((146, 78, 52), (186, 112, 80)),
+         ((186, 156, 88), (216, 186, 122)), ((108, 124, 108), (146, 162, 140)))
+
+
+def _colour(rng, box, jitter=4.0):
+    """A colour along a hand-set range (keeps its hue) with a small per-channel jitter."""
+    lo, hi = np.float32(box[0]), np.float32(box[1])
+    return lo + rng.random() * (hi - lo) + rng.uniform(-jitter, jitter, 3).astype(np.float32)
+
+
+def _smooth(rng, cells, size):
+    return cv2.resize(rng.random((cells, cells)).astype(np.float32), (size, size), interpolation=cv2.INTER_CUBIC)
+
+
+def _finish(image):
+    return np.clip(image, 0, 255).astype(np.uint8)
+
+
+def wood_texture(rng, size=256):
+    """Planks: growth rings around a distant pith (dark late-wood lines) plus streaks along the grain."""
+    y, x = np.mgrid[:size, :size].astype(np.float32) / size
+    planks = int(rng.integers(1, 5))
+    index = np.minimum((y * planks).astype(int), planks - 1)
+    cx, cy = rng.uniform(-1, 2, planks)[index], rng.uniform(-3, -1, planks)[index]
+    r = np.sqrt(((x - cx) * rng.uniform(.05, .2)) ** 2 + (y - cy) ** 2)
+    rings = (r * rng.uniform(12, 35) + _smooth(rng, 4, size) * rng.uniform(.5, 1.5)) % 1
+    streak = cv2.resize(rng.random((size, 6)).astype(np.float32), (size, size), interpolation=cv2.INTER_LINEAR)
+    v = np.clip(.8 * rings ** rng.uniform(3, 6) + .35 * (streak - .5), 0, 1)
+    seam = (y * planks) % 1 < 1.5 / size * planks if planks > 1 else np.zeros_like(y, bool)
+    light = _colour(rng, WOOD[int(rng.integers(len(WOOD)))])
+    image = light * (1 - v[..., None] * rng.uniform(.25, .45))
+    image[seam] *= .6
+    return _finish(image)
+
+
+def marble_texture(rng, size=256):
+    """Light stone with sharp turbulent veins and faint clouding."""
+    y, x = np.mgrid[:size, :size].astype(np.float32) / size
+    turbulence = sum(_smooth(rng, cells, size) / k for k, cells in ((1, 4), (2, 8), (4, 16), (8, 32)))
+    a = rng.uniform(0, np.pi)
+    t = (x * np.cos(a) + y * np.sin(a)) * rng.uniform(1, 3) + turbulence * rng.uniform(.3, .8)
+    vein = (1 - np.abs(np.sin(np.pi * t))) ** rng.uniform(10, 30)
+    base = _colour(rng, (LIGHT, BEIGE)[int(rng.integers(2))]) * (1 - .04 * turbulence[..., None])
+    veins = _colour(rng, ((80, 82, 86), (165, 165, 165)))
+    return _finish(base * (1 - vein[..., None]) + veins * vein[..., None])
+
+
+def tile_texture(rng, size=256):
+    """Square tiles (plain or checked) separated by grout lines, slight per-tile shade variation."""
+    n = int(rng.integers(2, 9))
+    y, x = np.mgrid[:size, :size]
+    iy, ix = y * n // size, x * n // size
+    first = _colour(rng, (LIGHT, GREY, BEIGE)[int(rng.integers(3))])
+    second = first if rng.random() < .6 else _colour(rng, (LIGHT, GREY, BEIGE)[int(rng.integers(3))])
+    shade = 1 + rng.normal(0, .025, (n, n)).astype(np.float32)[iy, ix]
+    image = np.where(((iy + ix) % 2 == 0)[..., None], first, second) * shade[..., None]
+    width = rng.uniform(1, 3.5)
+    grout = ((y * n) % size < width * n) | ((x * n) % size < width * n)
+    image[grout] = first * rng.choice([rng.uniform(.55, .8), rng.uniform(1.05, 1.15)])
+    return _finish(image + rng.normal(0, 1.5, image.shape[:2])[..., None])
+
+
+def weave_texture(rng, size=256):
+    """Fabric: plain or twill weave of shaded threads in one or two colours."""
+    t = int(rng.integers(3, 8))
+    y, x = np.mgrid[:size, :size]
+    over = ((x // t + y // t) % 2 == 0) if rng.random() < .5 else ((x // t - y // t) % 4 < 2)
+    shade = np.where(over, np.sin(np.pi * (x % t + .5) / t), np.sin(np.pi * (y % t + .5) / t)).astype(np.float32)
+    warp = _colour(rng, FABRIC[int(rng.integers(len(FABRIC)))])
+    weft = warp * rng.uniform(.82, 1.0) if rng.random() < .8 else _colour(rng, FABRIC[int(rng.integers(len(FABRIC)))])
+    fibre = 1 + rng.normal(0, .04, (size // t + 1, size // t + 1)).astype(np.float32)[y // t, x // t]
+    image = np.where(over[..., None], warp, weft) * ((.72 + .28 * shade) * fibre)[..., None]
+    return _finish(image)
+
+
+def terrazzo_texture(rng, size=256):
+    """Terrazzo chips or fine speckles on a plain base."""
+    image = np.empty((size, size, 3), np.float32)
+    image[:] = _colour(rng, (LIGHT, GREY, BEIGE)[int(rng.integers(3))])
+    image += rng.normal(0, 1.5, (size, size, 1))
+    speckle = rng.random() < .4
+    for _ in range(int(rng.integers(150, 500))):
+        r = rng.uniform(.5, 1.5) if speckle else 1 + 6 * rng.random() ** 2
+        axes = (max(1, round(r)), max(1, round(r * rng.uniform(.5, 1))))
+        centre = (int(rng.integers(size)), int(rng.integers(size)))
+        colour = _colour(rng, CHIPS[int(rng.integers(len(CHIPS)))]).tolist()
+        cv2.ellipse(image, centre, axes, float(rng.uniform(0, 180)), 0, 360, colour, -1)
+    return _finish(image)
+
+
+def brushed_metal_texture(rng, size=256):
+    """Neutral grey sheet with fine streaks along one direction and a broad sheen."""
+    base = _colour(rng, ((138, 140, 144), (205, 206, 208)), 2)
+    streak = cv2.resize(rng.normal(0, 1, (size, 4)).astype(np.float32), (size, size), interpolation=cv2.INTER_LINEAR)
+    fine = cv2.blur(rng.normal(0, 1, (size, size)).astype(np.float32), (31, 1))
+    sheen = _smooth(rng, 2, size) - .5
+    v = streak * rng.uniform(2, 6) + fine * rng.uniform(8, 16) + sheen * rng.uniform(10, 30)
+    return _finish(base + v[..., None])
+
+
+def plain_texture(rng, size=256):
+    """Nearly solid surface: low grey noise and a faint large-scale variation."""
+    box = (LIGHT, GREY, BEIGE, WOOD[2])[int(rng.integers(4))]
+    v = rng.normal(0, rng.uniform(.5, 3), (size, size)) + (_smooth(rng, 3, size) - .5) * rng.uniform(0, 10)
+    return _finish(_colour(rng, box) + v[..., None])
+
+
+# procedural_v2 = the 8 'procedural' families (kinds 0-7, tiled as before) + these 7.
+PROCEDURAL_V2 = (wood_texture, marble_texture, tile_texture, weave_texture, terrazzo_texture,
+                 brushed_metal_texture, plain_texture)

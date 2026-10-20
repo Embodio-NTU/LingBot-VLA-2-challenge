@@ -388,6 +388,7 @@ class Contracts(unittest.TestCase):
 REPO=Path(__file__).resolve().parent.parent
 PRE_V4='a03df8e5cb98ec09f8b5283d74b5349bd7ec94ff'   # main at the V4 branch point (augment.py blob 5601d51)
 V4_OCCLUSION='539b28412669e7a11d17416335eca0b4d523fdcf'   # V4 Cutout before the photometric degradations
+V4_PHOTOMETRIC='3985627f76e8a887c3a715db6991a42eb8dfb306'   # V4 before the V4b global texture mode
 CAMS=('camera_top','camera_wrist_left','camera_wrist_right')
 
 
@@ -423,8 +424,9 @@ class V4Case(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp=tempfile.TemporaryDirectory();cls.addClassCleanup(cls.tmp.cleanup)
-        cls.root=Path(cls.tmp.name);_,_,cls.colors,_=Contracts.v2b_fixture(cls.root)   # fixture distractor library
+        cls.root=Path(cls.tmp.name);_,_,cls.colors,cls.v2b_overlay=Contracts.v2b_fixture(cls.root)   # fixture distractor library
         cls.v4=profile('finetune_v4_occlusion')['data']['aug']
+        cls.v4b=profile('finetune_v4b_global_texture')['data']['aug']
         cls.v2b=profile('finetune_v2b')['data']['aug'];cls.v2b['distractor']['library_dir']=str(cls.root)
 
     @staticmethod
@@ -834,6 +836,167 @@ class V4Photometric(V4Case):
         for empty in (None,{},{op:{'p':0} for op in OPS}):self.assertIsNone(aug.photometric_config(empty))
         self.assertIsNotNone(aug.photometric_config({'jpeg':{'p':.3}}))
         self.assertEqual(aug.SampleAugment({'profile':'v1','photometric':{}},1,0,0,'unused','task').degradation,{})
+
+
+
+# ----------------------------- V4b global texture (NOT FOR SUBMISSION) -----------------------------
+class V4bGlobalTexture(V4Case):
+    def same_decisions(self,a,b,sa,sb,msg):
+        self.assertEqual((sa,a.idle_arm,a.geom,a.color,a.noise_seed,a.distractor_on,sorted(a.textures),a.degradation),
+                         (sb,b.idle_arm,b.geom,b.color,b.noise_seed,b.distractor_on,sorted(b.textures),b.degradation),msg)
+        self.assertEqual(a.rng.bit_generator.state,b.rng.bit_generator.state,msg)
+        self.assertEqual(a.occlusion_focus(),b.occlusion_focus(),msg)
+        for c in CAMS:
+            x,y=a.occlusion_blocks(c,120,160,a.occlusion_focus()),b.occlusion_blocks(c,120,160,b.occlusion_focus())
+            self.assertTrue([f for _,*f in x]==[f for _,*f in y] and all(np.array_equal(u[0],v[0]) for u,v in zip(x,y)),msg)
+
+    def test_v4b_bitwise_before_global_mode(self):
+        import subprocess
+        try:old=git_module(V4_PHOTOMETRIC,'aug_v4_photometric',self.root)
+        except (OSError,subprocess.CalledProcessError) as e:self.fail(f'pre-V4b augment.py required for bitwise regression: {e}')
+        v2=config('v2');v2.update(color={'p':.5},geometric={'p':.5},texture={'p':.5,'source':'procedural'},distractor={'p':.5,'library_dir':str(self.root),'max_count':2})
+        for name,cfg,n in (('v1',config('v1'),12),('v1-defaults',{'profile':'v1'},12),('v2',v2,12),('v2b-overlay',self.v2b_overlay,12),
+                           ('finetune_v2b',self.v2b,18),('finetune_v4_occlusion',self.v4,18)):
+            for i in range(n):
+                kind=('left','right','none')[i%3];prefixed=i%2==1
+                a,sa,oa=self.run_pair(old,cfg,i,kind,prefixed);b,sb,ob=self.run_pair(aug,cfg,i,kind,prefixed)
+                self.assertEqual((sa,a.idle_arm,a.geom,a.color,a.distractor_on,sorted(a.textures)),(sb,b.idle_arm,b.geom,b.color,b.distractor_on,sorted(b.textures)),(name,i))
+                for k in a.textures:self.assertTrue(np.array_equal(a.textures[k],b.textures[k]))
+                for x,y in zip(oa,ob):
+                    self.assertEqual(set(x),set(y))
+                    for k in x:self.assertTrue(torch.equal(x[k],y[k]),(name,i,k))
+                self.assertEqual(a.rng.bit_generator.state,b.rng.bit_generator.state)
+                self.assertFalse(b.global_texture)
+
+    def test_v4b_global_whole_frame_temporal_teacher_policy_eval(self):
+        from unittest.mock import patch
+        from lingbotvla.data.vla_data import utils
+        only=dict(copy.deepcopy(self.v4b),color={'p':0},geometric={'p':0},photometric={});only['texture']['p']=1;only['occlusion']['p']=0
+        for i in range(9):
+            obj,_,(s,t,fs,ft)=self.run_pair(aug,only,i,('left','right','none')[i%3])
+            self.assertTrue(obj.global_texture and not obj.textures)
+            for c in CAMS:
+                tile,alpha=obj.global_texture_params(c);self.assertTrue(.1<=alpha<=.3 and tile.shape==(256,256,3))
+                for frame,student,teacher in ((self.frames(0),s,t),(self.frames(4),fs,ft)):
+                    im=aug.uint8_hwc(frame[c])
+                    self.assertTrue(torch.equal(student[c],aug.tensor_image(aug.overlay_texture(im,{'table':tile},(None,0.,alpha,0.)),frame[c])),(i,c))
+                    self.assertTrue(torch.equal(teacher[c],frame[c]))                                       # teacher untouched
+        plain=dict(copy.deepcopy(only),profile='v2',distractor={'p':0})                               # no v2b distractor placement
+        obj=aug.SampleAugment(plain,42,3,1,'unused','task');s=obj.apply_pair(self.frames(0))[0];tile,alpha=obj.global_texture_params('camera_top')
+        self.assertTrue(np.array_equal(aug.uint8_hwc(s['camera_top']),aug.overlay_texture(aug.uint8_hwc(self.frames(0)['camera_top']),{'table':tile},(None,0.,alpha,0.))))
+        noise=np.random.default_rng(3).integers(0,256,(256,256,3)).astype(np.uint8)
+        calls=[]
+        def fake(tc,rng):
+            calls.append(1);out=noise.copy()
+            if len(calls)%2==0:out=255-out                                                          # any second texture would differ
+            return out
+        with patch.object(aug,'make_texture',side_effect=fake):
+            obj,_,(s,_,fs,_)=self.run_pair(aug,only,5,'none')
+            self.assertEqual(len(calls),len(CAMS))                                                     # one texture per camera, shared by both frames
+            for k,c in enumerate(CAMS):
+                im=aug.uint8_hwc(self.frames(0)[c]);out=aug.uint8_hwc(s[c]);tile=noise if k%2==0 else 255-noise
+                alpha=float(aug.sample_rng(42,3,5,f'global_texture:{c}').uniform(.1,.3))
+                expected=aug.overlay_texture(im,{'table':tile},(None,0.,alpha,0.))
+                self.assertTrue(np.array_equal(out[:60],expected[:60]) and np.array_equal(out[60:],expected[60:]))   # same texture above and below
+                changed=(out.astype(int)-im).any(-1)
+                self.assertGreater(changed.mean(),.9);self.assertGreater(changed[75:96,90:120].mean(),.9)  # objects included
+        full=dict(copy.deepcopy(self.v4b),color={**self.v4b['color'],'p':1},geometric={**self.v4b['geometric'],'p':1},
+                  photometric={op:dict(self.v4b['photometric'][op],p=1) for op in OPS})
+        full['texture']['p']=1;full['occlusion']['p']=1
+        for i in range(6):
+            obj,_,(s,t,fs,ft)=self.run_pair(aug,full,i,('left','right','none')[i%3]);focus=obj.occlusion_focus()
+            for c in CAMS:
+                tile,alpha=obj.global_texture_params(c)
+                for frame,student,teacher in ((self.frames(0),s,t),(self.frames(4),fs,ft)):
+                    im=aug.uint8_hwc(frame[c]);geom=aug.geometry(aug.overlay_texture(im,{'table':tile},(None,0.,alpha,0.)),obj.geom)
+                    # texture -> geometry -> colour -> photometric -> Cutout
+                    expected=aug.occlude(aug.degrade(aug.color_image(geom,obj.color,obj.noise_seed),obj.degradation),obj.occlusion_blocks(c,120,160,focus))
+                    self.assertTrue(torch.equal(student[c],aug.tensor_image(expected,frame[c])),(i,c))
+                    self.assertTrue(torch.equal(teacher[c],aug.tensor_image(aug.geometry(im,obj.geom),frame[c])))
+            same=self.frames(0)
+            s,_,fs,_=aug.SampleAugment(copy.deepcopy(full),42,3,i,'unused','task').apply_pair(same,{k:v.clone() for k,v in same.items()})
+            self.assertTrue(all(torch.equal(s[c],fs[c]) for c in CAMS))
+            prefixed=aug.SampleAugment(copy.deepcopy(full),42,3,i,'unused','task').apply_pair({f'observation.images.{k}':v for k,v in same.items()})[0]
+            self.assertTrue(all(torch.equal(s[c],prefixed[f'observation.images.{c}']) for c in CAMS))   # applied once
+        item={'action.arm':torch.full((2,2),2.),'observation.state.arm':torch.ones(2),'action.arm_is_pad':torch.zeros(2),'task':'original'}
+        def context():
+            c=aug.SampleAugment(copy.deepcopy(only),42,1,2,'unused','task');c.seen=['original'];return c
+        with patch.object(utils,'compute_image_token_count',return_value=10), patch.object(utils,'prepare_language',side_effect=lambda model,tokenizer,b:(b['prompt'],None)):
+            baseline=feature_harness(utils).apply(copy.deepcopy(item),policy_eval=True)
+            evaluated=feature_harness(utils).apply(copy.deepcopy(item),policy_eval=True,aug_context=context())
+            for key in ('images','pil_images','state'):self.assertTrue(torch.equal(baseline[key],evaluated[key]),key)
+            clean=feature_harness(utils).apply(copy.deepcopy(item))
+            trained=feature_harness(utils).apply(copy.deepcopy(item),aug_context=context())
+        for key in ('actions','state','pil_images'):self.assertTrue(torch.equal(clean[key],trained[key]),key)
+        self.assertEqual((evaluated['lang_tokens'],trained['lang_tokens']),('original','original'))
+        self.assertFalse(torch.equal(clean['images'],trained['images']))
+
+    def test_v4b_ack_required_and_no_texture_dirs(self):
+        from unittest.mock import patch
+        tex=self.v4b['texture']
+        for change in ({'global_ack':None},{'global_ack':'yes'},{'global_ack':'pending_organizer_confirmation'},{'p':None,'global_ack':None},
+                       {'source':'robotwin_seen','seen_dir':'/x/seen'},{'source':aug.ORACLE_SOURCE},{'alpha':[.1,1.5]},{'alpha':[.3,.1]},{'alpha':.2}):
+            t={k:v for k,v in dict(tex,**change).items() if v is not None}
+            with self.assertRaises(ValueError,msg=change):aug.SampleAugment(dict(self.v4b,texture=t),42,0,0,'unused','task')
+        for ok in ({'p':0,'global_ack':None},{'p':.3},{'source':'procedural'}):
+            aug.SampleAugment(dict(self.v4b,texture={k:v for k,v in dict(tex,**ok).items() if v is not None}),42,0,0,'unused','task')
+        aug.SampleAugment(copy.deepcopy(self.v4),42,0,0,'unused','task')                                 # V4 (overlay, p 0) needs no ack
+        boom=AssertionError('procedural_v2 must not read texture folders or images')
+        kinds,legacy=[],aug.procedural_texture
+        wrapped=tuple((lambda f,k:(lambda rng,size=256:(kinds.append(k),f(rng,size))[1]))(f,8+k) for k,f in enumerate(aug.PROCEDURAL_V2))
+        def old(rng,size=256,kind=None):
+            kinds.append(kind);return legacy(rng,size,kind)
+        forced=copy.deepcopy(self.v4b);forced['texture']['p']=1
+        with patch.object(aug,'texture_files',side_effect=boom),patch.object(aug,'oracle_unseen_files',side_effect=boom),\
+             patch.object(aug,'read_texture',side_effect=boom),patch.object(aug,'read_oracle_texture',side_effect=boom),\
+             patch.object(aug.Image,'open',side_effect=boom),patch.object(aug,'PROCEDURAL_V2',wrapped),patch.object(aug,'procedural_texture',side_effect=old):
+            for i in range(12):self.run_pair(aug,forced,i,'none')
+            textures=[aug.make_texture({'source':'procedural_v2'},aug.sample_rng(9,0,i,'families')) for i in range(300)]
+        self.assertEqual(set(kinds),set(range(15)))                                                       # 8 legacy + 7 new families
+        self.assertTrue(all(t.shape==(256,256,3) and t.dtype==np.uint8 for t in textures))
+        for k,f in enumerate(aug.PROCEDURAL_V2):
+            a,b=f(aug.sample_rng(1,0,k,'f')),f(aug.sample_rng(1,0,k,'f'))
+            self.assertTrue(np.array_equal(a,b) and a.shape==(256,256,3) and a.dtype==np.uint8,f.__name__)
+            self.assertFalse(np.array_equal(a,f(aug.sample_rng(1,0,k+100,'f'))),f.__name__)
+        with self.assertRaises(ValueError):aug.safe_path('/tmp/assets/unseen/image.png')                 # unseen guard unchanged
+
+    def test_v4b_matches_v4_except_texture(self):
+        forced=copy.deepcopy(self.v4b);forced['texture']['p']=1
+        fired=0
+        for i in range(36):
+            kind=('left','right','none')[i%3]
+            a,sa,oa=self.run_pair(aug,self.v4,i,kind)
+            for cfg in (self.v4b,forced):
+                b,sb,ob=self.run_pair(aug,cfg,i,kind)
+                self.same_decisions(a,b,sa,sb,i)
+                for c in CAMS:self.assertTrue(torch.equal(oa[1][c],ob[1][c]) and torch.equal(oa[3][c],ob[3][c]))   # teachers
+                students_equal=all(torch.equal(oa[k][c],ob[k][c]) for k in (0,2) for c in CAMS)
+                self.assertEqual(students_equal,not b.global_texture,(i,cfg is forced))
+                if cfg is self.v4b:fired+=b.global_texture
+                else:self.assertTrue(b.global_texture)
+        self.assertTrue(4<=fired<=20,fired)                                                                # p = 0.3 over 36 samples
+
+    def test_v4b_profile_differs_only_in_texture(self):
+        import yaml
+        from string import Template
+        def flat(d,prefix=''):
+            out={}
+            for k,v in d.items():out.update(flat(v,f'{prefix}{k}.') if isinstance(v,dict) else {f'{prefix}{k}':v})
+            return out
+        v4,v4b=flat(profile('finetune_v4_occlusion')),flat(profile('finetune_v4b_global_texture'))
+        diff={k for k in v4.keys()|v4b.keys() if v4.get(k,KeyError)!=v4b.get(k,KeyError)}
+        self.assertTrue(diff and all(k.startswith('data.aug.texture.') for k in diff),diff)
+        self.assertEqual(profile('finetune_v4b_global_texture')['data']['aug']['texture'],
+                         {'p':.3,'mode':'global','source':'procedural_v2','alpha':[.1,.3],'global_ack':'PENDING_ORGANIZER_CONFIRMATION'})
+        self.assertEqual(v4['data.aug.texture.p'],0)
+        marker=(REPO/'Training/configs/finetune_v4b_global_texture.NOT_FOR_SUBMISSION').read_text()
+        self.assertTrue('§2.1.2' in marker and 'must not be submitted' in marker and '不得提交' in marker)
+        self.assertNotIn('DISTRACTOR_LIBRARY',(REPO/'Training/configs/finetune_v4b_global_texture.yaml').read_text())
+        env={k:'/x' for k in ('MODEL_PATH','TOKENIZER_PATH','MOGE_PATH','RESUME_CHECKPOINT','REPO_ROOT','RUN_DIR')}
+        Template(yaml.safe_dump(profile('finetune_v4b_global_texture'))).substitute(env)
+        prepare=(REPO/'Training/prepare.py').read_text()
+        self.assertIn("'finetune_v4b_global_texture'",prepare);self.assertIn('finetune_v4b_global_texture.NOT_FOR_SUBMISSION',prepare)
+        aug.SampleAugment(copy.deepcopy(self.v4b),42,0,0,'unused','task')
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

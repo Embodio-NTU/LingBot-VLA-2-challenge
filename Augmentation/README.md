@@ -1,13 +1,13 @@
 # 当前 augmentation
 
-保留当前 V2b 部署算法：`d148a77a7b72c179c7503d3aa8719b603a009c20` 加相机键名前缀适配。正式参数在 [finetune_v2b.yaml](../Training/configs/finetune_v2b.yaml)。包含 procedural overlay、三相机干扰物、基于归一化动作的闲置手臂检测，teacher 仅做相同几何变换。新增 V4 遮挡块与像素级退化见[下节](#v4-遮挡块cutout--random-erasing)；没有 `occlusion`、`photometric` 键的配置（V1/V2/V2b）输出逐位不变。
+保留当前 V2b 部署算法：`d148a77a7b72c179c7503d3aa8719b603a009c20` 加相机键名前缀适配。正式参数在 [finetune_v2b.yaml](../Training/configs/finetune_v2b.yaml)。包含 procedural overlay、三相机干扰物、基于归一化动作的闲置手臂检测，teacher 仅做相同几何变换。新增 V4 遮挡块与像素级退化见[下节](#v4-遮挡块cutout--random-erasing)，V4b 全局纹理叠加（⚠️ 待确认，不得提交）见[V4b 一节](#v4b-全局纹理叠加待主办方确认不得提交)；没有 `occlusion`、`photometric` 键、也不用 `texture.mode: global` 的配置（V1/V2/V2b）输出逐位不变。
 
 | 文件 | 用途 |
 | --- | --- |
 | `augment.py` | 当前增强实现，保留部署版本的兼容分支 |
 | `integration.patch` | 对固定官方源码的六文件接入补丁（V4 未改动） |
 | `build_distractors.py` | 从 SHA256 校验的 clean 轨迹首帧构建干扰物库 |
-| `test_augmentation.py` | 40 项 CPU 回归（含 14 项 V4），包括 2500 条轨迹映射、动作标签及 teacher 一致性 |
+| `test_augmentation.py` | 45 项 CPU 回归（含 14 项 V4、5 项 V4b），包括 2500 条轨迹映射、动作标签及 teacher 一致性 |
 
 `Training/prepare.py` 自动复制官方源码、应用补丁并放入 `augment.py`，不依赖旧 reference 或旧 package。外部 clean 数据通过生成的 `data-view/` 接入，因此 episode 清单及原始数据哈希不需要改写。干扰物库路径由 `DISTRACTOR_LIBRARY` 显式配置；程序生成纹理不需要 seen/unseen 纹理目录。V2b 保留 `NOT_FOR_SUBMISSION` 标记。
 
@@ -160,7 +160,7 @@ V4 保持 V2b 的 `instruction_swap.enabled: true`。
 
 本机 ROG 上运行，使用独立 venv：Python 3.12.3、torch 2.8.0+cpu，其余依赖按官方 requirements 固定版本，lerobot 为 0.4.1（`--no-deps` 安装）。未改动任何共享或已有 conda 环境。按上文命令运行 `test_augmentation.py`（`AUG_SOURCE` 为按 `prepare.py` 步骤组装的源码树）：
 
-- 共 40 项，39 项通过。
+- 加入像素级退化时共 40 项，39 项通过；加入 V4b 后共 45 项，44 项通过（见 V4b 一节）。
 - `test_all_2500` 未运行：本机没有 `data-view`，`LINGBOT_ROOT` 未设置，报 `KeyError`。需要在有 clean 数据的节点上补跑。
 
 新增 14 项 V4 测试，其中 8 项遮挡块、6 项像素级退化：
@@ -185,3 +185,99 @@ V4 保持 V2b 的 `instruction_swap.enabled: true`。
 另外在副本上故意注入 11 种错误（消耗 `self.rng`、遮挡教师、前后帧块不同、左右半边颠倒、活动手腕被偏置、填充值偏移、改用 `LINE_AA`、偏置改变出现率、V4 不计算闲置手、取消形状校验等），每一种都被至少一项测试捕获。
 
 像素级退化另注入 22 种错误（消耗 `self.rng`、复用遮挡流、JPEG 与模糊顺序颠倒、放到遮挡之后、教师也退化、未来帧不退化、每相机不同参数、R/B 颠倒、G 被缩放、回绕不截断、JPEG 不转或只单向转 BGR、核不归一化、不按宽度缩放、忽略角度、按是否触发决定抽取、全 0 不返回 None、`p` 可省略、长度上限放开、接受未知操作、不检查质量范围、前缀分支退化两次），全部被捕获。
+
+## V4b 全局纹理叠加（待主办方确认，不得提交）
+
+> **不得提交。** 规则解读帖 §2.1.2 禁止背景纹理替换（含风格迁移），全局叠加可能被判为其中之一。在主办方书面确认允许之前，V4b 的 run 及其衍生模型都不得提交；如果确认不允许，直接用 V4。见 [finetune_v4b_global_texture.NOT_FOR_SUBMISSION](../Training/configs/finetune_v4b_global_texture.NOT_FOR_SUBMISSION)。
+
+配置为 [finetune_v4b_global_texture.yaml](../Training/configs/finetune_v4b_global_texture.yaml)，与 V4 只在 `data.aug.texture` 段不同；V4 保持 `texture.p: 0`。V4b 同时继承 V4 待确认的偏置放置和 8000→16000。该配置**尚未训练或评测**。预览见 [Results/augmentation/v4b-global-texture-20261020](../Results/augmentation/v4b-global-texture-20261020/)。
+
+### 做法
+
+- 新增 `texture.mode: global`：每个相机只用一张纹理，覆盖整幅画面。不画墙/桌分割线，不区分前景和背景，物体和机械臂也一起叠加。
+- 公式沿用 `overlay_texture`：out = (1−a)·img + a·tex·lum。lum 是图像自身亮度除以全图均值，用来保留明暗和边缘。
+- 三个相机各自独立抽一张纹理和一个 alpha，当前帧和未来帧共用同一套。
+- 管线位置与 V2b overlay 相同：纹理 → 几何 → color → photometric → 遮挡块。
+- 只作用于学生图像，教师仍只做几何变换。`policy_eval` 下不生效，labels、state、prompt 不受影响，相机键名前缀分支只施加一次。
+- `global` 模式总是走 V2b 路径（`v2b_enabled()` 把它算在内），所以不依赖干扰物的 `placement` 设置；不读 HDF5，不估计墙/桌颜色。
+- 现有的 `mask` 和 `overlay` 两种模式完全不动。没有 `mode: global` 的配置（V1、V2、V2b、finetune_v2b、V4）逐位不变，有测试覆盖。
+
+| 参数 | V4b 值 | 含义与合法范围 |
+| --- | --- | --- |
+| `texture.p` | 0.3 | 开关兼触发概率，每个样本一次伯努利判定；V4 为 0 |
+| `texture.mode` | `global` | 新增模式；`mask`、`overlay` 不变 |
+| `texture.source` | `procedural_v2` | `global` 只接受 `procedural` 或 `procedural_v2`，不接受任何读图片目录的来源 |
+| `texture.alpha` | [0.1, 0.3] | 每相机均匀取样，须在 [0, 1] 内且递增。比 V2b overlay 的 [0.2, 0.5] 弱 |
+| `texture.global_ack` | `PENDING_ORGANIZER_CONFIRMATION` | `mode: global` 且 `p > 0` 时必须一字不差地写上，否则报错 |
+
+### 开关与 ack 机制
+
+- `texture.p` 就是开关：V4 为 0，V4b 为 0.3。
+- 防误开：`mode: global` 且 `p > 0`（`p` 缺省时按 0.3 算）时，若没有 `texture.global_ack: PENDING_ORGANIZER_CONFIRMATION`，构造 `SampleAugment` 时报 `ValueError`，错误信息写明可能触碰 §2.1.2、不得提交。`p: 0` 时不需要 ack。
+- 任务说明里同时出现 `global_requires_confirmation_ack` 和 `global_ack` 两个名字，这里按配置一节的写法只实现一个字段 `global_ack`。
+- `prepare.py` 为 V4b 运行目录复制 `NOT_FOR_SUBMISSION` 和继承自 V4 的 `PENDING_ORGANIZER_CONFIRMATION` 两个标记。
+
+### 随机数
+
+- 是否叠加仍是现有的 `rng.random() < texture.p`，从 `self.rng` 抽取。这一次抽取在 V4（p=0）和 V4b 中都会发生，只是结果不同。
+- 纹理内容和 alpha **没有**从 `self.rng` 抽取，而是用每相机独立的流 `sample_rng(seed, epoch, index, 'global_texture:<camera>')`。原因：`integration.patch` 在构造之后还会从 `self.rng` 抽取 seen 池内的替换指令。如果纹理从 `self.rng` 抽取，触发纹理的样本会换到另一条指令，V4 与 V4b 就不再逐样本对齐。
+- 结果：同一个样本上，V4 与 V4b 的 geom、color、噪声、photometric、遮挡块、闲置手和指令抽取全部相同（有测试覆盖）。没触发纹理的样本两者逐位相同。
+
+### 纹理来源 `procedural_v2`
+
+共 15 个家族，均匀抽取：
+
+- **现有的 8 种**：与 `procedural` 同一段代码（条纹、波纹、细点、网格、棋盘、Perlin、色块等），仍按原方式旋转、缩放、平铺。外观和 V2b 一样，颜色偏饱和，平铺接缝可见。
+- **新增 7 种**：手工设计，外观接近常见的桌面和墙面材质：
+  - 木纹：年轮加顺纹细纹，1–4 块木板并带板缝；
+  - 大理石纹：方向性的湍流细脉；
+  - 瓷砖：2–8 格，纯色或棋盘，带缝；
+  - 织物：平纹或斜纹编织；
+  - 水磨石或细斑点；
+  - 拉丝金属；
+  - 低噪声纯色。
+
+  新家族整幅生成、不平铺（它们不是无缝的），只做 90° 旋转。
+
+颜色范围是手工设定的木色、灰色、米色、浅色和几种低饱和织物色、碎石色（`augment.py` 中的 `LIGHT`、`GREY`、`BEIGE`、`WOOD`、`FABRIC`、`CHIPS`），不拟合任何数据集的统计量。
+
+`procedural_v2` 是纯程序生成：不读 seen 或 unseen 纹理目录，不打开任何图片（测试中 mock 了 `texture_files`、`oracle_unseen_files`、`read_texture`、`read_oracle_texture` 和 `Image.open`）。`safe_path` 和 unseen 的拒绝逻辑不变，现有的 `robotwin_seen` 选项不动，V4b 不用它。
+
+### 与 V2b overlay 的区别
+
+| | V2b overlay | V4b global |
+| --- | --- | --- |
+| 纹理数 | 墙、桌各一张 | 每个相机一张 |
+| 分割线 | 有：头部 y 0.05–0.35，腕部 30% 概率有，带倾斜和羽化 | 无，整幅画面同一张 |
+| alpha | 0.2–0.5（每相机） | 0.1–0.3（每相机） |
+| 纹理来源 | `procedural`（8 种） | `procedural_v2`（同样的 8 种 + 7 种材质） |
+| 随机数 | 纹理从 `self.rng` 抽取 | 只有开关从 `self.rng` 抽取，纹理和 alpha 用每相机独立流 |
+| 干扰物 | 有 | 无（与 V4 相同，`distractor.p: 0`） |
+
+### 预览中看到的情况
+
+- alpha 0.1–0.3 下，新材质家族多为淡淡的木纹、瓷砖格、水磨石斑点或拉丝。旧的 8 种会给整幅画面带来明显的紫、粉、绿等色调。
+- 物体和机械臂也被叠加，例如蓝色铃上能看到水磨石斑点。暗处（黑色机械臂、遮挡块以外的阴影）因为乘了 lum，变化很小。
+- 按训练概率抽样的 16 个样本中有 4 个触发纹理，没触发的与 V4 逐位相同。
+
+### 测试（2026-10-20）
+
+新增 5 项，全部通过：
+
+| 测试 | 内容 |
+| --- | --- |
+| 逐位回归 | 与 `3985627`（加入 V4b 之前）比较 V1、V1 默认概率、V2、V2b overlay 夹具（含 v2b 干扰物）、finetune_v2b、finetune_v4_occlusion，含前缀键；学生、教师、未来帧、指令抽取、随机状态全部相同 |
+| global 模式 | 输出逐位等于单张纹理公式；用两张不同的替身纹理验证每相机只取一次、上下两半同一张；超过 90% 的像素（含物体区域）被改变；前后帧一致；教师不变；完整顺序"纹理 → 几何 → color → photometric → 遮挡"逐位复算；前缀键只施加一次；无 v2b 干扰物配置时同样生效；`policy_eval` 无效，labels/state/prompt 不变 |
+| ack 与纹理目录 | 缺 ack、ack 拼写不对、`p` 缺省、`robotwin_seen`/ORACLE 来源、alpha 越界或颠倒都报错；`p: 0` 不需要 ack；`procedural_v2` 不调用任何读纹理或图片的函数；15 个家族都会被抽到；生成可复现；unseen 拒绝不变 |
+| V4 与 V4b 对齐 | 36 个样本，V4b 原配置与强制 p=1 两种：纹理以外的判定和参数全部相同，教师相同，未触发时学生逐位相同 |
+| 配置差异 | V4b 与 V4 只在 `data.aug.texture` 段不同；texture 段取值；`NOT_FOR_SUBMISSION` 内容；`prepare.py` profile 与标记；不需要 `DISTRACTOR_LIBRARY` |
+
+另外注入 12 种错误，其中 11 种被捕获。未捕获的一种是"`procedural_v2` 旧家族分支多消耗一次随机数"：不违反任何要求（V2b 的 `procedural` 路径由逐位回归保证不变），只是改变了 V4b 自己的抽样序列。
+
+全量共 45 项，44 项通过；`test_all_2500` 未运行（本机没有 `data-view`，`LINGBOT_ROOT` 未设置）。
+
+### 已知局限
+
+- 是否合规完全取决于主办方答复；在此之前只能作为对照实验。
+- 旧的 8 种程序纹理颜色饱和、有平铺接缝，与真实桌面材质差别较大；如需更接近材质，可以只用新增的 7 种（尚未实现开关）。
+- 对成功率的影响未验证。

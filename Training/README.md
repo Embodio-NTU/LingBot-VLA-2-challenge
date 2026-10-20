@@ -9,6 +9,7 @@
 | `baseline_10k.yaml` | 9000 → 10000 | 16 × 8 |
 | `finetune_v2b.yaml` | 原始 baseline 8000 → 16000 | 16 × 8 |
 | `finetune_v4_occlusion.yaml` | 原始 baseline 8000 → 16000（照搬 V2b，⚠️ 待确认） | 16 × 8 |
+| `finetune_v4b_global_texture.yaml` | 同 V4（⚠️ 待确认，**不得提交**：全局纹理叠加可能触碰 §2.1.2） | 16 × 8 |
 
 均使用 8 GPU、global batch 1024、BF16、Muon、seed 42、compile，每 1000 步保存。**停止点与学习率周期分开：`scheduler_steps=50000` 始终保留历史 cosine 曲线。** 上表只是原训练阶段的可重启配置；不表示本次重新跑完了 10k/16k。
 
@@ -28,9 +29,11 @@ bash Training/launch_baseline.sh --profile baseline_10k --run-dir /local/disk/ba
 bash Training/launch_finetune.sh --run-dir /local/disk/v2b-8kto16k
 # V4 遮挡块：同样从原始 8000 checkpoint 恢复，不需要干扰物库（尚未训练，偏置放置待主办方确认）：
 bash Training/launch.sh --profile finetune_v4_occlusion --run-dir /local/disk/v4-8kto16k
+# V4b = V4 + 全局纹理叠加：在主办方书面确认前不得提交（尚未训练）：
+bash Training/launch.sh --profile finetune_v4b_global_texture --run-dir /local/disk/v4b-8kto16k
 ```
 
-V4 运行目录会带上 `PENDING_ORGANIZER_CONFIRMATION` 标记，说明见 [Augmentation/README.md](../Augmentation/README.md#v4-遮挡块cutout--random-erasing)。
+V4 运行目录会带上 `PENDING_ORGANIZER_CONFIRMATION` 标记，说明见 [Augmentation/README.md](../Augmentation/README.md#v4-遮挡块cutout--random-erasing)。V4b 运行目录另带 `NOT_FOR_SUBMISSION` 标记，说明见 [V4b 一节](../Augmentation/README.md#v4b-全局纹理叠加待主办方确认不得提交)。
 
 运行目录内包含 `source/`（官方源码的可写副本及两个补丁）、`config.yaml`、`train_clean.txt`、`robot_configs/`、`data-view/`、`cache/`、`output/` 和 `provenance.json`。`data-view/` 只是显式数据路径的符号链接视图，用于保持已校验 episode 清单内容不变。checkpoint 在 `output/checkpoints/global_step_N/`，包含 model、optimizer 和每 rank 的 extra_state；不要只搬 model 子目录。
 
