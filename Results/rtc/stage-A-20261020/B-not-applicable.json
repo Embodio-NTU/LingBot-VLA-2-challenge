@@ -1,0 +1,116 @@
+{
+  "status": "NOT_APPLICABLE",
+  "reason": "RTC failed real-pair hard gate; no guidance hyperparameters in combined condition",
+  "selection": {
+    "selected": {
+      "condition": "combined",
+      "k": 35,
+      "beta": 5.0,
+      "alpha": 1.0,
+      "d": 0
+    },
+    "selected_group": "combined_k35",
+    "risk": false,
+    "references": [
+      "original_k20",
+      "original_k35"
+    ],
+    "reason": "EXPLORATORY_CLEAN_GATE_THEN_RANDOMIZED_AND_TIEBREAK",
+    "evidence": [
+      {
+        "config": {
+          "condition": "combined",
+          "k": 20,
+          "beta": 5.0,
+          "alpha": 1.0,
+          "d": 0
+        },
+        "group": "combined_k20",
+        "comparisons": {
+          "clean": {
+            "estimate": 0.17500000000000002,
+            "ci95": [
+              0.09166666666666667,
+              0.24999999999999997
+            ],
+            "tasks": 6,
+            "scene_clusters": 120,
+            "pairs": 120,
+            "excluded": [],
+            "excluded_pairs": 0,
+            "metric": "success",
+            "gained": 26,
+            "lost": 5,
+            "mcnemar_p": 0.00019219517707824707
+          },
+          "randomized": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.041666666666666664,
+              0.041666666666666664
+            ],
+            "tasks": 6,
+            "scene_clusters": 120,
+            "pairs": 120,
+            "excluded": [],
+            "excluded_pairs": 0,
+            "metric": "success",
+            "gained": 3,
+            "lost": 3,
+            "mcnemar_p": 1.0
+          }
+        },
+        "clean_pass": true,
+        "boundary": 0.0,
+        "inference_time": 1.190331043872033
+      },
+      {
+        "config": {
+          "condition": "combined",
+          "k": 35,
+          "beta": 5.0,
+          "alpha": 1.0,
+          "d": 0
+        },
+        "group": "combined_k35",
+        "comparisons": {
+          "clean": {
+            "estimate": 0.0,
+            "ci95": [
+              -0.058333333333333334,
+              0.06666666666666667
+            ],
+            "tasks": 6,
+            "scene_clusters": 120,
+            "pairs": 120,
+            "excluded": [],
+            "excluded_pairs": 0,
+            "metric": "success",
+            "gained": 8,
+            "lost": 8,
+            "mcnemar_p": 1.0
+          },
+          "randomized": {
+            "estimate": 0.041666666666666664,
+            "ci95": [
+              0.0,
+              0.09166666666666666
+            ],
+            "tasks": 6,
+            "scene_clusters": 120,
+            "pairs": 120,
+            "excluded": [],
+            "excluded_pairs": 0,
+            "metric": "success",
+            "gained": 7,
+            "lost": 2,
+            "mcnemar_p": 0.1796875
+          }
+        },
+        "clean_pass": true,
+        "boundary": 1.4658019116668572e-13,
+        "inference_time": 1.1789935299450554
+      }
+    ]
+  }
+}

@@ -1,0 +1,5082 @@
+{
+  "sources": [
+    {
+      "path": "/home/CNS2026401561/Projects/LingBotVLA-rtc/Operations/rtc/campaign-20261019T212658Z/A-pilot-final-poll-2140/B1.json",
+      "sha256": "0f73b041a7ce225cb804569f1a4d6ee17b3128a704e01ff66a974ee5da2cb419",
+      "expected": 4,
+      "completed": 4,
+      "missing_indices": []
+    },
+    {
+      "path": "/home/CNS2026401561/Projects/LingBotVLA-rtc/Operations/rtc/campaign-20261019T212658Z/A-pilot-final-poll-2140/a1.json",
+      "sha256": "0242621a34a9bb4c63a0bd18b14f50bd2e671010805df089659a16399529f677",
+      "expected": 4,
+      "completed": 4,
+      "missing_indices": []
+    },
+    {
+      "path": "/home/CNS2026401561/Projects/LingBotVLA-rtc/Operations/rtc/campaign-20261019T212658Z/A-watch-20261019T215141693891Z/20261020T020010649485Z/0/B1.json",
+      "sha256": "286cbc851496817a6f23381bcc6f69a87cd3585330b8a269e367f68882444a35",
+      "expected": 322,
+      "completed": 322,
+      "missing_indices": []
+    },
+    {
+      "path": "/home/CNS2026401561/Projects/LingBotVLA-rtc/Operations/rtc/campaign-20261019T212658Z/A-watch-20261019T215141693891Z/20261020T020010649485Z/0/a1.json",
+      "sha256": "ce6cb83aae08d1aa9e8523758362325addd0cd33ab7b4814ff2fa5748eb87dd6",
+      "expected": 315,
+      "completed": 315,
+      "missing_indices": []
+    },
+    {
+      "path": "/home/CNS2026401561/Projects/LingBotVLA-rtc/Operations/rtc/campaign-20261019T212658Z/A-watch-20261019T215141693891Z/20261020T020010649485Z/0/a3.json",
+      "sha256": "440b0beb7f27cc0a21551e23a0cdd8c252ebf6a6c3fad84bd24d7120137d2a92",
+      "expected": 315,
+      "completed": 315,
+      "missing_indices": []
+    }
+  ],
+  "complete": true,
+  "summaries": {
+    "8k/clean/combined_k20": {
+      "estimate": 0.7666666666666667,
+      "ci95": [
+        0.7,
+        0.8333333333333333
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 92,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 7.578496595318203,
+      "boundary_mean": 3.4934234842141945e-12,
+      "inference_mean_s": 1.2265043948597039,
+      "calls_mean": 12.9,
+      "gripper_switches_mean": 2.2083333333333335
+    },
+    "8k/clean/combined_k35": {
+      "estimate": 0.8416666666666668,
+      "ci95": [
+        0.7833333333333333,
+        0.8999999999999999
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 101,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 6.930383205152207,
+      "boundary_mean": 7.191575549447621e-11,
+      "inference_mean_s": 1.1815142517304509,
+      "calls_mean": 6.808333333333334,
+      "gripper_switches_mean": 2.2416666666666667
+    },
+    "8k/clean/original_k20": {
+      "estimate": 0.5916666666666667,
+      "ci95": [
+        0.5333333333333333,
+        0.6583333333333332
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 71,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 9.000404370943272,
+      "boundary_mean": 0.015634669622913076,
+      "inference_mean_s": 1.1760320536829496,
+      "calls_mean": 16.225,
+      "gripper_switches_mean": 2.2333333333333334
+    },
+    "8k/clean/original_k35": {
+      "estimate": 0.8416666666666667,
+      "ci95": [
+        0.775,
+        0.8999999999999999
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 101,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 6.727292492002986,
+      "boundary_mean": 0.018080862653752992,
+      "inference_mean_s": 1.1852800487083148,
+      "calls_mean": 6.7,
+      "gripper_switches_mean": 2.575
+    },
+    "8k/randomized/combined_k20": {
+      "estimate": 0.23333333333333336,
+      "ci95": [
+        0.16666666666666666,
+        0.3
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 28,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 13.691332152146368,
+      "boundary_mean": 0.0,
+      "inference_mean_s": 1.190331043872033,
+      "calls_mean": 22.625,
+      "gripper_switches_mean": 1.9333333333333333
+    },
+    "8k/randomized/combined_k35": {
+      "estimate": 0.3166666666666667,
+      "ci95": [
+        0.25,
+        0.3752083333333332
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 38,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 12.386417850236725,
+      "boundary_mean": 1.4658019116668572e-13,
+      "inference_mean_s": 1.1789935299450558,
+      "calls_mean": 12.3,
+      "gripper_switches_mean": 3.2666666666666666
+    },
+    "8k/randomized/original_k20": {
+      "estimate": 0.2333333333333334,
+      "ci95": [
+        0.16666666666666666,
+        0.2916666666666667
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 28,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 13.937085481679338,
+      "boundary_mean": 0.01996867696051052,
+      "inference_mean_s": 1.1806930959228812,
+      "calls_mean": 22.591666666666665,
+      "gripper_switches_mean": 2.191666666666667
+    },
+    "8k/randomized/original_k35": {
+      "estimate": 0.275,
+      "ci95": [
+        0.21666666666666665,
+        0.3416666666666666
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 33,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 12.78521544635988,
+      "boundary_mean": 0.023148782203497482,
+      "inference_mean_s": 1.182123348937392,
+      "calls_mean": 12.875,
+      "gripper_switches_mean": 2.8666666666666667
+    },
+    "all_checkpoints/clean/combined_k20": {
+      "estimate": 0.7666666666666667,
+      "ci95": [
+        0.7,
+        0.8333333333333333
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 92,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 7.578496595318203,
+      "boundary_mean": 3.4934234842141945e-12,
+      "inference_mean_s": 1.2265043948597039,
+      "calls_mean": 12.9,
+      "gripper_switches_mean": 2.2083333333333335
+    },
+    "all_checkpoints/clean/combined_k35": {
+      "estimate": 0.8416666666666668,
+      "ci95": [
+        0.7833333333333333,
+        0.8999999999999999
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 101,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 6.930383205152207,
+      "boundary_mean": 7.191575549447621e-11,
+      "inference_mean_s": 1.1815142517304509,
+      "calls_mean": 6.808333333333334,
+      "gripper_switches_mean": 2.2416666666666667
+    },
+    "all_checkpoints/clean/original_k20": {
+      "estimate": 0.5916666666666667,
+      "ci95": [
+        0.5333333333333333,
+        0.6583333333333332
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 71,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 9.000404370943272,
+      "boundary_mean": 0.015634669622913076,
+      "inference_mean_s": 1.1760320536829496,
+      "calls_mean": 16.225,
+      "gripper_switches_mean": 2.2333333333333334
+    },
+    "all_checkpoints/clean/original_k35": {
+      "estimate": 0.8416666666666667,
+      "ci95": [
+        0.775,
+        0.8999999999999999
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 101,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 6.727292492002986,
+      "boundary_mean": 0.018080862653752992,
+      "inference_mean_s": 1.1852800487083148,
+      "calls_mean": 6.7,
+      "gripper_switches_mean": 2.575
+    },
+    "all_checkpoints/randomized/combined_k20": {
+      "estimate": 0.23333333333333336,
+      "ci95": [
+        0.16666666666666666,
+        0.3
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 28,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 13.691332152146368,
+      "boundary_mean": 0.0,
+      "inference_mean_s": 1.190331043872033,
+      "calls_mean": 22.625,
+      "gripper_switches_mean": 1.9333333333333333
+    },
+    "all_checkpoints/randomized/combined_k35": {
+      "estimate": 0.3166666666666667,
+      "ci95": [
+        0.25,
+        0.3752083333333332
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 38,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 12.386417850236725,
+      "boundary_mean": 1.4658019116668572e-13,
+      "inference_mean_s": 1.1789935299450558,
+      "calls_mean": 12.3,
+      "gripper_switches_mean": 3.2666666666666666
+    },
+    "all_checkpoints/randomized/original_k20": {
+      "estimate": 0.2333333333333334,
+      "ci95": [
+        0.16666666666666666,
+        0.2916666666666667
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 28,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 13.937085481679338,
+      "boundary_mean": 0.01996867696051052,
+      "inference_mean_s": 1.1806930959228812,
+      "calls_mean": 22.591666666666665,
+      "gripper_switches_mean": 2.191666666666667
+    },
+    "all_checkpoints/randomized/original_k35": {
+      "estimate": 0.275,
+      "ci95": [
+        0.21666666666666665,
+        0.3416666666666666
+      ],
+      "tasks": 6,
+      "scene_clusters": 120,
+      "counts": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0
+      },
+      "attempts": 120,
+      "successes": 33,
+      "runtime_error_rate": 0.0,
+      "runtime_error_threshold_evaluable": false,
+      "runtime_error_stop": false,
+      "gpu_hours": 12.78521544635988,
+      "boundary_mean": 0.023148782203497482,
+      "inference_mean_s": 1.182123348937392,
+      "calls_mean": 12.875,
+      "gripper_switches_mean": 2.8666666666666667
+    }
+  },
+  "comparisons": {
+    "8k/clean/combined_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.075,
+        "ci95": [
+          -0.15,
+          -6.7654215563097054e-18
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 10,
+        "lost": 19,
+        "mcnemar_p": 0.13604594767093658
+      },
+      "boundary_mean": {
+        "estimate": -6.842233201026201e-11,
+        "ci95": [
+          -2.0205033423018272e-10,
+          0.0
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.011347885418627851,
+        "ci95": [
+          -0.01724874844068588,
+          -0.005446273771998636
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.03333333333333333,
+        "ci95": [
+          -0.19999999999999998,
+          0.14187499999999983
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 6.091666666666668,
+        "ci95": [
+          4.816250000000001,
+          7.500208333333335
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 7.574317243270344,
+        "ci95": [
+          5.958927564713644,
+          9.238435805654976
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/combined_k20__vs__original_k20": {
+      "success": {
+        "estimate": 0.17500000000000002,
+        "ci95": [
+          0.09166666666666667,
+          0.24999999999999997
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 26,
+        "lost": 5,
+        "mcnemar_p": 0.00019219517707824707
+      },
+      "boundary_mean": {
+        "estimate": -0.01563466961941965,
+        "ci95": [
+          -0.016274461763273917,
+          -0.015002175575943308
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.023681024536303715,
+        "ci95": [
+          -0.02925186270207612,
+          -0.018384426893031387
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.025000000000000005,
+        "ci95": [
+          -0.15,
+          0.13333333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -3.3249999999999997,
+        "ci95": [
+          -5.150833333333334,
+          -1.448958333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -3.43622163531545,
+        "ci95": [
+          -5.597925466389133,
+          -1.210976804595824
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/combined_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.07500000000000001,
+        "ci95": [
+          -0.15833333333333333,
+          0.008333333333333331
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 13,
+        "lost": 22,
+        "mcnemar_p": 0.17546524899080396
+      },
+      "boundary_mean": {
+        "estimate": -0.018080862650259568,
+        "ci95": [
+          -0.020028217943993072,
+          -0.01603550190584856
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.027907811505298318,
+        "ci95": [
+          -0.03514677544674353,
+          -0.020955590923859502
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.36666666666666664,
+        "ci95": [
+          -0.6749999999999999,
+          -0.058333333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 6.199999999999999,
+        "ci95": [
+          4.699999999999999,
+          7.758333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 7.574270721945989,
+        "ci95": [
+          5.7547968736027055,
+          9.458321441095782
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/combined_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.075,
+        "ci95": [
+          6.7654215563095575e-18,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 19,
+        "lost": 10,
+        "mcnemar_p": 0.13604594767093658
+      },
+      "boundary_mean": {
+        "estimate": 6.842233201026201e-11,
+        "ci95": [
+          0.0,
+          2.0205033423018272e-10
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.011347885418627851,
+        "ci95": [
+          0.005446273771998635,
+          0.01724874844068588
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.03333333333333333,
+        "ci95": [
+          -0.141875,
+          0.19999999999999998
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -6.091666666666668,
+        "ci95": [
+          -7.500208333333335,
+          -4.816250000000001
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -7.574317243270344,
+        "ci95": [
+          -9.238435805654978,
+          -5.958927564713644
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/combined_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.24999999999999997,
+        "ci95": [
+          0.17479166666666668,
+          0.32499999999999996
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 40,
+        "lost": 10,
+        "mcnemar_p": 2.3861331676755526e-05
+      },
+      "boundary_mean": {
+        "estimate": -0.01563466955099732,
+        "ci95": [
+          -0.01627446175965777,
+          -0.015002175509359587
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.012333139117675862,
+        "ci95": [
+          -0.020409917753564228,
+          -0.0045358025196299105
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.008333333333333333,
+        "ci95": [
+          -0.13333333333333333,
+          0.18333333333333332
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.416666666666668,
+        "ci95": [
+          -10.758333333333333,
+          -8.024791666666665
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.010538878585793,
+        "ci95": [
+          -12.652737420061264,
+          -9.363170100452457
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/combined_k35__vs__original_k35": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.058333333333333334,
+          0.06666666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 8,
+        "lost": 8,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": -0.018080862581837238,
+        "ci95": [
+          -0.020028217871989874,
+          -0.016035501776456202
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.01655992608667046,
+        "ci95": [
+          -0.02121631334739918,
+          -0.012346216885621906
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.3333333333333333,
+        "ci95": [
+          -0.5916666666666667,
+          -0.09979166666666686
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 0.10833333333333324,
+        "ci95": [
+          -0.7833333333333333,
+          0.9833333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -4.652132435389866e-05,
+        "ci95": [
+          -1.1045299850518253,
+          1.0437765610234295
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/original_k20__vs__combined_k20": {
+      "success": {
+        "estimate": -0.17500000000000002,
+        "ci95": [
+          -0.24999999999999997,
+          -0.09166666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 5,
+        "lost": 26,
+        "mcnemar_p": 0.00019219517707824707
+      },
+      "boundary_mean": {
+        "estimate": 0.01563466961941965,
+        "ci95": [
+          0.015002175575943308,
+          0.016274461763273917
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.023681024536303715,
+        "ci95": [
+          0.018384426893031387,
+          0.02925186270207612
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.025000000000000005,
+        "ci95": [
+          -0.13333333333333333,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 3.3249999999999997,
+        "ci95": [
+          1.4489583333333331,
+          5.150833333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 3.43622163531545,
+        "ci95": [
+          1.210976804595824,
+          5.597925466389133
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/original_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.24999999999999997,
+        "ci95": [
+          -0.32499999999999996,
+          -0.17479166666666685
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 10,
+        "lost": 40,
+        "mcnemar_p": 2.3861331676755526e-05
+      },
+      "boundary_mean": {
+        "estimate": 0.01563466955099732,
+        "ci95": [
+          0.015002175509359587,
+          0.01627446175965777
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.012333139117675862,
+        "ci95": [
+          0.0045358025196299105,
+          0.020409917753564225
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.008333333333333333,
+        "ci95": [
+          -0.18333333333333332,
+          0.13333333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.416666666666668,
+        "ci95": [
+          8.024791666666665,
+          10.758333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.010538878585793,
+        "ci95": [
+          9.363170100452457,
+          12.652737420061264
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/original_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.25,
+        "ci95": [
+          -0.325,
+          -0.17500000000000002
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 9,
+        "lost": 39,
+        "mcnemar_p": 1.5221826110689562e-05
+      },
+      "boundary_mean": {
+        "estimate": -0.0024461930308399184,
+        "ci95": [
+          -0.004515867701335345,
+          -0.00039679919044188837
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.004226786968994601,
+        "ci95": [
+          -0.012307043096519718,
+          0.004199442708362163
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.3416666666666666,
+        "ci95": [
+          -0.6333333333333333,
+          -0.075
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.525,
+        "ci95": [
+          8.133333333333335,
+          10.942291666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.01049235726144,
+        "ci95": [
+          9.30504988878393,
+          12.605820287146537
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/original_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.07500000000000001,
+        "ci95": [
+          -0.008333333333333331,
+          0.15833333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 22,
+        "lost": 13,
+        "mcnemar_p": 0.17546524899080396
+      },
+      "boundary_mean": {
+        "estimate": 0.018080862650259568,
+        "ci95": [
+          0.01603550190584856,
+          0.020028217943993072
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.027907811505298318,
+        "ci95": [
+          0.0209555909238595,
+          0.03514677544674353
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.36666666666666664,
+        "ci95": [
+          0.058333333333333334,
+          0.6749999999999999
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -6.199999999999999,
+        "ci95": [
+          -7.758333333333334,
+          -4.699999999999999
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -7.574270721945989,
+        "ci95": [
+          -9.458321441095782,
+          -5.754796873602706
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/original_k35__vs__combined_k35": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.06666666666666667,
+          0.058333333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 8,
+        "lost": 8,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": 0.018080862581837238,
+        "ci95": [
+          0.016035501776456202,
+          0.020028217871989874
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.01655992608667046,
+        "ci95": [
+          0.012346216885621906,
+          0.02121631334739918
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.3333333333333333,
+        "ci95": [
+          0.09979166666666668,
+          0.5916666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -0.10833333333333324,
+        "ci95": [
+          -0.9833333333333333,
+          0.7833333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 4.652132435389866e-05,
+        "ci95": [
+          -1.0437765610234297,
+          1.104529985051825
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/clean/original_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.25,
+        "ci95": [
+          0.17500000000000002,
+          0.325
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 39,
+        "lost": 9,
+        "mcnemar_p": 1.5221826110689562e-05
+      },
+      "boundary_mean": {
+        "estimate": 0.0024461930308399184,
+        "ci95": [
+          0.00039679919044188826,
+          0.004515867701335345
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.004226786968994601,
+        "ci95": [
+          -0.004199442708362164,
+          0.012307043096519716
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.3416666666666666,
+        "ci95": [
+          0.075,
+          0.6333333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.525,
+        "ci95": [
+          -10.942291666666666,
+          -8.133333333333335
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.01049235726144,
+        "ci95": [
+          -12.605820287146537,
+          -9.30504988878393
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/combined_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.08333333333333333,
+        "ci95": [
+          -0.15,
+          -0.024791666666666854
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 4,
+        "lost": 14,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": -1.4658019116668572e-13,
+        "ci95": [
+          -4.397405735000572e-13,
+          0.0
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.0027881178524842773,
+        "ci95": [
+          -0.0065453641084548455,
+          0.011216699969989164
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -1.3333333333333333,
+        "ci95": [
+          -1.8249999999999997,
+          -0.8833333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 10.325000000000001,
+        "ci95": [
+          9.316666666666666,
+          11.400416666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 12.354380152745094,
+        "ci95": [
+          11.030895233464713,
+          13.786783688475627
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/combined_k20__vs__original_k20": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 3,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": -0.019968676960510523,
+        "ci95": [
+          -0.020906333404138135,
+          -0.019077289188798714
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.03612409176026633,
+        "ci95": [
+          -0.045589804276448334,
+          -0.026744590541793258
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.25833333333333336,
+        "ci95": [
+          -0.5583333333333332,
+          8.673617379876147e-20
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 0.03333333333333336,
+        "ci95": [
+          -0.9170833333333334,
+          0.975
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 0.29767476979662505,
+        "ci95": [
+          -1.1215750948092562,
+          1.7771029993590002
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/combined_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.041666666666666664,
+        "ci95": [
+          -0.10854166666666666,
+          0.025
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 7,
+        "lost": 12,
+        "mcnemar_p": 0.359283447265625
+      },
+      "boundary_mean": {
+        "estimate": -0.02314878220349748,
+        "ci95": [
+          -0.02458508000841974,
+          -0.021739065013595273
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.020263645114184155,
+        "ci95": [
+          -0.03188850864819562,
+          -0.008488006059195101
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.9333333333333332,
+        "ci95": [
+          -1.1752083333333334,
+          -0.6666666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.749999999999998,
+        "ci95": [
+          8.541458333333333,
+          10.916666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.586660510979707,
+        "ci95": [
+          10.109792089046582,
+          13.155576518476398
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/combined_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.08333333333333333,
+        "ci95": [
+          0.024791666666666677,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 14,
+        "lost": 4,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": 1.4658019116668572e-13,
+        "ci95": [
+          0.0,
+          4.397405735000572e-13
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.0027881178524842773,
+        "ci95": [
+          -0.011216699969989164,
+          0.006545364108454845
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 1.3333333333333333,
+        "ci95": [
+          0.8833333333333334,
+          1.8249999999999997
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -10.325000000000001,
+        "ci95": [
+          -11.400416666666667,
+          -9.316666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -12.354380152745094,
+        "ci95": [
+          -13.786783688475627,
+          -11.030895233464713
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/combined_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.08333333333333333,
+        "ci95": [
+          0.024999999999999994,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 14,
+        "lost": 4,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": -0.019968676960363942,
+        "ci95": [
+          -0.020906333403995222,
+          -0.019077289188509226
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.03891220961275061,
+        "ci95": [
+          -0.05077035338799205,
+          -0.02733326392946267
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 1.0750000000000002,
+        "ci95": [
+          0.5247916666666665,
+          1.6416666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -10.291666666666666,
+        "ci95": [
+          -11.358333333333333,
+          -9.183333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -12.05670538294847,
+        "ci95": [
+          -13.472464240180928,
+          -10.699827274528166
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/combined_k35__vs__original_k35": {
+      "success": {
+        "estimate": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.09166666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 7,
+        "lost": 2,
+        "mcnemar_p": 0.1796875
+      },
+      "boundary_mean": {
+        "estimate": -0.0231487822033509,
+        "ci95": [
+          -0.024585080008416076,
+          -0.021739065013166522
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.023051762966668433,
+        "ci95": [
+          -0.03172606631518711,
+          -0.01458111947898736
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.4000000000000001,
+        "ci95": [
+          -0.1,
+          0.8918749999999999
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -0.5750000000000001,
+        "ci95": [
+          -1.225,
+          0.04187499999999983
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -0.7677196417653857,
+        "ci95": [
+          -1.5788665481998758,
+          0.0033144157201362126
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/original_k20__vs__combined_k20": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 3,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": 0.019968676960510523,
+        "ci95": [
+          0.019077289188798714,
+          0.020906333404138135
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.03612409176026633,
+        "ci95": [
+          0.026744590541793258,
+          0.045589804276448334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.25833333333333336,
+        "ci95": [
+          -8.673617379883542e-20,
+          0.5583333333333332
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -0.03333333333333336,
+        "ci95": [
+          -0.975,
+          0.917083333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -0.29767476979662505,
+        "ci95": [
+          -1.7771029993590004,
+          1.1215750948092558
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/original_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.08333333333333333,
+        "ci95": [
+          -0.15,
+          -0.024999999999999994
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 4,
+        "lost": 14,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": 0.019968676960363942,
+        "ci95": [
+          0.019077289188509226,
+          0.020906333403995222
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.03891220961275061,
+        "ci95": [
+          0.027333263929462667,
+          0.05077035338799205
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -1.0750000000000002,
+        "ci95": [
+          -1.6416666666666666,
+          -0.5247916666666668
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 10.291666666666666,
+        "ci95": [
+          9.183333333333334,
+          11.358333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 12.05670538294847,
+        "ci95": [
+          10.699827274528166,
+          13.472464240180926
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/original_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.041666666666666664,
+        "ci95": [
+          -0.10833333333333334,
+          0.025
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 8,
+        "lost": 13,
+        "mcnemar_p": 0.38331031799316406
+      },
+      "boundary_mean": {
+        "estimate": -0.0031801052429869616,
+        "ci95": [
+          -0.004620970511509448,
+          -0.0017309681901199326
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.01586044664608218,
+        "ci95": [
+          0.0015842983659203765,
+          0.029921027517415957
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.6750000000000002,
+        "ci95": [
+          -1.0333333333333334,
+          -0.2664583333333335
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.716666666666669,
+        "ci95": [
+          8.574583333333333,
+          10.866666666666665
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.288985741183083,
+        "ci95": [
+          9.83704430966073,
+          12.880470674186679
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/original_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.041666666666666664,
+        "ci95": [
+          -0.025,
+          0.10854166666666648
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 12,
+        "lost": 7,
+        "mcnemar_p": 0.359283447265625
+      },
+      "boundary_mean": {
+        "estimate": 0.02314878220349748,
+        "ci95": [
+          0.021739065013595273,
+          0.02458508000841974
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.020263645114184155,
+        "ci95": [
+          0.008488006059195098,
+          0.03188850864819562
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.9333333333333332,
+        "ci95": [
+          0.6666666666666667,
+          1.1752083333333332
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.749999999999998,
+        "ci95": [
+          -10.916666666666666,
+          -8.541458333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.586660510979707,
+        "ci95": [
+          -13.155576518476398,
+          -10.109792089046582
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/original_k35__vs__combined_k35": {
+      "success": {
+        "estimate": -0.041666666666666664,
+        "ci95": [
+          -0.09166666666666666,
+          0.0
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 2,
+        "lost": 7,
+        "mcnemar_p": 0.1796875
+      },
+      "boundary_mean": {
+        "estimate": 0.0231487822033509,
+        "ci95": [
+          0.021739065013166522,
+          0.024585080008416076
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.023051762966668433,
+        "ci95": [
+          0.014581119478987358,
+          0.03172606631518711
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.4000000000000001,
+        "ci95": [
+          -0.8918750000000001,
+          0.1
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 0.5750000000000001,
+        "ci95": [
+          -0.041875,
+          1.225
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 0.7677196417653857,
+        "ci95": [
+          -0.0033144157201362924,
+          1.5788665481998754
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "8k/randomized/original_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.041666666666666664,
+        "ci95": [
+          -0.025,
+          0.10833333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 13,
+        "lost": 8,
+        "mcnemar_p": 0.38331031799316406
+      },
+      "boundary_mean": {
+        "estimate": 0.0031801052429869616,
+        "ci95": [
+          0.0017309681901199324,
+          0.004620970511509448
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.01586044664608218,
+        "ci95": [
+          -0.02992102751741596,
+          -0.0015842983659203774
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.6750000000000002,
+        "ci95": [
+          0.26645833333333335,
+          1.0333333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.716666666666669,
+        "ci95": [
+          -10.866666666666665,
+          -8.574583333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.288985741183083,
+        "ci95": [
+          -12.880470674186679,
+          -9.83704430966073
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/combined_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.075,
+        "ci95": [
+          -0.15,
+          -6.7654215563097054e-18
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 10,
+        "lost": 19,
+        "mcnemar_p": 0.13604594767093658
+      },
+      "boundary_mean": {
+        "estimate": -6.842233201026201e-11,
+        "ci95": [
+          -2.0205033423018272e-10,
+          0.0
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.011347885418627851,
+        "ci95": [
+          -0.01724874844068588,
+          -0.005446273771998636
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.03333333333333333,
+        "ci95": [
+          -0.19999999999999998,
+          0.14187499999999983
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 6.091666666666668,
+        "ci95": [
+          4.816250000000001,
+          7.500208333333335
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 7.574317243270344,
+        "ci95": [
+          5.958927564713644,
+          9.238435805654976
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/combined_k20__vs__original_k20": {
+      "success": {
+        "estimate": 0.17500000000000002,
+        "ci95": [
+          0.09166666666666667,
+          0.24999999999999997
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 26,
+        "lost": 5,
+        "mcnemar_p": 0.00019219517707824707
+      },
+      "boundary_mean": {
+        "estimate": -0.01563466961941965,
+        "ci95": [
+          -0.016274461763273917,
+          -0.015002175575943308
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.023681024536303715,
+        "ci95": [
+          -0.02925186270207612,
+          -0.018384426893031387
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.025000000000000005,
+        "ci95": [
+          -0.15,
+          0.13333333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -3.3249999999999997,
+        "ci95": [
+          -5.150833333333334,
+          -1.448958333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -3.43622163531545,
+        "ci95": [
+          -5.597925466389133,
+          -1.210976804595824
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/combined_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.07500000000000001,
+        "ci95": [
+          -0.15833333333333333,
+          0.008333333333333331
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 13,
+        "lost": 22,
+        "mcnemar_p": 0.17546524899080396
+      },
+      "boundary_mean": {
+        "estimate": -0.018080862650259568,
+        "ci95": [
+          -0.020028217943993072,
+          -0.01603550190584856
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.027907811505298318,
+        "ci95": [
+          -0.03514677544674353,
+          -0.020955590923859502
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.36666666666666664,
+        "ci95": [
+          -0.6749999999999999,
+          -0.058333333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 6.199999999999999,
+        "ci95": [
+          4.699999999999999,
+          7.758333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 7.574270721945989,
+        "ci95": [
+          5.7547968736027055,
+          9.458321441095782
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/combined_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.075,
+        "ci95": [
+          6.7654215563095575e-18,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 19,
+        "lost": 10,
+        "mcnemar_p": 0.13604594767093658
+      },
+      "boundary_mean": {
+        "estimate": 6.842233201026201e-11,
+        "ci95": [
+          0.0,
+          2.0205033423018272e-10
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.011347885418627851,
+        "ci95": [
+          0.005446273771998635,
+          0.01724874844068588
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.03333333333333333,
+        "ci95": [
+          -0.141875,
+          0.19999999999999998
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -6.091666666666668,
+        "ci95": [
+          -7.500208333333335,
+          -4.816250000000001
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -7.574317243270344,
+        "ci95": [
+          -9.238435805654978,
+          -5.958927564713644
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/combined_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.24999999999999997,
+        "ci95": [
+          0.17479166666666668,
+          0.32499999999999996
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 40,
+        "lost": 10,
+        "mcnemar_p": 2.3861331676755526e-05
+      },
+      "boundary_mean": {
+        "estimate": -0.01563466955099732,
+        "ci95": [
+          -0.01627446175965777,
+          -0.015002175509359587
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.012333139117675862,
+        "ci95": [
+          -0.020409917753564228,
+          -0.0045358025196299105
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.008333333333333333,
+        "ci95": [
+          -0.13333333333333333,
+          0.18333333333333332
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.416666666666668,
+        "ci95": [
+          -10.758333333333333,
+          -8.024791666666665
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.010538878585793,
+        "ci95": [
+          -12.652737420061264,
+          -9.363170100452457
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/combined_k35__vs__original_k35": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.058333333333333334,
+          0.06666666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 8,
+        "lost": 8,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": -0.018080862581837238,
+        "ci95": [
+          -0.020028217871989874,
+          -0.016035501776456202
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.01655992608667046,
+        "ci95": [
+          -0.02121631334739918,
+          -0.012346216885621906
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.3333333333333333,
+        "ci95": [
+          -0.5916666666666667,
+          -0.09979166666666686
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 0.10833333333333324,
+        "ci95": [
+          -0.7833333333333333,
+          0.9833333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -4.652132435389866e-05,
+        "ci95": [
+          -1.1045299850518253,
+          1.0437765610234295
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/original_k20__vs__combined_k20": {
+      "success": {
+        "estimate": -0.17500000000000002,
+        "ci95": [
+          -0.24999999999999997,
+          -0.09166666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 5,
+        "lost": 26,
+        "mcnemar_p": 0.00019219517707824707
+      },
+      "boundary_mean": {
+        "estimate": 0.01563466961941965,
+        "ci95": [
+          0.015002175575943308,
+          0.016274461763273917
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.023681024536303715,
+        "ci95": [
+          0.018384426893031387,
+          0.02925186270207612
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.025000000000000005,
+        "ci95": [
+          -0.13333333333333333,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 3.3249999999999997,
+        "ci95": [
+          1.4489583333333331,
+          5.150833333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 3.43622163531545,
+        "ci95": [
+          1.210976804595824,
+          5.597925466389133
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/original_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.24999999999999997,
+        "ci95": [
+          -0.32499999999999996,
+          -0.17479166666666685
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 10,
+        "lost": 40,
+        "mcnemar_p": 2.3861331676755526e-05
+      },
+      "boundary_mean": {
+        "estimate": 0.01563466955099732,
+        "ci95": [
+          0.015002175509359587,
+          0.01627446175965777
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.012333139117675862,
+        "ci95": [
+          0.0045358025196299105,
+          0.020409917753564225
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.008333333333333333,
+        "ci95": [
+          -0.18333333333333332,
+          0.13333333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.416666666666668,
+        "ci95": [
+          8.024791666666665,
+          10.758333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.010538878585793,
+        "ci95": [
+          9.363170100452457,
+          12.652737420061264
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/original_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.25,
+        "ci95": [
+          -0.325,
+          -0.17500000000000002
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 9,
+        "lost": 39,
+        "mcnemar_p": 1.5221826110689562e-05
+      },
+      "boundary_mean": {
+        "estimate": -0.0024461930308399184,
+        "ci95": [
+          -0.004515867701335345,
+          -0.00039679919044188837
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.004226786968994601,
+        "ci95": [
+          -0.012307043096519718,
+          0.004199442708362163
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.3416666666666666,
+        "ci95": [
+          -0.6333333333333333,
+          -0.075
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.525,
+        "ci95": [
+          8.133333333333335,
+          10.942291666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.01049235726144,
+        "ci95": [
+          9.30504988878393,
+          12.605820287146537
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/original_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.07500000000000001,
+        "ci95": [
+          -0.008333333333333331,
+          0.15833333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 22,
+        "lost": 13,
+        "mcnemar_p": 0.17546524899080396
+      },
+      "boundary_mean": {
+        "estimate": 0.018080862650259568,
+        "ci95": [
+          0.01603550190584856,
+          0.020028217943993072
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.027907811505298318,
+        "ci95": [
+          0.0209555909238595,
+          0.03514677544674353
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.36666666666666664,
+        "ci95": [
+          0.058333333333333334,
+          0.6749999999999999
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -6.199999999999999,
+        "ci95": [
+          -7.758333333333334,
+          -4.699999999999999
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -7.574270721945989,
+        "ci95": [
+          -9.458321441095782,
+          -5.754796873602706
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/original_k35__vs__combined_k35": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.06666666666666667,
+          0.058333333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 8,
+        "lost": 8,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": 0.018080862581837238,
+        "ci95": [
+          0.016035501776456202,
+          0.020028217871989874
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.01655992608667046,
+        "ci95": [
+          0.012346216885621906,
+          0.02121631334739918
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.3333333333333333,
+        "ci95": [
+          0.09979166666666668,
+          0.5916666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -0.10833333333333324,
+        "ci95": [
+          -0.9833333333333333,
+          0.7833333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 4.652132435389866e-05,
+        "ci95": [
+          -1.0437765610234297,
+          1.104529985051825
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/clean/original_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.25,
+        "ci95": [
+          0.17500000000000002,
+          0.325
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 39,
+        "lost": 9,
+        "mcnemar_p": 1.5221826110689562e-05
+      },
+      "boundary_mean": {
+        "estimate": 0.0024461930308399184,
+        "ci95": [
+          0.00039679919044188826,
+          0.004515867701335345
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.004226786968994601,
+        "ci95": [
+          -0.004199442708362164,
+          0.012307043096519716
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.3416666666666666,
+        "ci95": [
+          0.075,
+          0.6333333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.525,
+        "ci95": [
+          -10.942291666666666,
+          -8.133333333333335
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.01049235726144,
+        "ci95": [
+          -12.605820287146537,
+          -9.30504988878393
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/combined_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.08333333333333333,
+        "ci95": [
+          -0.15,
+          -0.024791666666666854
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 4,
+        "lost": 14,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": -1.4658019116668572e-13,
+        "ci95": [
+          -4.397405735000572e-13,
+          0.0
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.0027881178524842773,
+        "ci95": [
+          -0.0065453641084548455,
+          0.011216699969989164
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -1.3333333333333333,
+        "ci95": [
+          -1.8249999999999997,
+          -0.8833333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 10.325000000000001,
+        "ci95": [
+          9.316666666666666,
+          11.400416666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 12.354380152745094,
+        "ci95": [
+          11.030895233464713,
+          13.786783688475627
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/combined_k20__vs__original_k20": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 3,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": -0.019968676960510523,
+        "ci95": [
+          -0.020906333404138135,
+          -0.019077289188798714
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.03612409176026633,
+        "ci95": [
+          -0.045589804276448334,
+          -0.026744590541793258
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.25833333333333336,
+        "ci95": [
+          -0.5583333333333332,
+          8.673617379876147e-20
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 0.03333333333333336,
+        "ci95": [
+          -0.9170833333333334,
+          0.975
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 0.29767476979662505,
+        "ci95": [
+          -1.1215750948092562,
+          1.7771029993590002
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/combined_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.041666666666666664,
+        "ci95": [
+          -0.10854166666666666,
+          0.025
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 7,
+        "lost": 12,
+        "mcnemar_p": 0.359283447265625
+      },
+      "boundary_mean": {
+        "estimate": -0.02314878220349748,
+        "ci95": [
+          -0.02458508000841974,
+          -0.021739065013595273
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.020263645114184155,
+        "ci95": [
+          -0.03188850864819562,
+          -0.008488006059195101
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.9333333333333332,
+        "ci95": [
+          -1.1752083333333334,
+          -0.6666666666666667
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.749999999999998,
+        "ci95": [
+          8.541458333333333,
+          10.916666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.586660510979707,
+        "ci95": [
+          10.109792089046582,
+          13.155576518476398
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/combined_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.08333333333333333,
+        "ci95": [
+          0.024791666666666677,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 14,
+        "lost": 4,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": 1.4658019116668572e-13,
+        "ci95": [
+          0.0,
+          4.397405735000572e-13
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.0027881178524842773,
+        "ci95": [
+          -0.011216699969989164,
+          0.006545364108454845
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 1.3333333333333333,
+        "ci95": [
+          0.8833333333333334,
+          1.8249999999999997
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -10.325000000000001,
+        "ci95": [
+          -11.400416666666667,
+          -9.316666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -12.354380152745094,
+        "ci95": [
+          -13.786783688475627,
+          -11.030895233464713
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/combined_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.08333333333333333,
+        "ci95": [
+          0.024999999999999994,
+          0.15
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 14,
+        "lost": 4,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": -0.019968676960363942,
+        "ci95": [
+          -0.020906333403995222,
+          -0.019077289188509226
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.03891220961275061,
+        "ci95": [
+          -0.05077035338799205,
+          -0.02733326392946267
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 1.0750000000000002,
+        "ci95": [
+          0.5247916666666665,
+          1.6416666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -10.291666666666666,
+        "ci95": [
+          -11.358333333333333,
+          -9.183333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -12.05670538294847,
+        "ci95": [
+          -13.472464240180928,
+          -10.699827274528166
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/combined_k35__vs__original_k35": {
+      "success": {
+        "estimate": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.09166666666666666
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 7,
+        "lost": 2,
+        "mcnemar_p": 0.1796875
+      },
+      "boundary_mean": {
+        "estimate": -0.0231487822033509,
+        "ci95": [
+          -0.024585080008416076,
+          -0.021739065013166522
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.023051762966668433,
+        "ci95": [
+          -0.03172606631518711,
+          -0.01458111947898736
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.4000000000000001,
+        "ci95": [
+          -0.1,
+          0.8918749999999999
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -0.5750000000000001,
+        "ci95": [
+          -1.225,
+          0.04187499999999983
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -0.7677196417653857,
+        "ci95": [
+          -1.5788665481998758,
+          0.0033144157201362126
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/original_k20__vs__combined_k20": {
+      "success": {
+        "estimate": 0.0,
+        "ci95": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 3,
+        "lost": 3,
+        "mcnemar_p": 1.0
+      },
+      "boundary_mean": {
+        "estimate": 0.019968676960510523,
+        "ci95": [
+          0.019077289188798714,
+          0.020906333404138135
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.03612409176026633,
+        "ci95": [
+          0.026744590541793258,
+          0.045589804276448334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.25833333333333336,
+        "ci95": [
+          -8.673617379883542e-20,
+          0.5583333333333332
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -0.03333333333333336,
+        "ci95": [
+          -0.975,
+          0.917083333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -0.29767476979662505,
+        "ci95": [
+          -1.7771029993590004,
+          1.1215750948092558
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/original_k20__vs__combined_k35": {
+      "success": {
+        "estimate": -0.08333333333333333,
+        "ci95": [
+          -0.15,
+          -0.024999999999999994
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 4,
+        "lost": 14,
+        "mcnemar_p": 0.0308837890625
+      },
+      "boundary_mean": {
+        "estimate": 0.019968676960363942,
+        "ci95": [
+          0.019077289188509226,
+          0.020906333403995222
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.03891220961275061,
+        "ci95": [
+          0.027333263929462667,
+          0.05077035338799205
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -1.0750000000000002,
+        "ci95": [
+          -1.6416666666666666,
+          -0.5247916666666668
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 10.291666666666666,
+        "ci95": [
+          9.183333333333334,
+          11.358333333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 12.05670538294847,
+        "ci95": [
+          10.699827274528166,
+          13.472464240180926
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/original_k20__vs__original_k35": {
+      "success": {
+        "estimate": -0.041666666666666664,
+        "ci95": [
+          -0.10833333333333334,
+          0.025
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 8,
+        "lost": 13,
+        "mcnemar_p": 0.38331031799316406
+      },
+      "boundary_mean": {
+        "estimate": -0.0031801052429869616,
+        "ci95": [
+          -0.004620970511509448,
+          -0.0017309681901199326
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.01586044664608218,
+        "ci95": [
+          0.0015842983659203765,
+          0.029921027517415957
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.6750000000000002,
+        "ci95": [
+          -1.0333333333333334,
+          -0.2664583333333335
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 9.716666666666669,
+        "ci95": [
+          8.574583333333333,
+          10.866666666666665
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 11.288985741183083,
+        "ci95": [
+          9.83704430966073,
+          12.880470674186679
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/original_k35__vs__combined_k20": {
+      "success": {
+        "estimate": 0.041666666666666664,
+        "ci95": [
+          -0.025,
+          0.10854166666666648
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 12,
+        "lost": 7,
+        "mcnemar_p": 0.359283447265625
+      },
+      "boundary_mean": {
+        "estimate": 0.02314878220349748,
+        "ci95": [
+          0.021739065013595273,
+          0.02458508000841974
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.020263645114184155,
+        "ci95": [
+          0.008488006059195098,
+          0.03188850864819562
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.9333333333333332,
+        "ci95": [
+          0.6666666666666667,
+          1.1752083333333332
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.749999999999998,
+        "ci95": [
+          -10.916666666666666,
+          -8.541458333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.586660510979707,
+        "ci95": [
+          -13.155576518476398,
+          -10.109792089046582
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/original_k35__vs__combined_k35": {
+      "success": {
+        "estimate": -0.041666666666666664,
+        "ci95": [
+          -0.09166666666666666,
+          0.0
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 2,
+        "lost": 7,
+        "mcnemar_p": 0.1796875
+      },
+      "boundary_mean": {
+        "estimate": 0.0231487822033509,
+        "ci95": [
+          0.021739065013166522,
+          0.024585080008416076
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": 0.023051762966668433,
+        "ci95": [
+          0.014581119478987358,
+          0.03172606631518711
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": -0.4000000000000001,
+        "ci95": [
+          -0.8918750000000001,
+          0.1
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": 0.5750000000000001,
+        "ci95": [
+          -0.041875,
+          1.225
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": 0.7677196417653857,
+        "ci95": [
+          -0.0033144157201362924,
+          1.5788665481998754
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    },
+    "all_checkpoints/randomized/original_k35__vs__original_k20": {
+      "success": {
+        "estimate": 0.041666666666666664,
+        "ci95": [
+          -0.025,
+          0.10833333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "success",
+        "gained": 13,
+        "lost": 8,
+        "mcnemar_p": 0.38331031799316406
+      },
+      "boundary_mean": {
+        "estimate": 0.0031801052429869616,
+        "ci95": [
+          0.0017309681901199324,
+          0.004620970511509448
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "boundary_mean"
+      },
+      "overlap_mean": {
+        "estimate": -0.01586044664608218,
+        "ci95": [
+          -0.02992102751741596,
+          -0.0015842983659203774
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "overlap_mean"
+      },
+      "gripper_switches": {
+        "estimate": 0.6750000000000002,
+        "ci95": [
+          0.26645833333333335,
+          1.0333333333333334
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "gripper_switches"
+      },
+      "num_inference_calls": {
+        "estimate": -9.716666666666669,
+        "ci95": [
+          -10.866666666666665,
+          -8.574583333333333
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "num_inference_calls"
+      },
+      "inference_total_s": {
+        "estimate": -11.288985741183083,
+        "ci95": [
+          -12.880470674186679,
+          -9.83704430966073
+        ],
+        "tasks": 6,
+        "scene_clusters": 120,
+        "pairs": 120,
+        "excluded": [],
+        "excluded_pairs": 0,
+        "metric": "inference_total_s"
+      },
+      "clean_gate_vs_original37": null
+    }
+  },
+  "numerical": {
+    "8k/combined_k20/clean/0": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/1": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/2": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/3": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/4": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/5": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/6": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/7": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/8": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/9": {
+      "n": 1548,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/clean/all": {
+      "n": 15480,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/0": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/1": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/2": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/3": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/4": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/5": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/6": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/7": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/8": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/9": {
+      "n": 2715,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k20/randomized/all": {
+      "n": 27150,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/0": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/1": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/2": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/3": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/4": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/5": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/6": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/7": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/8": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/9": {
+      "n": 817,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/clean/all": {
+      "n": 8170,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/0": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/1": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/2": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/3": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/4": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/5": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/6": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/7": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/8": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/9": {
+      "n": 1476,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/combined_k35/randomized/all": {
+      "n": 14760,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/0": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/1": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/2": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/3": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/4": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/5": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/6": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/7": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/8": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/9": {
+      "n": 1947,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/clean/all": {
+      "n": 19470,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/0": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/1": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/2": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/3": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/4": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/5": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/6": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/7": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/8": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/9": {
+      "n": 2711,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k20/randomized/all": {
+      "n": 27110,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/0": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/1": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/2": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/3": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/4": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/5": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/6": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/7": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/8": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/9": {
+      "n": 804,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/clean/all": {
+      "n": 8040,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/0": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/1": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/2": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/3": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/4": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/5": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/6": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/7": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/8": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/9": {
+      "n": 1545,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    },
+    "8k/original_k35/randomized/all": {
+      "n": 15450,
+      "median": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "nonfinite_count": 0
+    }
+  },
+  "bootstrap": 1000,
+  "rng": 20261017,
+  "task_weighting": "equal",
+  "note": "Exploratory paired seeds. Clean CI overlapping zero means no degradation detected, not noninferiority. GPU hours are episode sums, excluding idle/server startup."
+}
