@@ -1,0 +1,88 @@
+{
+  "augment_py_sha256": "00b3b3b4d4ddd810ae823eb386c0cf0a0802e2aa9ea1edc52358586703fc9835",
+  "config_sha256": "3b561cbbcced34175884c819dc49c0a1d199c18e680685124d3ddaad5a111694",
+  "preview_overrides": {
+    "occlusion.p": 1,
+    "occlusion.bias.idle_focus_p": 1,
+    "color.p": 0,
+    "geometric.p": 0
+  },
+  "seed": 42,
+  "epoch": 0,
+  "groups": [
+    {
+      "file": "group1_beat_block_hammer_episode_0000000_t038.png",
+      "task": "beat_block_hammer",
+      "episode": "episode_0000000.hdf5",
+      "frame": 38,
+      "frames": 116,
+      "sample_index": 1,
+      "source_sha256": "519a7fe8cb47ab0d0e83e82df97e6494e75f2f34410db50bad8bcdc98192f349"
+    },
+    {
+      "file": "group2_beat_block_hammer_episode_0000001_t040.png",
+      "task": "beat_block_hammer",
+      "episode": "episode_0000001.hdf5",
+      "frame": 40,
+      "frames": 112,
+      "sample_index": 2,
+      "source_sha256": "71358b473db849b1e7e1886ffabe00be14d336faf04733d5b5b8866082b76cf7"
+    },
+    {
+      "file": "group3_click_bell_episode_0000000_t030.png",
+      "task": "click_bell",
+      "episode": "episode_0000000.hdf5",
+      "frame": 30,
+      "frames": 79,
+      "sample_index": 3,
+      "source_sha256": "ce4c9da409cb91f1b8ff01eb94eaf4c4b50ffaa678d8af56fd540f726f3f36be"
+    },
+    {
+      "file": "group4_click_bell_episode_0000001_t030.png",
+      "task": "click_bell",
+      "episode": "episode_0000001.hdf5",
+      "frame": 30,
+      "frames": 75,
+      "sample_index": 4,
+      "source_sha256": "ea8f23474f2ae601ab578985899fe1edab6d54433687206a7bb188f9f46dd017"
+    }
+  ],
+  "outputs": {
+    "group1_beat_block_hammer_episode_0000000_t038.png": "67daf9cc6ae772df1363b6c748551432f318b4c4aebc0272097efd88fe116963",
+    "group2_beat_block_hammer_episode_0000001_t040.png": "b57d92a64de684d3063ba0f9e2530824cad43da2ffb0dd53fa08a7c4e02650ba",
+    "group3_click_bell_episode_0000000_t030.png": "46b433866df1467ab4f9082992155a889e6f51efc6e23cf7c8f1fdaae5262221",
+    "group4_click_bell_episode_0000001_t030.png": "2f6efdae53610fd0ac8d7031912b3f2c244957d753890587040677d2a4a92373",
+    "wrist-region-check.png": "4fe5ccdb0b0d5527f726851edc501577268b55d13d0231ee41b70836b1b5f7c6"
+  },
+  "wrist_region": {
+    "frames_with_object": 286,
+    "centroid_x_percentiles_5_25_50_75_95": [
+      0.622,
+      0.646,
+      0.71,
+      0.858,
+      0.903
+    ],
+    "centroid_y_percentiles_5_25_50_75_95": [
+      0.208,
+      0.315,
+      0.529,
+      0.674,
+      0.693
+    ],
+    "inside_proposed": 0.706,
+    "inside_adopted": 1.0,
+    "proposed": [
+      0.15,
+      0.2,
+      0.85,
+      0.85
+    ],
+    "adopted": [
+      0.3,
+      0.15,
+      0.95,
+      0.85
+    ]
+  }
+}

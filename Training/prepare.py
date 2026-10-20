@@ -83,12 +83,16 @@ def prepare(a):
         repo_files=hashes), indent=2) + '\n')
     if a.profile == 'finetune_v2b':
         shutil.copy2(REPO / 'Training/configs/finetune_v2b.NOT_FOR_SUBMISSION', run / 'NOT_FOR_SUBMISSION')
+    if a.profile == 'finetune_v4_occlusion':
+        shutil.copy2(REPO / 'Training/configs/finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION',
+                     run / 'PENDING_ORGANIZER_CONFIRMATION')
     print(f'Prepared {run}')
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b'], required=True)
+    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b',
+                                         'finetune_v4_occlusion'], required=True)
     p.add_argument('--run-dir', required=True)
     p.add_argument('--stop-step', type=int)
     p.add_argument('--resume-step', type=int)

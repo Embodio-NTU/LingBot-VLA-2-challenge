@@ -1,0 +1,15 @@
+Pending organizer confirmation for the V4 occlusion profile (finetune_v4_occlusion.yaml).
+
+Cutout / Random Erasing itself is on the training-time image augmentation whitelist of the
+rule interpretation post §2.1.1 (https://tianchi.aliyun.com/forum/post/1081761, modified
+2026-10-19 22:22:49). Not yet confirmed: whether the occluder PLACEMENT may be biased
+(a) toward the idle arm, chosen from the demonstration's own normalized action chunk
+(occlusion.bias.idle_focus_p), and (b) toward the region in front of the wrist-camera
+gripper (occlusion.bias.gripper_front_p). If the organizer does not allow it, set both
+probabilities to 0; occlusion then stays uniform Cutout at the same per-camera rate p.
+
+Also to be confirmed: resume 8000 -> stop 16000 is copied from V2b. No training or
+evaluation has been run with this profile.
+
+待主办方确认：Cutout 本身在白名单内（§2.1.1）；偏向闲置手和夹爪前方的放置是否允许尚未确认。
+若不允许，将 occlusion.bias 的 idle_focus_p 与 gripper_front_p 设为 0 即可。

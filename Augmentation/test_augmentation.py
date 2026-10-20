@@ -384,4 +384,243 @@ class Contracts(unittest.TestCase):
         self.assertEqual(len({x[2] for x in index.values()}),50)
 
 
+# ----------------------------- V4 occlusion -----------------------------
+REPO=Path(__file__).resolve().parent.parent
+PRE_V4='a03df8e5cb98ec09f8b5283d74b5349bd7ec94ff'   # main at the V4 branch point (augment.py blob 5601d51)
+CAMS=('camera_top','camera_wrist_left','camera_wrist_right')
+
+
+def profile(name):
+    import yaml
+    return yaml.safe_load((REPO/'Training/configs'/f'{name}.yaml').read_text())
+
+
+def feature_harness(utils):
+    """Same minimal FeatureTransform as test_feature_transform_inference_and_labels."""
+    from types import SimpleNamespace
+    f=utils.FeatureTransform.__new__(utils.FeatureTransform)
+    f.org_features={'actions':['action.arm']};f.actions_convert_from_state={}
+    f.actions=['action.arm'];f.action_subtract_state={'action.arm':True};f.action_relative_type={}
+    f.chunk_size=2;f.normalizer=None;f.return_item_befor_padding=False
+    f.model_config=SimpleNamespace(max_state_dim=2,max_action_dim=2)
+    f.disabled_image_features=False;f.image_augment=False;f.use_depth_align=True;f.use_future_image=False
+    f.feature_config=SimpleNamespace(images=['camera_top']);f.tokenizer=None
+    f.processor=SimpleNamespace(image_processor=lambda x:{'pixel_values':x.float()/127.5-1})
+    f.convert_features=lambda item,w_action:copy.deepcopy(item)
+    f.pad_and_concat=lambda item,w_action:{'state':item['observation.state.arm'],'action':item['action.arm'],'image':{'camera_top':fixture()},'prompt':item['task'],'action_is_pad':torch.zeros(2),'state_joint_mask':torch.ones(2),'action_joint_mask':torch.ones(2),'chunk_joint_mask':torch.ones(2,2)}
+    return f
+
+
+class V4Occlusion(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory();cls.addClassCleanup(cls.tmp.cleanup)
+        cls.root=Path(cls.tmp.name);_,_,cls.colors,_=Contracts.v2b_fixture(cls.root)   # fixture distractor library
+        cls.v4=profile('finetune_v4_occlusion')['data']['aug']
+        cls.v2b=profile('finetune_v2b')['data']['aug'];cls.v2b['distractor']['library_dir']=str(cls.root)
+
+    @staticmethod
+    def frames(shift):
+        import cv2
+        out={}
+        for k,c in enumerate(CAMS):
+            img=np.full((120,160,3),235,np.uint8);img[:25]=(200,200,225);cv2.circle(img,(110-shift-10*k,85),10,(30,160,40),-1)
+            out[c]=torch.from_numpy(img.transpose(2,0,1).copy())
+        return out
+
+    @staticmethod
+    def actions(kind):
+        T=10;arm=torch.zeros(T,14);grip=torch.zeros(T,2);ramp=torch.linspace(0,.5,T)[:,None]
+        if kind in ('left','none'):arm[:,7:]=ramp                            # right arm moves
+        if kind in ('right','none'):arm[:,:7]=ramp                           # left arm moves
+        return {'action.arm.position':arm,'action.effector.position':grip}
+
+    def run_pair(self,mod,cfg,index,kind,prefixed=False):
+        from unittest.mock import patch
+        with patch.object(mod,'episode_colors',return_value=self.colors):
+            obj=mod.SampleAugment(copy.deepcopy(cfg),42,3,index,'unused','task')
+            obj.observe_actions(self.actions(kind))
+            swap=str(obj.rng.choice(['a','b','c','d']))                       # instruction-swap draw, as in utils.apply
+            cur,fut=self.frames(0),self.frames(4)
+            if prefixed:cur,fut=({f'observation.images.{k}':v for k,v in d.items()} for d in (cur,fut))
+            return obj,swap,obj.apply_pair(cur,fut)
+
+    def test_v4_bitwise_pre_v4_configs(self):
+        import subprocess
+        try:text=subprocess.run(['git','-C',str(REPO),'show',f'{PRE_V4}:Augmentation/augment.py'],check=True,capture_output=True).stdout
+        except (OSError,subprocess.CalledProcessError) as e:self.fail(f'pre-V4 augment.py required for bitwise regression: {e}')
+        (self.root/'augment_pre_v4.py').write_bytes(text);old=module('aug_pre_v4',self.root/'augment_pre_v4.py')
+        v2=config('v2');v2.update(color={'p':.5},geometric={'p':.5},texture={'p':.5,'source':'procedural'},distractor={'p':.5,'library_dir':str(self.root),'max_count':2})
+        for name,cfg,n in (('v1',config('v1'),24),('v1-defaults',{'profile':'v1'},24),('v2',v2,16),('finetune_v2b',self.v2b,30)):
+            seen=set()
+            for i in range(n):
+                kind=('left','right','none')[i%3];prefixed=name=='finetune_v2b' and i%2==1
+                a,sa,oa=self.run_pair(old,cfg,i,kind,prefixed);b,sb,ob=self.run_pair(aug,cfg,i,kind,prefixed)
+                self.assertEqual((sa,a.idle_arm,a.geom,a.color,a.distractor_on,sorted(a.textures)),(sb,b.idle_arm,b.geom,b.color,b.distractor_on,sorted(b.textures)),(name,i))
+                for x,y in zip(oa,ob):                                       # students, teachers, future students, future teachers
+                    self.assertEqual(set(x),set(y))
+                    for k in x:self.assertTrue(torch.equal(x[k],y[k]),(name,i,k))
+                self.assertEqual(a.rng.bit_generator.state,b.rng.bit_generator.state)
+                seen|={f for f,on in (('geom',b.geom),('color',b.color),('texture',b.textures),('distractor',b.distractor_on),('idle',b.idle_arm)) if on}
+            if name=='finetune_v2b':self.assertEqual(seen,{'geom','color','texture','distractor','idle'})
+
+    def test_v4_fill_shape_area(self):
+        import cv2
+        base=np.random.default_rng(0).integers(0,256,(240,320,3)).astype(np.uint8)
+        vertices={'rect':4,'ellipse':64,'rounded_rect':36};density={'rect':(.94,1),'ellipse':(.72,.8),'rounded_rect':(.88,.99)}
+        for shape in aug.OCCLUSION_SHAPES:
+            for mode in aug.OCCLUSION_FILLS:
+                oc=aug.occlusion_config(dict(self.v4['occlusion'],p=1,count=[1,1],shapes=[shape],rotation_deg=0,fill={'mode_p':{mode:1.0},'dark_value':[0,60]}))
+                for i in range(25):
+                    blocks=aug.plan_occlusion(oc,aug.sample_rng(5,0,i,shape+mode),240,320);(outline,m,value,_),=blocks
+                    out=aug.occlude(base,blocks);alpha=aug.occlusion_alpha(outline,240,320);inner=alpha==1
+                    ring=cv2.dilate(inner.astype(np.uint8),np.ones((3,3),np.uint8)).astype(bool)
+                    self.assertEqual((m,len(outline)),(mode,vertices[shape]))
+                    self.assertTrue(np.array_equal(out[alpha==0],base[alpha==0]))                 # untouched outside the block
+                    self.assertFalse((((alpha>0)&(alpha<1))&~ring).any())                         # at most 1 px anti-aliasing
+                    self.assertTrue(.02*.97<=alpha.mean()<=.1*1.03,alpha.mean())                  # area fraction
+                    px=out[inner]
+                    if mode=='dark':self.assertTrue(0<=value<=60 and np.all(px==value))          # solid R=G=B
+                    else:self.assertTrue(px.std()>60 and px.min()<10 and px.max()>245 and abs(px.mean()-127.5)<10)
+                    ys,xs=np.nonzero(alpha>0);w,h=np.ptp(xs)+1,np.ptp(ys)+1
+                    self.assertTrue(density[shape][0]<=alpha.sum()/(w*h)<=density[shape][1],shape)
+                    self.assertTrue(.5/1.1<=w/h<=2*1.1)                                          # aspect at rotation 0
+        oc=aug.occlusion_config(dict(self.v4['occlusion'],p=1,shapes=['rect']))
+        plans=[aug.plan_occlusion(oc,aug.sample_rng(6,0,i,'r'),240,320) for i in range(200)]
+        edges=[(b[0][1]-b[0][0])*(320,240) for p in plans for b in p]                             # first rect edge in pixels
+        angles=[abs(np.degrees(np.arctan2(dy,dx))) for dx,dy in edges]
+        self.assertEqual({len(p) for p in plans},{1,2,3})
+        self.assertTrue(max(angles)<=15+1e-6 and max(angles)>12)
+
+    def test_v4_students_only_temporal_and_no_masks(self):
+        from unittest.mock import patch
+        boom=AssertionError('V4 must not estimate colours, segment or paste objects')
+        changed=0
+        with patch.object(aug,'episode_colors',side_effect=boom),patch.object(aug,'region_mask',side_effect=boom),\
+             patch.object(aug,'shadow_region_mask',side_effect=boom),patch.object(aug,'distractor_library',side_effect=boom):
+            for i in range(30):
+                obj=aug.SampleAugment(copy.deepcopy(self.v4),42,0,i,'unused','task');obj.observe_actions(self.actions(('left','right','none')[i%3]))
+                cur=self.frames(0);s,t,fs,ft=obj.apply_pair(cur,{k:v.clone() for k,v in cur.items()})
+                focus=obj.occlusion_focus()
+                for c in CAMS:
+                    im=aug.uint8_hwc(cur[c]);teacher=aug.tensor_image(aug.geometry(im,obj.geom) if obj.geom else im,cur[c])
+                    self.assertTrue(torch.equal(t[c],teacher) and torch.equal(ft[c],teacher))   # teachers never occluded
+                    self.assertTrue(torch.equal(s[c],fs[c]))                                     # same blocks on future frame
+                    blocks=obj.occlusion_blocks(c,120,160,focus);changed+=bool(blocks)
+                obj=aug.SampleAugment(copy.deepcopy(self.v4),42,0,i,'unused','task')
+                s,_,fs,_=obj.apply_pair(self.frames(0),self.frames(6))                          # moving scene, same blocks
+                for c in CAMS:
+                    for outline,_,_,_ in obj.occlusion_blocks(c,120,160,obj.occlusion_focus()):
+                        inner=torch.from_numpy(aug.occlusion_alpha(outline,120,160)==1)
+                        self.assertTrue(torch.equal(s[c][:,inner],fs[c][:,inner]))
+        self.assertTrue(20<changed<70)                                                           # p=0.5 over 90 camera views
+
+    def test_v4_policy_eval_and_labels(self):
+        from unittest.mock import patch
+        from lingbotvla.data.vla_data import utils
+        cfg=dict(copy.deepcopy(self.v4),color={'p':0},geometric={'p':0});cfg['occlusion']['p']=1
+        item={'action.arm':torch.full((2,2),2.),'observation.state.arm':torch.ones(2),'action.arm_is_pad':torch.zeros(2),'task':'original'}
+        def context():
+            c=aug.SampleAugment(copy.deepcopy(cfg),42,1,2,'unused','task');c.seen=['original'];return c
+        with patch.object(utils,'compute_image_token_count',return_value=10), patch.object(utils,'prepare_language',side_effect=lambda model,tokenizer,b:(b['prompt'],None)):
+            baseline=feature_harness(utils).apply(copy.deepcopy(item),policy_eval=True)
+            evaluated=feature_harness(utils).apply(copy.deepcopy(item),policy_eval=True,aug_context=context())
+            for key in ('images','pil_images','state'):self.assertTrue(torch.equal(baseline[key],evaluated[key]),key)
+            clean=feature_harness(utils).apply(copy.deepcopy(item))
+            trained=feature_harness(utils).apply(copy.deepcopy(item),aug_context=context())
+        for key in ('actions','state','pil_images'):self.assertTrue(torch.equal(clean[key],trained[key]),key)   # labels, state, depth teacher
+        self.assertEqual((evaluated['lang_tokens'],trained['lang_tokens']),('original','original'))
+        self.assertFalse(torch.equal(clean['images'],trained['images']))                                        # student occluded
+
+    def test_v4_rng_isolation(self):
+        occ=copy.deepcopy(self.v4['occlusion']);occ['p']=1;occ['bias'].update(idle_focus_p=.5,gripper_front_p=.5)
+        for name,base in (('v1',config('v1')),('finetune_v2b',self.v2b)):
+            for i in range(18):
+                kind=('left','right','none')[i%3]
+                a,sa,oa=self.run_pair(aug,base,i,kind);b,sb,ob=self.run_pair(aug,dict(base,occlusion=occ),i,kind)
+                self.assertEqual((sa,a.geom,a.color,a.noise_seed,a.distractor_on,sorted(a.textures)),(sb,b.geom,b.color,b.noise_seed,b.distractor_on,sorted(b.textures)),(name,i))
+                for k in a.textures:self.assertTrue(np.array_equal(a.textures[k],b.textures[k]))
+                self.assertEqual(a.rng.bit_generator.state,b.rng.bit_generator.state)
+                focus=b.occlusion_focus()
+                for c in CAMS:
+                    self.assertTrue(torch.equal(oa[1][c],ob[1][c]) and torch.equal(oa[3][c],ob[3][c]))       # teachers identical
+                    blocks=b.occlusion_blocks(c,120,160,focus);self.assertTrue(blocks)
+                    for x,y in ((oa[0][c],ob[0][c]),(oa[2][c],ob[2][c])):                                  # Cutout is a pure post-process
+                        self.assertTrue(torch.equal(aug.tensor_image(aug.occlude(aug.uint8_hwc(x),blocks),x),y))
+
+    def test_v4_bias_regions(self):
+        oc=copy.deepcopy(self.v4['occlusion']);x0,y0,x1,y1=oc['bias']['wrist_front_region'];hy0,hy1=oc['bias']['head_region_y']
+        def plan(bias,idle,p=1,n=150):
+            cfg={'profile':'v1','color':{'p':0},'geometric':{'p':0},'occlusion':dict(oc,p=p,bias=dict(oc['bias'],**bias))}
+            centres,blocks={c:[] for c in CAMS},[]
+            for i in range(n):
+                a=aug.SampleAugment(cfg,7,0,i,'unused','task');a.idle_arm=idle;focus=a.occlusion_focus()
+                for c in CAMS:
+                    bs=a.occlusion_blocks(c,240,320,focus);blocks.append(bs);centres[c]+=[b[0].mean(0) for b in bs]
+            return {c:np.array(v) for c,v in centres.items()},blocks
+        inside=lambda q:(q[:,0]>=x0)&(q[:,0]<=x1)&(q[:,1]>=y0)&(q[:,1]<=y1)
+        for idle,other in (('left','right'),('right','left')):
+            q,_=plan({'idle_focus_p':1,'gripper_front_p':1},idle)
+            head=q['camera_top'];self.assertTrue(np.all(head[:,0]<=.5) if idle=='left' else np.all(head[:,0]>=.5))
+            self.assertTrue(np.all((head[:,1]>=hy0)&(head[:,1]<=hy1)))
+            self.assertTrue(np.all(inside(q[f'camera_wrist_{idle}'])))
+            free=q[f'camera_wrist_{other}'];self.assertGreater((free[:,0]<x0).mean(),.1)              # active wrist: no bias at all
+        q,_=plan({'idle_focus_p':0,'gripper_front_p':0},'left')
+        self.assertTrue(.35<(q['camera_top'][:,0]<.5).mean()<.65 and (q['camera_top'][:,1]<hy0).mean()>.1)
+        for c in CAMS[1:]:self.assertGreater((q[c][:,0]<x0).mean(),.1)
+        q,_=plan({'idle_focus_p':1,'gripper_front_p':1},None)                                             # no idle arm: gripper front only
+        self.assertTrue(all(np.all(inside(q[c])) for c in CAMS[1:]) and .35<(q['camera_top'][:,0]<.5).mean()<.65)
+        _,unbiased=plan({'idle_focus_p':0,'gripper_front_p':0},'left',p=.5);_,biased=plan({'idle_focus_p':1,'gripper_front_p':1},'left',p=.5)
+        self.assertEqual([len(b) for b in unbiased],[len(b) for b in biased])                             # presence/count follow p only
+        for u,v in zip(unbiased,biased):
+            for (ou,*fu),(ov,*fv) in zip(u,v):self.assertTrue(fu==fv and np.allclose(ou-ou.mean(0),ov-ov.mean(0)))  # bias only moves
+        for focus_p,expected in ((.3,'left'),(0,None)):
+            a=aug.SampleAugment({'profile':'v1','occlusion':dict(oc,bias=dict(oc['bias'],idle_focus_p=focus_p))},1,0,0,'unused','task')
+            a.observe_actions(self.actions('left'));self.assertEqual(a.idle_arm,expected)
+
+    def test_v4_invalid_config_rejected(self):
+        good=self.v4['occlusion']
+        bad=[{'shapes':['star']},{'shapes':[]},{'shapes':['rect','rect']},{'area':[.1,.02]},{'area':[0,.1]},{'area':[.1,.9]},
+             {'aspect':[0,2]},{'aspect':[2,.5]},{'count':[0,2]},{'count':[3,1]},{'count':[1,2.5]},{'p':1.2},{'p':-.1},{'p':True},
+             {'rotation_deg':-5},{'rotation_deg':120},{'cameras':['camera_head']},{'cameras':'camera_top'},{'areas':[.02,.1]},
+             {'fill':{'mode_p':{'dark':.7,'noise':.2}}},{'fill':{'mode_p':{'blur':1}}},{'fill':{'dark_value':[0,300]}},{'fill':{'dark_value':[60,0]}},
+             {'bias':{'idle_focus_p':1.5}},{'bias':{'gripper_front_p':-1}},{'bias':{'head_region_y':[.8,.3]}},{'bias':{'head_region_y':[0,1.2]}},
+             {'bias':{'wrist_front_region':[.5,.2,.4,.9]}},{'bias':{'wrist_front_region':[.1,.2,.9]}},{'bias':{'idle':.3}}]
+        for change in bad:
+            c=copy.deepcopy(good)
+            for k,v in change.items():
+                if isinstance(v,dict):c[k].update(v)
+                else:c[k]=v
+            with self.assertRaises(ValueError,msg=change):aug.occlusion_config(c)
+            with self.assertRaises(ValueError,msg=change):aug.SampleAugment({'profile':'v1','occlusion':c},1,0,0,'unused','task')
+        self.assertIsNone(aug.occlusion_config(None));self.assertIsNone(aug.occlusion_config(dict(good,p=0)))
+        self.assertIsNotNone(aug.occlusion_config(good))
+
+    def test_v4_profile_differs_only_in_occlusion(self):
+        import yaml
+        from string import Template
+        def flat(d,prefix=''):
+            out={}
+            for k,v in d.items():out.update(flat(v,f'{prefix}{k}.') if isinstance(v,dict) else {f'{prefix}{k}':v})
+            return out
+        v2b,v4=flat(profile('finetune_v2b')),flat(profile('finetune_v4_occlusion'))
+        diff={k for k in v2b.keys()|v4.keys() if v2b.get(k,KeyError)!=v4.get(k,KeyError)}
+        occ={k for k in diff if k.startswith('data.aug.occlusion.')}
+        # Besides texture.p and distractor.p, V2b idle focus pastes objects even at distractor.p=0 and
+        # library_dir would require DISTRACTOR_LIBRARY, so both are disabled as well.
+        self.assertEqual(diff-occ,{'data.aug.texture.p','data.aug.distractor.p','data.aug.distractor.idle_focus_p','data.aug.distractor.library_dir'})
+        self.assertEqual((v4['data.aug.texture.p'],v4['data.aug.distractor.p'],v4['data.aug.distractor.idle_focus_p']),(0,0,0))
+        self.assertNotIn('data.aug.distractor.library_dir',v4)
+        self.assertEqual(profile('finetune_v4_occlusion')['data']['aug']['occlusion'],
+            {'p':.5,'cameras':list(CAMS),'count':[1,3],'area':[.02,.1],'aspect':[.5,2.],'shapes':['rect','ellipse','rounded_rect'],'rotation_deg':15,
+             'fill':{'mode_p':{'dark':.7,'noise':.3},'dark_value':[0,60]},
+             'bias':{'idle_focus_p':.3,'gripper_front_p':.3,'head_region_y':[.3,1.],'wrist_front_region':[.3,.15,.95,.85]}})
+        self.assertIsNotNone(aug.occlusion_config(self.v4['occlusion']))
+        self.assertNotIn('DISTRACTOR_LIBRARY',(REPO/'Training/configs/finetune_v4_occlusion.yaml').read_text())
+        env={k:'/x' for k in ('MODEL_PATH','TOKENIZER_PATH','MOGE_PATH','RESUME_CHECKPOINT','REPO_ROOT','RUN_DIR')}
+        Template(yaml.safe_dump(profile('finetune_v4_occlusion'))).substitute(env)                        # prepare.py expansion
+        self.assertTrue((REPO/'Training/configs/finetune_v4_occlusion.PENDING_ORGANIZER_CONFIRMATION').is_file())
+        self.assertIn("'finetune_v4_occlusion'",(REPO/'Training/prepare.py').read_text())
+
+
 if __name__=='__main__':unittest.main(verbosity=2)

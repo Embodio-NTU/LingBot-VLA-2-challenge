@@ -348,6 +348,8 @@ class SampleAugment:
             probability=config.get(operation,{}).get('p',.5 if operation=='color' else .3)
             if not 0 <= probability <= 1:
                 raise ValueError(f'{operation}.p must be in [0,1]')
+        # V4 Cutout; None when absent. Pure validation, consumes no random numbers.
+        self.occlusion = occlusion_config(config.get('occlusion'))
         if config.get('profile') == 'v2' and config.get('texture',{}).get('source') == 'robotwin_seen':
             texture_files(config['texture']['seen_dir'])
         if config.get('texture',{}).get('source') == ORACLE_SOURCE:
@@ -393,9 +395,10 @@ class SampleAugment:
         return masks
 
     def observe_actions(self, item):
-        """Called with the normalized per-feature action chunk before padding (V2b idle-arm focus)."""
+        """Called with the normalized per-feature action chunk before padding (V2b/V4 idle-arm focus)."""
         dc = self.config.get('distractor', {})
-        if self.config.get('profile') == 'v2' and dc.get('placement', 'v1') == 'v2b':
+        v2b = self.config.get('profile') == 'v2' and dc.get('placement', 'v1') == 'v2b'
+        if v2b or (self.occlusion is not None and self.occlusion['bias']['idle_focus_p'] > 0):
             self.idle_arm = detect_idle_arm(item, dc.get('idle_arm', {}))
 
     def v2b_enabled(self):
@@ -411,10 +414,10 @@ class SampleAugment:
                 raise ValueError("Ambiguous camera aliases")
             canonical_current = {short: current[key] for short, key in names.items()}
             canonical_future = {key.removeprefix(prefix): value for key, value in (future or {}).items()}
-            outputs = self.apply_pair(canonical_current, canonical_future or None)
+            outputs = self.apply_pair(canonical_current, canonical_future or None)  # occludes once
             return tuple({names[key]: value for key, value in images.items()} for images in outputs)
         if self.v2b_enabled():
-            return self._apply_pair_v2b(current, future)
+            return self._occlude(*self._apply_pair_v2b(current, future))
         students, teachers, future_students, future_teachers = {},{},{},{}
         colors = episode_colors(self.raw_path) if self.textures or self.distractor_on else {}
         for camera, tensor in current.items():
@@ -443,7 +446,7 @@ class SampleAugment:
                     student = color_image(student,self.color,self.noise_seed)
                 a,b = (students,teachers) if i==0 else (future_students,future_teachers)
                 a[camera],b[camera] = tensor_image(student,tensor),tensor_image(teacher,tensor)
-        return students,teachers,future_students,future_teachers
+        return self._occlude(students,teachers,future_students,future_teachers)
 
     def _apply_pair_v2b(self, current, future=None):
         """V2b path. Texture: 'mask' (as before) or 'overlay' (segmentation-free).
@@ -508,6 +511,45 @@ class SampleAugment:
                     student = color_image(student, self.color, self.noise_seed)
                 a, b = (students, teachers) if i == 0 else (future_students, future_teachers)
                 a[camera], b[camera] = tensor_image(student, tensor), tensor_image(teacher, tensor)
+        return students, teachers, future_students, future_teachers
+
+    def occlusion_focus(self):
+        """Idle arm whose head half / wrist front receives this sample's blocks, else None."""
+        bias = self.occlusion['bias']
+        if self.idle_arm is not None and sample_rng(*self._key, 'occlusion:idle').random() < bias['idle_focus_p']:
+            return self.idle_arm
+        return None
+
+    def occlusion_blocks(self, camera, h, w, focus=None):
+        """Blocks for one camera from its own stream. p decides presence; bias only moves centres."""
+        oc = self.occlusion
+        rng = sample_rng(*self._key, f'occlusion:{camera}')
+        present, front = rng.random() < oc['p'], rng.random() < oc['bias']['gripper_front_p']
+        if not present:
+            return []
+        y0, y1 = oc['bias']['head_region_y']
+        region = None
+        if focus is not None:
+            if camera == HEAD_CAMERA:
+                region = (0.0, y0, 0.5, y1) if focus == 'left' else (0.5, y0, 1.0, y1)
+            elif camera == WRIST_CAMERAS[focus]:
+                region = oc['bias']['wrist_front_region']
+        elif front and camera in WRIST_CAMERAS.values():
+            region = oc['bias']['wrist_front_region']
+        return plan_occlusion(oc, rng, h, w, region)
+
+    def _occlude(self, students, teachers, future_students, future_teachers):
+        """V4 Cutout, last: after geometry/colour, students only; current and future share blocks."""
+        if self.occlusion is None:
+            return students, teachers, future_students, future_teachers
+        focus = self.occlusion_focus()
+        for camera in self.occlusion['cameras']:
+            if camera not in students:
+                continue
+            blocks = self.occlusion_blocks(camera, *students[camera].shape[-2:], focus)
+            for images in (students, future_students):
+                if blocks and camera in images:
+                    images[camera] = tensor_image(occlude(uint8_hwc(images[camera]), blocks), images[camera])
         return students, teachers, future_students, future_teachers
 
     def perturb_state(self,state):
@@ -732,3 +774,165 @@ def detect_idle_arm(item, config):
 
     left, right = still(arm[:, :half], grip[:, 0]), still(arm[:, half:], grip[:, 1])
     return 'left' if left and not right else 'right' if right and not left else None
+
+
+# ---------------------------------------------------------------------------
+# V4: occlusion blocks (Cutout / Random Erasing, rule interpretation 2.1.1 whitelist).
+# Pixel-level degradation only: solid dark (R=G=B) or per-pixel uniform-noise
+# rectangles, ellipses and rounded rectangles over the final student image; no
+# shading, highlights, shadows or textures. No surface masks, colour estimates or
+# object anchors: blocks may cover table, wall, arms or task objects. The optional
+# idle-arm / gripper-front placement bias is PENDING organizer confirmation.
+# ---------------------------------------------------------------------------
+OCCLUSION_SHAPES = ('rect', 'ellipse', 'rounded_rect')
+OCCLUSION_FILLS = ('dark', 'noise')
+# Object centroids on real clean wrist frames lie at x 0.62-0.90, y 0.21-0.69 (README, V4).
+WRIST_FRONT_REGION = (0.3, 0.15, 0.95, 0.85)
+
+
+def _section(section, allowed, name):
+    if not isinstance(section, dict):
+        raise ValueError(f'{name} must be a mapping')
+    unknown = set(section) - set(allowed)
+    if unknown:
+        raise ValueError(f'{name} has unknown keys {sorted(unknown)}')
+    return section
+
+
+def _number(value, name, lo, hi, integer=False):
+    kinds = (int,) if integer else (int, float)
+    if isinstance(value, bool) or not isinstance(value, kinds) or not lo <= value <= hi:
+        raise ValueError(f'occlusion.{name} must be {"an integer" if integer else "a number"} in [{lo},{hi}]')
+    return int(value) if integer else float(value)
+
+
+def _interval(value, name, lo, hi, integer=False, strict=False):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise ValueError(f'occlusion.{name} must be [min, max]')
+    a, b = (_number(x, name, lo, hi, integer) for x in value)
+    if a > b or (strict and a == b):
+        raise ValueError(f'occlusion.{name} must be increasing')
+    return a, b
+
+
+def occlusion_config(oc):
+    """Validated V4 settings; None when absent or inactive, so V1/V2/V2b stay bitwise unchanged."""
+    if oc is None:
+        return None
+    oc = _section(oc, ('p', 'cameras', 'count', 'area', 'aspect', 'shapes', 'rotation_deg', 'fill', 'bias'), 'occlusion')
+    known = (HEAD_CAMERA, *WRIST_CAMERAS.values())
+    cameras, shapes = oc.get('cameras', list(known)), oc.get('shapes', list(OCCLUSION_SHAPES))
+    for name, values, allowed in (('cameras', cameras, known), ('shapes', shapes, OCCLUSION_SHAPES)):
+        if (not isinstance(values, (list, tuple)) or not all(isinstance(v, str) for v in values)
+                or len(set(values)) != len(values) or not set(values) <= set(allowed)):
+            raise ValueError(f'occlusion.{name} must be distinct values from {allowed}')
+    if not shapes:
+        raise ValueError('occlusion.shapes must not be empty')
+    fill = _section(oc.get('fill', {}), ('mode_p', 'dark_value'), 'occlusion.fill')
+    mode_p = _section(fill.get('mode_p', {'dark': 0.7, 'noise': 0.3}), OCCLUSION_FILLS, 'occlusion.fill.mode_p')
+    mode_p = {m: _number(mode_p.get(m, 0), f'fill.mode_p.{m}', 0, 1) for m in OCCLUSION_FILLS}
+    if abs(sum(mode_p.values()) - 1) > 1e-6:
+        raise ValueError('occlusion.fill.mode_p must sum to 1')
+    bias = _section(oc.get('bias', {}), ('idle_focus_p', 'gripper_front_p', 'head_region_y', 'wrist_front_region'), 'occlusion.bias')
+    region = bias.get('wrist_front_region', WRIST_FRONT_REGION)
+    if not isinstance(region, (list, tuple)) or len(region) != 4:
+        raise ValueError('occlusion.bias.wrist_front_region must be [x0, y0, x1, y1]')
+    x0, x1 = _interval(region[0::2], 'bias.wrist_front_region x', 0, 1, strict=True)
+    y0, y1 = _interval(region[1::2], 'bias.wrist_front_region y', 0, 1, strict=True)
+    config = {
+        'p': _number(oc.get('p', 0.5), 'p', 0, 1),
+        'cameras': tuple(cameras),
+        'count': _interval(oc.get('count', (1, 3)), 'count', 1, 16, integer=True),
+        'area': _interval(oc.get('area', (0.02, 0.10)), 'area', 1e-4, 0.5),
+        'aspect': _interval(oc.get('aspect', (0.5, 2.0)), 'aspect', 0.1, 10),
+        'shapes': tuple(shapes),
+        'rotation_deg': _number(oc.get('rotation_deg', 15), 'rotation_deg', 0, 90),
+        'dark_p': mode_p['dark'],
+        'dark_value': _interval(fill.get('dark_value', (0, 60)), 'fill.dark_value', 0, 255, integer=True),
+        'bias': {'idle_focus_p': _number(bias.get('idle_focus_p', 0), 'bias.idle_focus_p', 0, 1),
+                 'gripper_front_p': _number(bias.get('gripper_front_p', 0), 'bias.gripper_front_p', 0, 1),
+                 'head_region_y': _interval(bias.get('head_region_y', (0.3, 1.0)), 'bias.head_region_y', 0, 1, strict=True),
+                 'wrist_front_region': (x0, y0, x1, y1)},
+    }
+    return config if config['p'] > 0 and config['cameras'] else None
+
+
+def occlusion_polygon(shape, area, aspect, corner, angle):
+    """Centred outline (N,2) in pixels enclosing `area`; aspect = width/height before rotation."""
+    if shape == 'rect':
+        w, h = math.sqrt(area * aspect), math.sqrt(area / aspect)
+        points = np.array([(-w, -h), (w, -h), (w, h), (-w, h)]) / 2
+    elif shape == 'ellipse':
+        w, h = math.sqrt(4 * area * aspect / math.pi), math.sqrt(4 * area / (math.pi * aspect))
+        t = np.linspace(0, 2 * np.pi, 64, endpoint=False)
+        points = np.stack((w / 2 * np.cos(t), h / 2 * np.sin(t)), -1)
+    else:  # rounded_rect: corner radius = corner * half of the short side
+        m = min(math.sqrt(aspect), 1 / math.sqrt(aspect))
+        s = math.sqrt(area / (1 - (4 - math.pi) * (corner * m / 2) ** 2))
+        w, h, r = s * math.sqrt(aspect), s / math.sqrt(aspect), corner * s * m / 2
+        t = np.linspace(0, np.pi / 2, 9)
+        points = np.concatenate([np.stack((sx * (w / 2 - r) + r * np.cos(start + t), sy * (h / 2 - r) + r * np.sin(start + t)), -1)
+                                 for sx, sy, start in ((1, 1, 0), (-1, 1, np.pi / 2), (-1, -1, np.pi), (1, -1, 3 * np.pi / 2))])
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    return points @ np.array([[c, s], [-s, c]])
+
+
+def _centre(u, lo, hi, half, size):
+    """Map u in [0,1) into [lo,hi] intersect [half,size-half], keeping the whole block inside the image."""
+    a, b = max(lo, half), min(hi, size - half)
+    if a > b:  # region narrower than the block: nearest feasible centre
+        a = b = min(max((lo + hi) / 2, half), size - half) if 2 * half < size else size / 2
+    return a + u * (b - a)
+
+
+def plan_occlusion(oc, rng, h, w, region=None):
+    """Blocks (outline normalised to [0,1], fill mode, dark value, noise seed). `region`
+    (normalised x0,y0,x1,y1) bounds the centres. Every block consumes the same draws, so a
+    placement bias moves blocks without changing their shape, size or fill."""
+    x0, y0, x1, y1 = region or (0.0, 0.0, 1.0, 1.0)
+    blocks = []
+    for _ in range(int(rng.integers(oc['count'][0], oc['count'][1] + 1))):
+        shape = oc['shapes'][int(rng.integers(len(oc['shapes'])))]
+        area = rng.uniform(*oc['area']) * h * w
+        aspect = math.exp(rng.uniform(*np.log(oc['aspect'])))
+        angle, corner = rng.uniform(-oc['rotation_deg'], oc['rotation_deg']), rng.uniform(0.2, 0.5)
+        u, v = rng.random(), rng.random()
+        mode = 'dark' if rng.random() < oc['dark_p'] else 'noise'
+        value, seed = int(rng.integers(oc['dark_value'][0], oc['dark_value'][1] + 1)), int(rng.integers(2**32))
+        outline = occlusion_polygon(shape, area, aspect, corner, angle)
+        bx, by = np.abs(outline).max(0)
+        centre = (_centre(u, x0 * w, x1 * w, bx, w), _centre(v, y0 * h, y1 * h, by, h))
+        blocks.append(((outline + centre) / (w, h), mode, value, seed))
+    return blocks
+
+
+def _coverage(outline, h, w, ss=4):
+    """Pixel coverage of the block's bounding box from ss x ss supersampling: exactly 1 inside,
+    fractional only on pixels the outline crosses (1-px anti-aliasing; cv2.LINE_AA blurs ~2 px)."""
+    points = outline * (w, h)
+    x0, y0 = np.maximum(np.floor(points.min(0)).astype(int) - 1, 0)
+    x1, y1 = np.minimum(np.ceil(points.max(0)).astype(int) + 1, (w, h))
+    mask = np.zeros(((y1 - y0) * ss, (x1 - x0) * ss), np.uint8)
+    cv2.fillPoly(mask, [np.round((points - (x0, y0)) * ss * 16).astype(np.int32)], 1, cv2.LINE_8, shift=4)
+    return mask.reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3), dtype=np.float32), (slice(y0, y1), slice(x0, x1))
+
+
+def occlusion_alpha(outline, h, w):
+    """Full-frame coverage of one block."""
+    alpha = np.zeros((h, w), np.float32)
+    crop, box = _coverage(outline, h, w)
+    alpha[box] = crop
+    return alpha
+
+
+def occlude(image, blocks):
+    """Paste blocks in order; inside a block every pixel is exactly the fill value."""
+    out = image.copy()
+    h, w = image.shape[:2]
+    for outline, mode, value, seed in blocks:
+        alpha, box = _coverage(outline, h, w)
+        alpha = alpha[..., None]
+        fill = (np.float32(value) if mode == 'dark'
+                else np.random.default_rng(seed).integers(0, 256, alpha.shape[:2] + image.shape[2:]).astype(np.float32))
+        out[box] = np.clip(np.rint(out[box] * (1 - alpha) + fill * alpha), 0, 255).astype(np.uint8)
+    return out
