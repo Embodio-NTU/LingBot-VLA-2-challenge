@@ -13,6 +13,26 @@ from History.evaluation.report import collect
 CATEGORIES=('perception_wrong_target','distractor','position_offset','jitter_intent_switch','other')
 
 
+def pending_reviews(index,previous_annotations,limit=None):
+    """Select unseen anonymous IDs while retaining the full cohort for audit."""
+    if limit is not None and limit<1:raise ValueError('max-new must be positive')
+    previous={}
+    for path in previous_annotations:
+        for row in json.loads(Path(path).read_text()):
+            if row['review_id'] in previous:raise ValueError('Duplicate previous annotation')
+            if row.get('category') not in CATEGORIES or row.get('confidence') not in ('high','medium','low') or not row.get('note'):
+                raise ValueError('Previous annotation is not complete')
+            if row['category']!='other' and not row.get('evidence_steps'):raise ValueError('Previous annotation lacks visual evidence')
+            previous[row['review_id']]=row
+    expected={r['review_id'] for r in index}
+    if set(previous)-expected:raise ValueError('Previous annotations belong to another cohort')
+    remaining=[r for r in index if r['review_id'] not in previous]
+    selected=remaining if limit is None else remaining[:limit]
+    return selected,dict(total_failures=len(index),previously_annotated=len(previous),new_sheets=len(selected),
+                         pending_before_this_batch=len(remaining),pending_after_this_batch=len(remaining)-len(selected),
+                         previous_annotations=[dict(path=str(p),sha256=hashlib.sha256(Path(p).read_bytes()).hexdigest()) for p in previous_annotations])
+
+
 def frames(video,indices,width=320,height=240):
     select='+'.join(f'eq(n\\,{i})' for i in indices)
     proc=subprocess.run(['ffmpeg','-v','error','-i',str(video),'-vf',f'select={select},scale={width}:{height}',
@@ -34,8 +54,10 @@ def prepare(a):
         index.append(dict(review_id=blind,row=row))
     index.sort(key=lambda r:r['review_id'])
     (out/'private_index.json').write_text(json.dumps(dict(sources=sources,health=health,cohort=cohort,failures=index),indent=2)+'\n')
+    selected,progress=pending_reviews(index,a.previous_annotations or [],a.max_new)
+    (out/'review_progress.json').write_text(json.dumps(progress,indent=2)+'\n')
     template=[]
-    for item in index:
+    for item in selected:
         blind=item['review_id'];row=item['row'];video=Path(row['job_dir'])/'rollout.mp4'
         meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
                                                 'stream=nb_frames,width,height','-of','json',str(video)],text=True))['streams'][0]
@@ -60,7 +82,7 @@ def prepare(a):
         'Categories: perception_wrong_target; distractor; position_offset; jitter_intent_switch; other. '+
         'Unclear evidence belongs in other with an uncertainty note. At least one observed step and a behavior description are required. '+
         'Repeated-motion claims need consecutive frames/video inspection; sparse stills alone cannot prove jitter.\n')
-    print('FAILURE_REVIEW_READY',len(index),str(out))
+    print('FAILURE_REVIEW_READY',json.dumps(progress),str(out))
 
 
 def summarize(a):
@@ -122,6 +144,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
     prep=sub.add_parser('prepare');prep.add_argument('--root',action='append',required=True);prep.add_argument('--group',action='append')
     prep.add_argument('--output',required=True);prep.add_argument('--progress',action='store_true')
+    prep.add_argument('--previous-annotations',action='append',help='Completed earlier batch; IDs must remain in this cohort')
+    prep.add_argument('--max-new',type=int,help='Prepare at most this many unseen failures, in anonymous ID order')
     summary=sub.add_parser('summarize')
     for key in ['review','annotations','reviewer','output']:summary.add_argument('--'+key,required=True)
     seg=sub.add_parser('segment')
