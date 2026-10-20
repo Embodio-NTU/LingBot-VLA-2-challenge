@@ -32,6 +32,16 @@ class ExperimentRules(unittest.TestCase):
         self.assertFalse(dependency_warning(dict(n=120,delta=-.09,delta_ci=[-.16,-.01])))
         self.assertFalse(dependency_warning(dict(n=120,delta=-.11,delta_ci=[-.25,0])))
 
+    def test_supplemental_kernel_comparison_stays_explicit_and_scene_paired(self):
+        a=rows([1,0]);b=rows([0,0])
+        for row in b:row['moe_backend']='legacy_atomic'
+        with self.assertRaisesRegex(ValueError,'moe_backend'):paired(a,b)
+        r=paired(a,b,supplemental_kernel_comparison=True)
+        self.assertEqual(r['supplemental_kernel_comparison']['b_kernels'],['legacy_atomic'])
+        self.assertEqual(r['delta'],.5)
+        b[0]['case_sha256']='different_scene'
+        with self.assertRaisesRegex(ValueError,'case_sha256'):paired(a,b,supplemental_kernel_comparison=True)
+
     def test_loss_requires_three_complete_post_resume_windows(self):
         h={s:dict(loss=1.6) for s in range(8001,8401)};c={s:dict(loss=1.) for s in h}
         self.assertIsNone(divergent({k:v for k,v in h.items() if k<8300},c))

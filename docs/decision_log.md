@@ -260,3 +260,9 @@ B1容量初试两回合因ffmpeg缺失在首推理前失败，原记录保留。
 B4/lyg2103目前八卡空闲，UID3122、共享目录与既有环境可用。固定原8k/r004 bell clean/randomized smoke各1回合，两组完整预测动作与noise和已验收B8/a4相同（maxabs0），执行65/73行；证据capacity_20261020/B4_verified.json。仅将B4加入尚未启动的历史C/依赖/D，历史训练与活动对照C不改。B2正在其他训练不动；a6有RTC已记录的CUDA初始化故障，不用于本路线。
 
 原8k重复队列最终276valid、0error，其余724未再执行，所有当前回合自然结束；774旧完成+226固定补测仍为最终唯一来源。重复队列用于一致性审核，额外费用保留，drained状态归档。
+
+## 2026-10-20 05:40 UTC：保留不同推理内核的旧8k配对补充
+
+归档Results原始fine/8k/k35的1000条valid，保留旧manifest revision、case SHA和job路径。新增补充报告仅在1000任务/seed/case全部匹配后建立当前r004映射；旧内核仍标记robby_atomic_legacy。主paired默认严格拒绝不同内核，只有显式supplemental_kernel_comparison才允许并在输出中记录两侧内核，其他场景/精度/噪声协议检查不放宽。此补充不替代统一fixed-order三方主比较，也不把差值全归因于历史。
+
+编排已交接到Operations/history-pipeline-20261020T053600Z（PID3571064），只新增未来history的B4分配。既有不可变repo18、训练watchdog、活动C_control和补测队列均不改。

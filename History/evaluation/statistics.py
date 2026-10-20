@@ -21,14 +21,20 @@ def unique_valid(rows):
     return {key(r):r for r in rows if r['status']=='valid'}
 
 
-def paired(a,b):
-    """A minus B: legacy pooled task-seed bootstrap, plus stratified sensitivity."""
+def paired(a,b,*,supplemental_kernel_comparison=False):
+    """A minus B, with an explicit opt-in for a supplemental kernel comparison.
+
+    Primary comparisons remain strict. The supplemental mode still verifies
+    scenes, manifest and all other numerical protocol fields, and discloses the
+    two kernels in the returned evidence; callers never relabel original rows.
+    """
     left=unique_valid(a)
     right=unique_valid(b)
     shared=sorted(set(left)&set(right))
     if not shared:return dict(n=0,unpaired_a=len(left),unpaired_b=len(right))
     for k in shared:
         for field in ['case_sha256','seed_manifest_sha256','precision','moe_backend','H','flow_steps','policy_seed']:
+            if field=='moe_backend' and supplemental_kernel_comparison:continue
             if left[k].get(field)!=right[k].get(field):raise ValueError(f'Unpaired {field}: {k}')
     x=np.array([left[k]['success'] for k in shared],dtype=float)
     y=np.array([right[k]['success'] for k in shared],dtype=float)
@@ -46,7 +52,7 @@ def paired(a,b):
     task_means=np.array([[np.mean([left[k]['success'] for k in shared if k[0]==task]),
                           np.mean([right[k]['success'] for k in shared if k[0]==task])] for task in tasks])
     wins=int(((x==1)&(y==0)).sum());losses=int(((x==0)&(y==1)).sum())
-    return dict(n=len(shared),tasks=len(tasks),a_success=float(x.mean()),
+    report=dict(n=len(shared),tasks=len(tasks),a_success=float(x.mean()),
                 b_success=float(y.mean()),delta=float((x-y).mean()),
                 a_ci=np.quantile(boot[:,0],[.025,.975]).tolist(),b_ci=np.quantile(boot[:,1],[.025,.975]).tolist(),
                 delta_ci=np.quantile(diff,[.025,.975]).tolist(),wins=wins,losses=losses,
@@ -57,6 +63,12 @@ def paired(a,b):
                 stratified_delta_ci=np.quantile(stratified[:,0]-stratified[:,1],[.025,.975]).tolist(),
                 macro_delta=float(np.mean(task_means[:,0]-task_means[:,1])),
                 inference='Exploratory paired estimate; not proof of non-inferiority')
+    if supplemental_kernel_comparison:
+        report['supplemental_kernel_comparison']=dict(
+            a_kernels=sorted({left[k]['moe_backend'] for k in shared}),
+            b_kernels=sorted({right[k]['moe_backend'] for k in shared}),
+            interpretation='Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect')
+    return report
 
 
 def clean_gate(result):
