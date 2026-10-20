@@ -147,3 +147,11 @@ a3完整组合smoke valid/success1，GPU1–7已释放筛选，加入B1/a1的余
 A 960/960 全 valid，NaN/Inf 与运行异常均 0，83.0366 episode GPUh。combined k20 clean 76.67% 对 59.17%，randomized 均 23.33%；combined k35 clean 与原始均 84.17%，randomized 31.67% 对 27.50%，差 +4.17pp CI [0,9.17]，exact McNemar p=0.179688。按冻结选择函数选 combined k35，不将非显著结果称非劣或确定增益。完整表/配对检验/每回合 CSV 在 Results/rtc/stage-A-20261020。
 
 原控制器已自然完成 A 并派发 480 回合 original37/combined37 复核；不重复启动。B 因 RTC 真实门槛失败不适用。D023 预算顺序继续生效。录像批次21使累计复核249/353；其余明确 unreviewed，尚不做类别收益归因。B6/B7 禁用，只有 B1/a1/a3 GPU1–7。
+
+## 2026-10-20T02:25Z：复核字体枚举阻塞与隔离恢复（D025）
+
+k37 旧复核在 28/480 后停滞；B1/a1/a3 各 7 个 episode 的子进程 `fc-list --format=%{file}` 阻塞于 NFS 调用，Python 等待管道，尚未写 initial_scene 或进入这些回合的策略推理。已核对当前进程树、运行目录与所属账号。02:23Z 向本任务三份旧 run 新增 STOP，让现有 worker 按既定 1800 秒超时记录 runtime_error 并释放自建 server；本地控制器已退出并保留 campaign_stopped.json。未处理 GPU0、他人进程或共享字体缓存。
+
+修复只在每个新私有运行目录生成 FONTCONFIG_FILE（/usr/share/fonts 加本地 XDG cache）并显式设置 MPLCONFIGDIR；不加载用户/NFS 字体目录，不改官方执行器、观测、模型或成功判定。三节点独立 CPU 检查 fc-list 与 matplotlib.font_manager 均通过，总耗时 a1 0.47、a3 2.35、B1 2.61 秒。新增可命名的 review attempt，保留旧 dispatch/停止记录；7 项恢复/选择/收集回归通过。
+
+待旧 worker 释放并重新核验空闲后，以同一冻结 review-jobs.json 在新目录完整重跑 480 回合。旧 28 个 valid 及后续异常全部保留并单独报告，不与新尝试拼接，也不据旧部分结果选 k。新结果仍必须逐回合通过原始场景 hash/容差检查。修复与旧尝试成本单列计入资源记录；B6/B7 禁用不变。

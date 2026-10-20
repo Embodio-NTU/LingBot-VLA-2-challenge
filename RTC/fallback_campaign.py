@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import fcntl
 import json
 from pathlib import Path
+import re
 import shlex
 import subprocess
 
@@ -34,12 +35,22 @@ def frozen(path,value):
     else:write(path,value)
 
 
-def stage(root,name,plan,nodes,code,fixed=()):
-    dispatch=root/name
+def stage(root,name,plan,nodes,code,fixed=(),attempt=None):
+    if attempt is not None and not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_-]*',attempt):
+        raise ValueError('Attempt must be a plain directory suffix')
+    dispatch=root/(name+'-'+attempt if attempt else name)
     if not (dispatch/'dispatch.json').exists():
         launch(plan,nodes,dispatch,code)
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     return watch(plan,[dispatch],root/(name+'-watch-'+stamp),fixed)
+
+
+def stopped(root,value):
+    path=root/'campaign_stopped.json'
+    if path.exists():
+        stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        path=root/('campaign_stopped-'+stamp+'.json')
+    write(path,value)
 
 
 def stage_report(exports,root,name):
@@ -105,7 +116,7 @@ def run(a):
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     status = watch(root/'A-jobs.json', [root/'A-main'], root/('A-watch-'+stamp), existing)
     if status['action'] != 'COMPLETE':
-        write(root/'campaign_stopped.json',dict(phase='A',status=status));return
+        stopped(root,dict(phase='A',status=status));return
     exports = list(map(Path,status['exports']))
     rows,_ = validate_plan(first_plan,exports)
     stage_report(exports,root,'A-report')
@@ -116,9 +127,10 @@ def run(a):
     cfg = selected['selected']
     review_plan = generate_jobs('B1',cells('review',selected=cfg,rtc=False),'review','8k',20)
     frozen(root/'review-jobs.json',review_plan)
-    status = stage(root,'review',root/'review-jobs.json',nodes,code)
+    status = stage(root,'review',root/'review-jobs.json',nodes,code,
+                   attempt=a.review_attempt)
     if status['action']!='COMPLETE':
-        write(root/'campaign_stopped.json',dict(phase='review',status=status));return
+        stopped(root,dict(phase='review',status=status));return
     review_exports = list(map(Path,status['exports']))
     review_rows,_ = validate_plan(review_plan,review_exports)
     exports += review_exports
@@ -126,7 +138,7 @@ def run(a):
     decision = registered_review(rows+review_rows,cfg)
     frozen(root/'review-selection.json',decision)
     if decision['selected'] is None:
-        write(root/'campaign_stopped.json',dict(phase='clean_gate',reason='No combined configuration passes registered clean gate; do not start full C',decision=decision));return
+        stopped(root,dict(phase='clean_gate',reason='No combined configuration passes registered clean gate; do not start full C',decision=decision));return
     cfg = decision['selected']
     all_c_exports=[]
     # Fallback-specific upper estimates scale only the A budget; B and seed-v2
@@ -143,7 +155,7 @@ def run(a):
         frozen(root/f'C-{checkpoint}-jobs.json',plan)
         status=stage(root,'C-'+checkpoint,root/f'C-{checkpoint}-jobs.json',nodes,code)
         if status['action']!='COMPLETE':
-            write(root/'campaign_stopped.json',dict(phase='C-'+checkpoint,status=status));return
+            stopped(root,dict(phase='C-'+checkpoint,status=status));return
         completed=list(map(Path,status['exports']))
         validate_plan(plan,completed)
         # 8k interim report is written BEFORE any 7k/9k dispatch.
@@ -174,6 +186,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--campaign',required=True)
     p.add_argument('--nodes')
+    p.add_argument('--review-attempt')
     p.add_argument('--pilot-exports',nargs='+',required=True)
     a=p.parse_args()
     # The lock is local orchestration metadata, never a remote result file.

@@ -13,8 +13,21 @@ export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=42
 export PYTHONPATH="$ROBOTWIN_ROOT:$ROBOTWIN_ROOT/envs/curobo/src:$ROBOTWIN_ROOT/XPolicyLab${PYTHONPATH:+:$PYTHONPATH}"
 export TORCH_EXTENSIONS_DIR="$RTC_JOB/cache/torch_extensions"
 export XDG_CACHE_HOME="$RTC_JOB/cache" HF_HOME="$RTC_JOB/cache/huggingface"
+export FONTCONFIG_FILE="$RTC_JOB/cache/fonts.conf"
+export MPLCONFIGDIR="$RTC_JOB/cache/matplotlib"
 export TMPDIR="$RTC_JOB/cache/tmp" WARP_CACHE_PATH="$RTC_JOB/cache/warp"
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
 mkdir -p "$TMPDIR" "$TORCH_EXTENSIONS_DIR"
+if [[ ! -e "$FONTCONFIG_FILE" ]]; then
+    (set -o noclobber; cat > "$FONTCONFIG_FILE" <<'FONTS'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <dir>/usr/share/fonts</dir>
+  <cachedir prefix="xdg">fontconfig</cachedir>
+</fontconfig>
+FONTS
+    )
+fi
 ulimit -Sn 65536
 cd "$ROBOTWIN_ROOT"
