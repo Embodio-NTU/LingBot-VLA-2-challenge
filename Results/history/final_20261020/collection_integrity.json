@@ -1,0 +1,198 @@
+{
+  "collected_utc": "2026-10-20T10:42:39.639294+00:00",
+  "sources": [
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/C_20261020T061401582758Z",
+      "plan_sha256": "ec2fdd94f92d266c151e253e13ec5e0fe37cc2d1c02b55c71365cb1d5f982ab3"
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/C_control_20261020T045526841008Z",
+      "plan_sha256": "eccf864cb74c250b9d824ca408f8992e793397d0f2161edeb426cbd930f25b16"
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/dependency_20261020T074643176350Z",
+      "plan_sha256": "7c7efbe99a80e81eaf9abe797e29cb45c47a13f56aeb2e6328a1f83996747eaf"
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/D35_20261020T075504989051Z",
+      "plan_sha256": "8b06964ee908bdedf6c2e45401bc7a3d59f3bb9d8aa9d24fb9478e8e6efa0c37"
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_reused_20261020T051900Z",
+      "plan_sha256": "6c834e06623edb78950e40468992caec36ab74a2e0a85f32443b96c1959ccae4",
+      "reuse": {
+        "kind": "audited_reused_evidence_view",
+        "contract_sha256": "52c792128c9f17a28f0425621e578eef8b15fbfb9c59ff86bb45f9c334b69a6d",
+        "verification_sha256": "dcc5b1c4a1c844dcf0c1eeef50f956bbf0cb51fecd305dc38e7222a0de05f617",
+        "counts": {
+          "prior_valid": 774,
+          "fixed_fill": 226
+        },
+        "source_rule": "prior valid regardless of success; fill every prior timeout/unexecuted case; no best-of selection",
+        "timeout_interpretation": "Prior valid rows terminated under 1200s; fill uses 7200s infrastructure ceiling. Official action limit, policy and success rules are unchanged.",
+        "protocol_audit": "/mnt/cyh/lingbot-history-resume-20261019_192900/reuse_baseline_episodes_20261020T051600Z/audit.json",
+        "protocol_audit_sha256": "ed2f54c25665b588642569bb976ff0c530041db311b461307b80b05221f17ae5"
+      }
+    }
+  ],
+  "health": {
+    "C-history10k-k20-normal": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "C-history10k-k35-normal": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "C-control10k-k35-normal": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "C-control10k-k20-normal": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "dependency-history10k-k35-off": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "dependency-history10k-k35-shuffle": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "D-control10k-k35-normal": {
+      "planned": 1000,
+      "attempted": 1000,
+      "statuses": {
+        "valid": 1000
+      },
+      "runtime_denominator": 1000,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "D-history10k-k35-normal": {
+      "planned": 1000,
+      "attempted": 1000,
+      "statuses": {
+        "valid": 1000
+      },
+      "runtime_denominator": 1000,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "D-original8k-k35-normal": {
+      "planned": 1000,
+      "attempted": 1000,
+      "statuses": {
+        "valid": 1000
+      },
+      "runtime_denominator": 1000,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    }
+  },
+  "audits": [
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/C_20261020T061401582758Z",
+      "rows": 480,
+      "frozen_jobs_exact": true,
+      "trace_history_usage_verified": false
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/C_control_20261020T045526841008Z",
+      "rows": 480,
+      "frozen_jobs_exact": true,
+      "trace_history_usage_verified": false
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/dependency_20261020T074643176350Z",
+      "rows": 480,
+      "frozen_jobs_exact": true,
+      "trace_history_usage_verified": true
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/D35_20261020T075504989051Z",
+      "rows": 2000,
+      "frozen_jobs_exact": true,
+      "trace_history_usage_verified": true
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_reused_20261020T051900Z",
+      "rows": 1000,
+      "frozen_jobs_exact": true,
+      "trace_history_usage_verified": false
+    }
+  ]
+}
