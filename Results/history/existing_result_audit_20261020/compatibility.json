@@ -1,0 +1,34 @@
+{
+  "legacy8k_source": "/home/CNS2026401561/Projects/LingBotVLA/Results/ablation/8k-k10-k35-k50/source.json",
+  "legacy8k_source_sha256": "dbabc6350933104f58042c0d0a18ced376d6b4dc3c33afaea8810b68b83db024",
+  "legacy8k_k35_rows": 1000,
+  "current_planned": 1000,
+  "common_keys": 1000,
+  "matching_case_hashes": 1000,
+  "legacy8k_successes": {
+    "clean": 443,
+    "randomized": 167
+  },
+  "first_action_comparison": {
+    "task": "adjust_bottle",
+    "setting": "clean",
+    "seed": 0,
+    "same_case": true,
+    "same_noise": true,
+    "max_abs": 0.0019642035476863384,
+    "old_steps": 117,
+    "new_steps": 119
+  },
+  "legacy10k_summary": {
+    "clean_seen": {
+      "n": 500,
+      "successes": 385
+    },
+    "random_unseen": {
+      "n": 500,
+      "successes": 189
+    }
+  },
+  "direct_primary_reuse": false,
+  "reuse_as": "existing historical benchmarks, task selection evidence and supplemental legacy-k35 comparison; no rerun of old precision/k sweeps"
+}

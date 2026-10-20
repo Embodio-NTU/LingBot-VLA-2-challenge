@@ -234,3 +234,7 @@ RTC发布v1p1路径20261019T204150Z，manifest SHA146775b0a9d25f4bf153813f458789
 编排增加明确开关，仅control status有旧baseline来源、导出source匹配、10k张量校验通过、共享清单已审计时启动一次C_control。历史完成后单独C_history480；汇总/依赖诊断同时读取两个不可变根，保留全部960回合和相同placement/job字典。测试覆盖导出未就绪不派发、只派发一次、等双方完成再选择及联合根；训练/统计/种子/动作协议不变，不增加GPU小时预算。
 
 实际部署repo18=ee49f44，编排PID3497871，Operations/history-pipeline-20261020T045600Z；C_control_20261020T045526841008Z已冻结480回合，B7八worker加载，a4七worker等原8k释放（GPU4始终排除）。新部署补齐同commit的官方源只读副本与Augmentation依赖，供条件history60训练prepare使用，不改已运行文件。pipeline/placement共9项测试在既有AntiDataGen环境通过；首次误用系统Python因缺numpy仅placement导入失败，未安装或改共享环境。
+
+## 2026-10-20 05:03 UTC：用户要求优先复用Results后的逐项审计
+
+读取主项目Results（含本工作树创建后新增归档）及其明确远端来源，不全盘查共享挂载。旧baseline10k BF16完整1000条实际存在，但k50/policy42；当前C20/35/policy0。旧8k k35可逐seed核验1000/1000且case SHA全同，旧clean443/500、randomized167/500，正式复用为历史基准补充。实际同场景同noise首动作最大差0.0019642、执行117→119，故不能合并为固定归约主比较。保存Results/history/existing_result_audit_20261020的来源SHA、旧10k记录、兼容性和具体单例，不根据效果选择复用。没有重跑旧精度/k消融；旧10k权重已直接复用，当前新评测只补统一推理条件缺口。既有Results中的增强10k不等同baseline10k。
