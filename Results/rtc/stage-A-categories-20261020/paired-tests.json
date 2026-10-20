@@ -1,0 +1,184 @@
+{
+  "20": {
+    "categories": {
+      "distractor": {
+        "appeared": 1,
+        "disappeared": 6,
+        "exact_mcnemar_p": 0.125
+      },
+      "oscillation_intent": {
+        "appeared": 3,
+        "disappeared": 1,
+        "exact_mcnemar_p": 0.625
+      },
+      "position_offset": {
+        "appeared": 1,
+        "disappeared": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "perception_wrong_target": {
+        "appeared": 0,
+        "disappeared": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "other": {
+        "appeared": 9,
+        "disappeared": 7,
+        "exact_mcnemar_p": 0.803619384765625
+      }
+    },
+    "success_transitions": [
+      {
+        "task": "click_alarmclock",
+        "seed": 27,
+        "baseline": "success",
+        "candidate": "other",
+        "baseline_uncertain": false,
+        "candidate_uncertain": true
+      },
+      {
+        "task": "hanging_mug",
+        "seed": 4,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "hanging_mug",
+        "seed": 39,
+        "baseline": "success",
+        "candidate": "oscillation_intent",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 9,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 12,
+        "baseline": "success",
+        "candidate": "other",
+        "baseline_uncertain": false,
+        "candidate_uncertain": true
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 32,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      }
+    ]
+  },
+  "35": {
+    "categories": {
+      "distractor": {
+        "appeared": 0,
+        "disappeared": 4,
+        "exact_mcnemar_p": 0.125
+      },
+      "oscillation_intent": {
+        "appeared": 6,
+        "disappeared": 4,
+        "exact_mcnemar_p": 0.75390625
+      },
+      "position_offset": {
+        "appeared": 0,
+        "disappeared": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "perception_wrong_target": {
+        "appeared": 0,
+        "disappeared": 0,
+        "exact_mcnemar_p": 1.0
+      },
+      "other": {
+        "appeared": 9,
+        "disappeared": 12,
+        "exact_mcnemar_p": 0.6636238098144531
+      }
+    },
+    "success_transitions": [
+      {
+        "task": "click_alarmclock",
+        "seed": 27,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": true,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "click_bell",
+        "seed": 22,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": true,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "hanging_mug",
+        "seed": 4,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "hanging_mug",
+        "seed": 14,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 5,
+        "baseline": "success",
+        "candidate": "other",
+        "baseline_uncertain": false,
+        "candidate_uncertain": true
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 11,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 12,
+        "baseline": "other",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 20,
+        "baseline": "oscillation_intent",
+        "candidate": "success",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      },
+      {
+        "task": "place_can_basket",
+        "seed": 22,
+        "baseline": "success",
+        "candidate": "other",
+        "baseline_uncertain": false,
+        "candidate_uncertain": false
+      }
+    ]
+  }
+}
