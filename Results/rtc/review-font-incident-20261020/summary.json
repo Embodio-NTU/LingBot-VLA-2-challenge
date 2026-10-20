@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-10-20T02:47:07.551936+00:00",
+  "expected": 480,
+  "completed": 49,
+  "missing": 431,
+  "statuses": {
+    "valid": 36,
+    "runtime_error": 13
+  },
+  "episode_gpu_hours": 11.533033726154018,
+  "nodes": [
+    {
+      "host": "B1",
+      "expected": 161,
+      "statuses": {
+        "valid": 26,
+        "runtime_error": 1
+      },
+      "episode_gpu_hours": 4.063462826893503
+    },
+    {
+      "host": "a1",
+      "expected": 161,
+      "statuses": {
+        "runtime_error": 7,
+        "valid": 1
+      },
+      "episode_gpu_hours": 3.5428242642555334
+    },
+    {
+      "host": "a3",
+      "expected": 158,
+      "statuses": {
+        "valid": 9,
+        "runtime_error": 5
+      },
+      "episode_gpu_hours": 3.9267466350049816
+    }
+  ],
+  "errors": {
+    "Episode process failed/timeout: returncode=-15": 13
+  }
+}

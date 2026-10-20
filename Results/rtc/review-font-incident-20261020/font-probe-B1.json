@@ -1,0 +1,6 @@
+{
+  "host": "B1",
+  "returncode": 0,
+  "stdout": "{\"returncode\": 0, \"stdout\": \"{\\\"fonts\\\": 117, \\\"seconds\\\": 2.1100869840011}\\n\", \"stderr\": \"\", \"seconds\": 2.6092685940675437, \"remote\": \"/var/tmp/chenyuhong/rtc-font-probe-20261020T022415Z\"}\n",
+  "stderr": ""
+}

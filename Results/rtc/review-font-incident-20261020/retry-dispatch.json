@@ -1,0 +1,52 @@
+{
+  "created_utc": "20261020T024205Z",
+  "nodes": [
+    {
+      "host": "B1",
+      "hostname": "lyg2024",
+      "run": "/var/tmp/chenyuhong/rtc-20261020T024205Z-review-fontfix1",
+      "jobs": 161,
+      "gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "host": "a1",
+      "hostname": "lyg2051",
+      "run": "/var/tmp/chenyuhong/rtc-20261020T024205Z-review-fontfix1",
+      "jobs": 161,
+      "gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "host": "a3",
+      "hostname": "lyg2084",
+      "run": "/var/tmp/chenyuhong/rtc-20261020T024205Z-review-fontfix1",
+      "jobs": 158,
+      "gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "jobs_sha256": "436ca5118cdc76e4ac1cdd41d0ff9b91d10bd305a0ad847c6bd47a4468aae36c",
+  "code_sha256": "6f79f25bae312d30e8c07cfc57f7cfcfbf981e28bee77eb2a3af6b0a720256fd"
+}

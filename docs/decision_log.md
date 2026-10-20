@@ -155,3 +155,9 @@ k37 旧复核在 28/480 后停滞；B1/a1/a3 各 7 个 episode 的子进程 `fc-
 修复只在每个新私有运行目录生成 FONTCONFIG_FILE（/usr/share/fonts 加本地 XDG cache）并显式设置 MPLCONFIGDIR；不加载用户/NFS 字体目录，不改官方执行器、观测、模型或成功判定。三节点独立 CPU 检查 fc-list 与 matplotlib.font_manager 均通过，总耗时 a1 0.47、a3 2.35、B1 2.61 秒。新增可命名的 review attempt，保留旧 dispatch/停止记录；7 项恢复/选择/收集回归通过。
 
 待旧 worker 释放并重新核验空闲后，以同一冻结 review-jobs.json 在新目录完整重跑 480 回合。旧 28 个 valid 及后续异常全部保留并单独报告，不与新尝试拼接，也不据旧部分结果选 k。新结果仍必须逐回合通过原始场景 hash/容差检查。修复与旧尝试成本单列计入资源记录；B6/B7 禁用不变。
+
+## 2026-10-20T02:47Z：字体故障最终计数与恢复确认（D026）
+
+旧 review 三节点均退出，最终 49 有结果：36 valid、13 runtime_error（1800 秒超时/进程组退出），431 未执行。NFS 在 drain 期间恢复使部分回合完成，因此此最终数替代 D025 的停滞快照，原记录不改。旧尝试 episode 墙钟合计 11.533034 GPUh，含基础设施等待，不含完整服务启动/空闲；单列成本，不混入策略比较。证据冻结于 Results/rtc/review-font-incident-20261020。
+
+02:42 UTC 核验旧进程全部释放后，唯一控制器在 B1/a1/a3 GPU1–7 派发 review-fontfix1，完整重跑原冻结 480 job。首次导出 9 valid、0 异常、0 非有限，原场景验证通过，后续按原 clean/预算规则推进。B6/B7 仍禁用，a7/B8/a4 历史资源不动；没有重复启动控制器或拼接旧成功回合。
