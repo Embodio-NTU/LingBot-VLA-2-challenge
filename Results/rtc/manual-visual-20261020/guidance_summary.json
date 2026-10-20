@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "task": "place_can_basket",
+      "condition": "combined",
+      "calls": 7,
+      "steps": 70,
+      "ratio_median": 0.0,
+      "ratio_p95": 0.0,
+      "ratio_max": 0.0,
+      "nonfinite": 0,
+      "source": "/var/tmp/chenyuhong/rtc-20261020T050304Z-demo/gpu1/server/inference/inferences.jsonl"
+    },
+    {
+      "task": "place_can_basket",
+      "condition": "rtc",
+      "calls": 7,
+      "steps": 70,
+      "ratio_median": 0.00023522036975462271,
+      "ratio_p95": 0.00941987668568301,
+      "ratio_max": 0.06877208152043994,
+      "nonfinite": 0,
+      "source": "/var/tmp/chenyuhong/rtc-20261020T050304Z-demo/gpu2/server/inference/inferences.jsonl"
+    },
+    {
+      "task": "click_alarmclock",
+      "condition": "combined",
+      "calls": 2,
+      "steps": 20,
+      "ratio_median": 0.0,
+      "ratio_p95": 0.0,
+      "ratio_max": 0.0,
+      "nonfinite": 0,
+      "source": "/var/tmp/chenyuhong/rtc-20261020T050304Z-demo/gpu3/server/inference/inferences.jsonl"
+    },
+    {
+      "task": "click_bell",
+      "condition": "combined",
+      "calls": 2,
+      "steps": 20,
+      "ratio_median": 0.0,
+      "ratio_p95": 0.0,
+      "ratio_max": 0.0,
+      "nonfinite": 0,
+      "source": "/var/tmp/chenyuhong/rtc-20261020T050304Z-demo/gpu4/server/inference/inferences.jsonl"
+    },
+    {
+      "task": "click_bell",
+      "condition": "rtc",
+      "calls": 2,
+      "steps": 20,
+      "ratio_median": 0.0007180851365347882,
+      "ratio_p95": 0.005217858744762046,
+      "ratio_max": 0.01509588815652427,
+      "nonfinite": 0,
+      "source": "/var/tmp/chenyuhong/rtc-20261020T050304Z-demo/gpu5/server/inference/inferences.jsonl"
+    },
+    {
+      "task": "click_alarmclock",
+      "condition": "rtc",
+      "calls": 2,
+      "steps": 20,
+      "ratio_median": 0.00021493235528915994,
+      "ratio_p95": 0.0020885403813883127,
+      "ratio_max": 0.007898710040314238,
+      "nonfinite": 0,
+      "source": "/var/tmp/chenyuhong/rtc-20261020T050304Z-demo/gpu6/server/inference/inferences.jsonl"
+    }
+  ],
+  "complete": {
+    "time": 1792472884.2584524,
+    "stopped": false,
+    "results": 6,
+    "expected": 6
+  }
+}

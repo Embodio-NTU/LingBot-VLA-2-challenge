@@ -1,0 +1,7 @@
+task,condition,setting,seed,checkpoint,k,beta,alpha,d,status,success,episode_steps,num_inference_calls,nonfinite,wall_time_s
+click_bell,rtc,clean,0,8k,35,10.0,1.0,0,valid,1,65,2,False,94.20195241703186
+click_bell,combined,clean,0,8k,35,10.0,1.0,0,valid,1,68,2,False,96.16219212801661
+click_alarmclock,rtc,clean,1,8k,35,10.0,1.0,0,valid,1,61,2,False,90.33355436008424
+click_alarmclock,combined,clean,1,8k,35,10.0,1.0,0,valid,1,60,2,False,91.00890022399835
+place_can_basket,rtc,clean,0,8k,35,10.0,1.0,0,valid,1,225,7,False,232.59866352006793
+place_can_basket,combined,clean,0,8k,35,10.0,1.0,0,valid,1,228,7,False,218.7348178389948

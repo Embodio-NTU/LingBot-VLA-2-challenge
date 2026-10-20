@@ -19,3 +19,5 @@ B1/lyg2024 GPU1–6完成后全部释放；GPU0未处理，B6/B7未使用。epis
 本地包：[index.html](../../../Operations/rtc/visual-demo-20261020T050250Z/RTC_Comparison_20261020_1302/index.html)。Windows目标：`C:\Users\CNS2026401561\Desktop\RTC_Comparison_20261020_1302\index.html`；目标从交互用户注册表未展开值解析，核对Windows hostname为CNS202640156122。
 
 主campaign的USER_REVIEW_HOLD保持，不启动全量或新增阶段。用户请求的这6回合作为独立manual_visual记录。
+
+交付已完成：在ROG Windows目标端核对64个文件SHA256全部一致；12个MP4为6段原始录像及对应6段无损播放副本，总包约6.44MB。桌面快捷方式`RTC Comparison 20261020 1302.lnk`直接用Edge打开HTML。交付证据见windows_delivery.json，数值摘要与播放验证在同目录保留。

@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "report": [
+    {
+      "task": "click_bell · clean · seed 0 · checkpoint 8k · k=35 · H=50 · flow=10",
+      "state": {
+        "ready": true,
+        "error": "",
+        "videos": [
+          {
+            "duration": 3.3,
+            "width": 960,
+            "height": 240,
+            "ready": 4
+          },
+          {
+            "duration": 3.45,
+            "width": 960,
+            "height": 240,
+            "ready": 4
+          }
+        ]
+      },
+      "step": [
+        0.05,
+        0.05
+      ],
+      "view": [
+        "all",
+        "all"
+      ],
+      "playback": [
+        {
+          "time": 1.252032,
+          "paused": false
+        },
+        {
+          "time": 1.251981,
+          "paused": false
+        }
+      ]
+    },
+    {
+      "task": "click_alarmclock · clean · seed 1 · checkpoint 8k · k=35 · H=50 · flow=10",
+      "state": {
+        "ready": true,
+        "error": "",
+        "videos": [
+          {
+            "duration": 3.1,
+            "width": 960,
+            "height": 240,
+            "ready": 4
+          },
+          {
+            "duration": 3.05,
+            "width": 960,
+            "height": 240,
+            "ready": 4
+          }
+        ]
+      },
+      "step": [
+        0.05,
+        0.05
+      ],
+      "view": [
+        "all",
+        "all"
+      ],
+      "playback": [
+        {
+          "time": 1.251264,
+          "paused": false
+        },
+        {
+          "time": 1.25126,
+          "paused": false
+        }
+      ]
+    },
+    {
+      "task": "place_can_basket · clean · seed 0 · checkpoint 8k · k=35 · H=50 · flow=10",
+      "state": {
+        "ready": true,
+        "error": "",
+        "videos": [
+          {
+            "duration": 11.3,
+            "width": 960,
+            "height": 240,
+            "ready": 4
+          },
+          {
+            "duration": 11.45,
+            "width": 960,
+            "height": 240,
+            "ready": 4
+          }
+        ]
+      },
+      "step": [
+        0.05,
+        0.05
+      ],
+      "view": [
+        "all",
+        "all"
+      ],
+      "playback": [
+        {
+          "time": 1.251689,
+          "paused": false
+        },
+        {
+          "time": 1.251598,
+          "paused": false
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "task": "click_alarmclock",
+    "condition": "combined",
+    "probe": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 240,
+      "r_frame_rate": "20/1",
+      "duration": "3.050000",
+      "nb_read_frames": "61"
+    },
+    "sha256": "2c6befed8220bd52024344c0cbb3e02b1416e889dc43b10586f99cbdfe91e3c6"
+  },
+  {
+    "task": "click_alarmclock",
+    "condition": "rtc",
+    "probe": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 240,
+      "r_frame_rate": "20/1",
+      "duration": "3.100000",
+      "nb_read_frames": "62"
+    },
+    "sha256": "1621b9057fd65dfb82d38534c1c242cb86dd249c7943a9495e8610887c351a0f"
+  },
+  {
+    "task": "click_bell",
+    "condition": "combined",
+    "probe": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 240,
+      "r_frame_rate": "20/1",
+      "duration": "3.450000",
+      "nb_read_frames": "69"
+    },
+    "sha256": "4ccc3730dafd4287aa2db664bbf2a180a5c2fbd51b20e0f6404da74aec8e1402"
+  },
+  {
+    "task": "click_bell",
+    "condition": "rtc",
+    "probe": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 240,
+      "r_frame_rate": "20/1",
+      "duration": "3.300000",
+      "nb_read_frames": "66"
+    },
+    "sha256": "4c805ecb93d81a1b456d933953a9c54786fda822fa373f422640cfced5d1fbaf"
+  },
+  {
+    "task": "place_can_basket",
+    "condition": "combined",
+    "probe": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 240,
+      "r_frame_rate": "20/1",
+      "duration": "11.450000",
+      "nb_read_frames": "229"
+    },
+    "sha256": "506edfcc6bafa755587aa06a5e033abdd361d29418511b0df0a6cb417b9a56f2"
+  },
+  {
+    "task": "place_can_basket",
+    "condition": "rtc",
+    "probe": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 240,
+      "r_frame_rate": "20/1",
+      "duration": "11.300000",
+      "nb_read_frames": "226"
+    },
+    "sha256": "d61af0ca39c2c9a6f91a4ae224a4fbb197b59ddd4289711035401840beb9e7a6"
+  }
+]
