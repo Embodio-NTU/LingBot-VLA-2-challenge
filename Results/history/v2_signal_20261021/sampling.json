@@ -1,0 +1,828 @@
+{
+  "version": 2,
+  "policy": "ambiguity_frame_weighted",
+  "sidecars": "/mnt/cyh/lingbot-history-v2-20261021T042902Z/fk_sidecars",
+  "marked_weight": 2.5,
+  "total_frames": 549787,
+  "marked_frames": 250282,
+  "total_weight": 925210.0,
+  "tasks": [
+    {
+      "task": "adjust_bottle",
+      "frames": 7188,
+      "marked": 2332,
+      "marked_fraction": 0.32442960489705064,
+      "weight_sum": 10686.0,
+      "counts": {
+        "reversal": 577,
+        "pause": 1710,
+        "gripper": 1050,
+        "any": 2332
+      },
+      "weight_sha256": "5cb817e1e6c079d54c5ed663c025c5ffa1212477f0d342a54267ac02ce032d22",
+      "original_sampling_fraction": 0.013074154172434052,
+      "weighted_sampling_fraction": 0.01154981031333427
+    },
+    {
+      "task": "beat_block_hammer",
+      "frames": 5682,
+      "marked": 2071,
+      "marked_fraction": 0.36448433650123196,
+      "weight_sum": 8788.5,
+      "counts": {
+        "reversal": 498,
+        "pause": 1528,
+        "gripper": 1050,
+        "any": 2071
+      },
+      "weight_sha256": "e9e177ff03e21f1d97ffb633956a4997327ccf92d8a7a1bb9d7918fcdc4a8dd2",
+      "original_sampling_fraction": 0.010334911520279672,
+      "weighted_sampling_fraction": 0.009498924568476346
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "frames": 23041,
+      "marked": 9865,
+      "marked_fraction": 0.42814981988628964,
+      "weight_sum": 37838.5,
+      "counts": {
+        "reversal": 1492,
+        "pause": 8118,
+        "gripper": 6300,
+        "any": 9865
+      },
+      "weight_sha256": "f322643ddf8381d238744ff444169278bc5a7119edc1fb8f3e02a95219773249",
+      "original_sampling_fraction": 0.041908957468983446,
+      "weighted_sampling_fraction": 0.04089720171636709
+    },
+    {
+      "task": "blocks_ranking_size",
+      "frames": 23170,
+      "marked": 9969,
+      "marked_fraction": 0.43025463962019855,
+      "weight_sum": 38123.5,
+      "counts": {
+        "reversal": 1589,
+        "pause": 8165,
+        "gripper": 6300,
+        "any": 9969
+      },
+      "weight_sha256": "6e93cac70fa25246bb27e7a93eb226a1e1a6e91be8be5bc03727ee3457324ad6",
+      "original_sampling_fraction": 0.042143593791777546,
+      "weighted_sampling_fraction": 0.04120523989148409
+    },
+    {
+      "task": "click_alarmclock",
+      "frames": 4252,
+      "marked": 2650,
+      "marked_fraction": 0.6232361241768579,
+      "weight_sum": 8227.0,
+      "counts": {
+        "reversal": 1273,
+        "pause": 1455,
+        "gripper": 1050,
+        "any": 2650
+      },
+      "weight_sha256": "21cb250fafdec27d5792174c66ad8bdcb0d8ede9ae7f654bbecb6b51d36965cf",
+      "original_sampling_fraction": 0.007733904221089258,
+      "weighted_sampling_fraction": 0.008892035321710746
+    },
+    {
+      "task": "click_bell",
+      "frames": 3855,
+      "marked": 2383,
+      "marked_fraction": 0.6181582360570688,
+      "weight_sum": 7429.5,
+      "counts": {
+        "reversal": 1030,
+        "pause": 1429,
+        "gripper": 1050,
+        "any": 2383
+      },
+      "weight_sha256": "25275f55cc17c54c59e234656a40816b045d82d3528236d8d5a6734a3253cb23",
+      "original_sampling_fraction": 0.007011806390474856,
+      "weighted_sampling_fraction": 0.008030068849234228
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "frames": 12122,
+      "marked": 5668,
+      "marked_fraction": 0.46757960732552384,
+      "weight_sum": 20624.0,
+      "counts": {
+        "reversal": 2753,
+        "pause": 2942,
+        "gripper": 1974,
+        "any": 5668
+      },
+      "weight_sha256": "556ace70048987087fcab02f148c6d8f4e1dceeb3262449785465e2c5a85b914",
+      "original_sampling_fraction": 0.022048538797752586,
+      "weighted_sampling_fraction": 0.022291155521449186
+    },
+    {
+      "task": "grab_roller",
+      "frames": 4728,
+      "marked": 1972,
+      "marked_fraction": 0.4170896785109983,
+      "weight_sum": 7686.0,
+      "counts": {
+        "reversal": 499,
+        "pause": 1532,
+        "gripper": 1050,
+        "any": 1972
+      },
+      "weight_sha256": "b3f70fd0d89d1c11c81a3a16b10ea5a216c80aa638e964b1e68ab5d2dec7c90a",
+      "original_sampling_fraction": 0.008599694063337255,
+      "weighted_sampling_fraction": 0.008307303206839528
+    },
+    {
+      "task": "handover_block",
+      "frames": 14084,
+      "marked": 6698,
+      "marked_fraction": 0.4755751207043454,
+      "weight_sum": 24131.0,
+      "counts": {
+        "reversal": 1346,
+        "pause": 5558,
+        "gripper": 4200,
+        "any": 6698
+      },
+      "weight_sha256": "65f3895ff6d573fbaf909f58aea7ac191f91e4a0b02499b94a06634e4630b9d5",
+      "original_sampling_fraction": 0.02561719356769076,
+      "weighted_sampling_fraction": 0.026081646328941537
+    },
+    {
+      "task": "handover_mic",
+      "frames": 11092,
+      "marked": 5340,
+      "marked_fraction": 0.4814280562567616,
+      "weight_sum": 19102.0,
+      "counts": {
+        "reversal": 1770,
+        "pause": 4250,
+        "gripper": 3150,
+        "any": 5340
+      },
+      "weight_sha256": "e4bcec33b7bd26f096a1d066fb891c700009b25bf610eab0b68ea610570da6f6",
+      "original_sampling_fraction": 0.020175085987846203,
+      "weighted_sampling_fraction": 0.020646123582754184
+    },
+    {
+      "task": "hanging_mug",
+      "frames": 16889,
+      "marked": 6836,
+      "marked_fraction": 0.40476049499674344,
+      "weight_sum": 27143.0,
+      "counts": {
+        "reversal": 950,
+        "pause": 5762,
+        "gripper": 4200,
+        "any": 6836
+      },
+      "weight_sha256": "a037497de4fb00cd60b32d682448d1246e48460a5777b8cf81d7ba9819fdf5dc",
+      "original_sampling_fraction": 0.030719169423795035,
+      "weighted_sampling_fraction": 0.029337123463862257
+    },
+    {
+      "task": "lift_pot",
+      "frames": 5554,
+      "marked": 3236,
+      "marked_fraction": 0.5826431400792221,
+      "weight_sum": 10408.0,
+      "counts": {
+        "reversal": 502,
+        "pause": 2619,
+        "gripper": 1050,
+        "any": 3236
+      },
+      "weight_sha256": "b83ca2b4ae05f3000b473b25adbeb84e130fcac027d6de9244c9b2723e5827c0",
+      "original_sampling_fraction": 0.010102094083708782,
+      "weighted_sampling_fraction": 0.011249337988132425
+    },
+    {
+      "task": "move_can_pot",
+      "frames": 7568,
+      "marked": 3074,
+      "marked_fraction": 0.40618393234672306,
+      "weight_sum": 12179.0,
+      "counts": {
+        "reversal": 224,
+        "pause": 2760,
+        "gripper": 2100,
+        "any": 3074
+      },
+      "weight_sha256": "13cda0b90399b91e8f118fb82ed951b65410a7bce716dc038f54d03a17ec0faa",
+      "original_sampling_fraction": 0.013765330937253881,
+      "weighted_sampling_fraction": 0.013163498016666487
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "frames": 7345,
+      "marked": 3363,
+      "marked_fraction": 0.4578624914908101,
+      "weight_sum": 12389.5,
+      "counts": {
+        "reversal": 546,
+        "pause": 2733,
+        "gripper": 2100,
+        "any": 3363
+      },
+      "weight_sha256": "653c8f88b297cda9b40b01b5b573f97ae3b3e044fd99d22a86b742fc0d37cc79",
+      "original_sampling_fraction": 0.013359719309478034,
+      "weighted_sampling_fraction": 0.013391013931972201
+    },
+    {
+      "task": "move_playingcard_away",
+      "frames": 5884,
+      "marked": 3070,
+      "marked_fraction": 0.5217539089055064,
+      "weight_sum": 10489.0,
+      "counts": {
+        "reversal": 626,
+        "pause": 2648,
+        "gripper": 2100,
+        "any": 3070
+      },
+      "weight_sha256": "14a8a50c869e3c17a30de81e42daa6361b4e923dea7544af5639ea3010aab451",
+      "original_sampling_fraction": 0.010702326537368108,
+      "weighted_sampling_fraction": 0.011336885680007782
+    },
+    {
+      "task": "move_stapler_pad",
+      "frames": 7749,
+      "marked": 3284,
+      "marked_fraction": 0.4237966189185701,
+      "weight_sum": 12675.0,
+      "counts": {
+        "reversal": 422,
+        "pause": 2782,
+        "gripper": 2100,
+        "any": 3284
+      },
+      "weight_sha256": "34e9fa593bccf285bc2a9c2a5bd7b6086d51199f938d1eccd0af18f7bbf2a073",
+      "original_sampling_fraction": 0.014094549343654906,
+      "weighted_sampling_fraction": 0.013699592524940284
+    },
+    {
+      "task": "open_laptop",
+      "frames": 10412,
+      "marked": 7201,
+      "marked_fraction": 0.6916058394160584,
+      "weight_sum": 21213.5,
+      "counts": {
+        "reversal": 2562,
+        "pause": 5767,
+        "gripper": 1050,
+        "any": 7201
+      },
+      "weight_sha256": "6d75d8fea03620a0d90df6d5e4acee23b83249726674026820adadfd3cc58ad7",
+      "original_sampling_fraction": 0.01893824335606335,
+      "weighted_sampling_fraction": 0.022928308167875402
+    },
+    {
+      "task": "open_microwave",
+      "frames": 24333,
+      "marked": 19239,
+      "marked_fraction": 0.7906546665022809,
+      "weight_sum": 53191.5,
+      "counts": {
+        "reversal": 7632,
+        "pause": 15780,
+        "gripper": 1092,
+        "any": 19239
+      },
+      "weight_sha256": "b9a4348b9a161cf9e6fbdfef309c40845ed482718c0b96f37df2edbd97f4ab00",
+      "original_sampling_fraction": 0.04425895846937086,
+      "weighted_sampling_fraction": 0.05749127225170502
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "frames": 6060,
+      "marked": 2150,
+      "marked_fraction": 0.3547854785478548,
+      "weight_sum": 9285.0,
+      "counts": {
+        "reversal": 582,
+        "pause": 1594,
+        "gripper": 1050,
+        "any": 2150
+      },
+      "weight_sha256": "34a69e866ec38c729c597e0cc9e459e3a850b6095579dabc7d7cf9cdcfeb0851",
+      "original_sampling_fraction": 0.011022450512653083,
+      "weighted_sampling_fraction": 0.010035559494601226
+    },
+    {
+      "task": "pick_dual_bottles",
+      "frames": 6129,
+      "marked": 2240,
+      "marked_fraction": 0.3654756077663567,
+      "weight_sum": 9489.0,
+      "counts": {
+        "reversal": 679,
+        "pause": 1615,
+        "gripper": 1050,
+        "any": 2240
+      },
+      "weight_sha256": "15f01bd8df989c65be23a7b95a39b4a9f355ccd51f8ac4552b69fecf48eb920e",
+      "original_sampling_fraction": 0.011147953662054578,
+      "weighted_sampling_fraction": 0.010256049977842869
+    },
+    {
+      "task": "place_a2b_left",
+      "frames": 7451,
+      "marked": 3220,
+      "marked_fraction": 0.43215675748221716,
+      "weight_sum": 12281.0,
+      "counts": {
+        "reversal": 421,
+        "pause": 2737,
+        "gripper": 2100,
+        "any": 3220
+      },
+      "weight_sha256": "83198e3dcc00a6e7896abf67304a280db13da2b373a573037db856e398ec186b",
+      "original_sampling_fraction": 0.013552521249138303,
+      "weighted_sampling_fraction": 0.013273743258287308
+    },
+    {
+      "task": "place_a2b_right",
+      "frames": 7349,
+      "marked": 3297,
+      "marked_fraction": 0.44863246700231324,
+      "weight_sum": 12294.5,
+      "counts": {
+        "reversal": 498,
+        "pause": 2727,
+        "gripper": 2100,
+        "any": 3297
+      },
+      "weight_sha256": "282948dcb605aa560b38e2b6ff87ce84362fe5b7aaefe14455c9513a8d9c6e7d",
+      "original_sampling_fraction": 0.013366994854370874,
+      "weighted_sampling_fraction": 0.013288334540266534
+    },
+    {
+      "task": "place_bread_basket",
+      "frames": 11956,
+      "marked": 5768,
+      "marked_fraction": 0.48243559718969553,
+      "weight_sum": 20608.0,
+      "counts": {
+        "reversal": 1280,
+        "pause": 4468,
+        "gripper": 3234,
+        "any": 5768
+      },
+      "weight_sha256": "4393460eba830fae6abc74affe8ec7616324cdeb06c5125bd6b0858bb56a7659",
+      "original_sampling_fraction": 0.02174660368469971,
+      "weighted_sampling_fraction": 0.022273862150214548
+    },
+    {
+      "task": "place_bread_skillet",
+      "frames": 8277,
+      "marked": 3265,
+      "marked_fraction": 0.39446659417663404,
+      "weight_sum": 13174.5,
+      "counts": {
+        "reversal": 363,
+        "pause": 2883,
+        "gripper": 2100,
+        "any": 3265
+      },
+      "weight_sha256": "9e988d3780067d0170861f4e82013c1a3435c5a5f1c57097e13079ea749532f8",
+      "original_sampling_fraction": 0.015054921269509828,
+      "weighted_sampling_fraction": 0.014239469958171658
+    },
+    {
+      "task": "place_burger_fries",
+      "frames": 12046,
+      "marked": 5904,
+      "marked_fraction": 0.4901212020587747,
+      "weight_sum": 20902.0,
+      "counts": {
+        "reversal": 1861,
+        "pause": 4173,
+        "gripper": 3150,
+        "any": 5904
+      },
+      "weight_sha256": "003713836ecc39d9d29e549498e2adee1f79a124e363adcc6de01158b25bafd5",
+      "original_sampling_fraction": 0.021910303444788618,
+      "weighted_sampling_fraction": 0.02259162784665103
+    },
+    {
+      "task": "place_can_basket",
+      "frames": 12618,
+      "marked": 5893,
+      "marked_fraction": 0.467031225233793,
+      "weight_sum": 21457.5,
+      "counts": {
+        "reversal": 459,
+        "pause": 5388,
+        "gripper": 3150,
+        "any": 5893
+      },
+      "weight_sha256": "be763dd13c3b9d0900756fdd67ed895fb5ec2f6e0235d2953bce0134e55e243c",
+      "original_sampling_fraction": 0.022950706364464783,
+      "weighted_sampling_fraction": 0.02319203207920364
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "frames": 14375,
+      "marked": 7042,
+      "marked_fraction": 0.4898782608695652,
+      "weight_sum": 24938.0,
+      "counts": {
+        "reversal": 2780,
+        "pause": 4332,
+        "gripper": 3150,
+        "any": 7042
+      },
+      "weight_sha256": "14b1636b53b2307cbce012c4d351e7da50c2686a285cdc39d408fecc7c2289d3",
+      "original_sampling_fraction": 0.026146489458644895,
+      "weighted_sampling_fraction": 0.026953880740588625
+    },
+    {
+      "task": "place_container_plate",
+      "frames": 7934,
+      "marked": 3195,
+      "marked_fraction": 0.4026972523317368,
+      "weight_sum": 12726.5,
+      "counts": {
+        "reversal": 290,
+        "pause": 2825,
+        "gripper": 2100,
+        "any": 3195
+      },
+      "weight_sha256": "eaeea771abb827171a95516913bf6b13e324e0e56583810dea1b92135e35829f",
+      "original_sampling_fraction": 0.014431043294948771,
+      "weighted_sampling_fraction": 0.013755255563601777
+    },
+    {
+      "task": "place_dual_shoes",
+      "frames": 11510,
+      "marked": 4932,
+      "marked_fraction": 0.42849695916594266,
+      "weight_sum": 18908.0,
+      "counts": {
+        "reversal": 916,
+        "pause": 4130,
+        "gripper": 3150,
+        "any": 4932
+      },
+      "weight_sha256": "c15121f7138b6b0dffe4a35c3b3ddf03b7c54d4f655c8976bb1d5fb2d7941a2d",
+      "original_sampling_fraction": 0.020935380429148016,
+      "weighted_sampling_fraction": 0.020436441456534192
+    },
+    {
+      "task": "place_empty_cup",
+      "frames": 8617,
+      "marked": 4819,
+      "marked_fraction": 0.559243356156435,
+      "weight_sum": 15845.5,
+      "counts": {
+        "reversal": 655,
+        "pause": 3905,
+        "gripper": 2100,
+        "any": 4819
+      },
+      "weight_sha256": "6996187a9d9e7dabad7fb77ff92fec670fd9237981707a98da3c523be8e04e9d",
+      "original_sampling_fraction": 0.015673342585401255,
+      "weighted_sampling_fraction": 0.017126382118654145
+    },
+    {
+      "task": "place_fan",
+      "frames": 7358,
+      "marked": 3468,
+      "marked_fraction": 0.4713237292742593,
+      "weight_sum": 12560.0,
+      "counts": {
+        "reversal": 763,
+        "pause": 2757,
+        "gripper": 2100,
+        "any": 3468
+      },
+      "weight_sha256": "d8bffeb4d8e73a5ecb0f02fd19d885b6269d8fb146bddfa1bb373e781107dd09",
+      "original_sampling_fraction": 0.013383364830379765,
+      "weighted_sampling_fraction": 0.01357529641919132
+    },
+    {
+      "task": "place_mouse_pad",
+      "frames": 7531,
+      "marked": 3269,
+      "marked_fraction": 0.4340725003319612,
+      "weight_sum": 12434.5,
+      "counts": {
+        "reversal": 442,
+        "pause": 2745,
+        "gripper": 2100,
+        "any": 3269
+      },
+      "weight_sha256": "15d39030c3b5da6e47da6fbab751c3cbef1dc293842a07d056a234c7a9be5c90",
+      "original_sampling_fraction": 0.01369803214699511,
+      "weighted_sampling_fraction": 0.013439651538569622
+    },
+    {
+      "task": "place_object_basket",
+      "frames": 12298,
+      "marked": 4925,
+      "marked_fraction": 0.40047162140185394,
+      "weight_sum": 19685.5,
+      "counts": {
+        "reversal": 572,
+        "pause": 4311,
+        "gripper": 3150,
+        "any": 4925
+      },
+      "weight_sha256": "a64e12a2446bf18e71f25bd80bcbd34116c0e5e42603a6f0674901c366122021",
+      "original_sampling_fraction": 0.02236866277303756,
+      "weighted_sampling_fraction": 0.02127679121496741
+    },
+    {
+      "task": "place_object_scale",
+      "frames": 7266,
+      "marked": 3392,
+      "marked_fraction": 0.4668318194329755,
+      "weight_sum": 12354.0,
+      "counts": {
+        "reversal": 633,
+        "pause": 2704,
+        "gripper": 2100,
+        "any": 3392
+      },
+      "weight_sha256": "2a5569be6c1c13e46b4a01e455a681585829a1185bf5c9a1abffe40d3c50a7ec",
+      "original_sampling_fraction": 0.013216027297844438,
+      "weighted_sampling_fraction": 0.013352644264545346
+    },
+    {
+      "task": "place_object_stand",
+      "frames": 6952,
+      "marked": 3093,
+      "marked_fraction": 0.44490794016110474,
+      "weight_sum": 11591.5,
+      "counts": {
+        "reversal": 341,
+        "pause": 2663,
+        "gripper": 2100,
+        "any": 3093
+      },
+      "weight_sha256": "d446fa64e7229908c55b49d041f9b35f38f0891258600f080c3787786d668703",
+      "original_sampling_fraction": 0.012644897023756473,
+      "weighted_sampling_fraction": 0.0125285070416446
+    },
+    {
+      "task": "place_phone_stand",
+      "frames": 6357,
+      "marked": 3557,
+      "marked_fraction": 0.5595406638351423,
+      "weight_sum": 11692.5,
+      "counts": {
+        "reversal": 1028,
+        "pause": 2673,
+        "gripper": 2100,
+        "any": 3557
+      },
+      "weight_sha256": "3437a1959c7bb1263771b5770187f5531e31fc39b790793a79cddb5776def95f",
+      "original_sampling_fraction": 0.011562659720946476,
+      "weighted_sampling_fraction": 0.012637671447563255
+    },
+    {
+      "task": "place_shoe",
+      "frames": 8982,
+      "marked": 4317,
+      "marked_fraction": 0.48062792251169006,
+      "weight_sum": 15457.5,
+      "counts": {
+        "reversal": 364,
+        "pause": 3890,
+        "gripper": 2100,
+        "any": 4317
+      },
+      "weight_sha256": "be72e1faf250118de13651a114e30f63980326e9315bd2059fa044184a0a14c0",
+      "original_sampling_fraction": 0.016337236056872935,
+      "weighted_sampling_fraction": 0.016707017866214157
+    },
+    {
+      "task": "press_stapler",
+      "frames": 5953,
+      "marked": 3680,
+      "marked_fraction": 0.6181757097261885,
+      "weight_sum": 11473.0,
+      "counts": {
+        "reversal": 0,
+        "pause": 3680,
+        "gripper": 1050,
+        "any": 3680
+      },
+      "weight_sha256": "5db6419d485be733e582aa6571b3d67600bf79af0e75cb343eeb610ab06f4388",
+      "original_sampling_fraction": 0.010827829686769604,
+      "weighted_sampling_fraction": 0.012400428010938058
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "frames": 31231,
+      "marked": 13851,
+      "marked_fraction": 0.4435016490025936,
+      "weight_sum": 52007.5,
+      "counts": {
+        "reversal": 959,
+        "pause": 12727,
+        "gripper": 9954,
+        "any": 13851
+      },
+      "weight_sha256": "f291d126c0a50d4b3c8c3075f10e9e571d418ece29cefa44785b7713c17e4da3",
+      "original_sampling_fraction": 0.05680563563707399,
+      "weighted_sampling_fraction": 0.05621156278034176
+    },
+    {
+      "task": "put_object_cabinet",
+      "frames": 13460,
+      "marked": 6571,
+      "marked_fraction": 0.48818722139673104,
+      "weight_sum": 23316.5,
+      "counts": {
+        "reversal": 2338,
+        "pause": 4248,
+        "gripper": 3150,
+        "any": 6571
+      },
+      "weight_sha256": "d4ccf5366162b6394fc2d5d588b5e09e88dfc8ea17d3bcf042f21d346ab98784",
+      "original_sampling_fraction": 0.024482208564407672,
+      "weighted_sampling_fraction": 0.025201305649528216
+    },
+    {
+      "task": "rotate_qrcode",
+      "frames": 7724,
+      "marked": 3228,
+      "marked_fraction": 0.41791817711030554,
+      "weight_sum": 12566.0,
+      "counts": {
+        "reversal": 415,
+        "pause": 2760,
+        "gripper": 2100,
+        "any": 3228
+      },
+      "weight_sha256": "bcab8eb0ceb0af0e9541424822636738c478c3a303d4de7c1f3599152e40bce2",
+      "original_sampling_fraction": 0.014049077188074655,
+      "weighted_sampling_fraction": 0.013581781433404308
+    },
+    {
+      "task": "scan_object",
+      "frames": 8463,
+      "marked": 2563,
+      "marked_fraction": 0.30284768994446415,
+      "weight_sum": 12307.5,
+      "counts": {
+        "reversal": 531,
+        "pause": 2049,
+        "gripper": 1050,
+        "any": 2563
+      },
+      "weight_sha256": "c6d3e885ff8831165b65302b6f21ca6f11b9d0c4bc8839b152cca40a2073e4fa",
+      "original_sampling_fraction": 0.015393234107026903,
+      "weighted_sampling_fraction": 0.013302385404394677
+    },
+    {
+      "task": "shake_bottle",
+      "frames": 12436,
+      "marked": 2190,
+      "marked_fraction": 0.17610164039884207,
+      "weight_sum": 15721.0,
+      "counts": {
+        "reversal": 172,
+        "pause": 2024,
+        "gripper": 1050,
+        "any": 2190
+      },
+      "weight_sha256": "038775c1c8e6a331343862ea00e23d566cf94d6fa124d32505f1d6b055492be0",
+      "original_sampling_fraction": 0.02261966907184055,
+      "weighted_sampling_fraction": 0.01699181807373461
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "frames": 13911,
+      "marked": 2582,
+      "marked_fraction": 0.18560851125008987,
+      "weight_sum": 17784.0,
+      "counts": {
+        "reversal": 465,
+        "pause": 2148,
+        "gripper": 1050,
+        "any": 2582
+      },
+      "weight_sha256": "51bd304860a583294ce6191ef8bf7a25e4fda7bac33c6c2d491555d8f97ec1e0",
+      "original_sampling_fraction": 0.025302526251075416,
+      "weighted_sampling_fraction": 0.01922158212730083
+    },
+    {
+      "task": "stack_blocks_three",
+      "frames": 23619,
+      "marked": 10269,
+      "marked_fraction": 0.4347770862441255,
+      "weight_sum": 39022.5,
+      "counts": {
+        "reversal": 1762,
+        "pause": 8245,
+        "gripper": 6300,
+        "any": 10269
+      },
+      "weight_sha256": "7068847dd91c65dbbacc905fbf4741d5e2bb561937c00e8e39d7cb0944f93e0e",
+      "original_sampling_fraction": 0.04296027370599887,
+      "weighted_sampling_fraction": 0.042176911187730357
+    },
+    {
+      "task": "stack_blocks_two",
+      "frames": 15647,
+      "marked": 6611,
+      "marked_fraction": 0.42250910717709467,
+      "weight_sum": 25563.5,
+      "counts": {
+        "reversal": 878,
+        "pause": 5550,
+        "gripper": 4200,
+        "any": 6611
+      },
+      "weight_sha256": "675c5cb2f9005c68a77eeb3d3b57aaba697083d263d96471cc0ed3a83f4421ef",
+      "original_sampling_fraction": 0.028460112734568114,
+      "weighted_sampling_fraction": 0.02762994347229278
+    },
+    {
+      "task": "stack_bowls_three",
+      "frames": 23550,
+      "marked": 10237,
+      "marked_fraction": 0.43469214437367304,
+      "weight_sum": 38905.5,
+      "counts": {
+        "reversal": 1943,
+        "pause": 8048,
+        "gripper": 6300,
+        "any": 10237
+      },
+      "weight_sha256": "5e2b235f8d5e0c8b1f4fa64378d9231694f8d78b0546c3e2c9038debf54a973c",
+      "original_sampling_fraction": 0.042834770556597374,
+      "weighted_sampling_fraction": 0.04205045341057706
+    },
+    {
+      "task": "stack_bowls_two",
+      "frames": 15637,
+      "marked": 6759,
+      "marked_fraction": 0.4322440365799066,
+      "weight_sum": 25775.5,
+      "counts": {
+        "reversal": 1168,
+        "pause": 5419,
+        "gripper": 4200,
+        "any": 6759
+      },
+      "weight_sha256": "25f41e77770173a306982c089aa792b4085f0242e729c40ddf5cb4c7ad98a8dc",
+      "original_sampling_fraction": 0.028441923872336013,
+      "weighted_sampling_fraction": 0.027859080641151737
+    },
+    {
+      "task": "stamp_seal",
+      "frames": 7279,
+      "marked": 3088,
+      "marked_fraction": 0.424234098090397,
+      "weight_sum": 11911.0,
+      "counts": {
+        "reversal": 331,
+        "pause": 2682,
+        "gripper": 2100,
+        "any": 3088
+      },
+      "weight_sha256": "761f28b620f5d6ada01a311171177e12e1a4092f700a5790949c9fc6033bda85",
+      "original_sampling_fraction": 0.013239672818746169,
+      "weighted_sampling_fraction": 0.01287383404848629
+    },
+    {
+      "task": "turn_switch",
+      "frames": 4863,
+      "marked": 2656,
+      "marked_fraction": 0.5461649187744191,
+      "weight_sum": 8847.0,
+      "counts": {
+        "reversal": 137,
+        "pause": 2542,
+        "gripper": 950,
+        "any": 2656
+      },
+      "weight_sha256": "8342db48b51016db14c779f0190c9e03e108ea510c479ffd9da650613eed4dc2",
+      "original_sampling_fraction": 0.008845243703470616,
+      "weighted_sampling_fraction": 0.009562153457052993
+    }
+  ],
+  "rules": {
+    "primary_joints": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9
+    ],
+    "reversal_mean_window": 3,
+    "reversal_min_rad": 0.002,
+    "event_radius": 10,
+    "pause_arm_l2_rad_per_step": 0.002,
+    "pause_min_steps": 3,
+    "gripper_normalized_threshold": 0.5
+  },
+  "manifest_sha256": "4a3d8889720dbfff26743243831752c8cab7101efd96f5513bfb9ca3126ec2d4"
+}

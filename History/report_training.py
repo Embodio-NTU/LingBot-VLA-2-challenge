@@ -105,7 +105,7 @@ def main(a):
                 h['history_first']=aggregated[0];h['history_last']=aggregated[-1]
                 h['gradient50']=[r for r in aggregated if r['step']==8050]
     ax[2,0].set_title('History residual / original state token norm')
-    ax[2,1].set_title('Zero-initialized output layer norm')
+    ax[2,1].set_title('History output projection weight norm')
     labels=list(states)
     for left in labels:
         for right in labels:
@@ -131,6 +131,10 @@ def main(a):
         ''.join(f"| {label} | {r['status']} | {r['last_step']} | {r['steps']} | {r['final_100_loss']:.7f} |\n" for label,r in report['arms'].items())+
         '\nMicrobatch P95 values are averaged across ranks; they are not a global sample P95. '+
         'Residual means include strict-bypass examples. Per-step CSV and training.json preserve the evidence.\n')
+    if any((Path(attempt['run'])/'output/fixed_probes_rank0.jsonl').exists()
+           for state in states.values() for attempt in state['attempts']):
+        from History.report_v2_training import write
+        write(out,states,metrics)
     print(json.dumps(report,indent=2))
 
 
