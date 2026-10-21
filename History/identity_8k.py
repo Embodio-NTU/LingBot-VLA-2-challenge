@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import yaml
 from History.memory import HistoryEncoder
-from History.target_memory import target_features,ARM_INDICES
+from History.target_memory import target_features,target_spec,ARM_INDICES
 
 
 def main(a):
@@ -39,12 +39,16 @@ def main(a):
         if state_residual is not None:raise AssertionError('Baseline must not receive history')
         return original(self,state,noisy_actions,timestep)
     base=types.MethodType(baseline,flow)
-    stats=json.loads(Path(a.history_norm).read_text());encoder=HistoryEncoder(stats['mean'],stats['std']).to('cuda').eval()
+    stats=json.loads(Path(a.history_norm).read_text());spec=target_spec(stats['kind'])
+    encoder=HistoryEncoder(stats['mean'],stats['std'],kind=stats['kind']).to('cuda').eval()
     records=[]
     for task,cache in [('click_bell',a.bell_cache),('lift_pot',a.lift_cache),('move_can_pot',a.move_cache)]:
         frames=[]
-        for t in [60]+list(range(57,29,-3)):
-            with (Path(cache)/f'{t}.pkl').open('rb') as f:frames.append(pickle.load(f))
+        for frame_step in [60]+[60-offset for offset in spec['offsets']]:
+            if frame_step < 0:
+                frames.append(None)
+            else:
+                with (Path(cache)/f'{frame_step}.pkl').open('rb') as stream:frames.append(pickle.load(stream))
         row=frames[0]
         obs={'observation.images.cam_high':row['observation']['head_camera']['rgb'],
              'observation.images.cam_left_wrist':row['observation']['left_camera']['rgb'],
@@ -55,9 +59,10 @@ def main(a):
             x=prepared[k];return x.unsqueeze(0).cuda()
         args=[batch('images').to(dtype),batch('img_masks'),batch('lang_tokens'),batch('lang_masks'),batch('state').to(dtype)]
         grid=prepared.get('image_grid_thw');grid=None if grid is None else grid.cuda().long()
-        raw=torch.tensor(np.stack([v['joint_action']['vector'][list(ARM_INDICES)] for v in frames]),dtype=torch.float32,device='cuda')[None]
+        raw=torch.tensor(np.stack([frame['joint_action']['vector'][list(ARM_INDICES)] if frame is not None else np.zeros(12) for frame in frames]),dtype=torch.float32,device='cuda')[None]
+        valid=torch.tensor([[frame is not None for frame in frames[1:]]],device='cuda') if stats['kind']=='target_sparse96' else None
         token=torch.zeros(1,768,device='cuda',dtype=dtype)
-        with torch.inference_mode(): _,residual=encoder(target_features(raw),torch.ones(1,device='cuda',dtype=torch.bool),token)
+        with torch.inference_mode(): _,residual=encoder(target_features(raw,valid=valid,kind=stats['kind']),torch.ones(1,device='cuda',dtype=torch.bool),token)
         noise=torch.randn((1,50,55),generator=torch.Generator().manual_seed(42)).to(device='cuda',dtype=dtype)
         def infer(method,res=None):
             flow.embed_suffix=method

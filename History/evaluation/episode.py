@@ -89,7 +89,8 @@ def run(a):
         assert meta['precision']=='bf16' and meta['vision_attention']=='flash_attention_2'
         assert meta['moe_backend']=='robby_fixed_order_v1'
         assert not any(meta[k] for k in ['temporal_ensemble','rtc','async_inference','policy_action_interpolation'])
-        has_history=meta['history_kind']=='target'
+        has_history=meta['history_kind'] in ('target','target_sparse96')
+        history=TargetEpisodeHistory(kind=meta['history_kind'] if has_history else 'target')
         assert has_history==job['has_history'],'Wrong history model'
         client.infer(dict(reset=True,robo_name='robotwin',policy_seed=0,_eval_k=job['k'],_history_mode=job['history_mode']))
         obs=env.get_obs();history.reset(obs['joint_action']['vector'])
@@ -109,7 +110,7 @@ def run(a):
             response=client.infer(request);actions=np.asarray(response['action'])
             assert actions.shape==(50,14) and np.isfinite(actions).all()
             used=bool(response['history_used'])
-            assert used==(has_history and steps>=30 and job['history_mode']!='off'),'Unexpected history bypass'
+            assert used==(has_history and history.eligible() and job['history_mode']!='off'),'Unexpected history bypass'
             history.acknowledge(used)
             calls+=1;before=steps;previous_steps=steps
             state_before=np.asarray(obs['joint_action']['vector']).copy()

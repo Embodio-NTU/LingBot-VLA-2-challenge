@@ -50,7 +50,7 @@ def main(a):
         if a.history != (h is not None):
             raise ValueError('History/control checkpoint mismatch')
         if h:
-            if h['kind']!='target' or h['updates']!=step-8000:
+            if h['kind'] not in ('target','target_sparse96') or h['updates']!=step-8000:
                 raise ValueError('Wrong history kind/updates')
             common={k:h[k] for k in ['encoder','optimizer','updates','normalization_sha256','dropout','lr_multiplier','kind']}
             hh=fingerprint(common)

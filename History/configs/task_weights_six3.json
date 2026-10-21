@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "policy": "task_uniform_then_frame_uniform",
+  "default_weight": 1,
+  "weights": {
+    "click_bell": 3,
+    "click_alarmclock": 3,
+    "lift_pot": 3,
+    "move_can_pot": 3,
+    "press_stapler": 3,
+    "stamp_seal": 3
+  }
+}

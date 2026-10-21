@@ -21,7 +21,7 @@ def main(a):
                 'observation.images.cam_right_wrist':x['observation']['right_camera']['rgb'],
                 'observation.state':x['joint_action']['vector'],'task':'click the bell',
                 '_executed_step':t,'_executed_since_last':t}
-    buffers=TargetEpisodeHistory();buffers.reset(frames[0]['joint_action']['vector'])
+    buffers=TargetEpisodeHistory(kind=a.kind);buffers.reset(frames[0]['joint_action']['vector'])
     request0=dict(obs(0),**buffers.request())
     for t in range(1,36):buffers.append(t,frames[t]['joint_action']['vector'])
     request35=dict(obs(35),**buffers.request())
@@ -36,7 +36,7 @@ def main(a):
             bad={k:v for k,v in request35.items() if k!='history_raw'}
             try:infer(bad)
             except RuntimeError as exc:
-                assert 'Missing/nonfinite target history' in str(exc)
+                assert 'Missing/nonfinite' in str(exc)
                 proof[mode]=dict(expected_error=str(exc))
             else:raise AssertionError('Mature missing history silently bypassed')
             client._ws.close()
@@ -62,4 +62,5 @@ def main(a):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cache',required=True);p.add_argument('--output',required=True);p.add_argument('--port',type=int,required=True)
+    p.add_argument('--kind',choices=['target','target_sparse96'],default='target')
     main(p.parse_args())

@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 import torch.distributed as dist
 from .memory import HistoryEncoder, history_enabled
-from .target_memory import target_features
+from .target_memory import target_features, target_spec
 
 
 class HistoryTraining:
@@ -21,10 +21,13 @@ class HistoryTraining:
         if not self.enabled:return
         content=(Path(args.history_sidecars)/'normalization.json').read_bytes()
         self.norm_hash=hashlib.sha256(content).hexdigest();stats=json.loads(content)
-        if stats['kind']!='target':raise ValueError('Expected target memory sidecars')
+        self.kind=stats['kind'];self.spec=target_spec(self.kind)
+        if tuple(stats['offsets'])!=self.spec['offsets']:raise ValueError('Target offsets mismatch')
+        if self.kind=='target_sparse96' and any(stats[key]!=self.spec[key] for key in ('age_scale','input_dim','min_valid')):
+            raise ValueError('Sparse target contract mismatch')
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
             torch.manual_seed(8042)
-            self.encoder=HistoryEncoder(stats['mean'],stats['std']).cuda()
+            self.encoder=HistoryEncoder(stats['mean'],stats['std'],kind=self.kind).cuda()
         self.generator=torch.Generator(device='cuda').manual_seed(90042+self.rank)
         self.optimizer=torch.optim.AdamW(self.encoder.parameters(),lr=args.lr*args.history_lr_multiplier,betas=(.9,.95),eps=1e-8,weight_decay=0)
         if self.world>1:
@@ -34,11 +37,15 @@ class HistoryTraining:
 
     def prepare(self,batch):
         if not self.enabled:return
-        raw=batch.pop('history_raw').float();valid=batch.pop('history_valid').bool()
+        raw=batch.pop('history_raw').float();frame_valid=batch.pop('history_valid').bool()
+        if frame_valid.shape != ((len(raw),10) if self.kind=='target_sparse96' else (len(raw),)):
+            raise ValueError('Training validity shape disagrees with history representation')
+        valid=frame_valid.sum(-1)>=self.spec['min_valid'] if self.kind=='target_sparse96' else frame_valid
         keep=history_enabled(valid,training=True,generator=self.generator,dropout=self.args.history_dropout)
         # Dropout samples never pass noise/geometry/encoder, including mixed batches.
-        features=torch.zeros(len(raw),10,19,device=raw.device)
-        if keep.any():features[keep]=target_features(raw[keep],generator=self.generator,noise_std=.002)
+        features=torch.zeros(len(raw),10,self.spec['input_dim'],device=raw.device)
+        if keep.any():features[keep]=target_features(raw[keep],generator=self.generator,noise_std=.002,
+            kind=self.kind,valid=frame_valid[keep] if self.kind=='target_sparse96' else None)
         zero=torch.zeros(len(raw),768,device=raw.device)
         _,res=self.encoder(features,keep,zero)
         batch['state_residual']=res
@@ -86,7 +93,7 @@ class HistoryTraining:
         if not self.enabled:return None
         return dict(encoder=self.encoder.state_dict(),optimizer=self.optimizer.state_dict(),updates=self.updates,
                     generator=self.generator.get_state(),normalization_sha256=self.norm_hash,
-                    dropout=self.args.history_dropout,lr_multiplier=self.args.history_lr_multiplier,kind='target')
+                    dropout=self.args.history_dropout,lr_multiplier=self.args.history_lr_multiplier,kind=self.kind)
 
     def load(self,extra,step):
         state=extra.get('history')
@@ -96,7 +103,7 @@ class HistoryTraining:
         if state is None:
             if step!=8000:raise ValueError('Missing history state outside baseline8k bootstrap')
             return
-        if state['normalization_sha256']!=self.norm_hash or state['kind']!='target':raise ValueError('History representation/statistics mismatch')
+        if state['normalization_sha256']!=self.norm_hash or state['kind']!=self.kind:raise ValueError('History representation/statistics mismatch')
         self.encoder.load_state_dict(state['encoder'],strict=True)
         self.optimizer.load_state_dict(state['optimizer']);self.updates=state['updates']
         self.generator.set_state(state['generator'].cpu())

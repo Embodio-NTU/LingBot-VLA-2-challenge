@@ -40,9 +40,12 @@ def relative_features(current, history, world_from_base):
 
 
 class HistoryEncoder(nn.Module):
-    def __init__(self, mean=None, std=None):
+    def __init__(self, mean=None, std=None, kind='target'):
         super().__init__()
-        self.frame = nn.Linear(19, 32)
+        from .target_memory import target_spec
+        self.spec = target_spec(kind)
+        self.kind = kind
+        self.frame = nn.Linear(self.spec['input_dim'], 32)
         self.temporal = nn.Linear(320, 64)
         self.output = nn.Linear(64, 768, bias=False)
         nn.init.zeros_(self.output.weight)
@@ -61,13 +64,19 @@ class HistoryEncoder(nn.Module):
             raise ValueError('Boolean enabled mask must have batch shape')
         if not enabled.any():
             return state_token, torch.zeros_like(state_token)
-        if features is None or features.shape != (len(state_token), 10, 19):
-            raise ValueError('Enabled history requires [B,10,19] features')
+        if features is None or features.shape != (len(state_token), 10, self.spec['input_dim']):
+            raise ValueError('Enabled history has incorrect feature shape')
         index = enabled.nonzero().flatten()
         x = features[index].to(device=self.mean.device, dtype=self.mean.dtype)
         if not torch.isfinite(x).all():
             raise ValueError('Enabled history is nonfinite')
-        x = torch.cat(((x[..., :18]-self.mean)/self.std, x[..., 18:]), -1)
+        normalized = (x[..., :18]-self.mean)/self.std
+        if self.spec['input_dim'] == 20:
+            valid = x[..., -1]
+            if not ((valid == 0) | (valid == 1)).all() or (valid.sum(-1) < 2).any():
+                raise ValueError('Enabled sparse memory needs at least two valid frames')
+            normalized = normalized.masked_fill(~valid.bool()[..., None], 0)
+        x = torch.cat((normalized, x[..., 18:]), -1)
         x = torch.nn.functional.silu(self.frame(x.to(self.frame.weight.dtype)))
         x = torch.nn.functional.silu(self.temporal(x.flatten(1)))
         encoded = self.output(x).to(state_token.dtype)

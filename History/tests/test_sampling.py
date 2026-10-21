@@ -1,0 +1,73 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+
+import torch
+from History.sampling import TaskWeightedSampler
+
+
+class SamplingTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.weights = Path(self.directory.name)/'weights.json'
+        self.weights.write_text(json.dumps(dict(version=1,policy='task_uniform_then_frame_uniform',
+            default_weight=1, weights={'focus':3})))
+        class Dataset:
+            original = SimpleNamespace(repo_ids=['/data/focus','/data/other'],
+                _datasets=[range(10000),range(90000)])
+            def __len__(self):return 100000
+        self.dataset = Dataset()
+
+    def sampler(self,rank=0,**kwargs):
+        return TaskWeightedSampler(self.dataset,weights_path=self.weights,
+            num_replicas=8,rank=rank,seed=42,**kwargs)
+
+    def test_task_weight_does_not_depend_on_trajectory_length(self):
+        sampler = self.sampler()
+        before = torch.get_rng_state().clone()
+        indices,tasks = sampler.indices()
+        self.assertTrue(torch.equal(before,torch.get_rng_state()))
+        self.assertLess(abs(float((tasks==0).float().mean())-.75),.01)
+        self.assertTrue(torch.equal(indices<10000,tasks==0))
+        self.assertLess(int(indices.max()),100000)
+
+    def test_paired_distributed_order_and_epoch_change(self):
+        sampler = self.sampler()
+        indices,_ = sampler.indices()
+        for rank in range(8):
+            history = self.sampler(rank)
+            control = self.sampler(rank)
+            self.assertEqual(list(history),list(control))
+            self.assertEqual(list(history),indices[rank::8].tolist())
+        sampler.set_epoch(1)
+        self.assertFalse(torch.equal(indices,sampler.indices()[0]))
+
+    def test_resume_cursor_contract_and_legacy_bootstrap(self):
+        sampler = self.sampler()
+        sampler.set_epoch(14)
+        iterator = iter(sampler)
+        for _ in range(73):next(iterator)
+        state = sampler.state_dict()
+        remaining = list(iterator)
+        resumed = self.sampler()
+        resumed.set_epoch(14)
+        resumed.load_state_dict(state)
+        self.assertEqual(list(resumed),remaining)
+        with self.assertRaises(ValueError):
+            self.sampler().load_state_dict({'yielded':73})
+        bootstrap = self.sampler(allow_legacy_resume=True)
+        bootstrap.set_epoch(14)
+        bootstrap.load_state_dict({'yielded':73})
+        self.assertEqual(list(bootstrap),remaining)
+        config = json.loads(self.weights.read_text())
+        config['weights']['focus']=2
+        self.weights.write_text(json.dumps(config))
+        changed=self.sampler();changed.set_epoch(14)
+        with self.assertRaises(ValueError):changed.load_state_dict(state)
+
+
+if __name__ == '__main__':
+    unittest.main()

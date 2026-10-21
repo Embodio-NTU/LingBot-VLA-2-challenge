@@ -9,6 +9,7 @@ import torch
 import yaml
 from History.evaluation.runtime import SessionMemory
 from History.memory import HistoryEncoder
+from History.target_memory import target_spec
 
 
 class Sessions:
@@ -45,7 +46,7 @@ class Sessions:
             p.sample_actions_fn = sample
             p.infer(dict(reset=True, robo_name='robotwin', policy_seed=seed))
             self.sessions[sid] = p, memory
-            return dict(action=None, history_kind='target' if self.encoder is not None else None)
+            return dict(action=None, history_kind=self.encoder.kind if self.encoder is not None else None)
         if sid not in self.sessions:
             raise ValueError('A new episode must explicitly reset')
         p, memory = self.sessions[sid]
@@ -89,9 +90,10 @@ def main(a):
         if hashlib.sha256(Path(a.history).read_bytes()).hexdigest()!=proof['history']['sha256']:
             raise ValueError('History export hash mismatch')
         history_meta = torch.load(a.history, map_location='cpu', weights_only=False)
-        if history_meta['kind'] != 'target' or history_meta['updates']!=proof['step']-8000:
+        target_spec(history_meta['kind'])
+        if history_meta['updates']!=proof['step']-8000:
             raise ValueError('Wrong history representation')
-        encoder = HistoryEncoder().cuda().eval()
+        encoder = HistoryEncoder(kind=history_meta['kind']).cuda().eval()
         encoder.load_state_dict(history_meta['encoder'], strict=True)
         if not all(torch.isfinite(p).all() for p in encoder.parameters()):
             raise ValueError('Nonfinite history weights')
@@ -99,7 +101,8 @@ def main(a):
                 gpu=torch.cuda.get_device_name(0), tf32=False, exec_steps_on_client=True,
                 temporal_ensemble=False, rtc=False, async_inference=False, policy_action_interpolation=False,
                 vision_attention=base.vla.model.config.vit_attn_implementation, action_attention='eager',
-                moe_backend='robby_fixed_order_v1', history_kind='target' if encoder is not None else None,
+                moe_backend='robby_fixed_order_v1', history_kind=encoder.kind if encoder is not None else None,
+                history_spec=encoder.spec if encoder is not None else None,
                 history_updates=history_meta['updates'] if history_meta else None,
                 history_norm_sha256=history_meta['normalization_sha256'] if history_meta else None,
                 history_weights_sha256=hashlib.sha256(Path(a.history).read_bytes()).hexdigest() if a.history else None)

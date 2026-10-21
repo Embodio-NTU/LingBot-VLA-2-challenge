@@ -124,6 +124,8 @@ class MyTrainingArguments(TrainingArguments):
     history_sidecars: str = field(default="")
     history_dropout: float = field(default=0.4)
     history_lr_multiplier: float = field(default=10.0)
+    task_weights: str = field(default="")
+    resume_probe_batches: int = field(default=0)
     freeze_vit: bool = field(
         default=False,
         metadata={"help": "Whether or not to freeze the vit parameters."},
@@ -451,7 +453,12 @@ def main():
             train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
             args.train.compute_train_steps(args.data.max_seq_len, args.data.train_size, len(train_dataset))
         
-        train_dataloader = build_dataloader(
+        dataloader_builder = build_dataloader
+        if args.train.task_weights:
+            from History.sampling import build_task_weighted_dataloader
+            dataloader_builder = partial(build_task_weighted_dataloader,
+                weights_path=args.train.task_weights, allow_legacy_resume=args.train.expected_resume_step==8000)
+        train_dataloader = dataloader_builder(
             dataset=train_dataset,
             micro_batch_size=args.train.micro_batch_size,
             global_batch_size=args.train.global_batch_size,
@@ -790,6 +797,13 @@ def main():
                 logger.info(f"FULL_BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={fingerprint(full_batch)} cuda_rng={fingerprint(torch.cuda.get_rng_state())}")
             if global_step == 1:
                 helper.print_example(example=micro_batches[0], rank=args.train.local_rank)
+
+            if args.train.resume_probe_batches:
+                if global_step-resume_initial_step >= args.train.resume_probe_batches:
+                    dist.barrier()
+                    logger.info_rank0('RESUME_PROBE_ONLY_PASSED: no forward, optimizer update or checkpoint write')
+                    return
+                continue
 
             total_loss, total_vla_loss, total_depth_loss, total_future_depth_loss, total_future_video_loss, total_seq_wise_loss, total_router_z_loss = 0, 0, 0, 0, 0, 0, 0
             depth_targets, depth_preds = None, None

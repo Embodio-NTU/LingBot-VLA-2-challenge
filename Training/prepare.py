@@ -44,6 +44,15 @@ def prepare(a):
     cfg['train']['expected_resume_step'] = expected
     if a.stop_step is not None:
         cfg['train']['max_steps'] = a.stop_step
+    if a.resume_probe_batches:
+        if not expected or not 1 <= a.resume_probe_batches <= 3:
+            raise ValueError('Resume-only probe requires a checkpoint and 1–3 batches')
+        cfg['train']['resume_probe_batches'] = a.resume_probe_batches
+    if a.task_weights:
+        weights = Path(a.task_weights).resolve()
+        if not weights.is_file() or a.profile not in ('history_8k','control_8k'):
+            raise ValueError('Task weights require a history/control profile and a JSON file')
+        cfg['train']['task_weights'] = str(run/'task_weights.json')
     if a.history_lr_multiplier is not None:
         if a.profile != 'history_8k' or a.history_lr_multiplier <= 0:
             raise ValueError('History LR multiplier requires a positive history profile value')
@@ -55,6 +64,8 @@ def prepare(a):
     if cfg['train']['max_steps'] <= expected:
         raise ValueError('Stop step must exceed resume step')
     run.mkdir(parents=True, exist_ok=False)
+    if a.task_weights:
+        shutil.copy2(weights, run/'task_weights.json')
     source = run / 'source'
     shutil.copytree(REPO / 'Competition/Code/lingbot-vla-v2', source, ignore=shutil.ignore_patterns('.git', '__pycache__'))
     subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'Augmentation/integration.patch')], cwd=source, check=True)
@@ -105,4 +116,6 @@ if __name__ == '__main__':
     p.add_argument('--resume-step', type=int)
     p.add_argument('--history-lr-multiplier', type=float)
     p.add_argument('--history-dropout', type=float)
+    p.add_argument('--task-weights')
+    p.add_argument('--resume-probe-batches',type=int,default=0)
     prepare(p.parse_args())
