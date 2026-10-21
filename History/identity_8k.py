@@ -95,11 +95,11 @@ def main(a):
         new_actions=server._unapply_batched_actions([prepared],new)['action']
         physical=float(np.max(np.abs(original_actions-new_actions)))
         threshold=1e-3 if a.precision=='bf16' else 1e-6
-        record=dict(task=task,max_abs_normalized=diff,max_abs_physical=physical,baseline_repeat_max=selfdiff,suffix_max_abs=suffix_diff,moe_diagnostic=moe_diagnostic,threshold=threshold,passed=diff<=threshold and selfdiff<=threshold and suffix_diff==0)
+        record=dict(task=task,max_abs_normalized=diff,max_abs_physical=physical,baseline_repeat_max=selfdiff,suffix_max_abs=suffix_diff,moe_diagnostic=moe_diagnostic,threshold=threshold,passed=diff<=threshold and physical<=threshold and selfdiff<=threshold and suffix_diff==0)
         records.append(record);print(record,flush=True)
         with (out/(task+'_outputs.npz')).open('xb') as f:np.savez_compressed(f,baseline=old.numpy(),history=new.numpy(),physical_baseline=original_actions,physical_history=new_actions)
     flow.embed_suffix=patched
-    report=dict(precision=a.precision,moe_backend=a.moe_backend,weights=a.weights,original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
+    report=dict(precision=a.precision,moe_backend=a.moe_backend,weights=a.weights,history_spec=spec,original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
     (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     if not report['passed']:raise RuntimeError('Real8k zero-initialization identity failed')
 

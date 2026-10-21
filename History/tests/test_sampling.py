@@ -1,4 +1,5 @@
 import json
+import importlib.util
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -6,6 +7,13 @@ import unittest
 
 import torch
 from History.sampling import TaskWeightedSampler
+
+
+class LoaderDataset:
+    original = SimpleNamespace(repo_ids=['/data/focus','/data/other'],
+        _datasets=[range(300),range(1700)])
+    def __len__(self):return 2000
+    def __getitem__(self,index):return index
 
 
 class SamplingTests(unittest.TestCase):
@@ -67,6 +75,25 @@ class SamplingTests(unittest.TestCase):
         self.weights.write_text(json.dumps(config))
         changed=self.sampler();changed.set_epoch(14)
         with self.assertRaises(ValueError):changed.load_state_dict(state)
+
+    @unittest.skipUnless(importlib.util.find_spec('torchdata'), 'Requires production torchdata environment')
+    def test_actual_stateful_loader_prefetch_restores_identical_batches(self):
+        from torchdata.stateful_dataloader import StatefulDataLoader
+        dataset = LoaderDataset()
+        for workers in (0,2):
+            def make_loader():
+                sampler=TaskWeightedSampler(dataset,weights_path=self.weights,num_replicas=8,rank=2,seed=42)
+                sampler.set_epoch(14)
+                return StatefulDataLoader(dataset,batch_size=8,sampler=sampler,num_workers=workers)
+            loader=make_loader()
+            iterator=iter(loader)
+            for _ in range(9):next(iterator)
+            state=loader.state_dict()
+            expected=torch.cat(list(iterator))
+            restored=make_loader()
+            restored.load_state_dict(state)
+            observed=torch.cat(list(restored))
+            self.assertTrue(torch.equal(expected,observed))
 
 
 if __name__ == '__main__':
