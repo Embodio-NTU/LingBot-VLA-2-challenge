@@ -89,9 +89,11 @@ def main(a):
     initial=json.loads(Path(a.initial_attempt).read_text()) if a.initial_attempt else None
     state=dict(arm=a.arm,node=socket.gethostname(),status='waiting_for_idle',attempts=[initial] if initial else [],events=[],started_utc=datetime.now(timezone.utc).isoformat(),stop_step=a.stop_step)
     status=arm/'status.json';atomic(status,state)
-    current_step=int(Path(a.checkpoint).name.split('_')[-1]);checkpoint=a.checkpoint;multiplier=10.;gradient_retries=loss_retries=0
-    if current_step!=8000 and (not initial or initial['resume_step']!=8000):
+    current_step=int(Path(a.checkpoint).name.split('_')[-1]);checkpoint=a.checkpoint;multiplier=a.history_lr_multiplier;gradient_retries=loss_retries=0
+    if current_step!=8000 and not a.extension and (not initial or initial['resume_step']!=8000):
         raise ValueError('Continuation requires the accepted first-stage attempt')
+    if a.extension and (current_step!=9000 or a.stop_step!=12000):
+        raise ValueError('Registered extension must be9k to12k')
     profile='control_8k' if a.arm=='control' else 'history_8k'
     def event(kind,**details):
         state['events'].append(dict(time=datetime.now(timezone.utc).isoformat(),kind=kind,**details));atomic(status,state)
@@ -104,7 +106,10 @@ def main(a):
         paths.write_text('source '+shlex.quote(str(Path(a.paths).resolve()))+'\nRESUME_CHECKPOINT='+shlex.quote(str(checkpoint))+'\n')
         command=['bash',str(Path(a.repo)/'Training/launch.sh'),'--profile',profile,'--resume-step',str(current_step),'--stop-step',str(a.stop_step),'--run-dir',str(run)]
         if a.task_weights:command+=['--task-weights',a.task_weights]
-        if profile=='history_8k':command+=['--history-lr-multiplier',str(multiplier),'--history-dropout',str(a.dropout)]
+        if a.fixed_probe_manifest:command+=['--fixed-probe-manifest',a.fixed_probe_manifest]
+        if a.save_steps:command+=['--save-steps',str(a.save_steps)]
+        if profile=='history_8k':command+=['--history-lr-multiplier',str(multiplier),'--history-dropout',str(a.dropout),
+            '--history-warmup-steps',str(a.history_warmup_steps)]
         env=dict(os.environ,LINGBOT_PATHS_FILE=str(paths))
         with log.open('xb') as output:
             proc=subprocess.Popen(command,env=env,stdout=output,stderr=subprocess.STDOUT,start_new_session=True)
@@ -143,14 +148,14 @@ def main(a):
                         if control['status']=='needs_infrastructure_repair':
                             print('WAIT_CONTROL_REPAIR',flush=True)
                         cm=effective_metrics(control['attempts'])
-                        if all(s in cm for s in range(8001,a.stop_step+1)):
+                        if all(s in cm for s in range((9001 if a.extension else 8001),a.stop_step+1)):
                             bad=divergent(effective_metrics(state['attempts']),cm,current_step,a.stop_step)
                             if bad:trigger='loss_ratio';event('divergent_windows_after_completion',windows=bad)
                             break
                     time.sleep(30)
             if trigger is None:
                 state.update(status='complete',checkpoint=str(final));atomic(status,state);return
-        if profile=='history_8k' and trigger=='gradient50' and gradient_retries==0:
+        if profile=='history_8k' and trigger=='gradient50' and gradient_retries==0 and not a.fixed_probe_manifest:
             gradient_retries+=1;multiplier=20.;current_step=8000;checkpoint=a.checkpoint
             event('restart_gradient50',history_lr_multiplier=multiplier);continue
         if profile=='history_8k' and trigger in ('loss_nonfinite','loss_ratio') and loss_retries==0:
@@ -169,4 +174,9 @@ if __name__=='__main__':
     p.add_argument('--control-status');p.add_argument('--dropout',type=float,default=.4)
     p.add_argument('--stop-step',type=int,default=10000);p.add_argument('--task-weights')
     p.add_argument('--initial-attempt')
+    p.add_argument('--history-lr-multiplier',type=float,default=10.)
+    p.add_argument('--history-warmup-steps',type=int,default=100)
+    p.add_argument('--save-steps',type=int)
+    p.add_argument('--fixed-probe-manifest')
+    p.add_argument('--extension',action='store_true')
     main(p.parse_args())
