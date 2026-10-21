@@ -46,6 +46,12 @@ def aggregate(ranks):
     return result
 
 
+def low_residuals(rows,label):
+    return [dict(arm=label,step=row['step'],injection=injection,ratio=row[f'history/{injection}_residual_ratio_mean'])
+        for row in rows if row['updates']>=300 for injection in ('state','action')
+        if row[f'history/{injection}_residual_ratio_mean']<.005]
+
+
 def write(out,states,metrics):
     import matplotlib.pyplot as plt
     report=dict(arms={},uniform_probes={},action_loss_ratios=[],low_residual_after300=[])
@@ -68,10 +74,7 @@ def write(out,states,metrics):
                 axes[1,column].plot([row['step'] for row in aggregated],[row[injection+'_gate'] for row in aggregated],label=label+' gate')
                 axes[2,column].plot([row['step'] for row in aggregated],
                     [row[f'history/{injection}_bf16_unchanged_active_fraction'] for row in aggregated],label=label+' active')
-            for row in aggregated:
-                if row['updates']>=300 and all(row[f'history/{injection}_residual_ratio_mean']<.005 for injection in ('state','action')):
-                    report['low_residual_after300'].append(dict(arm=label,step=row['step'],
-                        state=row['history/state_residual_ratio_mean'],action=row['history/action_residual_ratio_mean']))
+            report['low_residual_after300'].extend(low_residuals(aggregated,label))
         uniform={}
         for row in probe_rows(state):
             if row['cohort']=='uniform':uniform.setdefault(row['step'],[]).append(row)
@@ -123,5 +126,5 @@ def write(out,states,metrics):
     with (out/'README.md').open('a') as stream:
         stream.write('\n## Dual injection diagnostics\n\n![Residuals](dual_injection_curves.png)\n\n![Fixed uniform probes](uniform_probe_curves.png)\n\n')
         stream.write('Gates start at0.05; W is normally initialized. Active means exclude strict bypass. Centered ratios measure variation across samples. BF16 equality measures rounding, not action equality.\n\n')
-        stream.write(f"Updates after300 with both mean residual ratios below0.5%: {len(report['low_residual_after300'])}. Threshold is diagnostic, not a target to force.\n")
+        stream.write(f"Injection-step observations after300 with mean residual ratio below0.5%: {len(report['low_residual_after300'])}. Each injection is checked separately. Threshold is diagnostic, not a target to force.\n")
     return report

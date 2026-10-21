@@ -1,9 +1,15 @@
 import unittest
 
-from History.report_v2_training import aggregate
+from History.report_v2_training import aggregate,low_residuals
 
 
 class V2ReportingTests(unittest.TestCase):
+    def test_low_action_ratio_is_flagged_even_when_state_is_large(self):
+        row=dict(step=8300,updates=300,**{'history/state_residual_ratio_mean':.07,'history/action_residual_ratio_mean':.001})
+        self.assertEqual(low_residuals([row],'history'),[dict(arm='history',step=8300,injection='action',ratio=.001)])
+        row['updates']=299
+        self.assertEqual(low_residuals([row],'history'),[])
+
     def test_trigger_rates_use_actual_candidates_and_slots(self):
         rows=[]
         for rank in range(8):
