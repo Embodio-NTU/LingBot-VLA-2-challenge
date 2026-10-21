@@ -11,6 +11,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import torch
+import torch.distributed as dist
 
 from History.frozen_inputs import (capture_visual_counts, file_sha256, freeze_batches,
                                    isolated_visual_cache, load_frozen_batch, move_batch)
@@ -149,8 +150,18 @@ def load_model(arguments, checkpoint=None, weights=None, step=None):
         proof = Path(weights) / 'VERIFIED.json'
         if proof.exists() and json.loads(proof.read_text())['step'] != step:
             raise ValueError('Export step mismatch')
-    model.eval()
     model.requires_grad_(False)
+    from lingbotvla.distributed.torch_parallelize import build_parallelize_model
+    model = build_parallelize_model(
+        model, enable_full_shard=arguments.train.enable_full_shard,
+        enable_mixed_precision=arguments.train.enable_mixed_precision, enable_fp32=arguments.train.enable_fp32,
+        enable_gradient_checkpointing=False, init_device='cuda', enable_fsdp_offload=False, fsdp_kwargs={},
+        basic_modules=model._no_split_modules if arguments.train.module_fsdp_enable else None,
+        enable_reentrant=arguments.train.enable_reentrant, enable_forward_prefetch=arguments.train.enable_forward_prefetch,
+        fsdp_llm_blocks=False, ignore_norm=False, use_depth_align=bool(arguments.train.align_params),
+        split_fused_experts_from_decoder_fsdp=arguments.train.split_fused_experts_from_decoder_fsdp,
+        vlm_fsdp=arguments.train.vlm_fsdp, use_future_image=arguments.data.use_future_image)
+    model.eval()
     history = SimpleNamespace(enabled=saved_history is not None, encoder=None)
     if saved_history:
         encoder = HistoryEncoder(kind=saved_history['kind'], kinematics=saved_history.get('kinematics'))
@@ -158,6 +169,17 @@ def load_model(arguments, checkpoint=None, weights=None, step=None):
         history.encoder = encoder.cuda().eval()
         history.encoder.requires_grad_(False)
     return model, history, step
+
+
+@contextmanager
+def training_moe_path():
+    from lingbotvla.models.vla.lingbot_vla import qwen2_action_expert
+    inference_kernel = qwen2_action_expert.robby_moe_forward
+    qwen2_action_expert.robby_moe_forward = None
+    try:
+        yield
+    finally:
+        qwen2_action_expert.robby_moe_forward = inference_kernel
 
 
 @contextmanager
@@ -181,6 +203,10 @@ def run(args):
     if file_sha256(source['training_config']) != source['config_sha256']:
         raise ValueError('Frozen training config changed')
     arguments = training_arguments(source['training_config'])
+    from lingbotvla.distributed.parallel_state import init_parallel_state
+    torch.cuda.set_device(0)
+    dist.init_process_group('nccl', init_method='file://' + str(output.resolve() / 'distributed_store'), rank=0, world_size=1)
+    init_parallel_state(dp_size=1, dp_replicate_size=1, dp_shard_size=1, dp_mode=arguments.train.data_parallel_mode)
     model, history, step = load_model(arguments, args.checkpoint, args.weights, args.step)
     evidence = []
     for entry in index['batches']:
@@ -188,7 +214,7 @@ def run(args):
         batch, donor = payload['batch'], payload['donor']
         conditions = ('normal', 'off', 'other_episode', 'oscillation') if entry['cohort'] == 'ambiguous' and history.enabled else ('normal',)
         for condition in conditions:
-            with isolated_rng(390042), frozen_moe_buffers(model), isolated_visual_cache(model), capture_visual_counts(model) as visual:
+            with isolated_rng(390042), training_moe_path(), frozen_moe_buffers(model), isolated_visual_cache(model), capture_visual_counts(model) as visual:
                 residual, action, active = history_residual(batch, history, condition, donor, seed=190042 + entry['rank'])
                 inputs = {key: value for key, value in batch.items() if not key.startswith('history_') and
                           key not in ('rep_id', 'pil_images', 'future_pil_images', 'future_video_effective_fps')}
@@ -205,7 +231,8 @@ def run(args):
                            manifest_sha256=index['manifest_sha256'], input_sha256=entry['sha256'],
                            samples=payload['samples'], action_losses=losses, mean_action_loss=float(np.mean(losses)),
                            noise_sha256=entry['noise_sha256'], time_sha256=entry['time_sha256'], visual=visual,
-                           full_loss=float(result[0]), eval_mode=not model.training, loss_path='full_training_forward')
+                           full_loss=float(result[0]), eval_mode=not model.training, loss_path='full_training_forward',
+                           mixed_precision='training_FSDP2_policy_single_rank', moe_path='fused_moe_forward')
                 with (output / f'fixed_probes_rank{entry["rank"]}.jsonl').open('a') as stream:
                     stream.write(json.dumps(row) + '\n')
                 evidence.append(dict(rank=entry['rank'], cohort=entry['cohort'], condition=condition,
@@ -217,6 +244,7 @@ def run(args):
                   history_kind=history.encoder.kind if history.enabled else None, records=evidence)
     with (output / 'result.json').open('x') as stream:
         json.dump(result, stream, indent=2)
+    dist.destroy_process_group()
 
 
 def main():
