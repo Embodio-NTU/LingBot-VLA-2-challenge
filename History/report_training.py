@@ -131,7 +131,8 @@ def main(a):
         ''.join(f"| {label} | {r['status']} | {r['last_step']} | {r['steps']} | {r['final_100_loss']:.7f} |\n" for label,r in report['arms'].items())+
         '\nMicrobatch P95 values are averaged across ranks; they are not a global sample P95. '+
         'Residual means include strict-bypass examples. Per-step CSV and training.json preserve the evidence.\n')
-    if any((Path(attempt['run'])/'output/fixed_probes_rank0.jsonl').exists()
+    if any((Path(attempt['run'])/'output/fixed_probes_rank0.jsonl').exists() or
+           any('gates' in row for row in jsonl(Path(attempt['run'])/'output/history_rank0.jsonl'))
            for state in states.values() for attempt in state['attempts']):
         from History.report_v2_training import write
         write(out,states,metrics)
