@@ -655,8 +655,6 @@ def main():
     )
 
     history = HistoryTraining(args.train)
-    from History.probes import FixedProbes
-    fixed_probes = FixedProbes(args.train.fixed_probe_manifest, train_dataset, data_collate_fn[0], args.train.output_dir)
     load_checkpoint_path = None
     candidates = []
     if args.train.load_checkpoint_path or args.train.enable_resume:
@@ -788,6 +786,8 @@ def main():
                 assert len(micro_batches) == args.train.gradient_accumulation_steps, "RESUME_ACCUMULATION_MISMATCH"
                 assert all(batch["state"].shape[0] == args.train.micro_batch_size for batch in micro_batches), "RESUME_MICRO_BATCH_MISMATCH"
                 logger.info_rank0(f"STRICT_RESUME_BATCH_VERIFIED step={global_step} mbs={args.train.micro_batch_size} accumulation={len(micro_batches)}")
+                from History.input_audit import record_training_batch
+                record_training_batch(micro_batches[0], args.train.output_dir, args.train.global_rank, global_step)
 
             if global_step <= resume_initial_step + 3:
                 import hashlib
@@ -1162,7 +1162,6 @@ def main():
                                     current_pred_feats=future_video_current_preds,
                                 )
 
-            fixed_probes.run(model, history, global_step, model_fwd_context)
             if args.train.save_steps and global_step % args.train.save_steps == 0:
                 helper.empty_cache()
                 save_checkpoint_path = os.path.join(args.train.save_checkpoint_path, f"global_step_{global_step}")

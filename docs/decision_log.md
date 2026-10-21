@@ -384,3 +384,13 @@ motion烟测clean seed10、randomized seed12（共享清单索引均10）各完�
 报告复核补齐k20的历史组/原8k、对照组/原8k实测运动配对表，clean/randomized分开，并保留历史/对照主比较。原8k缺组现在显式报错，不静默省略参考；这些参考比较不参与是否续训的预登记决策。新增测试确认成功较早的模型与原8k使用共同前缀，避免回合长度制造虚假悬停改善。
 
 跨微批汇总的active残差/舍入统计改按实际有效样本比例加权，全部旁路微批权重为0；含旁路指标仍按等长微批均值。原始逐微批日志和训练数学不变，仅修正报告分母；state与action分别处理。差异有效样本数和空微批的回归通过。后续报告使用新部署，正在运行的第二轮A不重启。
+
+## 2026-10-21：8050探针故障定位与训练解耦
+
+第二轮两组已完成8001–8050更新，在8050固定样本检查中同时报错：`Split sizes add up to 3072 but got the tensor's size of 2304`。真实训练每rank16样本、3视角、每图64视觉token，共3072；uniform探针128/8=16，ambiguous探针96/8=12，共2304。`precompute_grid_thw`只在首次调用时缓存，跨batch复用了16样本的`visual_split_sizes`，同时还有`pos_embeds/position_embeddings/cu_seqlens/visual_max_seqlen`四项相关缓存。不是训练loss发散，不触发历史学习率减半。
+
+旧探针原本调用训练的HistoryDataset和collator，但仅在内存保留批次，并走`probe_action_only=True`捷径，没有生成训练中的当前/未来depth与video教师target。`pil_images`与`future_pil_images`的实际类型和形状须由新的真实批次审计确认，不能依据字段名断言它们是PIL对象或被tensor过滤删除。未来图像属于教师监督，不应加到当前3视角policy前缀；图像占位token由模型embed_prefix生成，未手工拼图像/文本。
+
+按用户最新指令移除训练中的FixedProbes实例及调用；训练只训练和保存。首个真实训练批次只做无随机数、非致命的形状审计。探针改为完整checkpoint保存后的独立进程，固定批次由同一dataset __getitem__/collator生成并落盘，关闭随机增强/时序扰动/丢弃，使用eval模式的完整训练loss前向；按每批隔离全部五项视觉缓存。固定检查只在8500/9000执行，不再在8050或每100步执行。任何探针失败记录缺失证据，不终止训练、不计作正向信号。
+
+第二轮8050未保存任何完整checkpoint，两组必须从原8k重新开始，50步验收不含固定样本检查；保留原目录和全部失败日志。归一化、歧义权重、初始数据顺序/RNG、20倍历史LR及主干配置均不变。另用原8k和旧history10k在独立空闲GPU验证离线探针；旧10k须使用原target表征，不能输入新FK28维。新的训练/探针输出使用新的时间戳目录，B6/B7继续已登记预约，不操作RTC。
