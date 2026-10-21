@@ -42,5 +42,16 @@ class QuickPipelineTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'positive signal'):pipeline.reserve_extension()
             self.assertEqual(pipeline.model('baseline')['label'],'baseline8k')
 
+    def test_baseline_cohort_keeps8k_label_and_creates_new_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            pipeline=self.pipeline(directory)
+            pipeline.c.update(eval_nodes=dict(baseline=[dict(alias='B8',hostname='host8',gpus=[0])]),coord='/coord')
+            for field in ('simulator','runtime','sim_env','cuda','config'):pipeline.c[field]='/'+field
+            with patch('History.pipeline.remote',return_value=None) as remote,patch('History.pipeline.launch',return_value=dict(pid=1,log='/log')) as launch:
+                pipeline.start_cohort('baseline9','C',[20,35],dict(manifest='/seed',sha256='sha',cases='/cases'),arms=('baseline',))
+            self.assertIn('baseline8k',launch.call_args_list[0].args[1])
+            self.assertNotIn('baseline9k',launch.call_args_list[0].args[1])
+            self.assertIn('mkdir(parents=True,exist_ok=True)',remote.call_args_list[0].args[1])
+
 
 if __name__=='__main__':unittest.main()

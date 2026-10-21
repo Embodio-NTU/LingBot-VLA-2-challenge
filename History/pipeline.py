@@ -166,16 +166,18 @@ class Pipeline:
         arms=[a for a in arms if not(a=='history' and self.s.get('history_abandoned'))]
         root=self.r/'evaluation'/(name+'_'+stamp())
         models=[self.model(a) for a in arms];modelsfile=str(root)+'_models.json'
-        allocation={a:self.c.get('eval_nodes',{}).get(a,[self.c['nodes'][a]]) for a in arms}
+        labels={arm:model['label'] for arm,model in zip(arms,models)}
+        allocation={a:self.c.get('eval_nodes',{}).get(a) or [self.c['nodes'][a]] for a in arms}
         placement={}
         for arm in arms:
-            placement[arm+self.label_suffix]=[]
+            placement[labels[arm]]=[]
             for node in allocation[arm]:
                 entry=dict(hostname=node['hostname'],gpus=node.get('gpus',list(range(8))))
                 if node.get('output_base'):entry['output_base']=str(Path(node['output_base'])/root.name)
-                placement[arm+self.label_suffix].append(entry)
+                placement[labels[arm]].append(entry)
         placementfile=str(root)+'_placement.json'
         script='from pathlib import Path\nimport json,subprocess,os\n'+\
+               'Path('+repr(str(root.parent))+').mkdir(parents=True,exist_ok=True)\n'+\
                'with open('+repr(modelsfile)+',"x") as f:json.dump('+repr(models)+',f)\n'
         script+='with open('+repr(placementfile)+',"x") as f:json.dump('+repr(placement)+',f)\n'
         cmd=[self.python,'-m','History.evaluation.plan','--output',str(root),'--manifest',seed['manifest'],'--sha256',seed['sha256'],
@@ -194,7 +196,7 @@ class Pipeline:
             for node in allocation[arm]:
                 state=(str(Path(node['output_base'])/(root.name+'_queue_'+arm))
                        if node.get('output_base') else str(root)+'_queue_'+arm+'_'+node['hostname'])
-                cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',arm+self.label_suffix,
+                cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',labels[arm],
                      '--repo',str(self.repo),'--hostname',node['hostname'],'--output',state]
                 for key in ['source','simulator','runtime','model_env','sim_env','cuda','config']:
                     cmd+=['--'+key.replace('_','-'),self.c[key]]
