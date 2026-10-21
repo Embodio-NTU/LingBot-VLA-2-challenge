@@ -644,6 +644,8 @@ class V6Augment:
             canonical_future = {key.removeprefix(prefix): value for key, value in (future or {}).items()}
             outputs = self.apply_pair(canonical_current, canonical_future or None)
             return tuple({names[key]: value for key, value in images.items()} for images in outputs)
+        if self.config.get('strong_visual'):
+            return self.apply_strong_pair(current, future)
         students, teachers, future_students, future_teachers = {}, {}, {}, {}
         for camera, tensor in current.items():
             images = [uint8_hwc(tensor)]
@@ -662,6 +664,47 @@ class V6Augment:
                 a, b = (students, teachers) if i == 0 else (future_students, future_teachers)
                 a[camera], b[camera] = tensor_image(student, tensor), tensor_image(teacher, tensor)
         return self._occlude(*self._degrade(students, teachers, future_students, future_teachers))
+
+    def apply_strong_pair(self, current, future=None):
+        from .strong_visual import affine, rectangles, erase, extra_degrade
+        strong = self.config['strong_visual']
+        if strong['clean_p'] != .1:
+            raise ValueError('Strong visual profile requires the shared ten percent clean bucket')
+        geometry_config, colour_config = strong['affine'], strong['color']
+        students, teachers, future_students, future_teachers = {}, {}, {}, {}
+        geometry_rng = sample_rng(*self._key, 'strong:geometry')
+        geometric = geometry_rng.random() < geometry_config['p']
+        scale = float(geometry_rng.uniform(*geometry_config['scale']))
+        shift = geometry_rng.uniform(-geometry_config['max_shift'], geometry_config['max_shift'], 2)
+        colour_rng = sample_rng(*self._key, 'strong:colour')
+        colour_active = colour_rng.random() < colour_config['p']
+        colour = (colour_rng.uniform(*colour_config['brightness']), colour_rng.uniform(*colour_config['contrast']),
+                  colour_rng.uniform(*colour_config['saturation']), 0, 0., 0.)
+        temperature = float(colour_rng.uniform(*colour_config['temperature']))
+        self.strong_metrics = {}
+        for camera, tensor in current.items():
+            original = [uint8_hwc(tensor)]
+            if future and camera in future:
+                original.append(uint8_hwc(future[camera]))
+            geometry_images = [affine(image, scale, shift) if geometric else image.copy() for image in original]
+            plans, metrics = rectangles(geometry_images, sample_rng(*self._key, f'strong:rectangles:{camera}'), strong['rectangles'])
+            self.strong_metrics[camera] = metrics
+            noise_params = self.regular_noise_params(camera) if self.global_regular_noise else None
+            for position, (image, teacher) in enumerate(zip(original, geometry_images)):
+                student = overlay_regular_noise(image, *noise_params) if noise_params else image.copy()
+                if geometric:
+                    student = affine(student, scale, shift)
+                if colour_active:
+                    student = color_image(student, colour, self.noise_seed)
+                    student = degrade(student, {'temperature': temperature})
+                student = extra_degrade(student, sample_rng(*self._key, f'strong:degradation:{camera}'), strong)
+                if 'jpeg' in self.degradation:
+                    student = jpeg_roundtrip(student, self.degradation['jpeg'])
+                student = erase(student, plans)
+                target_students, target_teachers = (students, teachers) if position == 0 else (future_students, future_teachers)
+                target_students[camera] = tensor_image(student, tensor)
+                target_teachers[camera] = tensor_image(teacher, tensor)
+        return students, teachers, future_students, future_teachers
 
 
 

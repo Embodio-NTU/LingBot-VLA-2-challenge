@@ -1,0 +1,132 @@
+paired10500: true
+strong_visual:
+  clean_p: 0.1
+  color:
+    p: 0.8
+    brightness: [0.25, 1.10]
+    contrast: [0.5, 1.5]
+    saturation: [0.4, 1.6]
+    temperature: [-0.15, 0.15]
+  affine:
+    p: 0.5
+    scale: [0.90, 1.10]
+    max_shift: 0.06
+  rectangles:
+    p: 0.95
+    count: [1, 3]
+    area: [0.02, 0.10]
+    aspect: [0.5, 2.0]
+    foreground: rgb_conservative
+    fills: [solid, mosaic, pixel_noise]
+  gaussian_noise:
+    p: 0.5
+    sigma: [3.0, 12.0]
+  salt_pepper:
+    p: 0.15
+    amount: [0.001, 0.01]
+  gaussian_blur:
+    p: 0.25
+    sigma: [0.3, 1.5]
+    kernel: 5
+  motion_blur:
+    p: 0.10
+    length: [3, 7]
+profile: v6
+teacher_uses_clean: true
+regular_noise:
+  p: 0.3
+  mode: global
+  source: procedural_v2
+  alpha:
+  - 0.1
+  - 0.3
+geometric:
+  p: 0.3
+  min_area: 0.9
+  max_shift: 0.04
+color:
+  p: 0.5
+  brightness:
+  - 0.75
+  - 1.1
+  contrast:
+  - 0.6
+  - 1.4
+  saturation:
+  - 0.5
+  - 1.5
+photometric:
+  temperature:
+    p: 0.3
+    shift:
+    - -0.15
+    - 0.15
+  motion_blur:
+    p: 0.15
+    length:
+    - 3
+    - 7
+    angle_deg:
+    - 0
+    - 180
+  jpeg:
+    p: 0.3
+    quality:
+    - 40
+    - 90
+occlusion:
+  p: 0.5
+  cameras:
+  - camera_top
+  - camera_wrist_left
+  - camera_wrist_right
+  count:
+  - 1
+  - 3
+  area:
+  - 0.02
+  - 0.1
+  aspect:
+  - 0.5
+  - 2.0
+  shapes:
+  - rect
+  - ellipse
+  - rounded_rect
+  rotation_deg: 15
+  fill:
+    mode_p:
+      dark: 0.7
+      noise: 0.3
+    dark_value:
+    - 0
+    - 60
+  bias:
+    idle_focus_p: 0.3
+    gripper_front_p: 0.3
+    head_region_y:
+    - 0.3
+    - 1.0
+    wrist_front_region:
+    - 0.3
+    - 0.15
+    - 0.95
+    - 0.85
+idle_arm:
+  arm_key: action.arm.position
+  gripper_key: action.effector.position
+  threshold: 0.05
+instruction_swap:
+  enabled: true
+state_noise:
+  enabled: false
+  std: 0.0
+# Mixture owns the shared per-sample gate; do not add another sample gate.
+sample_p: 1.0
+mixture:
+  clean_p: 0.5
+  # Conditional on the augmentation branch, sampled independently.
+  v6_p: 0.7
+  state_p: 0.7
+  visual_mask_p: 0.7
+  visual_noise_p: 0.3
