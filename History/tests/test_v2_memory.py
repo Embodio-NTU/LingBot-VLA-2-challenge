@@ -113,7 +113,8 @@ class V2MemoryTests(unittest.TestCase):
         targets=sequence(130)
         memory=TargetEpisodeHistory('target_v2')
         encoder=HistoryEncoder(kind='target_v2',kinematics=self.config)
-        self.assertEqual(sum(parameter.numel() for parameter in encoder.parameters()),140832)
+        self.assertEqual(sum(parameter.numel() for parameter in encoder.parameters()),239394)
+        with torch.no_grad():encoder.state_gate.zero_();encoder.action_gate.zero_()
         for step in range(130):
             memory.append(step,targets[step])
             if step not in (0,3,6,18,35,96,129):continue
@@ -128,7 +129,7 @@ class V2MemoryTests(unittest.TestCase):
             output,residual=encoder(features,valid.sum(-1)>=2,token,global_features)
             self.assertTrue(torch.equal(output,token))
             self.assertEqual(residual.count_nonzero(),0)
-        with torch.no_grad():encoder.output.weight.fill_(.01)
+        with torch.no_grad():encoder.state_gate.fill_(.05);encoder.action_gate.fill_(.05)
         memory=TargetEpisodeHistory('target_v2')
         memory.reset(targets[0])
         session=SessionMemory(encoder,'normal',35,42)
@@ -142,8 +143,9 @@ class V2MemoryTests(unittest.TestCase):
             raw,valid=target_windows(targets,[step],kind='target_v2')
             offline_features=target_features(raw,valid=valid,kind='target_v2',fk=encoder.fk)
             globals_offline=switch_features(targets[None,:step+1,[6,13]])
-            _,offline=encoder(offline_features,torch.tensor([True]),torch.zeros(1,768),globals_offline)
-            self.assertTrue(torch.equal(offline,online))
+            _,offline,offline_action=encoder(offline_features,torch.tensor([True]),torch.zeros(1,768),globals_offline,return_action=True)
+            self.assertTrue(torch.equal(offline,online['state']))
+            self.assertTrue(torch.equal(offline_action,online['action']))
         missing=dict(request);missing.pop('history_gripper_global')
         with self.assertRaises(ValueError):validate_target_request(missing,105,kind='target_v2')
 

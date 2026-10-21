@@ -2,6 +2,11 @@
 import torch
 
 
+def add_residual_fp32(token,residual):
+    if token.shape!=residual.shape:raise ValueError('History injection shape mismatch')
+    return (token.float()+residual.float()).to(token.dtype)
+
+
 def residual_metrics(residual, state_token, active=None):
     with torch.no_grad():
         values=residual.float()
@@ -14,10 +19,13 @@ def residual_metrics(residual, state_token, active=None):
         centered=(values-values.mean(0,keepdim=True)).norm(dim=-1)/denominator
         active_mean=(values*active[:,None]).sum(0,keepdim=True)/count
         active_centered=(values-active_mean).norm(dim=-1)/denominator
+        unchanged=(state_token.float()+values).to(torch.bfloat16)==state_token.to(torch.bfloat16)
         return {'history/residual_ratio_mean':ratio.mean(),
                 'history/residual_ratio_p95':torch.quantile(ratio,.95),
                 'history/residual_ratio_max':ratio.max(),
                 'history/residual_ratio_active_mean':(ratio*active).sum()/count,
                 'history/residual_centered_ratio_mean':centered.mean(),
                 'history/residual_centered_ratio_active_mean':(active_centered*active).sum()/count,
-                'history/active_fraction':active.float().mean()}
+                'history/active_fraction':active.float().mean(),
+                'history/bf16_unchanged_fraction':unchanged.float().mean(),
+                'history/bf16_unchanged_active_fraction':(unchanged.float()*active[:,None]).sum()/(count*values.shape[-1])}

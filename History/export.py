@@ -54,7 +54,7 @@ def main(a):
                 raise ValueError('Wrong history kind/updates')
             common={k:h[k] for k in ['encoder','optimizer','updates','normalization_sha256','dropout','lr_multiplier','kind']}
             if h['kind']=='target_v2':
-                common.update({key:h[key] for key in ('kinematics','warmup_steps','perturbation_version')})
+                common.update({key:h[key] for key in ('kinematics','warmup_steps','perturbation_version','injection_version')})
             hh=fingerprint(common)
             if history_hash is not None and hh!=history_hash:
                 raise ValueError('History parameters/optimizer diverge between ranks')

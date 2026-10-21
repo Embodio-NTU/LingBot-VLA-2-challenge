@@ -35,12 +35,14 @@ def main(a):
     namespace=dict(flow.embed_suffix.__func__.__globals__)
     exec(compile(ast.Module(body=[method],type_ignores=[]),a.original_model,'exec'),namespace)
     original=namespace['embed_suffix'];patched=flow.embed_suffix
-    def baseline(self,state,noisy_actions,timestep,state_residual=None):
-        if state_residual is not None:raise AssertionError('Baseline must not receive history')
+    def baseline(self,state,noisy_actions,timestep,state_residual=None,action_residual=None,history_active=None):
+        if state_residual is not None or action_residual is not None:raise AssertionError('Baseline must not receive history')
         return original(self,state,noisy_actions,timestep)
     base=types.MethodType(baseline,flow)
     stats=json.loads(Path(a.history_norm).read_text());spec=target_spec(stats['kind'])
     encoder=HistoryEncoder(stats['mean'],stats['std'],kind=stats['kind'],kinematics=stats.get('kinematics')).to('cuda').eval()
+    if stats['kind']=='target_v2':
+        with torch.no_grad():encoder.state_gate.zero_();encoder.action_gate.zero_()
     records=[]
     for task,cache in [('click_bell',a.bell_cache),('lift_pot',a.lift_cache),('move_can_pot',a.move_cache)]:
         frames=[]
@@ -71,18 +73,18 @@ def main(a):
                     grippers.append(np.asarray(pickle.load(stream)['joint_action']['vector'])[[6,13]])
             global_features=switch_features(torch.tensor(np.stack(grippers),device='cuda')[None])
         token=torch.zeros(1,768,device='cuda',dtype=dtype)
-        with torch.inference_mode(): _,residual=encoder(target_features(raw,valid=valid,kind=stats['kind'],fk=encoder.fk),torch.ones(1,device='cuda',dtype=torch.bool),token,global_features=global_features)
+        with torch.inference_mode(): _,residual,action_residual=encoder(target_features(raw,valid=valid,kind=stats['kind'],fk=encoder.fk),torch.ones(1,device='cuda',dtype=torch.bool),token,global_features=global_features,return_action=True)
         noise=torch.randn((1,50,55),generator=torch.Generator().manual_seed(42)).to(device='cuda',dtype=dtype)
-        def infer(method,res=None):
+        def infer(method,res=None,action_res=None):
             flow.embed_suffix=method
-            with torch.inference_mode():return flow.sample_actions(*args,noise=noise.clone(),image_grid_thw=grid,state_residual=res).float().cpu()
+            with torch.inference_mode():return flow.sample_actions(*args,noise=noise.clone(),image_grid_thw=grid,state_residual=res,action_residual=action_res).float().cpu()
         # Capture an actual first-layer input, then isolate the repeated MoE call.
         captured=[]
         first=next(m for m in flow.modules() if isinstance(m,moe_module.Qwen2TokenMoeBlock))
         def capture(module,inputs):
             if not captured:captured.append(inputs[0].detach().clone())
         hook=first.register_forward_pre_hook(capture)
-        old=infer(base);repeat=infer(base);new=infer(patched,residual)
+        old=infer(base);repeat=infer(base);new=infer(patched,residual,action_residual)
         hook.remove()
         moe_diagnostic={}
         selected_backend=moe_module.robby_moe_forward
@@ -96,7 +98,7 @@ def main(a):
         with torch.inference_mode():
             t=torch.ones(1,device='cuda',dtype=dtype)
             before=base(args[4],noise,t)
-            after=patched(args[4],noise,t,state_residual=residual)
+            after=patched(args[4],noise,t,state_residual=residual,action_residual=action_residual)
         # embed_suffix returns (time_embs, suffix_embs, pad_mask, attention_mask).
         suffix_diff=float((before[1]-after[1]).abs().max())
         diff=float((old-new).abs().max());selfdiff=float((old-repeat).abs().max())
@@ -108,7 +110,8 @@ def main(a):
         records.append(record);print(record,flush=True)
         with (out/(task+'_outputs.npz')).open('xb') as f:np.savez_compressed(f,baseline=old.numpy(),history=new.numpy(),physical_baseline=original_actions,physical_history=new_actions)
     flow.embed_suffix=patched
-    report=dict(precision=a.precision,moe_backend=a.moe_backend,weights=a.weights,history_spec=spec,original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
+    report=dict(precision=a.precision,moe_backend=a.moe_backend,weights=a.weights,history_spec=spec,
+        gates_forced_zero=stats['kind']=='target_v2',original_embed_sha256=hashlib.sha256(ast.get_source_segment(source,method).encode()).hexdigest(),records=records,passed=all(x['passed'] for x in records))
     (out/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     if not report['passed']:raise RuntimeError('Real8k zero-initialization identity failed')
 

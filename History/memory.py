@@ -53,7 +53,12 @@ class HistoryEncoder(nn.Module):
         self.frame = nn.Linear(self.spec['input_dim'], 32)
         self.temporal = nn.Linear(320+self.spec.get('global_dim',0), self.spec['temporal_dim'])
         self.output = nn.Linear(self.spec['temporal_dim'], 768, bias=False)
-        nn.init.zeros_(self.output.weight)
+        if kind=='target_v2':
+            self.latent_norm=nn.LayerNorm(self.spec['temporal_dim'])
+            self.action_output=nn.Linear(self.spec['temporal_dim'],768,bias=False)
+            self.state_gate=nn.Parameter(torch.tensor(.05))
+            self.action_gate=nn.Parameter(torch.tensor(.05))
+        else:nn.init.zeros_(self.output.weight)
         dimensions=self.spec['norm_dim']
         shape=(10,dimensions) if kind=='target_v2' else (dimensions,)
         self.register_buffer('mean', torch.zeros(shape) if mean is None else torch.as_tensor(mean).float())
@@ -61,7 +66,7 @@ class HistoryEncoder(nn.Module):
         if self.mean.shape != shape or self.std.shape != shape or not torch.isfinite(self.mean).all() or not torch.isfinite(self.std).all() or (self.std < 1e-6).any():
             raise ValueError('Invalid clean history normalization')
 
-    def forward(self, features, enabled, state_token, global_features=None):
+    def forward(self, features, enabled, state_token, global_features=None, return_action=False):
         """Only enabled samples enter the encoder; dropout handled explicitly outside.
 
         Missing features are legal only when every sample is disabled. Returning
@@ -70,27 +75,20 @@ class HistoryEncoder(nn.Module):
         if enabled.shape != (len(state_token),) or enabled.dtype != torch.bool:
             raise ValueError('Boolean enabled mask must have batch shape')
         if not enabled.any():
-            return state_token, torch.zeros_like(state_token)
+            result=(state_token,torch.zeros_like(state_token,dtype=torch.float32))
+            return result+(torch.zeros_like(state_token,dtype=torch.float32) if self.kind=='target_v2' else None,) if return_action else result
         if features is None or features.shape != (len(state_token), 10, self.spec['input_dim']):
             raise ValueError('Enabled history has incorrect feature shape')
         index = enabled.nonzero().flatten()
         x = features[index].to(device=self.mean.device, dtype=self.mean.dtype)
         if not torch.isfinite(x).all():
             raise ValueError('Enabled history is nonfinite')
-        dimensions=self.spec['norm_dim']
-        normalized = (x[..., :dimensions]-self.mean)/self.std
         if self.spec['per_frame']:
             valid = x[..., -1]
             if not ((valid == 0) | (valid == 1)).all() or (valid.sum(-1) < 2).any():
                 raise ValueError('Enabled sparse memory needs at least two valid frames')
-            normalized = normalized.masked_fill(~valid.bool()[..., None], 0)
-            if self.kind=='target_v2':
-                ages=-x[...,-2]*96
-                delta=ages-torch.cat((torch.zeros_like(ages[:,:1]),ages[:,:-1]),1)
-                previous_valid=torch.cat((torch.ones_like(valid[:,:1]),valid[:,:-1]),1).bool()
-                velocity_valid=valid.bool() & previous_valid & (delta.abs()>1e-6)
-                normalized[...,18:24]=normalized[...,18:24].masked_fill(~velocity_valid[...,None],0)
-        x = torch.cat((normalized, x[..., dimensions:]), -1)
+        from .features import normalize_features
+        x = normalize_features(x,self.mean,self.std,self.spec)
         x = torch.nn.functional.silu(self.frame(x.to(self.frame.weight.dtype)))
         encoded_frames=x.flatten(1)
         if self.kind=='target_v2':
@@ -100,11 +98,19 @@ class HistoryEncoder(nn.Module):
             globals_valid=validate_global(global_features[index]).to(encoded_frames)
             encoded_frames=torch.cat((encoded_frames,globals_valid),-1)
         x = torch.nn.functional.silu(self.temporal(encoded_frames))
-        encoded = self.output(x).to(state_token.dtype)
-        residual = torch.zeros_like(state_token).index_copy(0, index, encoded)
+        if self.kind=='target_v2':x=self.latent_norm(x)
+        encoded = self.output(x).float()
+        if self.kind=='target_v2':encoded=encoded*self.state_gate
+        residual = torch.zeros_like(state_token,dtype=torch.float32).index_copy(0, index, encoded)
         # Preserve exact bypass for disabled samples, even after training.
-        combined = state_token.index_copy(0, index, state_token[index] + encoded)
-        return combined, residual
+        combined = state_token.index_copy(0, index, (state_token[index].float() + encoded).to(state_token.dtype))
+        if return_action:
+            action_residual=None
+            if self.kind=='target_v2':
+                action_encoded=self.action_output(x).float()*self.action_gate
+                action_residual=torch.zeros_like(state_token,dtype=torch.float32).index_copy(0,index,action_encoded)
+            return combined,residual,action_residual
+        return combined,residual
 
 
 def history_enabled(valid, *, training, generator=None, dropout=0.4):

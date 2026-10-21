@@ -41,7 +41,9 @@ class Sessions:
                 noise = torch.randn(shape, generator=p.paired_noise_generator, device='cpu', dtype=torch.float32)
                 p.noise_sha256 = hashlib.sha256(noise.numpy().tobytes()).hexdigest()
                 kwargs['noise'] = noise.to(device=state.device, dtype=state.dtype)
-                kwargs['state_residual'] = p.current_history_residual
+                residual=p.current_history_residual
+                kwargs['state_residual'] = residual['state'] if isinstance(residual,dict) else residual
+                if isinstance(residual,dict):kwargs['action_residual']=residual['action']
                 return p.vla.model.sample_actions(*args, **kwargs)
             p.sample_actions_fn = sample
             p.infer(dict(reset=True, robo_name='robotwin', policy_seed=seed))

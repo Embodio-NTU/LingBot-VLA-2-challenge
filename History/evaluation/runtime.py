@@ -43,11 +43,11 @@ class SessionMemory:
         with torch.inference_mode():
             features = target_features(raw[None].to(device),kind=self.encoder.kind,
                 valid=valid[None].to(device) if valid is not None else None,fk=self.encoder.fk)
-            _, residual = self.encoder(features, torch.ones(1, device=device, dtype=torch.bool),
+            _, residual, action_residual = self.encoder(features, torch.ones(1, device=device, dtype=torch.bool),
                                        torch.zeros(1, 768, device=device),
                                        global_features=torch.as_tensor(request['history_gripper_global'],device=device)[None]
-                                       if self.encoder.kind=='target_v2' else None)
-        return residual, True
+                                       if self.encoder.kind=='target_v2' else None,return_action=True)
+        return (dict(state=residual,action=action_residual) if action_residual is not None else residual), True
 
     def acknowledge(self, used):
         self.calls += 1

@@ -27,7 +27,7 @@ def isolated_rng(seed):
 
 
 def history_residual(batch, history, mode, donor=None, seed=190042):
-    if not history.enabled or mode=='off':return None,None
+    if not history.enabled or mode=='off':return None,None,None
     raw=batch['history_raw'].float()
     valid=batch['history_valid'].bool()
     global_features=batch['history_gripper_global'].float()
@@ -43,8 +43,8 @@ def history_residual(batch, history, mode, donor=None, seed=190042):
     elif mode!='normal':raise ValueError('Unknown frozen probe history mode')
     features=target_features(raw,valid=valid,kind='target_v2',fk=history.encoder.fk)
     active=valid.sum(-1)>=2
-    _,residual=history.encoder(features,active,torch.zeros(len(raw),768,device=raw.device),global_features)
-    return residual,active
+    _,residual,action=history.encoder(features,active,torch.zeros(len(raw),768,device=raw.device),global_features,return_action=True)
+    return residual,action,active
 
 
 class FixedProbes:
@@ -79,7 +79,7 @@ class FixedProbes:
         return self.batches[cohort]
 
     def run(self,model,history,step,forward_context):
-        if not self.enabled or step%100:return
+        if not self.enabled or (step%100 and step!=8050):return
         from History.state_audit import fingerprint
         before=fingerprint(dict(cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_state(),
             python=random.getstate(),numpy=np.random.get_state()))
@@ -89,15 +89,15 @@ class FixedProbes:
         try:
             with isolated_rng(390042),torch.no_grad():
                 model.eval()
-                cohorts=['uniform']+(['ambiguous'] if step in (8500,9000,10500,12000) else [])
+                cohorts=['uniform']+(['ambiguous'] if step in (8050,8500,9000,10500,12000) else [])
                 for cohort in cohorts:
                     records,batch,donor=self.batch(cohort)
                     conditions=('normal','off','other_episode','oscillation') if cohort=='ambiguous' and history.enabled else ('normal',)
                     for condition in conditions:
-                        residual,active=history_residual(batch,history,condition,donor,seed=190042+self.rank)
+                        residual,action_residual,active=history_residual(batch,history,condition,donor,seed=190042+self.rank)
                         inputs={key:value for key,value in batch.items() if not key.startswith('history_')}
                         with forward_context:
-                            result=model(**inputs,state_residual=residual,history_active=active,probe_action_only=True)
+                            result=model(**inputs,state_residual=residual,action_residual=action_residual,history_active=active,probe_action_only=True)
                         losses=result[6]['batch_mean_losses'].detach().float().cpu().tolist()
                         if not np.isfinite(losses).all():raise FloatingPointError('Nonfinite fixed action probe')
                         row=dict(step=step,cohort=cohort,condition=condition,rank=self.rank,

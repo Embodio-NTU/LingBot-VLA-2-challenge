@@ -32,6 +32,7 @@ class HistoryTraining:
         self.generator=torch.Generator(device='cuda').manual_seed(90042+self.rank)
         self.streams=make_generators('cuda',190042+self.rank*10000) if self.kind=='target_v2' else None
         self.optimizer=torch.optim.AdamW(self.encoder.parameters(),lr=args.lr*args.history_lr_multiplier,betas=(.9,.95),eps=1e-8,weight_decay=0)
+        self.initial_parameters={name:parameter.detach().clone() for name,parameter in self.encoder.named_parameters()}
         if self.world>1:
             for p in self.encoder.parameters():dist.broadcast(p.data,src=0)
         self.log_path=Path(args.output_dir)/f'history_rank{self.rank}.jsonl'
@@ -70,8 +71,9 @@ class HistoryTraining:
         elif keep.any():features[keep]=target_features(raw[keep],generator=self.generator,noise_std=.002,
             kind=self.kind,valid=frame_valid[keep] if self.spec['per_frame'] else None)
         zero=torch.zeros(len(raw),768,device=raw.device)
-        _,res=self.encoder(features,keep,zero,global_features=global_features)
+        _,res,action_residual=self.encoder(features,keep,zero,global_features=global_features,return_action=True)
         batch['state_residual']=res
+        if action_residual is not None:batch['action_residual']=action_residual
         batch['history_active']=keep
         self.micro_metrics.append(dict(valid=float(valid.float().mean()),used=float(keep.float().mean()),augmentation=metrics))
 
@@ -107,9 +109,14 @@ class HistoryTraining:
         self.optimizer.step();self.optimizer.zero_grad(set_to_none=True)
         metrics=dict(step=global_step,updates=self.updates,lr=lr,grad_norms=self.grad_metrics,
               output_weight_norm=float(self.encoder.output.weight.detach().norm()),micro_batches=self.micro_metrics)
+        if self.kind=='target_v2':
+            metrics['gates']=dict(state=float(self.encoder.state_gate.detach()),action=float(self.encoder.action_gate.detach()))
+            metrics['parameter_update_norms']={name:float((parameter.detach()-self.initial_parameters[name]).norm())
+                for name,parameter in self.encoder.named_parameters()}
         with self.log_path.open('a') as f:f.write(json.dumps(metrics)+'\n')
         if self.updates==50:
             good=metrics['output_weight_norm']>0 and all(v>0 for v in self.grad_metrics.values())
+            if self.kind=='target_v2':good=good and all(value>0 for value in metrics['parameter_update_norms'].values())
             if not good:raise RuntimeError('HISTORY_GRADIENT_NOT_STARTED_AT_50')
         self.micro_metrics=[]
 
@@ -120,7 +127,7 @@ class HistoryTraining:
                     dropout=self.args.history_dropout,lr_multiplier=self.args.history_lr_multiplier,kind=self.kind)
         if self.kind=='target_v2':
             state.update(augmentation_rng={name:generator.get_state() for name,generator in self.streams.items()},
-                warmup_steps=self.args.history_warmup_steps,perturbation_version=2,kinematics=self.encoder.fk.config)
+                warmup_steps=self.args.history_warmup_steps,perturbation_version=2,injection_version='dual_gated_fp32_v1',kinematics=self.encoder.fk.config)
         return state
 
     def load(self,extra,step):
@@ -138,13 +145,14 @@ class HistoryTraining:
         if self.kind=='target_v2':
             if state['warmup_steps']!=self.args.history_warmup_steps or state['perturbation_version']!=2:
                 raise ValueError('History schedule/perturbation resume mismatch')
+            if state.get('injection_version')!='dual_gated_fp32_v1':raise ValueError('History injection resume mismatch')
             for name,generator in self.streams.items():generator.set_state(state['augmentation_rng'][name].cpu())
         if state['dropout']!=self.args.history_dropout:raise ValueError('Resume dropout mismatch')
         if self.updates!=step-8000:raise ValueError('History scheduler step mismatch')
         from .state_audit import assert_same
         restored=self.state_dict()
         keys=['encoder','optimizer','generator','updates','normalization_sha256','dropout','kind']
-        if self.kind=='target_v2':keys+=['augmentation_rng','warmup_steps','perturbation_version','kinematics']
+        if self.kind=='target_v2':keys+=['augmentation_rng','warmup_steps','perturbation_version','injection_version','kinematics']
         hashes={key:assert_same(state[key],restored[key],f'history.{key}') for key in keys}
         print(f'STRICT_HISTORY_CONTENT_RESTORED rank={self.rank} '+json.dumps(hashes),flush=True)
 

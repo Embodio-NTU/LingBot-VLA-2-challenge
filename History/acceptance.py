@@ -20,6 +20,7 @@ def verify(root):
         result=json.loads((root/f'identity_{precision}/result.json').read_text())
         if not result['passed'] or result['history_spec']['kind']!='target_v2':
             raise ValueError('Real8k sparse identity failed')
+        if not result.get('gates_forced_zero'):raise ValueError('Dual injection identity requires zero gates')
         proof['identity_'+precision]=result
     arms={}
     for arm in ('history','control'):
@@ -60,8 +61,10 @@ def verify(root):
                     raise ValueError('History output failed to start')
                 if not all(value>0 for value in final['grad_norms'].values()):
                     raise ValueError('History gradient failed to start')
+                if not all(value>0 for value in final['parameter_update_norms'].values()):
+                    raise ValueError('History gates/projections did not update')
                 ratios=[micro['history/residual_ratio_mean'] for micro in final['micro_batches']]
-                gradients.append(dict(rank=rank,grad_norms=final['grad_norms'],output_weight_norm=final['output_weight_norm'],
+                gradients.append(dict(rank=rank,grad_norms=final['grad_norms'],output_weight_norm=final['output_weight_norm'],gates=final['gates'],
                     residual_ratio_mean=sum(ratios)/len(ratios)))
             proof['gradient50']=gradients
     if arms['history']['fingerprints']!=arms['control']['fingerprints']:
@@ -70,6 +73,10 @@ def verify(root):
         raise ValueError('History/control resumed batches or RNG differ')
     protocol=json.loads((root/'protocol/result.json').read_text())
     if not protocol['passed']:raise ValueError('Live server protocol failed')
+    for name in ('fk','information_probe'):
+        evidence=json.loads((root/f'{name}_evidence.json').read_text())
+        if not evidence['passed']:raise ValueError(f'{name} acceptance failed')
+        proof[name]=evidence
     proof.update(passed=True,bootstrap_pairs=24,restore_pairs=24,probe_updates=0,accepted_training_updates=50,
         protocol=protocol,checkpoints={arm:values['checkpoint'] for arm,values in arms.items()})
     proof['evidence_sha256']={str(path.relative_to(root)):hashlib.sha256(path.read_bytes()).hexdigest()
