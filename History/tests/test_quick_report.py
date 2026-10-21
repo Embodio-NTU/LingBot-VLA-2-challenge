@@ -1,6 +1,9 @@
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
-from History.quick_report import clustered_mean,continuation_decision,probe_analysis
+from History.quick_report import baseline_analysis,clustered_mean,continuation_decision,probe_analysis
 
 
 class QuickReportTests(unittest.TestCase):
@@ -36,6 +39,31 @@ class QuickReportTests(unittest.TestCase):
         self.assertEqual(result['clusters'],2)
         self.assertAlmostEqual(result['mean'],5/3)
         self.assertEqual(result['ci'],[1.,3.])
+
+    def test_both_models_compare_measured_common_prefix_to_original8k(self):
+        rows=[]
+        with tempfile.TemporaryDirectory() as directory:
+            for label,length in (('history9k',40),('control9k',60),('baseline8k',60)):
+                path=Path(directory)/label;path.mkdir()
+                records=[dict(step=step,measured_endpose=[[0,0,.002*min(step,20)], [0,0,0]],drive_target=[1.]*14)
+                    for step in range(length)]
+                (path/'executed_motion.jsonl').write_text(''.join(json.dumps(record)+'\n' for record in records))
+                for setting in ('clean','randomized'):
+                    for candidate in (20,35):
+                        rows.append(dict(model=label,k=candidate,setting=setting,history_mode='normal',
+                            status='valid',task='lift_pot',seed=10,success=int(label=='history9k'),
+                            episode_steps=length-1,job_dir=str(path),case_sha256='scene',seed_manifest_sha256='manifest'))
+            success,motion=baseline_analysis(rows,'history9k','control9k','baseline8k')
+            self.assertEqual(len(success),8)
+            self.assertTrue(all(row['n']==1 for row in success))
+            for settings in motion.values():
+                for result in settings.values():
+                    self.assertEqual(result['n'],1)
+                    self.assertEqual(result['metrics']['hover_steps']['difference']['mean'],0)
+                    self.assertEqual(result['metrics']['reversal_count']['difference']['mean'],0)
+            self.assertEqual(motion['history9k']['clean']['episodes'][0]['a']['steps'],39)
+            with self.assertRaisesRegex(ValueError,'Missing original8k'):
+                baseline_analysis([row for row in rows if row['model']!='baseline8k'],'history9k','control9k','baseline8k')
 
 
 if __name__=='__main__':unittest.main()

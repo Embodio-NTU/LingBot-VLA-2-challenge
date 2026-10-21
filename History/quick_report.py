@@ -126,6 +126,25 @@ def motion_comparison(left,right):
         interpretation='Identical task-seed common measured prefix; active-arm union; zero-motion pairs retained separately')
 
 
+def baseline_analysis(rows,history_label,control_label,baseline_label):
+    def subset(label,setting,candidate):
+        return [row for row in rows if row['model']==label and row['history_mode']=='normal'
+            and row['k']==candidate and row['setting']==setting]
+    success=[];motion={}
+    for label in (history_label,control_label):
+        motion[label]={}
+        for setting in ('clean','randomized'):
+            for candidate in (20,35):
+                reference=subset(baseline_label,setting,candidate)
+                if not reference:raise ValueError(f'Missing original8k reference: {setting}/k{candidate}')
+                current=subset(label,setting,candidate)
+                success.append(dict(model=label,reference=baseline_label,setting=setting,k=candidate,
+                    **paired(current,reference)))
+                if candidate==20:
+                    motion[label][setting]=motion_comparison(current,reference)
+    return success,motion
+
+
 def continuation_decision(selection,probes,motion):
     clean={int(candidate):result['clean_gate'] for candidate,result in selection['results'].items()}
     signals=[]
@@ -181,18 +200,13 @@ def main(args):
     probes=probe_analysis(probe_rows(status))
     decision=continuation_decision(selection,probes,motion)
     dependencies=dependency(rows,args.history_label,args.control_label,20)
-    baseline=[]
-    for label in (args.history_label,args.control_label):
-        for setting in ('clean','randomized'):
-            for candidate in (20,35):
-                reference=subset(args.baseline_label,setting,candidate)
-                if reference:baseline.append(dict(model=label,setting=setting,k=candidate,
-                    **paired(subset(label,setting,candidate),reference)))
+    baseline,baseline_motion=baseline_analysis(rows,args.history_label,args.control_label,args.baseline_label)
     out=Path(args.output)
     write_report(out,rows,sources,health,decision)
     closure=closure_analysis(rows,json.loads(Path(args.closure_reference).read_text()))
     report=dict(decision=decision,k_selection=selection,fixed_probes=probes,motion=motion,dependency=dependencies,
-        baseline_comparisons=baseline,gripper_closure=closure,representation='FK of executed drive targets; target trajectory memory',
+        baseline_comparisons=baseline,baseline_motion=baseline_motion,gripper_closure=closure,
+        representation='FK of executed drive targets; target trajectory memory',
         failure_classification='Requires video review; no visual failure categories inferred from success labels')
     (out/'quick_validation.json').write_text(json.dumps(report,indent=2)+'\n')
     with (out/'README.md').open('a') as stream:
@@ -202,6 +216,15 @@ def main(args):
         for step,conditions in probes['steps'].items():
             for condition,result in conditions.items():
                 stream.write(f"| {step} | {condition} | {result['mean']:.7g} | {result['ci']} |\n")
+        stream.write('\n| k20 comparison | Setting | Metric | Model mean | Reference mean | Difference95%CI |\n| --- | --- | --- | ---: | ---: | --- |\n')
+        comparisons=[(args.history_label,args.control_label,motion)]+[
+            (label,args.baseline_label,settings) for label,settings in baseline_motion.items()]
+        for label,reference,settings in comparisons:
+            for setting,comparison in settings.items():
+                for metric in ('reversal_count','hover_steps'):
+                    result=comparison['metrics'].get(metric)
+                    if result:
+                        stream.write(f"| {label} − {reference} | {setting} | {metric} | {result['a_mean']:.4g} | {result['b_mean']:.4g} | {result['difference']['ci']} |\n")
         stream.write('\nMotion uses the common measured prefix and the union of active arms; raw and per100-step metrics, outcome strata and all exclusions are in quick_validation.json. Gripper delays use task-level demonstration medians, not matched expert rollouts.\n')
     print(json.dumps(decision),flush=True)
 

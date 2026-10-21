@@ -24,7 +24,11 @@ def aggregate(ranks):
     fields=sorted({name for batch in micro for name in batch if name.startswith('history/')})
     for field in fields:
         if any(field not in batch for batch in micro):raise ValueError('Missing microbatch residual metric')
-        result[field]=float(np.mean([batch[field] for batch in micro]))
+        if field.endswith(('_active_mean','bf16_unchanged_active_fraction')):
+            prefix=field.split('residual_',1)[0] if 'residual_' in field else field.split('bf16_',1)[0]
+            weights=np.array([batch[prefix+'active_fraction'] for batch in micro])
+            result[field]=float(np.average([batch[field] for batch in micro],weights=weights)) if weights.sum() else 0.
+        else:result[field]=float(np.mean([batch[field] for batch in micro]))
     for injection in ('state','action'):
         result[injection+'_gate']=float(np.mean([rank['gates'][injection] for rank in ranks]))
     totals={}
