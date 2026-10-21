@@ -9,6 +9,7 @@
 | [v2训练前诊断](v2_signal_20261021/README.md) | 旧10k BF16舍入/逐层注意力、新特征信息量、真实URDF验收和全部clean逐offset归一化；不是新v2策略效果 |
 | [v2编译统计修复](v2_compiled_metrics_20261021/README.md) | 修复编译器消除中间BF16舍入导致的日志偏差；第二轮A、真实8k双零门控和运动记录烟测证据 |
 | [v2探针中断修复](v2_probe_repair_20261021/README.md) | 16→12批量视觉缓存根因、训练与离线检查解耦、冻结真实批次、原8k/旧10k资格测试与第三轮恢复 |
+| [v2配对9k loss报告](v2_loss_20261021_final/README.md) | 两组完整1000步、8.5k/9k离线探针、六任务loss、双注入残差与ROG TensorBoard；尚未检出稳定的历史loss收益 |
 | [最终效果报告](final_20261020/README.md) | 三方D比较、lift_pot等任务、C选择、依赖诊断、训练证据、录像样例及局限 |
 | [50任务完整结果](final_20261020/all_tasks.md) | clean/randomized分别列出成功数、CI、配对胜负和检验 |
 | [设计](../../docs/history_design.md)、[决策记录](../../docs/decision_log.md) | 当前输入、阈值、自动处置与所有方案变更 |
