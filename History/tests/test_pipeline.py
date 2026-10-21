@@ -66,6 +66,16 @@ class PipelineSafety(unittest.TestCase):
             with patch('History.pipeline.read',return_value=health):
                 with self.assertRaisesRegex(RuntimeError,'fresh group rerun'):p.finished('C')
 
+    def test_complete_healthy_episode_evidence_survives_queue_exit(self):
+        with tempfile.TemporaryDirectory() as root:
+            pipeline=self.pipeline(root)
+            pipeline.s['jobs']['C']=dict(health='/health',queues=[dict(node='B6',output='/queue')])
+            health=dict(all_attempted=True,all_workers_terminal=True,
+                groups=dict(group=dict(runtime_alarm=False,worker_errors=[],drain_requested=False)))
+            with patch('History.pipeline.read',return_value=health),patch('History.pipeline.still_running',return_value=False) as running:
+                self.assertTrue(pipeline.finished('C'))
+                running.assert_not_called()
+
     def test_multi_node_cohort_dispatches_each_model_only_to_its_slots(self):
         with tempfile.TemporaryDirectory() as root:
             p=self.pipeline(root)

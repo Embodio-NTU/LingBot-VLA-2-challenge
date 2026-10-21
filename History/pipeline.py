@@ -217,6 +217,7 @@ class Pipeline:
             return False
         if any(g['runtime_alarm'] or g['worker_errors'] or g['drain_requested'] for g in health['groups'].values()):
             raise RuntimeError(f'{name} requires infrastructure diagnosis and fresh group rerun')
+        if health['all_attempted'] and health['all_workers_terminal']:return True
         for queue in job.get('queues',[]):
             status=read(queue['node'],Path(queue['output'])/'status.json')
             terminal=status and status.get('workers') and all(w['state']=='complete' for w in status['workers'].values())
