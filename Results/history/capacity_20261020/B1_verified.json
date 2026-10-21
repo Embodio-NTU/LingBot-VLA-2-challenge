@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-10-20T05:18:26.856768+00:00",
+  "pairs": [
+    {
+      "setting": "clean",
+      "seed": 0,
+      "calls": 2,
+      "max_abs": 0.0,
+      "steps": 65,
+      "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+      "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/capacity_B1_ffmpeg_20261020T051300Z/workers/original8k-lyg2024-gpu7/episodes/A-original8k-k35-normal-clean-click_bell-000/result.json",
+      "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+      "trace_sha256": "2388e2357fc4da9de1ab66deca6ead413123d35330c605d236a7d67948562058"
+    },
+    {
+      "setting": "randomized",
+      "seed": 0,
+      "calls": 3,
+      "max_abs": 0.0,
+      "steps": 73,
+      "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+      "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/capacity_B1_ffmpeg_20261020T051300Z/workers/original8k-lyg2024-gpu7/episodes/A-original8k-k35-normal-randomized-click_bell-000/result.json",
+      "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+      "trace_sha256": "62a2967638702a9ced510fde77f628ce2a5daf2d4616db9491feb7ce6a8f98c6"
+    }
+  ]
+}

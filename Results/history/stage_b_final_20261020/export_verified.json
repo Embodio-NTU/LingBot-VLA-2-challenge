@@ -1,0 +1,103 @@
+{
+  "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/output/checkpoints/global_step_10000",
+  "step": 10000,
+  "parts": {
+    "model": {
+      "shards": 128,
+      "bytes": 25524780548,
+      "metadata_sha256": "63f9817758620e01db410951db9ec303fd39c773f4c357b93b76a77e722e732c"
+    },
+    "optimizer": {
+      "shards": 128,
+      "bytes": 27111102042,
+      "metadata_sha256": "63c42ff01c79f7254f8befbdae90d0e9aacf1cd7e9c29b8f91d81ed1e7996bac"
+    }
+  },
+  "extra_state": [
+    {
+      "file": "extra_state_rank_0.pt",
+      "sha256": "b45b2f643795ec13bb3c4530a6c6ba563a7bbf69cded2573d027d3b18a3d04b6",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_1.pt",
+      "sha256": "2bcd5a17ed3ffb32ace71f8aadb2d87e1369612d80fa4257eed3b0dfb8cda389",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_2.pt",
+      "sha256": "f06393a9a5feb7bfe80b6e6e8a99aeca24c4184b3064cb5883723357eccf20f7",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_3.pt",
+      "sha256": "7cb580113fbeb8a442eb30c484de711cd964330b623e1221f27c056f0fe4ddcf",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_4.pt",
+      "sha256": "63645e56dcca1ad37db37d9d0b243fa75c1bbd127cf16e969a8011c67692e6e7",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_5.pt",
+      "sha256": "5f78cb7441a3a365c6308c386aba5185cfa2637a03a89c21fbb80b88acc7975e",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_6.pt",
+      "sha256": "b3d51cf67dee6129486bbdadd54975cb47d6578920b9fd7e271448322dfea411",
+      "step": 10000
+    },
+    {
+      "file": "extra_state_rank_7.pt",
+      "sha256": "904656b6b94c54734e6b634be852be6f5fc0dd048706384e4bb7f4e08e9d7352",
+      "step": 10000
+    }
+  ],
+  "history": {
+    "sha256": "7be94df584f123b158389869ad519dd5a02fa18c1608a3bb1c30963d76fc21a8",
+    "common_rank_fingerprint": "0a864739277da060b285b812259f4a321e2d3ed5cfaaf9f02e1164ed32d1b28f",
+    "normalization_sha256": "4a8c6965053406606f0457e3a91ecbf5ea4c005bd123e14b4ade761bc17840d6"
+  },
+  "tensors": 1708,
+  "shards": [
+    {
+      "file": "model-00001-of-00007.safetensors",
+      "sha256": "7ec22fc20f9dc2bea3e6fa19fcc5b7398b5786d8f457fcbd506d361511b2c18d",
+      "bytes": 3985138092
+    },
+    {
+      "file": "model-00002-of-00007.safetensors",
+      "sha256": "947ea0b7700f04c397d89f963f621069ac1fd3821e7c2107bd39c1e3c82bcf40",
+      "bytes": 3767206584
+    },
+    {
+      "file": "model-00003-of-00007.safetensors",
+      "sha256": "b391ff97662a51ba1dba46eca366c365909851a720b4b2871ac25bdf95bf0cb7",
+      "bytes": 3978185456
+    },
+    {
+      "file": "model-00004-of-00007.safetensors",
+      "sha256": "14f36a631f641b8e3f7efee6297cd9688c177f3fa9e21cf89e4ee3c0942f86d2",
+      "bytes": 3984810872
+    },
+    {
+      "file": "model-00005-of-00007.safetensors",
+      "sha256": "ed6f11f03f277022923f7ae5e078ff51239fb167e4accc170a8c13ac0718f2e7",
+      "bytes": 3995306512
+    },
+    {
+      "file": "model-00006-of-00007.safetensors",
+      "sha256": "869790c190f23d8bb5a59b7c582218977ec1091a86249740dd95ed08879fc579",
+      "bytes": 3927138456
+    },
+    {
+      "file": "model-00007-of-00007.safetensors",
+      "sha256": "0ca07409c39394b6eacc0281ffaf60626042a9d01b6d9c64c8b2da90e84d0494",
+      "bytes": 1866103664
+    }
+  ],
+  "export_tensor_exact_match": true,
+  "seconds": 98.49874138832092
+}

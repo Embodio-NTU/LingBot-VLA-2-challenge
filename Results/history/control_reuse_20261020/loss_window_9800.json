@@ -1,0 +1,12 @@
+{
+  "time_utc": "2026-10-20T05:14:07.444983+00:00",
+  "control": "legacy_baseline10k_tensorboard",
+  "window": [
+    9701,
+    9800
+  ],
+  "history_loss": 0.014936628341674805,
+  "control_loss": 0.015671148300170898,
+  "ratio": 0.9531291552841675,
+  "history_step": 9805
+}

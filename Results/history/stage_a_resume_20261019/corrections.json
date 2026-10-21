@@ -1,0 +1,380 @@
+[
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "click_bell",
+    "seed": 0,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.010458574015458017,
+        "best_shift": "-0.5",
+        "improvement": 0.8773529030934178,
+        "unresolved_alignment": true
+      },
+      {
+        "arm": 1,
+        "active": false,
+        "p90_m": 1.8257428030365995e-06,
+        "best_shift": "-1",
+        "improvement": 0.146985182865347,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "click_bell",
+    "seed": 1,
+    "arms": [
+      {
+        "arm": 0,
+        "active": false,
+        "p90_m": 2.0890080465489256e-06,
+        "best_shift": "-1",
+        "improvement": 0.13923459216630452,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.0007584110092614256,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "click_bell",
+    "seed": 2,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.008742919359705588,
+        "best_shift": "-0.5",
+        "improvement": 0.8874443245730975,
+        "unresolved_alignment": true
+      },
+      {
+        "arm": 1,
+        "active": false,
+        "p90_m": 1.8638766961721512e-06,
+        "best_shift": "-1",
+        "improvement": 0.1515550166477302,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "lift_pot",
+    "seed": 1,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.0035520164997767884,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.0015803313190737359,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "lift_pot",
+    "seed": 2,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.0021508715367266375,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.002175034129762846,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "move_can_pot",
+    "seed": 0,
+    "arms": [
+      {
+        "arm": 0,
+        "active": false,
+        "p90_m": 6.45502493003916e-07,
+        "best_shift": "1",
+        "improvement": 0.014560157591847145,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.0018144914561665916,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 1,
+    "training_pose_offsets": [
+      -0.5,
+      0
+    ],
+    "task": "move_can_pot",
+    "seed": 2,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.00974613653857518,
+        "best_shift": "-0.5",
+        "improvement": 0.7846503114572908,
+        "unresolved_alignment": true
+      },
+      {
+        "arm": 1,
+        "active": false,
+        "p90_m": 6.389558646253266e-07,
+        "best_shift": "-1",
+        "improvement": 0.010319652418421144,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "click_bell",
+    "seed": 0,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.010458574015458017,
+        "best_shift": "-0.5",
+        "improvement": 0.8773529030934178,
+        "unresolved_alignment": true
+      },
+      {
+        "arm": 1,
+        "active": false,
+        "p90_m": 1.9981356106034616e-06,
+        "best_shift": "-1",
+        "improvement": 0.1530207072719535,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "click_bell",
+    "seed": 1,
+    "arms": [
+      {
+        "arm": 0,
+        "active": false,
+        "p90_m": 2.0890080465489256e-06,
+        "best_shift": "-1",
+        "improvement": 0.13923459216630452,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.005079532803683641,
+        "best_shift": "-0.5",
+        "improvement": 0.8483134628520654,
+        "unresolved_alignment": true
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "click_bell",
+    "seed": 2,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.008742919359705588,
+        "best_shift": "-0.5",
+        "improvement": 0.8874443245730975,
+        "unresolved_alignment": true
+      },
+      {
+        "arm": 1,
+        "active": false,
+        "p90_m": 2.0294306411415177e-06,
+        "best_shift": "-1",
+        "improvement": 0.15056834176725353,
+        "unresolved_alignment": false
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "lift_pot",
+    "seed": 1,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.0035520164997767884,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.01065899968708181,
+        "best_shift": "-0.5",
+        "improvement": 0.8429153657708557,
+        "unresolved_alignment": true
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "lift_pot",
+    "seed": 2,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.0021508715367266375,
+        "best_shift": "0",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.010612236772791701,
+        "best_shift": "-0.5",
+        "improvement": 0.8028065260135675,
+        "unresolved_alignment": true
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "move_can_pot",
+    "seed": 0,
+    "arms": [
+      {
+        "arm": 0,
+        "active": false,
+        "p90_m": 6.45502493003916e-07,
+        "best_shift": "1",
+        "improvement": 0.014560157591847145,
+        "unresolved_alignment": false
+      },
+      {
+        "arm": 1,
+        "active": true,
+        "p90_m": 0.009793290549134442,
+        "best_shift": "-0.5",
+        "improvement": 0.8091302324652747,
+        "unresolved_alignment": true
+      }
+    ]
+  },
+  {
+    "trial": 2,
+    "training_pose_offsets": [
+      -0.5,
+      -0.5
+    ],
+    "task": "move_can_pot",
+    "seed": 2,
+    "arms": [
+      {
+        "arm": 0,
+        "active": true,
+        "p90_m": 0.00974613653857518,
+        "best_shift": "-0.5",
+        "improvement": 0.7846503114572908,
+        "unresolved_alignment": true
+      },
+      {
+        "arm": 1,
+        "active": false,
+        "p90_m": 6.428319686020425e-07,
+        "best_shift": "-1",
+        "improvement": 0.0,
+        "unresolved_alignment": false
+      }
+    ]
+  }
+]

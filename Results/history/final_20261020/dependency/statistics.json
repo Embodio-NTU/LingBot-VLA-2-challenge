@@ -1,0 +1,845 @@
+{
+  "groups": {
+    "dependency-history10k-k35-off": {
+      "clean": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.875,
+        "ci": [
+          0.8083333333333333,
+          0.925
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 105,
+        "history_inferences": 0,
+        "total_inferences": 514
+      },
+      "randomized": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.3416666666666667,
+        "ci": [
+          0.26666666666666666,
+          0.43333333333333335
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 41,
+        "history_inferences": 0,
+        "total_inferences": 1041
+      }
+    },
+    "dependency-history10k-k35-shuffle": {
+      "clean": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.8833333333333333,
+        "ci": [
+          0.8247916666666666,
+          0.9333333333333333
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 106,
+        "history_inferences": 383,
+        "total_inferences": 503
+      },
+      "randomized": {
+        "valid": 120,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.35,
+        "ci": [
+          0.26666666666666666,
+          0.44166666666666665
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 42,
+        "history_inferences": 918,
+        "total_inferences": 1038
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "dependency-history10k-k35-off",
+      "b": "dependency-history10k-k35-shuffle",
+      "setting": "clean",
+      "exclude_c_tasks": false,
+      "n": 120,
+      "tasks": 6,
+      "a_success": 0.875,
+      "b_success": 0.8833333333333333,
+      "delta": -0.008333333333333333,
+      "a_ci": [
+        0.8083333333333333,
+        0.925
+      ],
+      "b_ci": [
+        0.8247916666666666,
+        0.9333333333333333
+      ],
+      "delta_ci": [
+        -0.05,
+        0.025
+      ],
+      "wins": 2,
+      "losses": 3,
+      "mcnemar_exact_p": 1.0,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.04166666666666674,
+        0.025000000000000133
+      ],
+      "macro_delta": -0.008333333333333323,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "dependency-history10k-k35-off",
+      "b": "dependency-history10k-k35-shuffle",
+      "setting": "randomized",
+      "exclude_c_tasks": false,
+      "n": 120,
+      "tasks": 6,
+      "a_success": 0.3416666666666667,
+      "b_success": 0.35,
+      "delta": -0.008333333333333333,
+      "a_ci": [
+        0.26666666666666666,
+        0.43333333333333335
+      ],
+      "b_ci": [
+        0.26666666666666666,
+        0.44166666666666665
+      ],
+      "delta_ci": [
+        -0.03333333333333333,
+        0.016666666666666666
+      ],
+      "wins": 1,
+      "losses": 2,
+      "mcnemar_exact_p": 1.0,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.03333333333333338,
+        0.01666666666666672
+      ],
+      "macro_delta": -0.008333333333333352,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    }
+  ],
+  "tasks": {
+    "dependency-history10k-k35-off": {
+      "clean": {
+        "click_alarmclock": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.65,
+          "ci": [
+            0.45,
+            0.85
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 13,
+          "history_inferences": 0,
+          "total_inferences": 110
+        },
+        "click_bell": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.75,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 18,
+          "history_inferences": 0,
+          "total_inferences": 60
+        },
+        "lift_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.95,
+          "ci": [
+            0.85,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 19,
+          "history_inferences": 0,
+          "total_inferences": 74
+        },
+        "move_can_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.95,
+          "ci": [
+            0.85,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 19,
+          "history_inferences": 0,
+          "total_inferences": 93
+        },
+        "press_stapler": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 20,
+          "history_inferences": 0,
+          "total_inferences": 60
+        },
+        "stamp_seal": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.6,
+            0.95
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 16,
+          "history_inferences": 0,
+          "total_inferences": 117
+        }
+      },
+      "randomized": {
+        "click_alarmclock": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.75,
+          "ci": [
+            0.55,
+            0.95
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 15,
+          "history_inferences": 0,
+          "total_inferences": 94
+        },
+        "click_bell": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.5,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 14,
+          "history_inferences": 0,
+          "total_inferences": 102
+        },
+        "lift_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 240
+        },
+        "move_can_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.25
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 224
+        },
+        "press_stapler": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.45,
+          "ci": [
+            0.2,
+            0.65
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 149
+        },
+        "stamp_seal": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.05,
+          "ci": [
+            0.0,
+            0.15
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 232
+        }
+      }
+    },
+    "dependency-history10k-k35-shuffle": {
+      "clean": {
+        "click_alarmclock": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.65,
+          "ci": [
+            0.45,
+            0.85
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 13,
+          "history_inferences": 90,
+          "total_inferences": 110
+        },
+        "click_bell": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.95,
+          "ci": [
+            0.85,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 19,
+          "history_inferences": 30,
+          "total_inferences": 50
+        },
+        "lift_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 20,
+          "history_inferences": 47,
+          "total_inferences": 67
+        },
+        "move_can_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.95,
+          "ci": [
+            0.85,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 19,
+          "history_inferences": 72,
+          "total_inferences": 92
+        },
+        "press_stapler": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 20,
+          "history_inferences": 40,
+          "total_inferences": 60
+        },
+        "stamp_seal": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.75,
+          "ci": [
+            0.55,
+            0.95
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 15,
+          "history_inferences": 104,
+          "total_inferences": 124
+        }
+      },
+      "randomized": {
+        "click_alarmclock": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.64875,
+            0.95
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 16,
+          "history_inferences": 62,
+          "total_inferences": 82
+        },
+        "click_bell": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.65,
+          "ci": [
+            0.45,
+            0.85
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 13,
+          "history_inferences": 92,
+          "total_inferences": 112
+        },
+        "lift_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 220,
+          "total_inferences": 240
+        },
+        "move_can_pot": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.25
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 204,
+          "total_inferences": 224
+        },
+        "press_stapler": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.45,
+          "ci": [
+            0.2,
+            0.65
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 129,
+          "total_inferences": 149
+        },
+        "stamp_seal": {
+          "valid": 20,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.25
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 211,
+          "total_inferences": 231
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/dependency_20261020T074643176350Z",
+      "plan_sha256": "7c7efbe99a80e81eaf9abe797e29cb45c47a13f56aeb2e6328a1f83996747eaf"
+    }
+  ],
+  "health": {
+    "dependency-history10k-k35-off": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "dependency-history10k-k35-shuffle": {
+      "planned": 240,
+      "attempted": 240,
+      "statuses": {
+        "valid": 240
+      },
+      "runtime_denominator": 240,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    }
+  },
+  "decision": {
+    "k": 35,
+    "comparisons": [
+      {
+        "mode": "off",
+        "setting": "clean",
+        "versus_control": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.875,
+          "b_success": 0.85,
+          "delta": 0.025,
+          "a_ci": [
+            0.8083333333333333,
+            0.925
+          ],
+          "b_ci": [
+            0.7916666666666666,
+            0.9083333333333333
+          ],
+          "delta_ci": [
+            -0.041666666666666664,
+            0.09166666666666666
+          ],
+          "wins": 10,
+          "losses": 7,
+          "mcnemar_exact_p": 0.629058837890625,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            -0.03333333333333344,
+            0.08333333333333337
+          ],
+          "macro_delta": 0.025000000000000005,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "versus_history": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.875,
+          "b_success": 0.8833333333333333,
+          "delta": -0.008333333333333333,
+          "a_ci": [
+            0.8083333333333333,
+            0.925
+          ],
+          "b_ci": [
+            0.825,
+            0.9333333333333333
+          ],
+          "delta_ci": [
+            -0.025,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1,
+          "mcnemar_exact_p": 1.0,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            -0.025000000000000022,
+            0.0
+          ],
+          "macro_delta": -0.008333333333333323,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "warning": false
+      },
+      {
+        "mode": "off",
+        "setting": "randomized",
+        "versus_control": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.3416666666666667,
+          "b_success": 0.2916666666666667,
+          "delta": 0.05,
+          "a_ci": [
+            0.26666666666666666,
+            0.43333333333333335
+          ],
+          "b_ci": [
+            0.21666666666666667,
+            0.38333333333333336
+          ],
+          "delta_ci": [
+            0.008333333333333333,
+            0.09166666666666666
+          ],
+          "wins": 7,
+          "losses": 1,
+          "mcnemar_exact_p": 0.0703125,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            0.00833333333333336,
+            0.09999999999999998
+          ],
+          "macro_delta": 0.05000000000000001,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "versus_history": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.3416666666666667,
+          "b_success": 0.3333333333333333,
+          "delta": 0.008333333333333333,
+          "a_ci": [
+            0.26666666666666666,
+            0.43333333333333335
+          ],
+          "b_ci": [
+            0.25,
+            0.425
+          ],
+          "delta_ci": [
+            -0.016666666666666666,
+            0.041666666666666664
+          ],
+          "wins": 2,
+          "losses": 1,
+          "mcnemar_exact_p": 1.0,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            -0.01666666666666672,
+            0.03333333333333338
+          ],
+          "macro_delta": 0.008333333333333323,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "warning": false
+      },
+      {
+        "mode": "shuffle",
+        "setting": "clean",
+        "versus_control": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.8833333333333333,
+          "b_success": 0.85,
+          "delta": 0.03333333333333333,
+          "a_ci": [
+            0.8247916666666666,
+            0.9333333333333333
+          ],
+          "b_ci": [
+            0.7916666666666666,
+            0.9083333333333333
+          ],
+          "delta_ci": [
+            -0.041666666666666664,
+            0.11666666666666667
+          ],
+          "wins": 12,
+          "losses": 8,
+          "mcnemar_exact_p": 0.5034446716308594,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            -0.033333333333333326,
+            0.10000000000000009
+          ],
+          "macro_delta": 0.033333333333333326,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "versus_history": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.8833333333333333,
+          "b_success": 0.8833333333333333,
+          "delta": 0.0,
+          "a_ci": [
+            0.8247916666666666,
+            0.9333333333333333
+          ],
+          "b_ci": [
+            0.825,
+            0.9333333333333333
+          ],
+          "delta_ci": [
+            -0.03333333333333333,
+            0.03333333333333333
+          ],
+          "wins": 2,
+          "losses": 2,
+          "mcnemar_exact_p": 1.0,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            -0.033333333333333326,
+            0.033333333333333326
+          ],
+          "macro_delta": 0.0,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "warning": false
+      },
+      {
+        "mode": "shuffle",
+        "setting": "randomized",
+        "versus_control": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.35,
+          "b_success": 0.2916666666666667,
+          "delta": 0.058333333333333334,
+          "a_ci": [
+            0.26666666666666666,
+            0.44166666666666665
+          ],
+          "b_ci": [
+            0.21666666666666667,
+            0.38333333333333336
+          ],
+          "delta_ci": [
+            0.016666666666666666,
+            0.10833333333333334
+          ],
+          "wins": 8,
+          "losses": 1,
+          "mcnemar_exact_p": 0.0390625,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            0.016666666666666607,
+            0.10833333333333334
+          ],
+          "macro_delta": 0.058333333333333355,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "versus_history": {
+          "n": 120,
+          "tasks": 6,
+          "a_success": 0.35,
+          "b_success": 0.3333333333333333,
+          "delta": 0.016666666666666666,
+          "a_ci": [
+            0.26666666666666666,
+            0.44166666666666665
+          ],
+          "b_ci": [
+            0.25,
+            0.425
+          ],
+          "delta_ci": [
+            0.0,
+            0.041666666666666664
+          ],
+          "wins": 2,
+          "losses": 0,
+          "mcnemar_exact_p": 0.5,
+          "unpaired_a": 0,
+          "unpaired_b": 0,
+          "bootstrap_replicates": 1000,
+          "bootstrap_seed": 20261017,
+          "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+          "stratified_delta_ci": [
+            0.0,
+            0.041666666666666685
+          ],
+          "macro_delta": 0.016666666666666673,
+          "inference": "Exploratory paired estimate; not proof of non-inferiority"
+        },
+        "warning": false
+      }
+    ],
+    "warning": false
+  },
+  "episodes": 480
+}

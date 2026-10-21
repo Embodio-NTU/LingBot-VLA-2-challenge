@@ -1,0 +1,38 @@
+{
+  "time_utc": "2026-10-20T02:49:57.812229+00:00",
+  "windows": [
+    {
+      "stop": 9100,
+      "history_loss": 0.015395078659057617,
+      "control_loss": 0.015335569381713867,
+      "ratio": 1.003880473940192,
+      "finite": true
+    },
+    {
+      "stop": 9200,
+      "history_loss": 0.015175962448120117,
+      "control_loss": 0.015168123245239258,
+      "ratio": 1.0005168208850965,
+      "finite": true
+    },
+    {
+      "stop": 9300,
+      "history_loss": 0.015170516967773438,
+      "control_loss": 0.01515350341796875,
+      "ratio": 1.0011227469539825,
+      "finite": true
+    }
+  ],
+  "arms": {
+    "history": {
+      "status": "training",
+      "last_step": 9303,
+      "events": []
+    },
+    "control": {
+      "status": "training",
+      "last_step": 9309,
+      "events": []
+    }
+  }
+}

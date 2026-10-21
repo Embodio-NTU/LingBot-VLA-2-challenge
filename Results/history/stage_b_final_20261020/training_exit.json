@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "attempts": [
+    {
+      "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z",
+      "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z.log",
+      "resume_step": 8000,
+      "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+      "lr_multiplier": 10.0,
+      "pid": 2763976,
+      "started": 1792441766.7451353,
+      "exit_code": 0,
+      "finished": 1792476654.7670062
+    }
+  ],
+  "events": [],
+  "checkpoint": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/output/checkpoints/global_step_10000"
+}

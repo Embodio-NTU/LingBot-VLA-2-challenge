@@ -1,0 +1,26 @@
+{
+  "arm": "control",
+  "node": "lyg2120",
+  "status": "superseded_by_existing_baseline10k",
+  "attempts": [
+    {
+      "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z",
+      "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z.log",
+      "resume_step": 8000,
+      "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+      "lr_multiplier": 10.0,
+      "pid": 1503510,
+      "started": 1792441766.7160347
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-10-20T04:44:22Z",
+      "kind": "user_requested_stop_redundant_control",
+      "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000"
+    }
+  ],
+  "started_utc": "2026-10-19T20:29:26.586150+00:00",
+  "last_logged_step": 9710,
+  "stop_confirmed_utc": "2026-10-20T04:50:16Z"
+}

@@ -1,0 +1,87 @@
+{
+  "B5": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 256, \"load\": [6.216796875, 4.4501953125, 2.82421875], \"memory\": {\"MemTotal\": 1056100180, \"MemAvailable\": 1039686192}}\n",
+    "stderr": ""
+  },
+  "a1": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [0.0166015625, 0.17822265625, 0.376953125], \"memory\": {\"MemTotal\": 1056447016, \"MemAvailable\": 1044049900}}\n",
+    "stderr": ""
+  },
+  "pub-18": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [0.625, 0.89794921875, 0.61865234375], \"memory\": {\"MemTotal\": 1056446552, \"MemAvailable\": 982001932}}\n",
+    "stderr": ""
+  },
+  "pub-1": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 192, \"load\": [0.587890625, 0.580078125, 0.36572265625], \"memory\": {\"MemTotal\": 527934844, \"MemAvailable\": 518725216}}\n",
+    "stderr": ""
+  },
+  "pub-2": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 208, \"load\": [0.5234375, 0.84521484375, 0.6220703125], \"memory\": {\"MemTotal\": 527960468, \"MemAvailable\": 459586516}}\n",
+    "stderr": ""
+  },
+  "pub-3": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 224, \"load\": [10.42431640625, 11.56201171875, 13.205078125], \"memory\": {\"MemTotal\": 527921060, \"MemAvailable\": 455841904}}\n",
+    "stderr": ""
+  },
+  "pub-4": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 192, \"load\": [17.14111328125, 14.61865234375, 12.21728515625], \"memory\": {\"MemTotal\": 527970956, \"MemAvailable\": 457960188}}\n",
+    "stderr": ""
+  },
+  "pub8-1": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 112, \"load\": [0.41162109375, 0.71484375, 0.68896484375], \"memory\": {\"MemTotal\": 1056438444, \"MemAvailable\": 514710816}}\n",
+    "stderr": ""
+  },
+  "pub8-2": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [3.43017578125, 3.400390625, 1.8349609375], \"memory\": {\"MemTotal\": 527946332, \"MemAvailable\": 431563412}}\n",
+    "stderr": ""
+  },
+  "pub8-3": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 112, \"load\": [0.2314453125, 1.17236328125, 2.12744140625], \"memory\": {\"MemTotal\": 527956432, \"MemAvailable\": 462782660}}\n",
+    "stderr": ""
+  },
+  "pub8-4": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [1.509765625, 2.1728515625, 2.67626953125], \"memory\": {\"MemTotal\": 527962800, \"MemAvailable\": 401150780}}\n",
+    "stderr": ""
+  },
+  "a3": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [0.44287109375, 0.5361328125, 0.7255859375], \"memory\": {\"MemTotal\": 1056445040, \"MemAvailable\": 970590436}}\n",
+    "stderr": ""
+  },
+  "a5": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [1.138671875, 1.486328125, 1.712890625], \"memory\": {\"MemTotal\": 1056426752, \"MemAvailable\": 1033067952}}\n",
+    "stderr": ""
+  },
+  "pub-6": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 256, \"load\": [29.35888671875, 31.98046875, 41.185546875], \"memory\": {\"MemTotal\": 1056623328, \"MemAvailable\": 841803044}}\n",
+    "stderr": ""
+  },
+  "pub-8": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 256, \"load\": [1.02783203125, 1.1943359375, 1.22265625], \"memory\": {\"MemTotal\": 1056624544, \"MemAvailable\": 1033033596}}\n",
+    "stderr": ""
+  },
+  "pub-9": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 256, \"load\": [1.171875, 1.72802734375, 1.8095703125], \"memory\": {\"MemTotal\": 1056624560, \"MemAvailable\": 1026347960}}\n",
+    "stderr": ""
+  },
+  "pub8-7": {
+    "returncode": 0,
+    "stdout": "{\"cpu\": 152, \"load\": [0.06298828125, 0.2568359375, 0.3037109375], \"memory\": {\"MemTotal\": 527966408, \"MemAvailable\": 427261020}}\n",
+    "stderr": ""
+  }
+}

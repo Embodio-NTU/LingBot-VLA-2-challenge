@@ -1,0 +1,5135 @@
+{
+  "groups": {
+    "D-control10k-k35-normal": {
+      "clean": {
+        "valid": 500,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.85,
+        "ci": [
+          0.818,
+          0.882
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 425,
+        "history_inferences": 0,
+        "total_inferences": 3997
+      },
+      "randomized": {
+        "valid": 500,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.354,
+        "ci": [
+          0.31395,
+          0.394
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 177,
+        "history_inferences": 0,
+        "total_inferences": 7044
+      }
+    },
+    "D-history10k-k35-normal": {
+      "clean": {
+        "valid": 500,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.866,
+        "ci": [
+          0.83595,
+          0.894
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 433,
+        "history_inferences": 3325,
+        "total_inferences": 3825
+      },
+      "randomized": {
+        "valid": 500,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.318,
+        "ci": [
+          0.28,
+          0.356
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 159,
+        "history_inferences": 6729,
+        "total_inferences": 7229
+      }
+    },
+    "D-original8k-k35-normal": {
+      "clean": {
+        "valid": 500,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.872,
+        "ci": [
+          0.842,
+          0.9
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 436,
+        "history_inferences": 0,
+        "total_inferences": 3902
+      },
+      "randomized": {
+        "valid": 500,
+        "invalid_env": 0,
+        "runtime_error": 0,
+        "success_rate": 0.354,
+        "ci": [
+          0.31395,
+          0.394
+        ],
+        "runtime_error_rate": 0.0,
+        "runtime_warning": false,
+        "successes": 177,
+        "history_inferences": 0,
+        "total_inferences": 6932
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-history10k-k35-normal",
+      "setting": "clean",
+      "exclude_c_tasks": false,
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.85,
+      "b_success": 0.866,
+      "delta": -0.016,
+      "a_ci": [
+        0.818,
+        0.882
+      ],
+      "b_ci": [
+        0.83595,
+        0.894
+      ],
+      "delta_ci": [
+        -0.046,
+        0.012
+      ],
+      "wins": 22,
+      "losses": 30,
+      "mcnemar_exact_p": 0.3317497633694906,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.041999999999999704,
+        0.010000000000000009
+      ],
+      "macro_delta": -0.016,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-history10k-k35-normal",
+      "setting": "clean",
+      "exclude_c_tasks": true,
+      "n": 440,
+      "tasks": 44,
+      "a_success": 0.8454545454545455,
+      "b_success": 0.8681818181818182,
+      "delta": -0.022727272727272728,
+      "a_ci": [
+        0.8136363636363636,
+        0.8795454545454545
+      ],
+      "b_ci": [
+        0.8363636363636363,
+        0.8977272727272727
+      ],
+      "delta_ci": [
+        -0.05227272727272727,
+        0.006874999999999948
+      ],
+      "wins": 18,
+      "losses": 28,
+      "mcnemar_exact_p": 0.18392482137699062,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.05227272727272714,
+        0.004545454545454519
+      ],
+      "macro_delta": -0.02272727272727274,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-history10k-k35-normal",
+      "setting": "randomized",
+      "exclude_c_tasks": false,
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.354,
+      "b_success": 0.318,
+      "delta": 0.036,
+      "a_ci": [
+        0.31395,
+        0.394
+      ],
+      "b_ci": [
+        0.28,
+        0.356
+      ],
+      "delta_ci": [
+        0.004,
+        0.06604999999999996
+      ],
+      "wins": 46,
+      "losses": 28,
+      "mcnemar_exact_p": 0.04739297550405176,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        0.004000000000000057,
+        0.06799999999999995
+      ],
+      "macro_delta": 0.036000000000000004,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-history10k-k35-normal",
+      "setting": "randomized",
+      "exclude_c_tasks": true,
+      "n": 440,
+      "tasks": 44,
+      "a_success": 0.36363636363636365,
+      "b_success": 0.32272727272727275,
+      "delta": 0.04090909090909091,
+      "a_ci": [
+        0.3159090909090909,
+        0.40687499999999993
+      ],
+      "b_ci": [
+        0.27954545454545454,
+        0.36363636363636365
+      ],
+      "delta_ci": [
+        0.004545454545454545,
+        0.07727272727272727
+      ],
+      "wins": 45,
+      "losses": 27,
+      "mcnemar_exact_p": 0.04437092000802569,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        0.00681818181818189,
+        0.07505681818181825
+      ],
+      "macro_delta": 0.040909090909090916,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "clean",
+      "exclude_c_tasks": false,
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.85,
+      "b_success": 0.872,
+      "delta": -0.022,
+      "a_ci": [
+        0.818,
+        0.882
+      ],
+      "b_ci": [
+        0.842,
+        0.9
+      ],
+      "delta_ci": [
+        -0.052,
+        0.006
+      ],
+      "wins": 21,
+      "losses": 32,
+      "mcnemar_exact_p": 0.16897782228771874,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.050000000000000155,
+        0.0039999999999997815
+      ],
+      "macro_delta": -0.021999999999999992,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "clean",
+      "exclude_c_tasks": true,
+      "n": 440,
+      "tasks": 44,
+      "a_success": 0.8454545454545455,
+      "b_success": 0.865909090909091,
+      "delta": -0.020454545454545454,
+      "a_ci": [
+        0.8136363636363636,
+        0.8795454545454545
+      ],
+      "b_ci": [
+        0.8318181818181818,
+        0.8954545454545455
+      ],
+      "delta_ci": [
+        -0.05,
+        0.00909090909090909
+      ],
+      "wins": 19,
+      "losses": 28,
+      "mcnemar_exact_p": 0.24296021728332556,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.04999999999999993,
+        0.009090909090908927
+      ],
+      "macro_delta": -0.020454545454545458,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "randomized",
+      "exclude_c_tasks": false,
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.354,
+      "b_success": 0.354,
+      "delta": 0.0,
+      "a_ci": [
+        0.31395,
+        0.394
+      ],
+      "b_ci": [
+        0.31395,
+        0.394
+      ],
+      "delta_ci": [
+        -0.034,
+        0.03
+      ],
+      "wins": 34,
+      "losses": 34,
+      "mcnemar_exact_p": 1.0,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.03199999999999992,
+        0.03199999999999997
+      ],
+      "macro_delta": -2.220446049250313e-18,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-control10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "randomized",
+      "exclude_c_tasks": true,
+      "n": 440,
+      "tasks": 44,
+      "a_success": 0.36363636363636365,
+      "b_success": 0.36363636363636365,
+      "delta": 0.0,
+      "a_ci": [
+        0.3159090909090909,
+        0.40687499999999993
+      ],
+      "b_ci": [
+        0.32045454545454544,
+        0.4090909090909091
+      ],
+      "delta_ci": [
+        -0.03636363636363636,
+        0.03409090909090909
+      ],
+      "wins": 31,
+      "losses": 31,
+      "mcnemar_exact_p": 1.0,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.034090909090909116,
+        0.034090909090909116
+      ],
+      "macro_delta": 1.261617073437678e-18,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-history10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "clean",
+      "exclude_c_tasks": false,
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.866,
+      "b_success": 0.872,
+      "delta": -0.006,
+      "a_ci": [
+        0.83595,
+        0.894
+      ],
+      "b_ci": [
+        0.842,
+        0.9
+      ],
+      "delta_ci": [
+        -0.036,
+        0.022
+      ],
+      "wins": 26,
+      "losses": 29,
+      "mcnemar_exact_p": 0.7877061896700431,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.03400000000000003,
+        0.019999999999999796
+      ],
+      "macro_delta": -0.0059999999999999975,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-history10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "clean",
+      "exclude_c_tasks": true,
+      "n": 440,
+      "tasks": 44,
+      "a_success": 0.8681818181818182,
+      "b_success": 0.865909090909091,
+      "delta": 0.0022727272727272726,
+      "a_ci": [
+        0.8363636363636363,
+        0.8977272727272727
+      ],
+      "b_ci": [
+        0.8318181818181818,
+        0.8954545454545455
+      ],
+      "delta_ci": [
+        -0.029545454545454545,
+        0.031818181818181815
+      ],
+      "wins": 25,
+      "losses": 24,
+      "mcnemar_exact_p": 1.0,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.02727272727272723,
+        0.02960227272727309
+      ],
+      "macro_delta": 0.002272727272727276,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-history10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "randomized",
+      "exclude_c_tasks": false,
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.318,
+      "b_success": 0.354,
+      "delta": -0.036,
+      "a_ci": [
+        0.28,
+        0.356
+      ],
+      "b_ci": [
+        0.31395,
+        0.394
+      ],
+      "delta_ci": [
+        -0.068,
+        -0.004
+      ],
+      "wins": 26,
+      "losses": 44,
+      "mcnemar_exact_p": 0.04139142867391546,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.06999999999999995,
+        -0.005999999999999893
+      ],
+      "macro_delta": -0.036000000000000004,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    },
+    {
+      "a": "D-history10k-k35-normal",
+      "b": "D-original8k-k35-normal",
+      "setting": "randomized",
+      "exclude_c_tasks": true,
+      "n": 440,
+      "tasks": 44,
+      "a_success": 0.32272727272727275,
+      "b_success": 0.36363636363636365,
+      "delta": -0.04090909090909091,
+      "a_ci": [
+        0.27954545454545454,
+        0.36363636363636365
+      ],
+      "b_ci": [
+        0.32045454545454544,
+        0.4090909090909091
+      ],
+      "delta_ci": [
+        -0.07727272727272727,
+        -0.006818181818181818
+      ],
+      "wins": 24,
+      "losses": 42,
+      "mcnemar_exact_p": 0.03558272445223169,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.0727272727272727,
+        -0.006818181818181833
+      ],
+      "macro_delta": -0.04090909090909091,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority"
+    }
+  ],
+  "tasks": {
+    "D-control10k-k35-normal": {
+      "clean": {
+        "adjust_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "beat_block_hammer": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 39
+        },
+        "blocks_ranking_rgb": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 151
+        },
+        "blocks_ranking_size": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 150
+        },
+        "click_alarmclock": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "click_bell": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "dump_bin_bigbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5975000000000001,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 91
+        },
+        "grab_roller": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "handover_block": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 125
+        },
+        "handover_mic": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 74
+        },
+        "hanging_mug": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 176
+        },
+        "lift_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "move_can_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 57
+        },
+        "move_pillbottle_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.6,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 58
+        },
+        "move_playingcard_away": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 33
+        },
+        "move_stapler_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 100
+        },
+        "open_laptop": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 45
+        },
+        "open_microwave": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 243
+        },
+        "pick_diverse_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 59
+        },
+        "pick_dual_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 57
+        },
+        "place_a2b_left": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 52
+        },
+        "place_a2b_right": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 60
+        },
+        "place_bread_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 79
+        },
+        "place_bread_skillet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 51
+        },
+        "place_burger_fries": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 78
+        },
+        "place_can_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 153
+        },
+        "place_cans_plasticbox": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 70
+        },
+        "place_container_plate": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 49
+        },
+        "place_dual_shoes": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 84
+        },
+        "place_empty_cup": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 50
+        },
+        "place_fan": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 57
+        },
+        "place_mouse_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 59
+        },
+        "place_object_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 78
+        },
+        "place_object_scale": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 58
+        },
+        "place_object_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "place_phone_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 48
+        },
+        "place_shoe": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 45
+        },
+        "press_stapler": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "put_bottles_dustbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 220
+        },
+        "put_object_cabinet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 128
+        },
+        "rotate_qrcode": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 56
+        },
+        "scan_object": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 60
+        },
+        "shake_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 31
+        },
+        "shake_bottle_horizontally": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 31
+        },
+        "stack_blocks_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 219
+        },
+        "stack_blocks_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 101
+        },
+        "stack_bowls_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 201
+        },
+        "stack_bowls_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 89
+        },
+        "stamp_seal": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 56
+        },
+        "turn_switch": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 36
+        }
+      },
+      "randomized": {
+        "adjust_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 72
+        },
+        "beat_block_hammer": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 112
+        },
+        "blocks_ranking_rgb": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 239
+        },
+        "blocks_ranking_size": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 333
+        },
+        "click_alarmclock": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 51
+        },
+        "click_bell": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 51
+        },
+        "dump_bin_bigbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 143
+        },
+        "grab_roller": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 66
+        },
+        "handover_block": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 230
+        },
+        "handover_mic": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 168
+        },
+        "hanging_mug": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 243
+        },
+        "lift_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "move_can_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "move_pillbottle_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 104
+        },
+        "move_playingcard_away": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 75
+        },
+        "move_stapler_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "open_laptop": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 200
+        },
+        "open_microwave": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 389
+        },
+        "pick_diverse_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 111
+        },
+        "pick_dual_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 93
+        },
+        "place_a2b_left": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "place_a2b_right": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 97
+        },
+        "place_bread_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 78
+        },
+        "place_bread_skillet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 85
+        },
+        "place_burger_fries": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 102
+        },
+        "place_can_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 137
+        },
+        "place_cans_plasticbox": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 91
+        },
+        "place_container_plate": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 94
+        },
+        "place_dual_shoes": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 180
+        },
+        "place_empty_cup": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 92
+        },
+        "place_fan": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 106
+        },
+        "place_mouse_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 114
+        },
+        "place_object_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 160
+        },
+        "place_object_scale": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8024999999999978
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 81
+        },
+        "place_object_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 53
+        },
+        "place_phone_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 103
+        },
+        "place_shoe": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 78
+        },
+        "press_stapler": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 90
+        },
+        "put_bottles_dustbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 490
+        },
+        "put_object_cabinet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 176
+        },
+        "rotate_qrcode": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 115
+        },
+        "scan_object": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.1,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 123
+        },
+        "shake_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 42
+        },
+        "shake_bottle_horizontally": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 44
+        },
+        "stack_blocks_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 267
+        },
+        "stack_blocks_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 134
+        },
+        "stack_bowls_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 306
+        },
+        "stack_bowls_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 206
+        },
+        "stamp_seal": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "turn_switch": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        }
+      }
+    },
+    "D-history10k-k35-normal": {
+      "clean": {
+        "adjust_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 30,
+          "total_inferences": 40
+        },
+        "beat_block_hammer": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 38,
+          "total_inferences": 48
+        },
+        "blocks_ranking_rgb": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 141,
+          "total_inferences": 151
+        },
+        "blocks_ranking_size": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 118,
+          "total_inferences": 128
+        },
+        "click_alarmclock": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 40,
+          "total_inferences": 50
+        },
+        "click_bell": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 10,
+          "total_inferences": 20
+        },
+        "dump_bin_bigbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 71,
+          "total_inferences": 81
+        },
+        "grab_roller": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 20,
+          "total_inferences": 30
+        },
+        "handover_block": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 101,
+          "total_inferences": 111
+        },
+        "handover_mic": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 50,
+          "total_inferences": 60
+        },
+        "hanging_mug": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 148,
+          "total_inferences": 158
+        },
+        "lift_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 23,
+          "total_inferences": 33
+        },
+        "move_can_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 39,
+          "total_inferences": 49
+        },
+        "move_pillbottle_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 32,
+          "total_inferences": 42
+        },
+        "move_playingcard_away": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 23,
+          "total_inferences": 33
+        },
+        "move_stapler_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 104,
+          "total_inferences": 114
+        },
+        "open_laptop": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 51,
+          "total_inferences": 61
+        },
+        "open_microwave": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 177,
+          "total_inferences": 187
+        },
+        "pick_diverse_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.6,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 40,
+          "total_inferences": 50
+        },
+        "pick_dual_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 39,
+          "total_inferences": 49
+        },
+        "place_a2b_left": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 50,
+          "total_inferences": 60
+        },
+        "place_a2b_right": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 42,
+          "total_inferences": 52
+        },
+        "place_bread_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 70,
+          "total_inferences": 80
+        },
+        "place_bread_skillet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 53,
+          "total_inferences": 63
+        },
+        "place_burger_fries": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 60,
+          "total_inferences": 70
+        },
+        "place_can_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 96,
+          "total_inferences": 106
+        },
+        "place_cans_plasticbox": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 76,
+          "total_inferences": 86
+        },
+        "place_container_plate": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 39,
+          "total_inferences": 49
+        },
+        "place_dual_shoes": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 92,
+          "total_inferences": 102
+        },
+        "place_empty_cup": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 40,
+          "total_inferences": 50
+        },
+        "place_fan": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 42,
+          "total_inferences": 52
+        },
+        "place_mouse_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 43,
+          "total_inferences": 53
+        },
+        "place_object_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 78,
+          "total_inferences": 88
+        },
+        "place_object_scale": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 40,
+          "total_inferences": 50
+        },
+        "place_object_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 30,
+          "total_inferences": 40
+        },
+        "place_phone_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 38,
+          "total_inferences": 48
+        },
+        "place_shoe": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 36,
+          "total_inferences": 46
+        },
+        "press_stapler": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 20,
+          "total_inferences": 30
+        },
+        "put_bottles_dustbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 212,
+          "total_inferences": 222
+        },
+        "put_object_cabinet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 118,
+          "total_inferences": 128
+        },
+        "rotate_qrcode": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 43,
+          "total_inferences": 53
+        },
+        "scan_object": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 61,
+          "total_inferences": 71
+        },
+        "shake_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 20,
+          "total_inferences": 30
+        },
+        "shake_bottle_horizontally": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 20,
+          "total_inferences": 30
+        },
+        "stack_blocks_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            0.9024999999999977
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 185,
+          "total_inferences": 195
+        },
+        "stack_blocks_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 88,
+          "total_inferences": 98
+        },
+        "stack_bowls_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 141,
+          "total_inferences": 151
+        },
+        "stack_bowls_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 94,
+          "total_inferences": 104
+        },
+        "stamp_seal": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 73,
+          "total_inferences": 83
+        },
+        "turn_switch": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 30,
+          "total_inferences": 40
+        }
+      },
+      "randomized": {
+        "adjust_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 70,
+          "total_inferences": 80
+        },
+        "beat_block_hammer": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 102,
+          "total_inferences": 112
+        },
+        "blocks_ranking_rgb": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 188,
+          "total_inferences": 198
+        },
+        "blocks_ranking_size": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 333,
+          "total_inferences": 343
+        },
+        "click_alarmclock": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 41,
+          "total_inferences": 51
+        },
+        "click_bell": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 41,
+          "total_inferences": 51
+        },
+        "dump_bin_bigbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.4
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 143,
+          "total_inferences": 153
+        },
+        "grab_roller": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 56,
+          "total_inferences": 66
+        },
+        "handover_block": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 220,
+          "total_inferences": 230
+        },
+        "handover_mic": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 158,
+          "total_inferences": 168
+        },
+        "hanging_mug": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 233,
+          "total_inferences": 243
+        },
+        "lift_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "move_can_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "move_pillbottle_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 102,
+          "total_inferences": 112
+        },
+        "move_playingcard_away": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 77,
+          "total_inferences": 87
+        },
+        "move_stapler_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "open_laptop": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 190,
+          "total_inferences": 200
+        },
+        "open_microwave": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 420,
+          "total_inferences": 430
+        },
+        "pick_diverse_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 101,
+          "total_inferences": 111
+        },
+        "pick_dual_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 68,
+          "total_inferences": 78
+        },
+        "place_a2b_left": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "place_a2b_right": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "place_bread_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 81,
+          "total_inferences": 91
+        },
+        "place_bread_skillet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 63,
+          "total_inferences": 73
+        },
+        "place_burger_fries": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 83,
+          "total_inferences": 93
+        },
+        "place_can_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 139,
+          "total_inferences": 149
+        },
+        "place_cans_plasticbox": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 76,
+          "total_inferences": 86
+        },
+        "place_container_plate": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 75,
+          "total_inferences": 85
+        },
+        "place_dual_shoes": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 170,
+          "total_inferences": 180
+        },
+        "place_empty_cup": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 97,
+          "total_inferences": 107
+        },
+        "place_fan": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 102,
+          "total_inferences": 112
+        },
+        "place_mouse_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 102,
+          "total_inferences": 112
+        },
+        "place_object_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 142,
+          "total_inferences": 152
+        },
+        "place_object_scale": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 75,
+          "total_inferences": 85
+        },
+        "place_object_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 64,
+          "total_inferences": 74
+        },
+        "place_phone_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "place_shoe": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 69,
+          "total_inferences": 79
+        },
+        "press_stapler": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 80,
+          "total_inferences": 90
+        },
+        "put_bottles_dustbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.40249999999999775
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 437,
+          "total_inferences": 447
+        },
+        "put_object_cabinet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 190,
+          "total_inferences": 200
+        },
+        "rotate_qrcode": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 107,
+          "total_inferences": 117
+        },
+        "scan_object": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 82,
+          "total_inferences": 92
+        },
+        "shake_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 33,
+          "total_inferences": 43
+        },
+        "shake_bottle_horizontally": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 34,
+          "total_inferences": 44
+        },
+        "stack_blocks_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 318,
+          "total_inferences": 328
+        },
+        "stack_blocks_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 151,
+          "total_inferences": 161
+        },
+        "stack_bowls_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 340,
+          "total_inferences": 350
+        },
+        "stack_bowls_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 196,
+          "total_inferences": 206
+        },
+        "stamp_seal": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        },
+        "turn_switch": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 110,
+          "total_inferences": 120
+        }
+      }
+    },
+    "D-original8k-k35-normal": {
+      "clean": {
+        "adjust_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "beat_block_hammer": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 32
+        },
+        "blocks_ranking_rgb": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 151
+        },
+        "blocks_ranking_size": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 149
+        },
+        "click_alarmclock": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 20
+        },
+        "click_bell": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 20
+        },
+        "dump_bin_bigbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 79
+        },
+        "grab_roller": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "handover_block": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 81
+        },
+        "handover_mic": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 61
+        },
+        "hanging_mug": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 127
+        },
+        "lift_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 33
+        },
+        "move_can_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 49
+        },
+        "move_pillbottle_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 51
+        },
+        "move_playingcard_away": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 33
+        },
+        "move_stapler_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 104
+        },
+        "open_laptop": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 44
+        },
+        "open_microwave": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 274
+        },
+        "pick_diverse_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "pick_dual_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "place_a2b_left": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 59
+        },
+        "place_a2b_right": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 42
+        },
+        "place_bread_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 95
+        },
+        "place_bread_skillet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 51
+        },
+        "place_burger_fries": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 70
+        },
+        "place_can_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 135
+        },
+        "place_cans_plasticbox": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 70
+        },
+        "place_container_plate": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 41
+        },
+        "place_dual_shoes": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 95
+        },
+        "place_empty_cup": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 50
+        },
+        "place_fan": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 55
+        },
+        "place_mouse_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 53
+        },
+        "place_object_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 89
+        },
+        "place_object_scale": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 57
+        },
+        "place_object_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "place_phone_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 40
+        },
+        "place_shoe": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 42
+        },
+        "press_stapler": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "put_bottles_dustbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 215
+        },
+        "put_object_cabinet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 128
+        },
+        "rotate_qrcode": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 52
+        },
+        "scan_object": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 60
+        },
+        "shake_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "shake_bottle_horizontally": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 30
+        },
+        "stack_blocks_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 284
+        },
+        "stack_blocks_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 98
+        },
+        "stack_bowls_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 217
+        },
+        "stack_bowls_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.6,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 121
+        },
+        "stamp_seal": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 72
+        },
+        "turn_switch": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 33
+        }
+      },
+      "randomized": {
+        "adjust_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 88
+        },
+        "beat_block_hammer": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.40249999999999775
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 108
+        },
+        "blocks_ranking_rgb": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 196
+        },
+        "blocks_ranking_size": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 350
+        },
+        "click_alarmclock": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 71
+        },
+        "click_bell": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 41
+        },
+        "dump_bin_bigbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 136
+        },
+        "grab_roller": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 66
+        },
+        "handover_block": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 230
+        },
+        "handover_mic": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 180
+        },
+        "hanging_mug": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 243
+        },
+        "lift_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 111
+        },
+        "move_can_pot": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "move_pillbottle_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 112
+        },
+        "move_playingcard_away": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 62
+        },
+        "move_stapler_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "open_laptop": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 200
+        },
+        "open_microwave": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 390
+        },
+        "pick_diverse_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 111
+        },
+        "pick_dual_bottles": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 69
+        },
+        "place_a2b_left": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 112
+        },
+        "place_a2b_right": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 112
+        },
+        "place_bread_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 87
+        },
+        "place_bread_skillet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 75
+        },
+        "place_burger_fries": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 94
+        },
+        "place_can_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 123
+        },
+        "place_cans_plasticbox": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 10,
+          "history_inferences": 0,
+          "total_inferences": 70
+        },
+        "place_container_plate": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 83
+        },
+        "place_dual_shoes": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 169
+        },
+        "place_empty_cup": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 106
+        },
+        "place_fan": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 104
+        },
+        "place_mouse_pad": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 114
+        },
+        "place_object_basket": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 152
+        },
+        "place_object_scale": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 75
+        },
+        "place_object_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.8,
+          "ci": [
+            0.5,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 8,
+          "history_inferences": 0,
+          "total_inferences": 58
+        },
+        "place_phone_stand": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "place_shoe": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.7,
+          "ci": [
+            0.4,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 7,
+          "history_inferences": 0,
+          "total_inferences": 81
+        },
+        "press_stapler": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.3,
+          "ci": [
+            0.0,
+            0.6
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 3,
+          "history_inferences": 0,
+          "total_inferences": 90
+        },
+        "put_bottles_dustbin": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 463
+        },
+        "put_object_cabinet": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.1,
+          "ci": [
+            0.0,
+            0.3
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 1,
+          "history_inferences": 0,
+          "total_inferences": 188
+        },
+        "rotate_qrcode": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "scan_object": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 107
+        },
+        "shake_bottle": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 45
+        },
+        "shake_bottle_horizontally": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.9,
+          "ci": [
+            0.7,
+            1.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 9,
+          "history_inferences": 0,
+          "total_inferences": 45
+        },
+        "stack_blocks_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.5,
+          "ci": [
+            0.2,
+            0.8
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 5,
+          "history_inferences": 0,
+          "total_inferences": 250
+        },
+        "stack_blocks_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.6,
+          "ci": [
+            0.3,
+            0.9
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 6,
+          "history_inferences": 0,
+          "total_inferences": 148
+        },
+        "stack_bowls_three": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 2,
+          "history_inferences": 0,
+          "total_inferences": 307
+        },
+        "stack_bowls_two": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.4,
+          "ci": [
+            0.1,
+            0.7
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 4,
+          "history_inferences": 0,
+          "total_inferences": 190
+        },
+        "stamp_seal": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        },
+        "turn_switch": {
+          "valid": 10,
+          "invalid_env": 0,
+          "runtime_error": 0,
+          "success_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "runtime_error_rate": 0.0,
+          "runtime_warning": false,
+          "successes": 0,
+          "history_inferences": 0,
+          "total_inferences": 120
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/D35_20261020T075504989051Z",
+      "plan_sha256": "8b06964ee908bdedf6c2e45401bc7a3d59f3bb9d8aa9d24fb9478e8e6efa0c37"
+    },
+    {
+      "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_reused_20261020T051900Z",
+      "plan_sha256": "6c834e06623edb78950e40468992caec36ab74a2e0a85f32443b96c1959ccae4",
+      "reuse": {
+        "kind": "audited_reused_evidence_view",
+        "contract_sha256": "52c792128c9f17a28f0425621e578eef8b15fbfb9c59ff86bb45f9c334b69a6d",
+        "verification_sha256": "dcc5b1c4a1c844dcf0c1eeef50f956bbf0cb51fecd305dc38e7222a0de05f617",
+        "counts": {
+          "prior_valid": 774,
+          "fixed_fill": 226
+        },
+        "source_rule": "prior valid regardless of success; fill every prior timeout/unexecuted case; no best-of selection",
+        "timeout_interpretation": "Prior valid rows terminated under 1200s; fill uses 7200s infrastructure ceiling. Official action limit, policy and success rules are unchanged.",
+        "protocol_audit": "/mnt/cyh/lingbot-history-resume-20261019_192900/reuse_baseline_episodes_20261020T051600Z/audit.json",
+        "protocol_audit_sha256": "ed2f54c25665b588642569bb976ff0c530041db311b461307b80b05221f17ae5"
+      }
+    }
+  ],
+  "health": {
+    "D-control10k-k35-normal": {
+      "planned": 1000,
+      "attempted": 1000,
+      "statuses": {
+        "valid": 1000
+      },
+      "runtime_denominator": 1000,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "D-history10k-k35-normal": {
+      "planned": 1000,
+      "attempted": 1000,
+      "statuses": {
+        "valid": 1000
+      },
+      "runtime_denominator": 1000,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    },
+    "D-original8k-k35-normal": {
+      "planned": 1000,
+      "attempted": 1000,
+      "statuses": {
+        "valid": 1000
+      },
+      "runtime_denominator": 1000,
+      "runtime_error_rate": 0.0,
+      "runtime_alarm": false,
+      "all_attempted": true,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    }
+  },
+  "decision": null,
+  "episodes": 3000
+}

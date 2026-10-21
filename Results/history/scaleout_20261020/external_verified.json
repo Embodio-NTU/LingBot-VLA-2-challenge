@@ -1,0 +1,58 @@
+{
+  "health": {
+    "time_utc": "2026-10-20T07:24:26.986293+00:00",
+    "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/capacity_external_20261020T071900Z",
+    "groups": {
+      "A-original8k-k35-normal": {
+        "planned": 2,
+        "attempted": 2,
+        "statuses": {
+          "valid": 2
+        },
+        "runtime_denominator": 2,
+        "runtime_error_rate": 0.0,
+        "runtime_alarm": false,
+        "all_attempted": true,
+        "errors": [],
+        "worker_errors": [],
+        "drain_requested": false
+      }
+    },
+    "workers": {
+      "original8k-lyg1128-gpu0": {
+        "worker": "original8k-lyg1128-gpu0",
+        "gpu": 0,
+        "port": 52107,
+        "pid": 1314978,
+        "server_pid": 1314981,
+        "completed": 2,
+        "skipped": 0,
+        "planned": 2,
+        "episode_timeout_seconds": 7200,
+        "state": "complete",
+        "sim_tmpdir": "/tmp/lh-3300-cifdfqaa",
+        "current": null
+      }
+    },
+    "all_workers_terminal": true,
+    "all_attempted": true
+  },
+  "proof": [
+    {
+      "setting": "clean",
+      "steps": 65,
+      "max_abs": 0,
+      "job_dir": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128/production_20261020T071900Z/evaluation/capacity_external_20261020T071900Z/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+      "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000"
+    },
+    {
+      "setting": "randomized",
+      "steps": 73,
+      "max_abs": 0,
+      "job_dir": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128/production_20261020T071900Z/evaluation/capacity_external_20261020T071900Z/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+      "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000"
+    }
+  ],
+  "link_owner": 3122,
+  "output_owner": 3300
+}

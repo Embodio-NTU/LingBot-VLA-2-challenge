@@ -1,0 +1,33 @@
+{
+  "kind": "reused_existing_baseline10k",
+  "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000",
+  "event_sources": [
+    {
+      "first": 8001,
+      "last": 9000,
+      "files": [
+        {
+          "path": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/runs/events.out.tfevents.1792054145.lyg2108.529949.0",
+          "sha256": "96e484e462ea32bbf2f04ef82c83fbb96610a5eaf2bd850bf4cdd61d3d345625",
+          "bytes": 30216262
+        }
+      ]
+    },
+    {
+      "first": 9001,
+      "last": 10000,
+      "files": [
+        {
+          "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/runs/events.out.tfevents.1792211828.lyg2108.2639077.0",
+          "sha256": "4050f4dbfffa2355b4dd11ac8cbb914e229e8d7c44740045e81a606192e9cbd2",
+          "bytes": 7553634
+        }
+      ]
+    }
+  ],
+  "scalar_precision": "original TensorBoard float32; no text rounding",
+  "batch_order_equivalence_verified": false,
+  "rng_equivalence_verified": false,
+  "limitation": "Same clean data and LR schedule; old continuation has a 9k restart and only CPU Torch RNG saved. Not an exactly paired stochastic continuation.",
+  "metrics_sha256": "a2110fdc9a1a8198657c27c309b11c38c332750f5a603c378f6263035c746eec"
+}

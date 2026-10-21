@@ -9,8 +9,12 @@
 | `baseline_10k.yaml` | 9000 → 10000 | 16 × 8 |
 | `finetune_v6.yaml` | 原始 baseline 8000 → 9500，完整 V6 | 16 × 8 |
 | `finetune_v2b.yaml` | 原始 baseline 8000 → 16000 | 16 × 8 |
+| `history_v2_8k.yaml` | 原始 baseline 8000 → 9000，FK目标历史双注入 | 16 × 8 |
+| `control_v2_8k.yaml` | 原始 baseline 8000 → 9000，相同歧义帧加权、无历史 | 16 × 8 |
 
-均使用 8 GPU、global batch 1024、BF16、Muon、seed 42、compile，每 1000 步保存。**停止点与学习率周期分开：`scheduler_steps=50000` 始终保留历史 cosine 曲线。** 上表只是原训练阶段的可重启配置；不表示本次重新跑完了 10k/16k。
+均使用 8 GPU、global batch 1024、BF16、Muon、seed 42、compile；历史v2两组每500步保存，其余上表配置每1000步保存。**停止点与学习率周期分开：`scheduler_steps=50000` 始终保留历史 cosine 曲线。** 上表只是原训练阶段的可重启配置；不表示本次重新跑完了 10k/16k。
+
+历史v2的共享FK侧数据、20倍独立历史学习率/50步预热、20%整分支丢弃与配对对照用法见[History说明](../History/README.md#reproduce-the-completed-v2-1000-step-experiment)。两组必须共用同一份clean歧义帧采样清单；`history_8k`/`control_8k`是保留的旧profile，不能直接当作本轮v2配置。
 
 将 `paths.env.example` 复制到自己的 `paths.env`，填入计算节点上已有环境、官方基座、tokenizer、MoGe、clean 原始/处理后数据和干扰物库的绝对路径。路径可以位于任意挂载点；仓库不包含大体积数据或权重。环境基线：Python 3.12、PyTorch 2.8.0+cu128、CUDA toolkit 12.8；依赖列表见官方源码。启动不会安装或修改环境。若 torchcodec 缺 FFmpeg，显式设置 `RUNTIME_LIBS`。
 

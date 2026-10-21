@@ -1,0 +1,85 @@
+{
+  "stage": "C",
+  "updated_utc": "2026-10-20T07:24:27.693446+00:00",
+  "diagnosis": null,
+  "selection": null,
+  "reports": {},
+  "remote": {
+    "utc": "2026-10-20T07:25:23Z",
+    "C_control": {
+      "groups": {
+        "C-control10k-k20-normal": {
+          "planned": 240,
+          "attempted": 240,
+          "statuses": {
+            "valid": 240
+          },
+          "runtime_alarm": false,
+          "worker_errors": []
+        },
+        "C-control10k-k35-normal": {
+          "planned": 240,
+          "attempted": 232,
+          "statuses": {
+            "valid": 232
+          },
+          "runtime_alarm": false,
+          "worker_errors": []
+        }
+      },
+      "workers": {
+        "complete": 12,
+        "running": 3
+      }
+    },
+    "C": {
+      "groups": {
+        "C-history10k-k20-normal": {
+          "planned": 240,
+          "attempted": 240,
+          "statuses": {
+            "valid": 240
+          },
+          "runtime_alarm": false,
+          "worker_errors": []
+        },
+        "C-history10k-k35-normal": {
+          "planned": 240,
+          "attempted": 195,
+          "statuses": {
+            "valid": 195
+          },
+          "runtime_alarm": false,
+          "worker_errors": []
+        }
+      },
+      "workers": {
+        "complete": 6,
+        "running": 18
+      }
+    },
+    "original8k_fill": {
+      "groups": {
+        "D-original8k-k35-normal": {
+          "planned": 226,
+          "attempted": 201,
+          "statuses": {
+            "valid": 201
+          },
+          "runtime_alarm": false,
+          "worker_errors": []
+        }
+      },
+      "workers": {
+        "complete": 9,
+        "running": 6
+      }
+    },
+    "training": {
+      "status": "complete",
+      "step": 10000,
+      "loss": 0.014771461486816406,
+      "events": []
+    }
+  }
+}
