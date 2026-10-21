@@ -1,6 +1,6 @@
 # 历史 v2 训练中断修复
 
-本报告记录探针基础设施修复；不把离线loss当作策略成功率。第三轮A/B状态将随验收完成另行补充。训练与所有输入仍为clean-only，原实验目录全部保留。
+本报告记录探针基础设施修复；不把离线loss当作策略成功率。第三轮A已于2026-10-21 07:03 UTC完成验收，B6历史/B7对照于07:04 UTC启动从新8050到9000的后台续训。训练与所有输入仍为clean-only，原实验目录全部保留。
 
 ## 中断原因
 
@@ -30,12 +30,33 @@
 
 旧10k按原target/3…30窗口取12臂关节历史；新FK表征没有误送旧encoder。这些数值不作为新方案是否续训的信号，也不作新两组配对结论。
 
+## 重跑50步与恢复验收
+
+两组从同一原8k完整DCP重跑8001–8050，均完成50次更新且loss有限。各自保存完整8050：128个model分片、128个optimizer分片及8个rank的extra_state；随后各做两次无参数更新的独立恢复，未把恢复测试计入1000步预算。
+
+| 验收 | 实际证据 |
+| --- | --- |
+| 原8k动作一致性 | FP32/BF16、三个任务、双gate置0，动作最大绝对误差均0 |
+| 同起点数据与RNG | 8个rank × 前3批，共24对full-batch/CUDA RNG指纹跨组相同；也与上一失败轮的同批指纹相同 |
+| 完整恢复 | 两次恢复的后续24批指纹各自重复一致、跨组一致；每rank恢复Torch/CUDA/Python/NumPy RNG，历史组另恢复encoder、独立优化器和私有RNG |
+| 第50步梯度启动 | 8个rank所有history参数梯度范数均大于0，最小0.0001115859；各参数更新范数均大于0 |
+| 门控启动 | state=0.0211438648、action=0.0337299109，均已离开初始化0.05 |
+| 真实在线接口 | 回合初无有效历史时动作逐元素一致，session噪声一致；有效阶段缺历史字段按预期报错 |
+| 历史影响动作 | 固定噪声下normal与off/shuffle动作maxabs分别0.0073814988/0.0110722780，仅证明信号通路有效 |
+
+`PASSED_v2.json`记录`passed=true`、`accepted_training_updates=50`、`probe_updates=0`及证据SHA。8050验收没有固定样本loss检查；CPU回归89项全套通过后，新增“缺9k探针时保留8.5k结果”测试与相关17项也通过。
+
+两组继续训练的进程已在B6/B7启动，读取各自新8050完整DCP，目标9000。07:08 UTC确认两组均通过严格LR恢复（cosine horizon=50000）、8个rank的RNG恢复与8051首批mbs16/accum8核验；该首批8对数据/CUDA RNG指纹逐项相同，历史组8个rank的独立分支状态恢复也通过。当时首步编译尚未输出新loss，不将进程启动写作已完成8051或9k。8500/9000先保存完整checkpoint，由B8独立进程读取同一份冻结输入做检查。探针缺失/失败只记报告，不停止训练，也不自动视为正向信号。
+
+可机读验收摘录见[acceptance_summary.json](acceptance_summary.json)，包含原始证据位置、动作误差、门控、恢复计数及日志SHA。
+
 ## 证据位置
 
 实验根：`/mnt/cyh/lingbot-history-v2-20261021T042902Z`。
 
 - 原失败：`stage_a_gated_r2_20261021T051755214519Z`。
-- 新A：`stage_a_offline_r3_20261021T062556321974Z`，B6历史/B7对照；真实8k双零门控FP32/BF16动作maxabs均0，06:29UTC开始前50步。
+- 新A：`stage_a_offline_r3_20261021T062556321974Z`，06:29 UTC从原8k开始，07:03 UTC通过`PASSED_v2.json`完整验收。
+- 后台续训：`stage_b_9k/history/attempt_20261021T070451408858Z`和`stage_b_9k/control/attempt_20261021T070451218066Z`；各组`status.json`及相邻日志记录进度。
 - 冻结输入：`offline_probe_repair_20261021T063047365637Z/inputs`；READY SHA `885d597e5a93aab55374694a6e29042138eb3c3c1692b9683fd71c3e3ad15ef2`。
 - 冻结样本manifest SHA `8575b796e614ca8c0b29cea07cac3db77d090ba2a633b762f4faac3be7a9a571`。
 - 资格测试：`offline_probe_repair_20261021T063047365637Z/qualification_r2_20261021T063539494411Z/{baseline8k,history10k}`。

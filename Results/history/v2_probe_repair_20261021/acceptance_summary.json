@@ -1,0 +1,115 @@
+{
+  "evidence_source": "B6:/mnt/cyh/lingbot-history-v2-20261021T042902Z/stage_a_offline_r3_20261021T062556321974Z/PASSED_v2.json",
+  "stage_a_complete_utc": "2026-10-21T07:03:25.403339+00:00",
+  "passed": true,
+  "bootstrap_pairs": 24,
+  "restore_pairs": 24,
+  "accepted_training_updates": 50,
+  "probe_updates": 0,
+  "identity": {
+    "fp32": {
+      "passed": true,
+      "gates_forced_zero": true,
+      "records": [
+        {
+          "task": "click_bell",
+          "max_abs_normalized": 0,
+          "max_abs_physical": 0,
+          "baseline_repeat_max": 0,
+          "suffix_max_abs": 0
+        },
+        {
+          "task": "lift_pot",
+          "max_abs_normalized": 0,
+          "max_abs_physical": 0,
+          "baseline_repeat_max": 0,
+          "suffix_max_abs": 0
+        },
+        {
+          "task": "move_can_pot",
+          "max_abs_normalized": 0,
+          "max_abs_physical": 0,
+          "baseline_repeat_max": 0,
+          "suffix_max_abs": 0
+        }
+      ]
+    },
+    "bf16": {
+      "passed": true,
+      "gates_forced_zero": true,
+      "records": [
+        {
+          "task": "click_bell",
+          "max_abs_normalized": 0,
+          "max_abs_physical": 0,
+          "baseline_repeat_max": 0,
+          "suffix_max_abs": 0
+        },
+        {
+          "task": "lift_pot",
+          "max_abs_normalized": 0,
+          "max_abs_physical": 0,
+          "baseline_repeat_max": 0,
+          "suffix_max_abs": 0
+        },
+        {
+          "task": "move_can_pot",
+          "max_abs_normalized": 0,
+          "max_abs_physical": 0,
+          "baseline_repeat_max": 0,
+          "suffix_max_abs": 0
+        }
+      ]
+    }
+  },
+  "gradient_ranks": 8,
+  "min_history_gradient_norm": 0.00011158589040860534,
+  "gates_at_8050": {
+    "state": 0.02114386484026909,
+    "action": 0.0337299108505249
+  },
+  "protocol": {
+    "passed": true,
+    "warmup_actions_exact": true,
+    "session_noise_exact": true,
+    "missing_history_expected_error": "ValueError: Missing/nonfinite sparse targets or invalid padding",
+    "trained_history_vs_off_max_abs": 0.00738149881362915,
+    "trained_history_vs_shuffle_max_abs": 0.011072278022766113
+  },
+  "fk_passed": true,
+  "information_probe_passed": true,
+  "compiled_metrics_passed": true,
+  "checkpoints": {
+    "history": "/mnt/cyh/lingbot-history-v2-20261021T042902Z/stage_a_offline_r3_20261021T062556321974Z/history_train8000to8050/output/checkpoints/global_step_8050",
+    "control": "/mnt/cyh/lingbot-history-v2-20261021T042902Z/stage_a_offline_r3_20261021T062556321974Z/control_train8000to8050/output/checkpoints/global_step_8050"
+  },
+  "evidence_sha256": {
+    "history_initial.log": "011e24f83c518f9588e4a92ee3f2ba6c544c97f05c723e41cbb953f1639b6b56",
+    "export_history8050_runner.log": "15cff919a2476839f918e39b702fa3e7a27d43e58eaf971d69d6970cb89b8be6",
+    "control_restore2.log": "cdf0f24b8e99869a5155b17fc7da1c39e1c076eae832d851a82f3c6dcb84b9b2",
+    "history_restore2_runner.log": "49fde007e1c38e5977f8b16bf9b3cef2e7617ec2688e9e7cd752cd9cca852510",
+    "history_initial_runner.log": "966125ef8e75b9fe924b29642010535c2e3f516fb2202fd5f188e33665bac1c2",
+    "cpu_tests.log": "d8f641051b764763bf786d6c9598a02b6f410d3a3e92beb989a5c5289bd2e53b",
+    "prepare_runner.log": "584dcecdc4132328607e089ba0f5f11f73f65967ef2836c3e1a00a58ab9d49a0",
+    "identity_fp32.log": "5a59d44e2c619784ab597a4cd9bbd71d21e136eefd9214f269b77e05445e4972",
+    "history_restore1.log": "1f7cb88fe5bac95afe69d5b396441a5e1ee80cd4ec05200bb484e17e89e4be07",
+    "identity_bf16_runner.log": "16210d9564ef033b6f3ae964fa5acf0968fd832314bb9d56f1a947059730c5ea",
+    "history_restore2.log": "e6435249dd5e8d4c88b85c92a30a9fa240b9e387f3ce1145159f32cddfb46274",
+    "cpu_tests_runner.log": "8c87c6c59487163c61823bc1037922e3ab2a0e86ab346c68c624d17660843af7",
+    "control_restore1_runner.log": "6787de90eab36f9fc2c3d96403aa26a8a41eec32da9be28acb68e9b5f65201c0",
+    "protocol_server.log": "c43a05728f7f5d094fd13438a2d6a040fb9c9565a835ce20e6857cb90468c1b9",
+    "verify.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_runner.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control_initial_runner.log": "2401c693a9a4d522e531e50b71eeb9812ecb8d46507c893d315473e63ef615d9",
+    "identity_fp32_runner.log": "f185128f449f67af6d8cbdda13821b9c375e2f62f7e60febfc51c25b9187b3d5",
+    "protocol_runner.log": "086a2856b6f16c8517d1e66b4c9de89db5d87f74187b52dc85cdc62a59ed33ff",
+    "control_restore2_runner.log": "65859f1db47c4b2262de350ede9f70998f244c93591b40998c91d5ffbd990d0a",
+    "protocol.log": "310505941bc93adb1138ec0d6717f7d06c4f4cfa63b811e2b43283f5b24fd69d",
+    "control_initial.log": "0542ea00cc7107eff576276b86cce747b473d4d494a71a70d4451926c782fcb5",
+    "export_history8050.log": "759c59b2bfc966b99b95b526ccd80c05d754df631f18af097c40eaef59f7d959",
+    "prepare.log": "85b35fee73ad64a810101dee2eb9b1f5918234faad76675cb932a575ea578100",
+    "history_restore1_runner.log": "66f51f6426e7ad74ffe655e6553377ae8cdf61fec36f149330896f60b5a11ec3",
+    "identity_bf16.log": "d091a3beafd6274b3e2226cfad12152c1d9c862e3c1f2f5f1ad2ad8acda16c80",
+    "control_restore1.log": "03c56e8a50d8420c7fcd12329189ba27694410afab0b4d76623dfe001a423d9e"
+  }
+}

@@ -406,3 +406,15 @@ motion烟测clean seed10、randomized seed12（共享清单索引均10）各完�
 第二轮资格测试全通过：原8k完整DCP，16批/224样本条件；旧history10k，40批/512样本条件（128 normal +96×4），全部loss有限且视觉token核对一致。原8k均匀loss0.0204576023、歧义0.0191034053；旧10k均匀0.0172301543，歧义normal/off/other_episode/oscillation分别0.0158191937/0.0158847730/0.0158296429/0.0158615107。这里只验证检查链路，不能用这组旧模型数值替代新9k正向信号或策略成功率。
 
 89项生产环境CPU回归通过，包括16→12→16完整五缓存重建/异常恢复、同dataset/collator冻结复用/篡改拒绝、旧10k表征适配、完整保存标记检查、探针服务失败不阻止训练、缺失诊断不触发探针信号。真实8k双零门控FP32/BF16动作maxabs均0；两组第三轮从原8k于06:29UTC启动前50步，仍待完整50步/恢复验收。新quick控制器只认第三轮A gate，B8独立观察器只检查正式8500/9000已保存checkpoint；所有错误独立记录。
+
+## 2026-10-21 07:06 UTC：第三轮A通过，两组后台续训恢复
+
+第三轮`stage_a_offline_r3_20261021T062556321974Z`两组从原8k完成恰好50个更新、loss全有限，并各自保存完整8050（128 model分片、128 optimizer分片、8份extra_state）。初始24对full-batch/CUDA RNG指纹跨组一致，也逐项等于上一失败轮；随后两次无更新恢复的24对指纹各自重复一致且跨组一致。所有rank恢复Torch/CUDA/Python/NumPy RNG，历史组还逐项核对encoder、独立优化器和私有随机流。恢复测试不消耗训练更新。
+
+50步时所有rank/所有history参数梯度与更新均已启动，最小梯度范数0.0001115858904；state/action gate从0.05变为0.02114386484/0.03372991085。真实8k双零门控FP32/BF16三任务动作maxabs均0；真实在线接口通过warmup动作严格相同、session noise相同、成熟历史缺字段报错，normal相对off/shuffle动作maxabs为0.007381498814/0.01107227802。后两项只证明历史通路能影响动作，不宣称成功率改善。FK、信息量、编译统计验收也通过。
+
+07:03 UTC产出`PASSED_v2.json`，`passed=true`、`bootstrap_pairs=24`、`restore_pairs=24`、`accepted_training_updates=50`、`probe_updates=0`。quick控制器据此于07:04 UTC启动B6历史与B7对照，从各自新8050完整DCP继续950步到9000。07:06 UTC核对两端torchrun进程存活、对应本轮部署/目录；尚未宣称正式9k训练完成。不降低LR、不改变归一化/采样/标签/门槛。
+
+B8独立观察器继续等8500/9000保存完成后才启动离线检查，沿用已在原8k/旧10k验证的部署与冻结输入。训练代码不再调用探针；任何离线失败独立记入index/error，缺失结果不算正向信号。报告新增回归保证缺某checkpoint时仍保留另一checkpoint的证据；该项及相关17项测试通过。后续按既定规则后台推进，不需要前台反复检查GPU。
+
+07:08 UTC续训启动核验：两组严格LR恢复均为horizon50000，三参数组LR一致；各8个rank完整RNG恢复、历史组8个rank独立分支恢复通过。8051首批均mbs16/accum8，8对full-batch/CUDA RNG指纹相同。此时正在首步编译、尚无新的训练loss，不宣称8051更新已完成。B8观察器进程存活、index无错误，当前尚未触发8500/9000检查。验收摘要归档Results/history/v2_probe_repair_20261021/acceptance_summary.json。
