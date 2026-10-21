@@ -14,6 +14,7 @@ import uuid
 import numpy as np
 import yaml
 from History.target_memory import TargetEpisodeHistory
+from History.evaluation.motion import motion_metrics
 
 
 def write(path, value):
@@ -55,7 +56,8 @@ def run(a):
     class Client(WebsocketClientPolicy):
         def __init__(self,*args,**kwargs):self.sid=uuid.uuid4().hex;super().__init__(*args,**kwargs)
         def infer(self,obs):return super().infer(dict(obs,_eval_session=self.sid))
-    start=time.time();env=client=video=trace=None;calls=0;steps=0;stage='manifest'
+    start=time.time();env=client=video=trace=motion_trace=None;calls=0;steps=0;stage='manifest'
+    measured_positions=[];executed_commands=[]
     history=TargetEpisodeHistory()
     result={k:job[k] for k in ['group','model','k','task','setting','seed','episode_index','phase','history_mode']}
     result.update(success=0,H=50,flow_steps=10,policy_seed=0,precision='bf16',moe_backend='robby_fixed_order_v1')
@@ -95,6 +97,13 @@ def run(a):
         client.infer(dict(reset=True,robo_name='robotwin',policy_seed=0,_eval_k=job['k'],_history_mode=job['history_mode']))
         obs=env.get_obs();history.reset(obs['joint_action']['vector'])
         trace=(out/'inference.jsonl').open('x')
+        motion_trace=(out/'executed_motion.jsonl').open('x')
+        def record_motion():
+            pose=np.asarray([env.get_arm_pose('left'),env.get_arm_pose('right')],dtype=np.float64)
+            command=np.asarray(obs['joint_action']['vector'],dtype=np.float64)
+            measured_positions.append(pose[:,:3].copy());executed_commands.append(command.copy())
+            motion_trace.write(json.dumps(dict(step=steps,measured_endpose=pose.tolist(),drive_target=command.tolist()))+'\n')
+        record_motion()
         video=Video(out/'rollout.mp4',obs['observation']['head_camera']['rgb'])
         video.add(obs['observation']['head_camera']['rgb'])
         previous_steps=0
@@ -122,6 +131,7 @@ def run(a):
                 assert int(env.take_action_cnt)==count_before+1,'Outer action did not increment once'
                 steps+=1;obs=env.get_obs()
                 history.append(steps,obs['joint_action']['vector'])
+                record_motion()
                 video.add(obs['observation']['head_camera']['rgb'])
             executed=steps-before
             assert 0<executed<=job['k'] and steps==int(env.take_action_cnt)
@@ -130,13 +140,16 @@ def run(a):
                         server_timing=response.get('server_timing'),current_drive_target=state_before,
                         predicted_actions=actions,history_counts=history.metrics())
             trace.write(json.dumps(record,default=lambda x:x.tolist())+'\n');trace.flush()
+            motion_trace.flush()
             assert response['total_inferences']==calls and response['history_inferences']==history.used
         stage='finalization';video.close();video=None
+        motion=motion_metrics(measured_positions,executed_commands)
+        write(out/'motion_metrics.json',motion)
         result.update(status='valid',success=int(env.eval_success),episode_steps=steps,num_inference_calls=calls,
                       step_limit=int(env.step_lim),seed_manifest_sha256=manifest_hash,case_sha256=case_hash,
                       paired_scene_verified=True,instruction=case['instruction'],gpu=meta['gpu'],
                       vision_attention=meta['vision_attention'],history_kind=meta['history_kind'],
-                      history_norm_sha256=meta['history_norm_sha256'],error=None,**history.metrics())
+                      history_norm_sha256=meta['history_norm_sha256'],motion_metrics=motion,error=None,**history.metrics())
     except BaseException as exc:
         traceback.print_exc()
         # Preserve the existing post-first-inference status convention and explicit stage.
@@ -145,6 +158,7 @@ def run(a):
                       **history.metrics())
     finally:
         if trace:trace.close()
+        if motion_trace:motion_trace.close()
         if video:
             try:video.close()
             except Exception:traceback.print_exc()
