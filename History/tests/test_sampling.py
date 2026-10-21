@@ -1,4 +1,5 @@
 import json
+import hashlib
 import importlib.util
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,7 +7,8 @@ from types import SimpleNamespace
 import unittest
 
 import torch
-from History.sampling import TaskWeightedSampler
+import numpy as np
+from History.sampling import TaskWeightedSampler,AmbiguityWeightedSampler
 
 
 class LoaderDataset:
@@ -75,6 +77,32 @@ class SamplingTests(unittest.TestCase):
         self.weights.write_text(json.dumps(config))
         changed=self.sampler();changed.set_epoch(14)
         with self.assertRaises(ValueError):changed.load_state_dict(state)
+
+    def test_ambiguity_weighted_draws_pair_and_restore_without_changing_rng(self):
+        sidecars=Path(self.directory.name)
+        entries=[]
+        for task,size,marked in [('focus',10000,5000),('other',90000,0)]:
+            values=np.ones(size);values[:marked]=2.5
+            path=sidecars/(task+'.weight.npy');np.save(path,values)
+            entries.append(dict(task=task,weight_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        self.weights.write_text(json.dumps(dict(version=2,policy='ambiguity_frame_weighted',sidecars=str(sidecars),
+            tasks=entries,manifest_sha256='clean_manifest')))
+        def make(rank=0):
+            return AmbiguityWeightedSampler(self.dataset,weights_path=self.weights,num_replicas=8,rank=rank,seed=42)
+        before=torch.get_rng_state().clone()
+        indices,_=make().indices()
+        self.assertTrue(torch.equal(before,torch.get_rng_state()))
+        self.assertLess(abs(float((indices<5000).float().mean())-12500/107500),.003)
+        for rank in range(8):
+            self.assertEqual(list(make(rank)),indices[rank::8].tolist())
+        sampler=make(3);iterator=iter(sampler)
+        for _ in range(37):next(iterator)
+        state=sampler.state_dict();expected=list(iterator)
+        resumed=make(3);resumed.load_state_dict(state)
+        self.assertEqual(list(resumed),expected)
+        values=np.load(sidecars/'focus.weight.npy');values[0]=1
+        np.save(sidecars/'focus.weight.npy',values)
+        with self.assertRaisesRegex(ValueError,'hash mismatch'):make()
 
     @unittest.skipUnless(importlib.util.find_spec('torchdata'), 'Requires production torchdata environment')
     def test_actual_stateful_loader_prefetch_restores_identical_batches(self):

@@ -153,10 +153,11 @@ class QuickPipeline(Pipeline):
             if not self.cohort('C10','C',[10],self.shared()):return
             report=self.report('C10',[self.s['jobs'][name]['root'] for name in ('C9','C10')])
             if not report:return
-            result=remote(self.primary,'import json,sys\nsys.path.insert(0,'+repr(str(self.repo))+')\n'+
+            program=('import json,sys\nsys.path.insert(0,'+repr(str(self.repo))+')\n'+
                 'from History.evaluation.report import collect\nfrom History.evaluation.statistics import select_k10_extension\n'+
                 'rows,_,_=collect('+repr([self.s['jobs'][name]['root'] for name in ('C9','C10')])+')\n'+
                 'print(json.dumps(select_k10_extension(rows,"history9k","control9k",'+repr(self.s['selection'])+')))\n')
+            result=remote(self.primary,'import os\nos.execv('+repr(self.python)+','+repr([self.python,'-c',program])+')\n')
             self.s['selection']=result;self.s['stage']='start_B12';self.event('k10_extension_completed',selection=result)
         elif stage=='start_B12':
             if not self.s['quick_decision']['extend_to_12000']:raise RuntimeError('No positive signal')
