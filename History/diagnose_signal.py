@@ -18,11 +18,12 @@ def main(args):
     output=Path(args.output).resolve();output.mkdir(parents=True,exist_ok=False)
     config=yaml.safe_load(Path(args.config).read_text())
     robot=yaml.safe_load(Path(args.robot_config).read_text());robot['norm_stats']=args.norm
-    (output/'robot_configs').mkdir()
-    (output/'robot_configs/robotwin.yaml').write_text(yaml.safe_dump(robot))
-    config['data']['robot_config_root']=str(output/'robot_configs')
+    (output/'configs/robot_configs').mkdir(parents=True)
+    (output/'configs/robot_configs/robotwin.yaml').write_text(yaml.safe_dump(robot))
+    config['data']['robot_config_root']=str(output/'configs/robot_configs')
     (output/'inference.yaml').write_text(yaml.safe_dump(config))
     os.environ['EVAL_CONFIG']=str(output/'inference.yaml')
+    os.chdir(output)
     from History.evaluation.inference_policy import LingbotVLAv2Server
     from History.deterministic_moe import install
     install()
