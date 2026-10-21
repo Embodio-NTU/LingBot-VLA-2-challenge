@@ -26,8 +26,8 @@ def process(pid, root, boot, ticks):
         started = boot + int(fields[19]) / ticks
     except (FileNotFoundError, ProcessLookupError):
         return None
-    kind = ('training' if '/stage_b/' in command or '/stage_b_dropout60_' in command else
-            'evaluation' if '/evaluation/' in command else 'other_route_work')
+    kind = ('training' if '/stage_b/' in command or '/stage_b_' in command or '_train8000to8050/' in command else
+            'evaluation' if '/evaluation/' in command or '/motion_smoke_' in command else 'other_route_work')
     return dict(pid=pid, started_epoch=started, kind=kind)
 
 
@@ -76,6 +76,8 @@ def main(a):
         temp.replace(out / 'status.json')
         if a.once:
             return
+        if a.stop_file and Path(a.stop_file).exists() and not active:
+            return
         time.sleep(a.interval)
 
 
@@ -85,6 +87,7 @@ if __name__ == '__main__':
         p.add_argument('--' + key, required=True)
     p.add_argument('--interval', type=float, default=30)
     p.add_argument('--once', action='store_true')
+    p.add_argument('--stop-file')
     args = p.parse_args()
     if not 1 <= args.interval <= 60:
         raise ValueError('Require a sampling interval between 1 and 60 seconds')

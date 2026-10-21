@@ -198,6 +198,10 @@ def main(args):
             except Exception as error:
                 pipeline.s['needs_diagnosis']=repr(error);pipeline.event('v2_pipeline_error',error=repr(error));raise
             time.sleep(60)
+        marker=pipeline.r/'PIPELINE_COMPUTE_FINISHED.json'
+        remote(pipeline.primary,'import json\nfrom pathlib import Path\n'+
+            'with Path('+repr(str(marker))+').open("x") as stream:json.dump('+repr(dict(stage=pipeline.s['stage'],
+                decision=pipeline.s.get('quick_decision'),visual_failure_review_required=True))+',stream,indent=2)\nprint("null")\n')
 
 
 if __name__=='__main__':
