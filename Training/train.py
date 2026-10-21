@@ -1,4 +1,6 @@
 import json
+from History.training import HistoryTraining, base_clip_function
+from History.dataset import HistoryDataset
 import os
 import re
 import random
@@ -119,6 +121,13 @@ def get_moe_param_groups(model: "torch.nn.Module", args_train) -> Optional[List[
 
 @dataclass
 class MyTrainingArguments(TrainingArguments):
+    history_sidecars: str = field(default="")
+    history_dropout: float = field(default=0.4)
+    history_lr_multiplier: float = field(default=10.0)
+    history_warmup_steps: int = field(default=100)
+    fixed_probe_manifest: str = field(default="")
+    task_weights: str = field(default="")
+    resume_probe_batches: int = field(default=0)
     freeze_vit: bool = field(
         default=False,
         metadata={"help": "Whether or not to freeze the vit parameters."},
@@ -443,9 +452,15 @@ def main():
         if args.data.datasets_type == 'vla':
             args.data.chunk_size = args.train.chunk_size
             train_dataset = build_vla_dataset(dataset_config=args.data, model_config=args.model, config=model.config, processor=processor, use_depth_align=use_depth_align)
+            train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
             args.train.compute_train_steps(args.data.max_seq_len, args.data.train_size, len(train_dataset))
         
-        train_dataloader = build_dataloader(
+        dataloader_builder = build_dataloader
+        if args.train.task_weights:
+            from History.sampling import build_task_weighted_dataloader
+            dataloader_builder = partial(build_task_weighted_dataloader,
+                weights_path=args.train.task_weights, allow_legacy_resume=args.train.expected_resume_step==8000)
+        train_dataloader = dataloader_builder(
             dataset=train_dataset,
             micro_batch_size=args.train.micro_batch_size,
             global_batch_size=args.train.global_batch_size,
@@ -639,6 +654,7 @@ def main():
         empty_cache_steps=args.train.empty_cache_steps,
     )
 
+    history = HistoryTraining(args.train)
     load_checkpoint_path = None
     candidates = []
     if args.train.load_checkpoint_path or args.train.enable_resume:
@@ -684,13 +700,24 @@ def main():
                 environ_meter.load_state_dict(state["extra_state"]["environ_meter"])
                 torch.set_rng_state(state["extra_state"]["torch_rng_state"])
                 extra = state["extra_state"]
+                history.load(extra, global_step)
                 if "cuda_rng_state" in extra:
                     torch.cuda.set_rng_state(extra["cuda_rng_state"])
                     random.setstate(extra["python_rng_state"])
                     np.random.set_state(extra["numpy_rng_state"])
+                    from History.state_audit import assert_same
+                    rng_hashes = {key: assert_same(extra[key], value, key) for key, value in {
+                        "torch_rng_state": torch.get_rng_state(), "cuda_rng_state": torch.cuda.get_rng_state(),
+                        "python_rng_state": random.getstate(), "numpy_rng_state": np.random.get_state(),
+                    }.items()}
+                    logger.info(f"STRICT_RNG_CONTENT_RESTORED rank={args.train.global_rank} hashes={rng_hashes}")
                     logger.info_rank0("STRICT_RESUME_RNG_VERIFIED torch_cpu,cuda,python,numpy")
                 else:
-                    logger.info_rank0("LEGACY_CHECKPOINT_RNG: only torch CPU RNG was saved by the original entry")
+                    # Original checkpoint lacks these RNGs: initialize both arms identically.
+                    torch.cuda.manual_seed(args.train.seed + args.train.global_rank)
+                    random.seed(args.train.seed + args.train.global_rank)
+                    np.random.seed(args.train.seed + args.train.global_rank)
+                    logger.info_rank0("LEGACY_CHECKPOINT_RNG: only torch CPU RNG saved; CUDA/Python/NumPy seeded identically in both arms")
                 if start_step == 0:  # resume at the end of epoch
                     iter(train_dataloader)  # clear resume state and prefetch data
                 dist.barrier()
@@ -759,9 +786,28 @@ def main():
                 assert len(micro_batches) == args.train.gradient_accumulation_steps, "RESUME_ACCUMULATION_MISMATCH"
                 assert all(batch["state"].shape[0] == args.train.micro_batch_size for batch in micro_batches), "RESUME_MICRO_BATCH_MISMATCH"
                 logger.info_rank0(f"STRICT_RESUME_BATCH_VERIFIED step={global_step} mbs={args.train.micro_batch_size} accumulation={len(micro_batches)}")
+                from History.input_audit import record_training_batch
+                record_training_batch(micro_batches[0], args.train.output_dir, args.train.global_rank, global_step)
 
+            if global_step <= resume_initial_step + 3:
+                import hashlib
+                digest = hashlib.sha256()
+                for batch in micro_batches:
+                    for key in ('state', 'actions', 'lang_tokens'):
+                        digest.update(batch[key].contiguous().numpy().tobytes())
+                logger.info(f"BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={digest.hexdigest()}")
+                from History.state_audit import fingerprint
+                full_batch = [{k:v for k,v in batch.items() if not k.startswith('history_')} for batch in micro_batches]
+                logger.info(f"FULL_BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={fingerprint(full_batch)} cuda_rng={fingerprint(torch.cuda.get_rng_state())}")
             if global_step == 1:
                 helper.print_example(example=micro_batches[0], rank=args.train.local_rank)
+
+            if args.train.resume_probe_batches:
+                if global_step-resume_initial_step >= args.train.resume_probe_batches:
+                    dist.barrier()
+                    logger.info_rank0('RESUME_PROBE_ONLY_PASSED: no forward, optimizer update or checkpoint write')
+                    return
+                continue
 
             total_loss, total_vla_loss, total_depth_loss, total_future_depth_loss, total_future_video_loss, total_seq_wise_loss, total_router_z_loss = 0, 0, 0, 0, 0, 0, 0
             depth_targets, depth_preds = None, None
@@ -816,6 +862,7 @@ def main():
                             future_video_target_rgb = future_pil_images
                         depth_forward_time = time.time() - depth_start_time
 
+                history.prepare(micro_batch)
                 with model_fwd_context:
                     model_outputs = model(
                         **micro_batch,
@@ -854,6 +901,11 @@ def main():
                     router_z_loss = loss_log.get("router_z_loss", loss_log.get("moe_zloss/weighted", 0))
                     avg_lang_length = micro_batch['lang_masks'].sum(dim=-1).float().mean()
 
+                history.note_loss(loss_log)
+                finite_loss = torch.isfinite(loss.detach()).to(torch.int32)
+                dist.all_reduce(finite_loss, op=dist.ReduceOp.MIN)
+                if not finite_loss:
+                    raise FloatingPointError("NONFINITE_TRAINING_LOSS")
                 with model_bwd_context:
                     loss.backward()
 
@@ -907,13 +959,8 @@ def main():
                 max_grad_norm = args.train.decayed_max_grad_norm
             else:
                 max_grad_norm = args.train.max_grad_norm
-            if args.train.data_parallel_mode == "fsdp1":
-                grad_norm = model.clip_grad_norm_(max_grad_norm).item()
-            elif hasattr(model, '_ep_param_set'):
-                from lingbotvla.distributed.fsdp2.clip_grad_norm import ep_fsdp2_clip_grad_norm
-                grad_norm = ep_fsdp2_clip_grad_norm(model, max_grad_norm)
-            else:
-                grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_grad_norm, foreach=True)
+            grad_norm = history.synchronize_and_clip(base_clip_function(model, args.train), max_grad_norm)
+            history.step(min(lr_scheduler.get_last_lr()), global_step)
 
             optimizer.step()
             lr_scheduler.step()
@@ -964,6 +1011,13 @@ def main():
 
 
             if args.train.global_rank == 0:
+                # Exact scalars for paired-window health monitoring and curves.
+                with open(os.path.join(args.train.output_dir, "training_metrics.jsonl"), "a") as metrics_file:
+                    metrics_file.write(json.dumps(dict(step=global_step,loss=float(total_loss),vla_loss=float(total_vla_loss),
+                        depth_loss=float(total_depth_loss),future_depth_loss=float(total_future_depth_loss),
+                        future_video_loss=float(total_future_video_loss),grad_norm=float(grad_norm),
+                        lr=float(lr),expert_lr=float(expert_lr) if expert_lr is not None else None,
+                        step_seconds=float(delta_time))) + "\n")
                 writer.add_scalar("training/loss", total_loss, global_step)
                 writer.add_scalar("training/vla_loss", total_vla_loss, global_step)
                 writer.add_scalar("training/depth_loss", total_depth_loss, global_step)
@@ -1136,6 +1190,7 @@ def main():
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
+                        "history": history.state_dict(),
                     },
                 }
                 if args.train.global_rank == 0:
@@ -1184,6 +1239,7 @@ def main():
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
+                        "history": history.state_dict(),
                     },
                 }
                 assert __import__("shutil").disk_usage(args.train.output_dir).free > 200 * 1024**3, "CHECKPOINT_SPACE_LOW"
@@ -1217,6 +1273,7 @@ def main():
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
+                        "history": history.state_dict(),
                 },
             }
             Checkpointer.save(args.train.save_checkpoint_path, state, global_steps=global_step)

@@ -1,0 +1,42 @@
+{
+  "history/residual_ratio_mean": {
+    "eager": 0.0010090966243296862,
+    "compiled": 0.0010090966243296862
+  },
+  "history/residual_ratio_p95": {
+    "eager": 0.0010689359623938799,
+    "compiled": 0.0010689359623938799
+  },
+  "history/residual_ratio_max": {
+    "eager": 0.0011043950216844678,
+    "compiled": 0.0011043950216844678
+  },
+  "history/residual_ratio_active_mean": {
+    "eager": 0.0010090966243296862,
+    "compiled": 0.0010090966243296862
+  },
+  "history/residual_centered_ratio_mean": {
+    "eager": 0.0009780414402484894,
+    "compiled": 0.0009780414402484894
+  },
+  "history/residual_centered_ratio_active_mean": {
+    "eager": 0.0009780414402484894,
+    "compiled": 0.0009780414402484894
+  },
+  "history/active_fraction": {
+    "eager": 1.0,
+    "compiled": 1.0
+  },
+  "history/bf16_unchanged_fraction": {
+    "eager": 0.7704264521598816,
+    "compiled": 0.000244140625
+  },
+  "history/bf16_unchanged_active_fraction": {
+    "eager": 0.7704264521598816,
+    "compiled": 0.000244140625
+  },
+  "addition": {
+    "exact": true,
+    "max_abs": 0.0
+  }
+}

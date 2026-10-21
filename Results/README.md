@@ -10,6 +10,7 @@
 | 路径 | 内容与状态 |
 | --- | --- |
 | [rtc/](rtc/README.md) | RTC/组合推理结项：六任务 A 960回合、k37复核480回合、用户指定RTC240回合；默认组合k35，后续阶段跳过 |
+| [history/](history/README.md) | clean-only 目标轨迹记忆：A验收、B训练进度、旧baseline10k及评测回合复用证据；C/D状态以该索引为准 |
 | `smoke/path-refactor-20261020/` | 路径重构后的 26 项 CPU 回归与五段 8×A100 训练/保存/恢复烟测，全部通过；非策略评测 |
 | `evaluation/baseline-9k-final/` | baseline–9k 汇总，原快照 10000/10000；不是完整逐 episode 原始数据 |
 | `evaluation/baseline-5k-snapshot/` | 早期合并汇总 6584/8000，包含 6k/7k；保留历史文件名，不是六种模型的最终结果 |

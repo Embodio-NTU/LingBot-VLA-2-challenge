@@ -1,0 +1,23 @@
+{
+  "time_utc": "2026-10-19T22:42:24.894753+00:00",
+  "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2",
+  "plan_sha256": "ee27cf094cbb5990a7eef3c2025f73815b51ad0f72e28e35b39d8a4635442b06",
+  "groups": {
+    "D-original8k-k35-normal": {
+      "planned": 1000,
+      "attempted": 209,
+      "statuses": {
+        "valid": 209
+      },
+      "runtime_denominator": 209,
+      "runtime_error_rate": 0,
+      "runtime_alarm": false,
+      "all_attempted": false,
+      "errors": [],
+      "worker_errors": [],
+      "drain_requested": false
+    }
+  },
+  "all_workers_terminal": false,
+  "all_attempted": false
+}

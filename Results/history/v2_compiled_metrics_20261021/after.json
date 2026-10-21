@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "device": "NVIDIA A100-SXM4-80GB",
+  "torch_version": "2.8.0+cu128",
+  "reports": [
+    {
+      "active_samples": 16,
+      "metrics": {
+        "history/residual_ratio_mean": {
+          "eager": 0.0010090966243296862,
+          "compiled": 0.0010090966243296862,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_p95": {
+          "eager": 0.0010689359623938799,
+          "compiled": 0.0010689359623938799,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_max": {
+          "eager": 0.0011043950216844678,
+          "compiled": 0.0011043950216844678,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_active_mean": {
+          "eager": 0.0010090966243296862,
+          "compiled": 0.0010090966243296862,
+          "max_abs": 0.0
+        },
+        "history/residual_centered_ratio_mean": {
+          "eager": 0.0009780414402484894,
+          "compiled": 0.0009780414402484894,
+          "max_abs": 0.0
+        },
+        "history/residual_centered_ratio_active_mean": {
+          "eager": 0.0009780414402484894,
+          "compiled": 0.0009780414402484894,
+          "max_abs": 0.0
+        },
+        "history/active_fraction": {
+          "eager": 1.0,
+          "compiled": 1.0,
+          "max_abs": 0.0
+        },
+        "history/bf16_unchanged_fraction": {
+          "eager": 0.7704264521598816,
+          "compiled": 0.7704264521598816,
+          "max_abs": 0.0
+        },
+        "history/bf16_unchanged_active_fraction": {
+          "eager": 0.7704264521598816,
+          "compiled": 0.7704264521598816,
+          "max_abs": 0.0
+        }
+      },
+      "addition_exact": true,
+      "passed": true
+    },
+    {
+      "active_samples": 8,
+      "metrics": {
+        "history/residual_ratio_mean": {
+          "eager": 0.0005120805581100285,
+          "compiled": 0.0005120805581100285,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_p95": {
+          "eager": 0.0010689359623938799,
+          "compiled": 0.0010689359623938799,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_max": {
+          "eager": 0.0011043950216844678,
+          "compiled": 0.0011043950216844678,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_active_mean": {
+          "eager": 0.001024161116220057,
+          "compiled": 0.001024161116220057,
+          "max_abs": 0.0
+        },
+        "history/residual_centered_ratio_mean": {
+          "eager": 0.000576746417209506,
+          "compiled": 0.000576746417209506,
+          "max_abs": 0.0
+        },
+        "history/residual_centered_ratio_active_mean": {
+          "eager": 0.0009583467617630959,
+          "compiled": 0.0009583467617630959,
+          "max_abs": 0.0
+        },
+        "history/active_fraction": {
+          "eager": 0.5,
+          "compiled": 0.5,
+          "max_abs": 0.0
+        },
+        "history/bf16_unchanged_fraction": {
+          "eager": 0.8816732168197632,
+          "compiled": 0.8816732168197632,
+          "max_abs": 0.0
+        },
+        "history/bf16_unchanged_active_fraction": {
+          "eager": 0.7633463740348816,
+          "compiled": 0.7633463740348816,
+          "max_abs": 0.0
+        }
+      },
+      "addition_exact": true,
+      "passed": true
+    },
+    {
+      "active_samples": 0,
+      "metrics": {
+        "history/residual_ratio_mean": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_p95": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_max": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/residual_ratio_active_mean": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/residual_centered_ratio_mean": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/residual_centered_ratio_active_mean": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/active_fraction": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        },
+        "history/bf16_unchanged_fraction": {
+          "eager": 1.0,
+          "compiled": 1.0,
+          "max_abs": 0.0
+        },
+        "history/bf16_unchanged_active_fraction": {
+          "eager": 0.0,
+          "compiled": 0.0,
+          "max_abs": 0.0
+        }
+      },
+      "addition_exact": true,
+      "passed": true
+    }
+  ],
+  "tolerance": 1e-06,
+  "note": "Only diagnostic cast/comparison runs eagerly; FP32 residual addition remains compiled and exactly matches eager"
+}

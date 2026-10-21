@@ -1,0 +1,12 @@
+{
+  "lift_pot": {
+    "path": "/mnt/cyh/lingbot-history-20261019_190511/simulator/envs/lift_pot.py",
+    "sha256": "347e06f3f9f82b1bc35882671bbbdea50b6e3c77fff0f7fb4449b024875402eb",
+    "success_source": "\n        pot_pose = self.pot.get_pose()\n        left_end = np.array(self.robot.get_left_tcp_pose()[:3])\n        right_end = np.array(self.robot.get_right_tcp_pose()[:3])\n        left_grasp = np.array(self.pot.get_contact_point(0)[:3])\n        right_grasp = np.array(self.pot.get_contact_point(1)[:3])\n        pot_dir = get_face_prod(pot_pose.q, [0, 0, 1], [0, 0, 1])\n        return (pot_pose.p[2] > 0.82 and np.sqrt(np.sum((left_end - left_grasp)**2)) < 0.03\n                and np.sqrt(np.sum((right_end - right_grasp)**2)) < 0.03 and pot_dir > 0.8)\n"
+  },
+  "move_can_pot": {
+    "path": "/mnt/cyh/lingbot-history-20261019_190511/simulator/envs/move_can_pot.py",
+    "sha256": "ea838bb2502199610eea6cc058a4ba5fc7abb01c3d8ee0705c44854ddca20186",
+    "success_source": "\n        pot_pose = self.pot.get_pose().p\n        can_pose = self.can.get_pose().p\n        can_pose_rpy = t3d.euler.quat2euler(self.can.get_pose().q)\n        x_rotate = can_pose_rpy[0] * 180 / np.pi\n        y_rotate = can_pose_rpy[1] * 180 / np.pi\n        eps = np.array([0.2, 0.035, 15, 15])\n        dis = (pot_pose[0] - can_pose[0] if self.arm_tag == \"left\" else can_pose[0] - pot_pose[0])\n        check = True if dis > 0 else False\n        return (np.all(np.array([\n            abs(dis),\n            np.abs(pot_pose[1] - can_pose[1]),\n            abs(x_rotate - 90),\n            abs(y_rotate),\n        ]) < eps) and check and can_pose[2] <= self.orig_z + 0.001 and self.robot.is_left_gripper_open()\n                and self.robot.is_right_gripper_open())\n"
+  }
+}

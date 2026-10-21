@@ -1,0 +1,41 @@
+{
+  "remote": {
+    "alias": "B6",
+    "hostname": "lyg2112",
+    "user": "chenyuhong"
+  },
+  "normalizations": [
+    "Substitute machine-local paths with the completed run paths",
+    "Omit null or empty-list section values as prepare.py does",
+    "Resolve task_weights to the copied run/task_weights.json",
+    "Use --resume-step 8050 for the accepted second leg; profile default is 8000"
+  ],
+  "profiles": {
+    "history": {
+      "template": "Training/configs/history_v2_8k.yaml",
+      "template_sha256": "4a01e4e2a254f983f2114e03c5d63aa2c48c41046351325c07f3cc7839e881a1",
+      "source_config": "/mnt/cyh/lingbot-history-v2-20261021T042902Z/stage_b_9k/history/attempt_20261021T070451408858Z/config.yaml",
+      "source_sha256": "cf4081c9f376547a8a2df3cc4dbcda631141497393eea46db313367417d8a544",
+      "differences": [],
+      "matched": true,
+      "default_resume_step": 8000,
+      "verified_second_leg_resume_step": 8050,
+      "stop_step": 9000,
+      "save_steps": 500,
+      "scheduler_steps": 50000
+    },
+    "control": {
+      "template": "Training/configs/control_v2_8k.yaml",
+      "template_sha256": "725195c6afee30297436e86b1dddcef9507828c1b7797bff0f64ad3ff6551eea",
+      "source_config": "/mnt/cyh/lingbot-history-v2-20261021T042902Z/stage_b_9k/control/attempt_20261021T070451218066Z/config.yaml",
+      "source_sha256": "d0e697d7d1b904f4764b91776a9058fef74bc7c4357d46360532cbada85ba6d3",
+      "differences": [],
+      "matched": true,
+      "default_resume_step": 8000,
+      "verified_second_leg_resume_step": 8050,
+      "stop_step": 9000,
+      "save_steps": 500,
+      "scheduler_steps": 50000
+    }
+  }
+}

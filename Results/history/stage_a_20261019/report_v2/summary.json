@@ -1,0 +1,1232 @@
+{
+  "results": [
+    {
+      "status": "runtime_error",
+      "stage": "planning",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "seconds": 2.324540376663208,
+      "directory": "click_bell_seed0_attempt1"
+    },
+    {
+      "status": "runtime_error",
+      "stage": "collection",
+      "error": "KeyError('Unable to synchronously open object (component not found)')",
+      "seconds": 71.93752646446228,
+      "directory": "click_bell_seed0_attempt2"
+    },
+    {
+      "status": "investigate",
+      "task": "click_bell",
+      "seed": 0,
+      "source_frames": 81,
+      "replay_frames": 64,
+      "complete_prefix_frames": 63,
+      "complete_actions": 62,
+      "success": true,
+      "descent_stop": 70,
+      "exact_scene": true,
+      "alarms": [
+        "bell_descent_censored"
+      ],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            0.0009251764038388865,
+            0.0011784492155321722,
+            0.0018754395568464511
+          ],
+          "rotation_error_deg": [
+            0.12934524882906032,
+            0.1808019127304377,
+            0.19557776381406994
+          ],
+          "reference_delta_m": [
+            0.002208821973288513,
+            0.022894820578310347,
+            0.024225688676213705
+          ],
+          "online_delta_m": [
+            0.0022557957841515108,
+            0.02288990822094072,
+            0.024160762087290028
+          ],
+          "path30": {
+            "reference": [
+              0.29737432444987105,
+              0.4758649088000006,
+              0.4811629811739756
+            ],
+            "online": [
+              0.2984192260238078,
+              0.4745071707501153,
+              0.4798966665593097
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.27367026486646945,
+              0.3640916286506388,
+              0.36606288963438394
+            ],
+            "online": [
+              0.27453950283046247,
+              0.36368954128363185,
+              0.3657745808227425
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            2.1490760299348766e-07,
+            1.8452946482588308e-06,
+            2.649884317843916e-06
+          ],
+          "rotation_error_deg": [
+            0.0002123409036923504,
+            0.000379340382854393,
+            0.0005809701664791619
+          ],
+          "reference_delta_m": [
+            4.2146848510894035e-08,
+            2.4520802202646865e-07,
+            6.649913148670099e-07
+          ],
+          "online_delta_m": [
+            0.0,
+            1.0613274317784392e-07,
+            1.4975081219392591e-06
+          ],
+          "path30": {
+            "reference": [
+              1.6978829281028647e-06,
+              4.509405661391832e-06,
+              5.887772796548058e-06
+            ],
+            "online": [
+              1.73700664184874e-07,
+              1.5305798069734598e-06,
+              4.986274377970856e-06
+            ]
+          },
+          "net30": {
+            "reference": [
+              5.136039239053156e-07,
+              3.5990385889933066e-06,
+              5.014950878150779e-06
+            ],
+            "online": [
+              5.960464477539063e-08,
+              1.067276610933562e-06,
+              4.497693511287573e-06
+            ]
+          }
+        }
+      },
+      "seconds": 36.02670764923096,
+      "hdf5_sha256": "7c4124c9529246559e8a6603b025453c2d582b70fb534571ccc7bca5da2f9571",
+      "directory": "click_bell_seed0_replay"
+    },
+    {
+      "status": "investigate",
+      "task": "click_bell",
+      "seed": 1,
+      "source_frames": 76,
+      "replay_frames": 59,
+      "complete_prefix_frames": 58,
+      "complete_actions": 57,
+      "success": true,
+      "descent_stop": 64,
+      "exact_scene": true,
+      "alarms": [
+        "bell_descent_censored"
+      ],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            2.268325850719414e-07,
+            1.9027272601763567e-06,
+            2.6387332807579423e-06
+          ],
+          "rotation_error_deg": [
+            0.00023452210705561993,
+            0.00038575348467548553,
+            0.0005702305850297745
+          ],
+          "reference_delta_m": [
+            6.664001874625056e-08,
+            3.083344614193397e-07,
+            6.045348536157397e-07
+          ],
+          "online_delta_m": [
+            0.0,
+            2.0387322120720866e-07,
+            1.578943243396578e-06
+          ],
+          "path30": {
+            "reference": [
+              2.087033280567082e-06,
+              4.690960808846898e-06,
+              5.7682342342341855e-06
+            ],
+            "online": [
+              2.4462353982029466e-07,
+              2.2406904008104973e-06,
+              5.448126292253898e-06
+            ]
+          },
+          "net30": {
+            "reference": [
+              7.670897541167655e-07,
+              3.8179981057009154e-06,
+              5.023900469072029e-06
+            ],
+            "online": [
+              5.960464477539063e-08,
+              1.3491588067528793e-06,
+              4.523908392075329e-06
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            0.00047617269901988643,
+            0.0007414709487708803,
+            0.000862079517666066
+          ],
+          "rotation_error_deg": [
+            0.11276890943195211,
+            0.17130944372399115,
+            0.18423727136739032
+          ],
+          "reference_delta_m": [
+            0.0006190791631979645,
+            0.011177416579480941,
+            0.0120851667749641
+          ],
+          "online_delta_m": [
+            0.0007218304130214108,
+            0.011150083345660578,
+            0.012056099359078074
+          ],
+          "path30": {
+            "reference": [
+              0.1202534267302828,
+              0.19461364576866647,
+              0.19539045586430567
+            ],
+            "online": [
+              0.12101426722034497,
+              0.19530210992364902,
+              0.1959631818219476
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.11671232524449726,
+              0.17155864093059503,
+              0.17192177077107126
+            ],
+            "online": [
+              0.11735387732745226,
+              0.1721756548447522,
+              0.17252414373947447
+            ]
+          }
+        }
+      },
+      "seconds": 89.9285900592804,
+      "hdf5_sha256": "dae5e3463d78df3df60e32d7c2c99b03dec4ac4c1aaa98a4e1f25c812222db92",
+      "directory": "click_bell_seed1"
+    },
+    {
+      "status": "investigate",
+      "task": "click_bell",
+      "seed": 2,
+      "source_frames": 78,
+      "replay_frames": 63,
+      "complete_prefix_frames": 62,
+      "complete_actions": 61,
+      "success": true,
+      "descent_stop": 67,
+      "exact_scene": true,
+      "alarms": [
+        "bell_descent_censored"
+      ],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            0.000803423519787156,
+            0.000984108296599747,
+            0.0010400111026095176
+          ],
+          "rotation_error_deg": [
+            0.12732970478737177,
+            0.1383236238712029,
+            0.14027686330558964
+          ],
+          "reference_delta_m": [
+            0.0019936964837110618,
+            0.01906821843119563,
+            0.020342166799823574
+          ],
+          "online_delta_m": [
+            0.0021982519389126196,
+            0.019033825859460746,
+            0.020298888618277576
+          ],
+          "path30": {
+            "reference": [
+              0.23440178304103157,
+              0.38021347737770017,
+              0.3825640496834395
+            ],
+            "online": [
+              0.23565763992803002,
+              0.37936686523406216,
+              0.3820172935265164
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.2209199610555206,
+              0.30056737444130743,
+              0.30177595596067014
+            ],
+            "online": [
+              0.2217426232256938,
+              0.3008464237199338,
+              0.30174869631103707
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            2.1490760299348766e-07,
+            1.8572721021954971e-06,
+            2.652179874542998e-06
+          ],
+          "rotation_error_deg": [
+            0.00021308323187499786,
+            0.0003803773109355753,
+            0.0005813565345703409
+          ],
+          "reference_delta_m": [
+            5.960464477539063e-08,
+            2.457562461863554e-07,
+            6.650580224631185e-07
+          ],
+          "online_delta_m": [
+            0.0,
+            1.0745380149674383e-07,
+            1.5048653543447541e-06
+          ],
+          "path30": {
+            "reference": [
+              1.7451386505312373e-06,
+              4.551552509902726e-06,
+              5.889079677501112e-06
+            ],
+            "online": [
+              1.7881393432617188e-07,
+              1.7596338079678215e-06,
+              5.16709350901928e-06
+            ]
+          },
+          "net30": {
+            "reference": [
+              5.666820163417816e-07,
+              3.64034050139343e-06,
+              5.015778652003121e-06
+            ],
+            "online": [
+              5.960464477539063e-08,
+              1.1291256974955933e-06,
+              4.51715470876625e-06
+            ]
+          }
+        }
+      },
+      "seconds": 90.95941400527954,
+      "hdf5_sha256": "14afc66b5cf31214ef92aee98cc7359db46fdd5b0b1e0f725fbef452b2b42f4f",
+      "directory": "click_bell_seed2"
+    },
+    {
+      "status": "invalid_expert",
+      "seed": 0,
+      "task": "lift_pot",
+      "directory": "lift_pot_seed0"
+    },
+    {
+      "status": "investigate",
+      "task": "lift_pot",
+      "seed": 1,
+      "source_frames": 114,
+      "replay_frames": 106,
+      "complete_prefix_frames": 105,
+      "complete_actions": 104,
+      "success": true,
+      "descent_stop": null,
+      "exact_scene": true,
+      "alarms": [
+        "left_pose_mismatch"
+      ],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            0.0008383649691774074,
+            0.008497534465105868,
+            0.010061174948257588
+          ],
+          "rotation_error_deg": [
+            0.13424082782156083,
+            2.356060317318483,
+            2.7530290690126913
+          ],
+          "reference_delta_m": [
+            0.00021489964035459357,
+            0.012169996950123203,
+            0.014568306811349973
+          ],
+          "online_delta_m": [
+            0.0002873315399941204,
+            0.012068207565669654,
+            0.014598928379022522
+          ],
+          "path30": {
+            "reference": [
+              0.11496752500360434,
+              0.27646938792201975,
+              0.2922226908265855
+            ],
+            "online": [
+              0.11117068327806916,
+              0.27198281829591153,
+              0.2873996738320482
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.10403329572264906,
+              0.2325931791663903,
+              0.2386835619690489
+            ],
+            "online": [
+              0.10058358313289935,
+              0.23109028513180088,
+              0.2364668232896572
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            0.0007841711102319028,
+            0.0015675012021045616,
+            0.0035558437890571963
+          ],
+          "rotation_error_deg": [
+            0.1118203679346148,
+            0.285473877535418,
+            0.38737732617808274
+          ],
+          "reference_delta_m": [
+            0.00023229565006008027,
+            0.023335953875560953,
+            0.02672667687143663
+          ],
+          "online_delta_m": [
+            0.0003618557011199316,
+            0.023361909697731147,
+            0.026649968182645485
+          ],
+          "path30": {
+            "reference": [
+              0.21219378821140272,
+              0.5327734078966054,
+              0.5644676678362404
+            ],
+            "online": [
+              0.21148712454612548,
+              0.5305138604719214,
+              0.56129073169169
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.19556589459890683,
+              0.3944343003258621,
+              0.4004027796343801
+            ],
+            "online": [
+              0.1953232888649511,
+              0.3940058453886518,
+              0.3999879081642947
+            ]
+          }
+        }
+      },
+      "seconds": 126.22182703018188,
+      "hdf5_sha256": "ed4809b5bb480354e65a0ece6f46df3acb9993854193674703f5955a86b5e084",
+      "directory": "lift_pot_seed1"
+    },
+    {
+      "status": "investigate",
+      "task": "lift_pot",
+      "seed": 2,
+      "source_frames": 114,
+      "replay_frames": 106,
+      "complete_prefix_frames": 105,
+      "complete_actions": 104,
+      "success": true,
+      "descent_stop": null,
+      "exact_scene": true,
+      "alarms": [
+        "left_pose_mismatch"
+      ],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            0.0007598012950480688,
+            0.007984193850165652,
+            0.009635255059814656
+          ],
+          "rotation_error_deg": [
+            0.1077399133171233,
+            1.488423941694776,
+            1.7545456031211544
+          ],
+          "reference_delta_m": [
+            0.00016087728795240983,
+            0.016457598578502042,
+            0.019726011384303885
+          ],
+          "online_delta_m": [
+            0.00032995474539014195,
+            0.016297938741571684,
+            0.01920948186966508
+          ],
+          "path30": {
+            "reference": [
+              0.14544579342356234,
+              0.3769262474510141,
+              0.39945979981899704
+            ],
+            "online": [
+              0.15217658858007047,
+              0.37227628774160276,
+              0.39368838686177027
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.13144771723763132,
+              0.3051088453379005,
+              0.31184589031004095
+            ],
+            "online": [
+              0.1385787045612124,
+              0.3039099012908805,
+              0.3099768805730911
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            0.0007307580912450357,
+            0.002088681485099936,
+            0.0037047702209014586
+          ],
+          "rotation_error_deg": [
+            0.1091211236025774,
+            0.28925928908548626,
+            0.3961925306934302
+          ],
+          "reference_delta_m": [
+            0.00022001400730146972,
+            0.022878623378688435,
+            0.026068299478243233
+          ],
+          "online_delta_m": [
+            0.0004095657561732581,
+            0.02286677064004437,
+            0.026055047569658093
+          ],
+          "path30": {
+            "reference": [
+              0.21117217186040424,
+              0.5241490603379872,
+              0.5557673309017176
+            ],
+            "online": [
+              0.21047598914847618,
+              0.522102650578643,
+              0.5527930430600428
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.18954223077439003,
+              0.388332185603006,
+              0.3942720499876703
+            ],
+            "online": [
+              0.1896368611630312,
+              0.3880230977354901,
+              0.393934483219734
+            ]
+          }
+        }
+      },
+      "seconds": 125.02798676490784,
+      "hdf5_sha256": "5b84f1c3391c7f51baecebc70efc1605b46eaf70e7f9f5717795857a651a87dc",
+      "directory": "lift_pot_seed2"
+    },
+    {
+      "status": "candidate_pass",
+      "task": "move_can_pot",
+      "seed": 0,
+      "source_frames": 154,
+      "replay_frames": 145,
+      "complete_prefix_frames": 144,
+      "complete_actions": 143,
+      "success": true,
+      "descent_stop": null,
+      "exact_scene": true,
+      "alarms": [],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            8.940696716308594e-08,
+            6.664293117079532e-07,
+            2.555554203479199e-06
+          ],
+          "rotation_error_deg": [
+            3.9454608454946846e-05,
+            0.0002967101054236475,
+            0.0005413560888035943
+          ],
+          "reference_delta_m": [
+            0.0,
+            1.761712759580746e-07,
+            5.731761738849176e-07
+          ],
+          "online_delta_m": [
+            0.0,
+            0.0,
+            9.967857542999838e-07
+          ],
+          "path30": {
+            "reference": [
+              5.161358020441421e-07,
+              2.5899705548986807e-06,
+              5.663797975263169e-06
+            ],
+            "online": [
+              0.0,
+              3.261647197603929e-07,
+              3.7512426276442053e-06
+            ]
+          },
+          "net30": {
+            "reference": [
+              1.3657139822709083e-07,
+              1.1463999875180009e-06,
+              4.810195947199455e-06
+            ],
+            "online": [
+              0.0,
+              7.68869813478689e-08,
+              2.8628735368898944e-06
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            0.0009047553536414602,
+            0.0017840832757416625,
+            0.004842803079480577
+          ],
+          "rotation_error_deg": [
+            0.13176591030909468,
+            0.2237384935069619,
+            0.4984086546983303
+          ],
+          "reference_delta_m": [
+            0.004357100064661191,
+            0.020631743358700192,
+            0.02441239902250046
+          ],
+          "online_delta_m": [
+            0.004367632843153316,
+            0.020579588422622898,
+            0.024386213795313368
+          ],
+          "path30": {
+            "reference": [
+              0.15765429893270555,
+              0.5082981672603643,
+              0.5732453292733825
+            ],
+            "online": [
+              0.15987817635073082,
+              0.5052914967473289,
+              0.5697432034371595
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.14497575338511476,
+              0.3920022205248083,
+              0.4110921700525169
+            ],
+            "online": [
+              0.1448813185626574,
+              0.3915622477703777,
+              0.41068104908493364
+            ]
+          }
+        }
+      },
+      "seconds": 152.00843572616577,
+      "hdf5_sha256": "e3b33bf72458090fe534fbb987fdb3825330810ff0060d60c4b8c116d2a2baaf",
+      "directory": "move_can_pot_seed0"
+    },
+    {
+      "status": "invalid_expert",
+      "seed": 1,
+      "task": "move_can_pot",
+      "directory": "move_can_pot_seed1"
+    },
+    {
+      "status": "candidate_pass",
+      "task": "move_can_pot",
+      "seed": 2,
+      "source_frames": 146,
+      "replay_frames": 137,
+      "complete_prefix_frames": 136,
+      "complete_actions": 135,
+      "success": true,
+      "descent_stop": null,
+      "exact_scene": true,
+      "alarms": [],
+      "per_arm": {
+        "left": {
+          "position_error_m": [
+            0.0012371680970196435,
+            0.002138370223664846,
+            0.004238672216828557
+          ],
+          "rotation_error_deg": [
+            0.1945449673237457,
+            0.32508095440711776,
+            0.5010888492865045
+          ],
+          "reference_delta_m": [
+            0.004426142685941555,
+            0.020409932759618804,
+            0.02354921288917698
+          ],
+          "online_delta_m": [
+            0.0038002692702341794,
+            0.02033103078795445,
+            0.02351646361237059
+          ],
+          "path30": {
+            "reference": [
+              0.18094741625970445,
+              0.4945525317489725,
+              0.5523068353981928
+            ],
+            "online": [
+              0.18402668405000483,
+              0.4928806330201715,
+              0.549319419991131
+            ]
+          },
+          "net30": {
+            "reference": [
+              0.14518630204069105,
+              0.3842373902002736,
+              0.4020085658858187
+            ],
+            "online": [
+              0.1453197374455113,
+              0.3839858737665567,
+              0.40173098629057624
+            ]
+          }
+        },
+        "right": {
+          "position_error_m": [
+            8.6850332092437e-08,
+            6.502041709811549e-07,
+            2.5272618876141313e-06
+          ],
+          "rotation_error_deg": [
+            5.0566011845081295e-05,
+            0.00030232729431320897,
+            0.0005639312002441176
+          ],
+          "reference_delta_m": [
+            0.0,
+            1.5092280990669266e-07,
+            6.251124645986068e-07
+          ],
+          "online_delta_m": [
+            0.0,
+            3.720903806161465e-08,
+            1.0663015480912987e-06
+          ],
+          "path30": {
+            "reference": [
+              6.034083423984604e-07,
+              2.453898635268676e-06,
+              5.769117406746763e-06
+            ],
+            "online": [
+              0.0,
+              3.2699513301252066e-07,
+              3.646722675934425e-06
+            ]
+          },
+          "net30": {
+            "reference": [
+              9.424321830774485e-08,
+              1.2486664721658723e-06,
+              4.928536007007104e-06
+            ],
+            "online": [
+              0.0,
+              7.546685788401931e-08,
+              3.1139292703718018e-06
+            ]
+          }
+        }
+      },
+      "seconds": 124.66865062713623,
+      "hdf5_sha256": "77500b9d446a7b9a760647a14aa5881ceefa515aaee2179f35df6fc2b137d0ea",
+      "directory": "move_can_pot_seed2"
+    }
+  ],
+  "boundary_sensitivity": [
+    {
+      "task": "click_bell",
+      "seed": 0,
+      "arm": "left",
+      "complete_actions": 62,
+      "observed_dense_boundary_fraction": 0.03225806451612903,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.002208821973288513,
+        0.022894820578310347,
+        0.024225688676213705
+      ],
+      "online_delta_all": [
+        0.0022557957841515108,
+        0.02288990822094072,
+        0.024160762087290028
+      ],
+      "reference_delta_no_boundaries": [
+        0.0032593066360834455,
+        0.022977067361265664,
+        0.024227350279788538
+      ],
+      "online_delta_no_boundaries": [
+        0.003101850440826516,
+        0.022971336878183108,
+        0.02416249619526407
+      ],
+      "near_duplicate_reference_fraction": 0.08064516129032258
+    },
+    {
+      "task": "click_bell",
+      "seed": 0,
+      "arm": "right",
+      "complete_actions": 62,
+      "observed_dense_boundary_fraction": 0.03225806451612903,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        4.2146848510894035e-08,
+        2.4520802202646865e-07,
+        6.649913148670099e-07
+      ],
+      "online_delta_all": [
+        0.0,
+        1.0613274317784392e-07,
+        1.4975081219392591e-06
+      ],
+      "reference_delta_no_boundaries": [
+        5.0875746643142327e-08,
+        2.5887790889081797e-07,
+        6.65124730059227e-07
+      ],
+      "online_delta_no_boundaries": [
+        0.0,
+        1.1036556116977858e-07,
+        1.5122225867502494e-06
+      ],
+      "near_duplicate_reference_fraction": 1.0
+    },
+    {
+      "task": "click_bell",
+      "seed": 1,
+      "arm": "left",
+      "complete_actions": 57,
+      "observed_dense_boundary_fraction": 0.03508771929824561,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        6.664001874625056e-08,
+        3.083344614193397e-07,
+        6.045348536157397e-07
+      ],
+      "online_delta_all": [
+        0.0,
+        2.0387322120720866e-07,
+        1.578943243396578e-06
+      ],
+      "reference_delta_no_boundaries": [
+        6.664001874625056e-08,
+        3.343170566828993e-07,
+        6.048868451103879e-07
+      ],
+      "online_delta_no_boundaries": [
+        0.0,
+        2.2020917782659403e-07,
+        1.5962402473791947e-06
+      ],
+      "near_duplicate_reference_fraction": 1.0
+    },
+    {
+      "task": "click_bell",
+      "seed": 1,
+      "arm": "right",
+      "complete_actions": 57,
+      "observed_dense_boundary_fraction": 0.03508771929824561,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.0006190791631979645,
+        0.011177416579480941,
+        0.0120851667749641
+      ],
+      "online_delta_all": [
+        0.0007218304130214108,
+        0.011150083345660578,
+        0.012056099359078074
+      ],
+      "reference_delta_no_boundaries": [
+        0.0009929406029722783,
+        0.01121371151426639,
+        0.01208595800900934
+      ],
+      "online_delta_no_boundaries": [
+        0.0009588471543445197,
+        0.011192814189457518,
+        0.01205721301477883
+      ],
+      "near_duplicate_reference_fraction": 0.08771929824561403
+    },
+    {
+      "task": "click_bell",
+      "seed": 2,
+      "arm": "left",
+      "complete_actions": 61,
+      "observed_dense_boundary_fraction": 0.03278688524590164,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.0019936964837110618,
+        0.01906821843119563,
+        0.020342166799823574
+      ],
+      "online_delta_all": [
+        0.0021982519389126196,
+        0.019033825859460746,
+        0.020298888618277576
+      ],
+      "reference_delta_no_boundaries": [
+        0.0033154825984095535,
+        0.019123971752880723,
+        0.02034484858171947
+      ],
+      "online_delta_no_boundaries": [
+        0.002990872503237486,
+        0.01908287966847297,
+        0.020301491918734798
+      ],
+      "near_duplicate_reference_fraction": 0.08196721311475409
+    },
+    {
+      "task": "click_bell",
+      "seed": 2,
+      "arm": "right",
+      "complete_actions": 61,
+      "observed_dense_boundary_fraction": 0.03278688524590164,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        5.960464477539063e-08,
+        2.457562461863554e-07,
+        6.650580224631185e-07
+      ],
+      "online_delta_all": [
+        0.0,
+        1.0745380149674383e-07,
+        1.5048653543447541e-06
+      ],
+      "reference_delta_no_boundaries": [
+        5.960464477539063e-08,
+        2.7199957159528055e-07,
+        6.651914376553356e-07
+      ],
+      "online_delta_no_boundaries": [
+        0.0,
+        1.1327732084281332e-07,
+        1.5195798191557494e-06
+      ],
+      "near_duplicate_reference_fraction": 1.0
+    },
+    {
+      "task": "lift_pot",
+      "seed": 1,
+      "arm": "left",
+      "complete_actions": 104,
+      "observed_dense_boundary_fraction": 0.009615384615384616,
+      "observed_dense_frame_coverage": 0.41904761904761906,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.00021489964035459357,
+        0.012169996950123203,
+        0.014568306811349973
+      ],
+      "online_delta_all": [
+        0.0002873315399941204,
+        0.012068207565669654,
+        0.014598928379022522
+      ],
+      "reference_delta_no_boundaries": [
+        0.0002520749369584398,
+        0.012181731269252068,
+        0.014568532868171077
+      ],
+      "online_delta_no_boundaries": [
+        0.00026630094854121066,
+        0.012191077000977938,
+        0.014602458888454245
+      ],
+      "near_duplicate_reference_fraction": 0.28846153846153844
+    },
+    {
+      "task": "lift_pot",
+      "seed": 1,
+      "arm": "right",
+      "complete_actions": 104,
+      "observed_dense_boundary_fraction": 0.009615384615384616,
+      "observed_dense_frame_coverage": 0.41904761904761906,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.00023229565006008027,
+        0.023335953875560953,
+        0.02672667687143663
+      ],
+      "online_delta_all": [
+        0.0003618557011199316,
+        0.023361909697731147,
+        0.026649968182645485
+      ],
+      "reference_delta_no_boundaries": [
+        0.00024207550560141362,
+        0.023383213760921763,
+        0.026727783753133928
+      ],
+      "online_delta_no_boundaries": [
+        0.0003714312071190312,
+        0.023419893624155166,
+        0.026650643659642554
+      ],
+      "near_duplicate_reference_fraction": 0.27884615384615385
+    },
+    {
+      "task": "lift_pot",
+      "seed": 2,
+      "arm": "left",
+      "complete_actions": 104,
+      "observed_dense_boundary_fraction": 0.009615384615384616,
+      "observed_dense_frame_coverage": 0.41904761904761906,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.00016087728795240983,
+        0.016457598578502042,
+        0.019726011384303885
+      ],
+      "online_delta_all": [
+        0.00032995474539014195,
+        0.016297938741571684,
+        0.01920948186966508
+      ],
+      "reference_delta_no_boundaries": [
+        0.00017626613809321165,
+        0.016498848428468195,
+        0.019726818067107636
+      ],
+      "online_delta_no_boundaries": [
+        0.0003122695676666314,
+        0.016383633031595957,
+        0.01921234716381595
+      ],
+      "near_duplicate_reference_fraction": 0.28846153846153844
+    },
+    {
+      "task": "lift_pot",
+      "seed": 2,
+      "arm": "right",
+      "complete_actions": 104,
+      "observed_dense_boundary_fraction": 0.009615384615384616,
+      "observed_dense_frame_coverage": 0.41904761904761906,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.00022001400730146972,
+        0.022878623378688435,
+        0.026068299478243233
+      ],
+      "online_delta_all": [
+        0.0004095657561732581,
+        0.02286677064004437,
+        0.026055047569658093
+      ],
+      "reference_delta_no_boundaries": [
+        0.0002562763175818724,
+        0.0228873690923492,
+        0.026069411929674824
+      ],
+      "online_delta_no_boundaries": [
+        0.000415473646245418,
+        0.022869635905402107,
+        0.026056713601348796
+      ],
+      "near_duplicate_reference_fraction": 0.27884615384615385
+    },
+    {
+      "task": "move_can_pot",
+      "seed": 0,
+      "arm": "left",
+      "complete_actions": 143,
+      "observed_dense_boundary_fraction": 0.04195804195804196,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.0,
+        1.761712759580746e-07,
+        5.731761738849176e-07
+      ],
+      "online_delta_all": [
+        0.0,
+        0.0,
+        9.967857542999838e-07
+      ],
+      "reference_delta_no_boundaries": [
+        0.0,
+        1.865595011935987e-07,
+        5.765497262918537e-07
+      ],
+      "online_delta_no_boundaries": [
+        0.0,
+        2.384185791015659e-08,
+        1.025589097368413e-06
+      ],
+      "near_duplicate_reference_fraction": 1.0
+    },
+    {
+      "task": "move_can_pot",
+      "seed": 0,
+      "arm": "right",
+      "complete_actions": 143,
+      "observed_dense_boundary_fraction": 0.04195804195804196,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.004357100064661191,
+        0.020631743358700192,
+        0.02441239902250046
+      ],
+      "online_delta_all": [
+        0.004367632843153316,
+        0.020579588422622898,
+        0.024386213795313368
+      ],
+      "reference_delta_no_boundaries": [
+        0.004926453048058468,
+        0.021031154955128587,
+        0.024415065888389365
+      ],
+      "online_delta_no_boundaries": [
+        0.004830125958355421,
+        0.02095034322975882,
+        0.024387101550193604
+      ],
+      "near_duplicate_reference_fraction": 0.06993006993006994
+    },
+    {
+      "task": "move_can_pot",
+      "seed": 2,
+      "arm": "left",
+      "complete_actions": 135,
+      "observed_dense_boundary_fraction": 0.044444444444444446,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.004426142685941555,
+        0.020409932759618804,
+        0.02354921288917698
+      ],
+      "online_delta_all": [
+        0.0038002692702341794,
+        0.02033103078795445,
+        0.02351646361237059
+      ],
+      "reference_delta_no_boundaries": [
+        0.005053067591230094,
+        0.020690882692104368,
+        0.02355584279537062
+      ],
+      "online_delta_no_boundaries": [
+        0.005006165436232412,
+        0.020603015612157223,
+        0.023523053768800418
+      ],
+      "near_duplicate_reference_fraction": 0.08148148148148149
+    },
+    {
+      "task": "move_can_pot",
+      "seed": 2,
+      "arm": "right",
+      "complete_actions": 135,
+      "observed_dense_boundary_fraction": 0.044444444444444446,
+      "observed_dense_frame_coverage": 1.0,
+      "boundary_scope": "dense-action observer only; dual-arm simultaneous path may be unobserved",
+      "reference_delta_all": [
+        0.0,
+        1.5092280990669266e-07,
+        6.251124645986068e-07
+      ],
+      "online_delta_all": [
+        0.0,
+        3.720903806161465e-08,
+        1.0663015480912987e-06
+      ],
+      "reference_delta_no_boundaries": [
+        0.0,
+        1.6415512101970926e-07,
+        6.316908035433429e-07
+      ],
+      "online_delta_no_boundaries": [
+        0.0,
+        4.56384077637934e-08,
+        1.0917617557442867e-06
+      ],
+      "near_duplicate_reference_fraction": 1.0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-10-19T23:28:31.463811+00:00",
+  "window": [
+    8501,
+    8600
+  ],
+  "arms": {
+    "history": {
+      "status": "training",
+      "mean_loss": 0.015687322616577147,
+      "finite": true,
+      "step_seconds_median": 17.058962225914,
+      "events": [],
+      "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/output/training_metrics.jsonl"
+    },
+    "control": {
+      "status": "training",
+      "mean_loss": 0.015655813217163087,
+      "finite": true,
+      "step_seconds_median": 16.948757648468018,
+      "events": [],
+      "source": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z/output/training_metrics.jsonl"
+    }
+  },
+  "history_control_loss_ratio": 1.0020126325587173,
+  "action": "continue unchanged"
+}

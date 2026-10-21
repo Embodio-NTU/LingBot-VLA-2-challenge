@@ -1,0 +1,780 @@
+{
+  "time_utc": "2026-10-20T07:21:47.882139+00:00",
+  "nodes": [
+    {
+      "alias": "B5",
+      "hostname": "lyg2110",
+      "uid": 3122,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2110",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2110/smoke/workers/original8k-lyg2110-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "53373e9552969918ee71daba38d5cc8d3c1ffab7ecc11457fa07a4a3f497e070",
+          "trace_sha256": "329698e386e442d840840486970526225c77950e4d3c178ea2367d416dc9f378"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2110/smoke/workers/original8k-lyg2110-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "f30171fdadd9fab61790eea5e7890ae5ae44ddc78634759caaa5ea828b968d6f",
+          "trace_sha256": "e911cc2f035cfbfcb735c72b476159f3a0bf3857b9000a22b5400613f833275a"
+        }
+      ]
+    },
+    {
+      "alias": "a1",
+      "hostname": "lyg2051",
+      "uid": 1001,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2051",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2051/smoke/workers/original8k-lyg2051-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "c4cf5634f46193b354f4b0ec63bd64acfb9b258af7a5fc98fbc30d1f7196142c",
+          "trace_sha256": "0408070b66f0a93380034e6e679926d6387bb60e8763576a270198e182225ec1"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2051/smoke/workers/original8k-lyg2051-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "0564b95c3fd0d540d8e8685a4d032b8cb4ee9ec56bd6246abd68797ada58ad48",
+          "trace_sha256": "2fa6e27a6a87e4d4104f405b5f3784ef990f82819f7502827d84907ca8e73984"
+        }
+      ]
+    },
+    {
+      "alias": "pub-18",
+      "hostname": "lyg2083",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2083",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2083/smoke/workers/original8k-lyg2083-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "bec21afa6a204559a51d5a8bcfef3e04837bcd96a44876e0225237b4ea208689",
+          "trace_sha256": "cc1ffe5fb61572ac86b560fd38b7b351f0bc3718e9f72befbb115b6293dcafe0"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2083/smoke/workers/original8k-lyg2083-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "745d1f9f391aab43f295c1fea370ec7e91dbd26b6d2a32766f88bb26bdb0e340",
+          "trace_sha256": "4f391424474ad78329fac61173cc75da7a4813557f4ee222f4bac3061f283dd9"
+        }
+      ]
+    },
+    {
+      "alias": "pub-1",
+      "hostname": "lyg1128",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128/smoke/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "1774a13fb3228dd4a59a3dda1350e33e6920a98e4fe69e3b1ee5850c0a5fe62c",
+          "trace_sha256": "ca1d9214630df89e3ec1c8417fa3e5956820f756cf2cd634c8117bdcec19d0de"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1128/smoke/workers/original8k-lyg1128-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "1ba3b17b995fe009c44b2276d54946724205dc7f011062c4874eeb0168dc71aa",
+          "trace_sha256": "e73e1e3189900b2297f2bafafa5cd472bd810ac4f8311152d2f88b7a96b6b73c"
+        }
+      ]
+    },
+    {
+      "alias": "pub-2",
+      "hostname": "lyg1113",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1113",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1113/smoke/workers/original8k-lyg1113-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "f660caa5fb65fd7a27d68656256776a4c2fbbb0f05d5218ced77ba48972ebb07",
+          "trace_sha256": "8a0fbfd8d9dc8db37fa27aa77bd1fa0897ada071ed7863feae214e62b2969c22"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1113/smoke/workers/original8k-lyg1113-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "38267a21425018137632043ca81956e9b9833345a4e1962861407549774f3d72",
+          "trace_sha256": "1f875f3f40c227acd8e3ddfc3643cf919d21391e3e56aed559e0a3d1e04158d2"
+        }
+      ]
+    },
+    {
+      "alias": "pub-3",
+      "hostname": "lyg1149",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1149",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1149/smoke/workers/original8k-lyg1149-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "70afca4cccb04fdf67c5e61f46286e08e144535a546615ae53986cbefabecb36",
+          "trace_sha256": "8cc0079350659b67083d9cdd16e1d0c379346fafc9f8db69191fe403381d7461"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1149/smoke/workers/original8k-lyg1149-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "d0ab65ccce69a63a23feb00648487cf6bbbbc9cff69ab09afb7a23c81c696b28",
+          "trace_sha256": "90bff953a1e0812909b30fc821725edaf2a0177a6d939f37d32444c6429161fa"
+        }
+      ]
+    },
+    {
+      "alias": "pub-4",
+      "hostname": "lyg1160",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1160",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1160/smoke/workers/original8k-lyg1160-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "8d63493c722005af619fea790678b5712c50383d66cfe16fd546916ef1098091",
+          "trace_sha256": "6b2756e709129d53c03b6f81a4d17bc55bb24ec04e241ed20179fb948b2fc589"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg1160/smoke/workers/original8k-lyg1160-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "ef4be7f02e005404737029157e0acc5936a7ef14b3f6b28566cbcf00efee2052",
+          "trace_sha256": "4b9baa6397d25fa14543b46d9e0c0d10d1ca6421c0bdb88fd9f977884c8871bf"
+        }
+      ]
+    },
+    {
+      "alias": "pub8-1",
+      "hostname": "lyg0290",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0290",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0290/smoke/workers/original8k-lyg0290-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "7caf60db1b884795481a9f4533637c5f433a74d7cd65e07051a09b873d1d2b89",
+          "trace_sha256": "4bf503e7c3bd2584066b7142432771bc7cefa8bb0730b2a457b89269ed4d098c"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0290/smoke/workers/original8k-lyg0290-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "ac050fdc79df3a3f49b6f8dfa0df8116b9374c1a85c15f2484d8534dfda48be5",
+          "trace_sha256": "7b6e61bc2d8af5ae425af0f1c77902134c89cc71cb886f3827a7ba9db498eaa1"
+        }
+      ]
+    },
+    {
+      "alias": "pub8-2",
+      "hostname": "lyg0294",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0294",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0294/smoke/workers/original8k-lyg0294-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "916d3cc9d3378f1dfb5ade2cf1a366c024ac3e9d0c2553232ca9d24ecaa2bce2",
+          "trace_sha256": "3605f37f139b8e0cd13176501678ade73e024bee57ed0c7e0e99ca065785ec62"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0294/smoke/workers/original8k-lyg0294-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "8d4250278bf80df69c3b65d0d7f1437c87623b28a5a87faf43e103c2b86f60c3",
+          "trace_sha256": "3d016f64620f5da965912b39cf4ab4a5bbd85615722b2ddb3b346dc40be8488a"
+        }
+      ]
+    },
+    {
+      "alias": "pub8-3",
+      "hostname": "lyg0300",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        2,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0300",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0300/smoke/workers/original8k-lyg0300-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "d645339b7c505127fe6eb53d0d04335f70b7ec1e7b014641f6a4ff1c85a60dbd",
+          "trace_sha256": "897bbc718ff127c0597ebcdbbd8b918be390ae5713fe51ab3eec26af8be44bce"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0300/smoke/workers/original8k-lyg0300-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "2acc0d77180fc498d253b64c37428aa64eb2dc9905b62cfd901d4edac6fdcd68",
+          "trace_sha256": "cdddc670daf94b59f94ce215f51f8affe39a31a9f11ff6f7b0e3f08b4e9699e7"
+        }
+      ]
+    },
+    {
+      "alias": "pub8-4",
+      "hostname": "lyg0305",
+      "uid": 3300,
+      "candidate_gpus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0305",
+      "qualified": false,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0305/smoke/workers/original8k-lyg0305-gpu0/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": false,
+          "status": "invalid_env",
+          "error": "OSError('libGL.so.1: cannot open shared object file: No such file or directory')",
+          "qualification_error": "AssertionError(\"OSError('libGL.so.1: cannot open shared object file: No such file or directory')\")"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg0305/smoke/workers/original8k-lyg0305-gpu0/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": false,
+          "status": "invalid_env",
+          "error": "OSError('libGL.so.1: cannot open shared object file: No such file or directory')",
+          "qualification_error": "AssertionError(\"OSError('libGL.so.1: cannot open shared object file: No such file or directory')\")"
+        }
+      ]
+    },
+    {
+      "alias": "a3",
+      "hostname": "lyg2084",
+      "uid": 1005,
+      "candidate_gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2084",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2084/smoke/workers/original8k-lyg2084-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "e643449293a0b661c16b011711942b401c227e8eff124a6885af56ca686d2c21",
+          "trace_sha256": "73553d8afa05a0306785f736201fac504f1f0219f8e967be1cf69ef968692cdb"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2084/smoke/workers/original8k-lyg2084-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "fddce0d06a0f6c768d117fc0346cc13ccecd2a31b6d2291ef73aef184e0bcd5f",
+          "trace_sha256": "583d58422e65fb4b92657dc3efd0eadff075c4635991347b37938d5dc26ddf6d"
+        }
+      ]
+    },
+    {
+      "alias": "a5",
+      "hostname": "lyg2056",
+      "uid": 1004,
+      "candidate_gpus": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2056",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2056/smoke/workers/original8k-lyg2056-gpu2/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "ec349c9e897f73837787f37175db7623fccb8b3ccee5f1cf0ebdfbbacdab09f8",
+          "trace_sha256": "e2a376c0a703c902f4c2152cad0d2c53d8c57ba2be4d2ddcd4350d7aa290c5ad"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2056/smoke/workers/original8k-lyg2056-gpu2/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "07e565b948719e2a4135bc9e88d11a3282f3eee65e287e293948950de4ca2156",
+          "trace_sha256": "1053e279ab208c4109a8ec5ebf1c8a9c7a05f9a0dcfa107522f4a3972befa4a9"
+        }
+      ]
+    },
+    {
+      "alias": "pub-6",
+      "hostname": "lyg2080",
+      "uid": 3300,
+      "candidate_gpus": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2080",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2080/smoke/workers/original8k-lyg2080-gpu2/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "2eb3b02bc4c977b7196f2a21070c4bc7b9a7f84e8a0ac07146a211ab45dd6cc5",
+          "trace_sha256": "47cb15ad87a06bc827284741b377eac687ecc5a49951a686099ffa1353fb5bea"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2080/smoke/workers/original8k-lyg2080-gpu2/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "daae2fa63a0e2dbf6853a4e67493a9a9eac2d5b8aa8e53b882d1396b817f1e0a",
+          "trace_sha256": "1381da9a99e25c5ab9f90ded11979b4f8f98234efa7db33e933049b3bb210756"
+        }
+      ]
+    },
+    {
+      "alias": "pub-8",
+      "hostname": "lyg2098",
+      "uid": 3300,
+      "candidate_gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2098",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2098/smoke/workers/original8k-lyg2098-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "5b13681034ef3a19994e513e5b21d091fbcd1616f7439bb2241c61e7c3e53238",
+          "trace_sha256": "69b176807a85ed58674e17fe6e6db8882e376051a0f07de8f6eb6f0e9bf40f82"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2098/smoke/workers/original8k-lyg2098-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "b738df31f4fc5bd8eadf76449f960874c57bcc250ca66e68afc8744a5cc11942",
+          "trace_sha256": "1c154cda93c8d32f569c3fb21aa70cbd63f8247437dabb6aece9a25e7259cd8d"
+        }
+      ]
+    },
+    {
+      "alias": "pub-9",
+      "hostname": "lyg2131",
+      "uid": 3300,
+      "candidate_gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2131",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2131/smoke/workers/original8k-lyg2131-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "4f975f3ac43215b9990a0f2e896440c12ee3dcb386100607acab248b1d7447ce",
+          "trace_sha256": "d8bb42ff9813430c62034bc2e716bbd1e83c561c706fa1b36e60e494110c6376"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2131/smoke/workers/original8k-lyg2131-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "682c9293fb1a9ce1c8d1f826b659515b5582980dd63d6f8ab528094c5f92e5ec",
+          "trace_sha256": "39e3908c79b7a3b09dcdecd97dade5bc889383cba46da30e1cee1f5dce6d45ef"
+        }
+      ]
+    },
+    {
+      "alias": "pub8-7",
+      "hostname": "lyg2139",
+      "uid": 3300,
+      "candidate_gpus": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "root": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2139",
+      "qualified": true,
+      "pairs": [
+        {
+          "setting": "clean",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2139/smoke/workers/original8k-lyg2139-gpu1/episodes/A-original8k-k35-normal-clean-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2121-gpu0/episodes/D-original8k-k35-normal-clean-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 2,
+          "steps": 65,
+          "case_sha256": "8c27bd8a1b19e233053b6cfcd09067f9c2c5a69d5abf790965b38f30a1c748fc",
+          "result_sha256": "84dfe7db5344fc6d71436d1a911d1e5f26fbf99eb9c7cdf083e7dbc39bc35b9d",
+          "trace_sha256": "b74fc510ab5c5c61b13136db1e2627bb32cc30395bfa2b59db82fbf89093f022"
+        },
+        {
+          "setting": "randomized",
+          "source": "/mnt/cyh/lingbot-history-capacity-20261020T070900Z-lyg2139/smoke/workers/original8k-lyg2139-gpu1/episodes/A-original8k-k35-normal-randomized-click_bell-000",
+          "reference": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_timeoutfix_20261020T041800Z/workers/original8k-lyg2108-gpu2/episodes/D-original8k-k35-normal-randomized-click_bell-000",
+          "passed": true,
+          "status": "valid",
+          "error": null,
+          "max_abs": 0.0,
+          "calls": 3,
+          "steps": 73,
+          "case_sha256": "66bfe547cacaa430fa0cfa046e8841fb9e2320beba237a481ea8a158378b8f10",
+          "result_sha256": "90c05b9ef81650b6173fd5569250b13ccb6503b7b6f0cf73413dbdb6d97f0c62",
+          "trace_sha256": "ed3a702fd7f6f8a8346ae11289f6e7def06e9ae266db5ba47260396e6d50bdc6"
+        }
+      ]
+    }
+  ]
+}

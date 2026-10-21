@@ -1,0 +1,352 @@
+{
+  "previous": "/home/CNS2026401561/Projects/LingBotVLA-history/Operations/history-pipeline-20261020T055039Z",
+  "previous_pid": 3593676,
+  "current": "/home/CNS2026401561/Projects/LingBotVLA-history/Operations/history-pipeline-scale-20261020T072427Z",
+  "pid": 3756952,
+  "counts": {
+    "history": 81,
+    "control": 80
+  },
+  "additional_gpus": 114,
+  "assigned": [
+    {
+      "arm": "history",
+      "alias": "B5",
+      "hostname": "lyg2110",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "B5",
+      "hostname": "lyg2110",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "a1",
+      "hostname": "lyg2051",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "a1",
+      "hostname": "lyg2051",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-18",
+      "hostname": "lyg2083",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-18",
+      "hostname": "lyg2083",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-1",
+      "hostname": "lyg1128",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-1",
+      "hostname": "lyg1128",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-2",
+      "hostname": "lyg1113",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-2",
+      "hostname": "lyg1113",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-3",
+      "hostname": "lyg1149",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-3",
+      "hostname": "lyg1149",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-4",
+      "hostname": "lyg1160",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-4",
+      "hostname": "lyg1160",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub8-1",
+      "hostname": "lyg0290",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub8-1",
+      "hostname": "lyg0290",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub8-2",
+      "hostname": "lyg0294",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub8-2",
+      "hostname": "lyg0294",
+      "gpus": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub8-3",
+      "hostname": "lyg0300",
+      "gpus": [
+        2,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub8-3",
+      "hostname": "lyg0300",
+      "gpus": [
+        0,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "a3",
+      "hostname": "lyg2084",
+      "gpus": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "a3",
+      "hostname": "lyg2084",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "a5",
+      "hostname": "lyg2056",
+      "gpus": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "a5",
+      "hostname": "lyg2056",
+      "gpus": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-8",
+      "hostname": "lyg2098",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-8",
+      "hostname": "lyg2098",
+      "gpus": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-9",
+      "hostname": "lyg2131",
+      "gpus": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-9",
+      "hostname": "lyg2131",
+      "gpus": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub8-7",
+      "hostname": "lyg2139",
+      "gpus": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub8-7",
+      "hostname": "lyg2139",
+      "gpus": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "arm": "history",
+      "alias": "pub-6",
+      "hostname": "lyg2080",
+      "gpus": [
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "arm": "control",
+      "alias": "pub-6",
+      "hostname": "lyg2080",
+      "gpus": [
+        3,
+        5
+      ]
+    }
+  ],
+  "repo": "/mnt/cyh/lingbot-history-resume-20261019_192900/deploy/repo22_52d5201_20261020T071900Z"
+}

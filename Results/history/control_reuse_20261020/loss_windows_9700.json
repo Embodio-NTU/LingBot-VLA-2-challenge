@@ -1,0 +1,145 @@
+{
+  "time_utc": "2026-10-20T04:50:56.328042+00:00",
+  "control_provenance": {
+    "kind": "reused_existing_baseline10k",
+    "checkpoint": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/checkpoints/global_step_10000",
+    "event_sources": [
+      {
+        "first": 8001,
+        "last": 9000,
+        "files": [
+          {
+            "path": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/runs/events.out.tfevents.1792054145.lyg2108.529949.0",
+            "sha256": "96e484e462ea32bbf2f04ef82c83fbb96610a5eaf2bd850bf4cdd61d3d345625",
+            "bytes": 30216262
+          }
+        ]
+      },
+      {
+        "first": 9001,
+        "last": 10000,
+        "files": [
+          {
+            "path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/run/runs/events.out.tfevents.1792211828.lyg2108.2639077.0",
+            "sha256": "4050f4dbfffa2355b4dd11ac8cbb914e229e8d7c44740045e81a606192e9cbd2",
+            "bytes": 7553634
+          }
+        ]
+      }
+    ],
+    "scalar_precision": "original TensorBoard float32; no text rounding",
+    "batch_order_equivalence_verified": false,
+    "rng_equivalence_verified": false,
+    "limitation": "Same clean data and LR schedule; old continuation has a 9k restart and only CPU Torch RNG saved. Not an exactly paired stochastic continuation.",
+    "metrics_sha256": "a2110fdc9a1a8198657c27c309b11c38c332750f5a603c378f6263035c746eec"
+  },
+  "steps": {
+    "history": 9723,
+    "control": 10000
+  },
+  "windows": [
+    {
+      "end": 8100,
+      "history_loss": 0.016024866104125977,
+      "legacy_control_loss": 0.01640040397644043,
+      "ratio": 0.9771019132910432
+    },
+    {
+      "end": 8200,
+      "history_loss": 0.01580441474914551,
+      "legacy_control_loss": 0.01623164176940918,
+      "ratio": 0.9736793710498933
+    },
+    {
+      "end": 8300,
+      "history_loss": 0.01573698043823242,
+      "legacy_control_loss": 0.016392097473144532,
+      "ratio": 0.9600345815423925
+    },
+    {
+      "end": 8400,
+      "history_loss": 0.015710229873657226,
+      "legacy_control_loss": 0.01632554054260254,
+      "ratio": 0.9623099359350693
+    },
+    {
+      "end": 8500,
+      "history_loss": 0.015602693557739258,
+      "legacy_control_loss": 0.016225070953369142,
+      "ratio": 0.9616410062292734
+    },
+    {
+      "end": 8600,
+      "history_loss": 0.015687322616577147,
+      "legacy_control_loss": 0.01622234344482422,
+      "ratio": 0.9670195104630354
+    },
+    {
+      "end": 8700,
+      "history_loss": 0.015491247177124023,
+      "legacy_control_loss": 0.01619635581970215,
+      "ratio": 0.9564649819732663
+    },
+    {
+      "end": 8800,
+      "history_loss": 0.015431346893310547,
+      "legacy_control_loss": 0.01579172134399414,
+      "ratio": 0.9771795333242345
+    },
+    {
+      "end": 8900,
+      "history_loss": 0.01537405014038086,
+      "legacy_control_loss": 0.01571192741394043,
+      "ratio": 0.978495491695068
+    },
+    {
+      "end": 9000,
+      "history_loss": 0.01540781021118164,
+      "legacy_control_loss": 0.016018781661987305,
+      "ratio": 0.9618590562192689
+    },
+    {
+      "end": 9100,
+      "history_loss": 0.015395078659057617,
+      "legacy_control_loss": 0.015786228179931642,
+      "ratio": 0.9752221039493604
+    },
+    {
+      "end": 9200,
+      "history_loss": 0.015175962448120117,
+      "legacy_control_loss": 0.015590705871582032,
+      "ratio": 0.9733980342597643
+    },
+    {
+      "end": 9300,
+      "history_loss": 0.015170516967773438,
+      "legacy_control_loss": 0.015770635604858398,
+      "ratio": 0.961947086210014
+    },
+    {
+      "end": 9400,
+      "history_loss": 0.015214681625366211,
+      "legacy_control_loss": 0.015587568283081055,
+      "ratio": 0.9760779455176739
+    },
+    {
+      "end": 9500,
+      "history_loss": 0.015176305770874024,
+      "legacy_control_loss": 0.016020259857177734,
+      "ratio": 0.9473195757230127
+    },
+    {
+      "end": 9600,
+      "history_loss": 0.015155210494995117,
+      "legacy_control_loss": 0.015682716369628907,
+      "ratio": 0.9663638707605937
+    },
+    {
+      "end": 9700,
+      "history_loss": 0.015111589431762695,
+      "legacy_control_loss": 0.015559539794921876,
+      "ratio": 0.9712105647684145
+    }
+  ],
+  "divergent": null
+}

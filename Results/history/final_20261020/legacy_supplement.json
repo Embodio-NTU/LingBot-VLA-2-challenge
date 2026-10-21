@@ -1,0 +1,270 @@
+{
+  "archive": "/home/CNS2026401561/Projects/LingBotVLA-history/Results/history/existing_result_audit_20261020/legacy8k_k35_rows.json",
+  "comparisons": [
+    {
+      "model": "original8k",
+      "setting": "clean",
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.872,
+      "b_success": 0.886,
+      "delta": -0.014,
+      "a_ci": [
+        0.842,
+        0.9
+      ],
+      "b_ci": [
+        0.858,
+        0.914
+      ],
+      "delta_ci": [
+        -0.036,
+        0.006
+      ],
+      "wins": 12,
+      "losses": 19,
+      "mcnemar_exact_p": 0.28104151505976915,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.03400000000000003,
+        0.00605000000000039
+      ],
+      "macro_delta": -0.013999999999999997,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority",
+      "supplemental_kernel_comparison": {
+        "a_kernels": [
+          "robby_fixed_order_v1"
+        ],
+        "b_kernels": [
+          "robby_atomic_legacy"
+        ],
+        "interpretation": "Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect"
+      }
+    },
+    {
+      "model": "original8k",
+      "setting": "randomized",
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.354,
+      "b_success": 0.334,
+      "delta": 0.02,
+      "a_ci": [
+        0.31395,
+        0.394
+      ],
+      "b_ci": [
+        0.294,
+        0.374
+      ],
+      "delta_ci": [
+        -0.002,
+        0.044
+      ],
+      "wins": 23,
+      "losses": 13,
+      "mcnemar_exact_p": 0.13249816396273675,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.0040000000000000036,
+        0.04399999999999993
+      ],
+      "macro_delta": 0.02,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority",
+      "supplemental_kernel_comparison": {
+        "a_kernels": [
+          "robby_fixed_order_v1"
+        ],
+        "b_kernels": [
+          "robby_atomic_legacy"
+        ],
+        "interpretation": "Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect"
+      }
+    },
+    {
+      "model": "control10k",
+      "setting": "clean",
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.85,
+      "b_success": 0.886,
+      "delta": -0.036,
+      "a_ci": [
+        0.818,
+        0.882
+      ],
+      "b_ci": [
+        0.858,
+        0.914
+      ],
+      "delta_ci": [
+        -0.068,
+        -0.008
+      ],
+      "wins": 21,
+      "losses": 39,
+      "mcnemar_exact_p": 0.027340133868077935,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.06400000000000006,
+        -0.010000000000000116
+      ],
+      "macro_delta": -0.036,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority",
+      "supplemental_kernel_comparison": {
+        "a_kernels": [
+          "robby_fixed_order_v1"
+        ],
+        "b_kernels": [
+          "robby_atomic_legacy"
+        ],
+        "interpretation": "Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect"
+      }
+    },
+    {
+      "model": "control10k",
+      "setting": "randomized",
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.354,
+      "b_success": 0.334,
+      "delta": 0.02,
+      "a_ci": [
+        0.31395,
+        0.394
+      ],
+      "b_ci": [
+        0.294,
+        0.374
+      ],
+      "delta_ci": [
+        -0.014,
+        0.054
+      ],
+      "wins": 42,
+      "losses": 32,
+      "mcnemar_exact_p": 0.29541328065567,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.013999999999999957,
+        0.052000000000000046
+      ],
+      "macro_delta": 0.019999999999999997,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority",
+      "supplemental_kernel_comparison": {
+        "a_kernels": [
+          "robby_fixed_order_v1"
+        ],
+        "b_kernels": [
+          "robby_atomic_legacy"
+        ],
+        "interpretation": "Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect"
+      }
+    },
+    {
+      "model": "history10k",
+      "setting": "clean",
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.866,
+      "b_success": 0.886,
+      "delta": -0.02,
+      "a_ci": [
+        0.83595,
+        0.894
+      ],
+      "b_ci": [
+        0.858,
+        0.914
+      ],
+      "delta_ci": [
+        -0.05,
+        0.008049999999999955
+      ],
+      "wins": 25,
+      "losses": 35,
+      "mcnemar_exact_p": 0.2450608330229457,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.04600000000000026,
+        0.006000000000000005
+      ],
+      "macro_delta": -0.019999999999999993,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority",
+      "supplemental_kernel_comparison": {
+        "a_kernels": [
+          "robby_fixed_order_v1"
+        ],
+        "b_kernels": [
+          "robby_atomic_legacy"
+        ],
+        "interpretation": "Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect"
+      }
+    },
+    {
+      "model": "history10k",
+      "setting": "randomized",
+      "n": 500,
+      "tasks": 50,
+      "a_success": 0.318,
+      "b_success": 0.334,
+      "delta": -0.016,
+      "a_ci": [
+        0.28,
+        0.356
+      ],
+      "b_ci": [
+        0.294,
+        0.374
+      ],
+      "delta_ci": [
+        -0.048,
+        0.018
+      ],
+      "wins": 30,
+      "losses": 38,
+      "mcnemar_exact_p": 0.39612484029702977,
+      "unpaired_a": 0,
+      "unpaired_b": 0,
+      "bootstrap_replicates": 1000,
+      "bootstrap_seed": 20261017,
+      "bootstrap_unit": "pooled paired task-seed, matching legacy k-ablation",
+      "stratified_delta_ci": [
+        -0.04799999999999993,
+        0.016000000000000014
+      ],
+      "macro_delta": -0.016000000000000004,
+      "inference": "Exploratory paired estimate; not proof of non-inferiority",
+      "supplemental_kernel_comparison": {
+        "a_kernels": [
+          "robby_fixed_order_v1"
+        ],
+        "b_kernels": [
+          "robby_atomic_legacy"
+        ],
+        "interpretation": "Scene-paired supplemental comparison with differing inference kernels; not an isolated history effect"
+      }
+    }
+  ],
+  "primary": false
+}

@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "path": "PROVENANCE_CORRECTION.json",
+      "expected": "71554e9f7c2a68d4e380d313be933faed11fc07c71ef7af77d64fedd2e3db6d9",
+      "actual": "71554e9f7c2a68d4e380d313be933faed11fc07c71ef7af77d64fedd2e3db6d9"
+    }
+  ],
+  "correction": {
+    "created_utc": "2026-10-19T21:26:12.734005+00:00",
+    "correction": "provenance.json base_sha256 refers to r004 but immediate base was shared_seeds_v1; valid_seeds.json base_sha256 is already correct. Published files unchanged.",
+    "field": "provenance.json/base_sha256",
+    "recorded": "e94062541d6253dacfa96d9181f1de406d198979f7c71b25777ba2af679a1468",
+    "correct": "cd56ca2ec4038f21d632d539043143636fb5e776fb82194f786c0a485b2e6ae3",
+    "manifest_sha256": "146775b0a9d25f4bf153813f4587892f57bf423ef12a27824b2753c2fb078a3e",
+    "verified_cases": 1280,
+    "screened_valid": 120,
+    "screened_invalid": 45,
+    "infrastructure_errors": 0
+  }
+}

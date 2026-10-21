@@ -1,0 +1,2172 @@
+{
+  "click_bell": {
+    "episodes": [
+      {
+        "episode": 0,
+        "frames": 81,
+        "near_duplicate_fraction": 0.075,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 59,
+        "arm": 0,
+        "down_start": 60,
+        "bottom": 71,
+        "up_end": 79,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04344022274017334
+      },
+      {
+        "episode": 1,
+        "frames": 76,
+        "near_duplicate_fraction": 0.10666666666666667,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 20,
+        "motion_start": 53,
+        "arm": 1,
+        "down_start": 24,
+        "bottom": 60,
+        "up_end": 73,
+        "down_steps": 36,
+        "up_steps": 13,
+        "phase_steps": 49,
+        "excursion_m": 0.043413758277893066
+      },
+      {
+        "episode": 2,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 0,
+        "down_start": 58,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04303985834121704
+      },
+      {
+        "episode": 3,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.043126702308654785
+      },
+      {
+        "episode": 4,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 0,
+        "down_start": 59,
+        "bottom": 69,
+        "up_end": 77,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04304659366607666
+      },
+      {
+        "episode": 5,
+        "frames": 77,
+        "near_duplicate_fraction": 0.11842105263157894,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 54,
+        "arm": 0,
+        "down_start": 55,
+        "bottom": 66,
+        "up_end": 74,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04327511787414551
+      },
+      {
+        "episode": 6,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 9,
+        "motion_down_up_steps": 20,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 66,
+        "up_end": 77,
+        "down_steps": 9,
+        "up_steps": 11,
+        "phase_steps": 20,
+        "excursion_m": 0.04310542345046997
+      },
+      {
+        "episode": 7,
+        "frames": 77,
+        "near_duplicate_fraction": 0.10526315789473684,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 56,
+        "arm": 1,
+        "down_start": 56,
+        "bottom": 67,
+        "up_end": 75,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.0431331992149353
+      },
+      {
+        "episode": 8,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 1,
+        "down_start": 29,
+        "bottom": 65,
+        "up_end": 77,
+        "down_steps": 36,
+        "up_steps": 12,
+        "phase_steps": 48,
+        "excursion_m": 0.04304778575897217
+      },
+      {
+        "episode": 9,
+        "frames": 80,
+        "near_duplicate_fraction": 0.08860759493670886,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 59,
+        "arm": 1,
+        "down_start": 60,
+        "bottom": 70,
+        "up_end": 78,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04304218292236328
+      },
+      {
+        "episode": 10,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 0,
+        "down_start": 58,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04310101270675659
+      },
+      {
+        "episode": 11,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04311484098434448
+      },
+      {
+        "episode": 12,
+        "frames": 76,
+        "near_duplicate_fraction": 0.10666666666666667,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 53,
+        "arm": 1,
+        "down_start": 53,
+        "bottom": 65,
+        "up_end": 73,
+        "down_steps": 12,
+        "up_steps": 8,
+        "phase_steps": 20,
+        "excursion_m": 0.04338967800140381
+      },
+      {
+        "episode": 13,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473,
+        "motion_down_steps": 10,
+        "motion_down_up_steps": 20,
+        "motion_start": 55,
+        "arm": 0,
+        "down_start": 26,
+        "bottom": 65,
+        "up_end": 75,
+        "down_steps": 39,
+        "up_steps": 10,
+        "phase_steps": 49,
+        "excursion_m": 0.043312907218933105
+      },
+      {
+        "episode": 14,
+        "frames": 79,
+        "near_duplicate_fraction": 0.10256410256410256,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 0,
+        "down_start": 59,
+        "bottom": 69,
+        "up_end": 77,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04301869869232178
+      },
+      {
+        "episode": 15,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 0,
+        "down_start": 59,
+        "bottom": 69,
+        "up_end": 77,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04307311773300171
+      },
+      {
+        "episode": 16,
+        "frames": 77,
+        "near_duplicate_fraction": 0.10526315789473684,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 56,
+        "arm": 1,
+        "down_start": 56,
+        "bottom": 67,
+        "up_end": 75,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04322850704193115
+      },
+      {
+        "episode": 17,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 0,
+        "down_start": 59,
+        "bottom": 69,
+        "up_end": 77,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04299938678741455
+      },
+      {
+        "episode": 18,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 53,
+        "arm": 0,
+        "down_start": 54,
+        "bottom": 65,
+        "up_end": 73,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04346722364425659
+      },
+      {
+        "episode": 19,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 56,
+        "arm": 1,
+        "down_start": 28,
+        "bottom": 63,
+        "up_end": 75,
+        "down_steps": 35,
+        "up_steps": 12,
+        "phase_steps": 47,
+        "excursion_m": 0.043099164962768555
+      },
+      {
+        "episode": 20,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04304683208465576
+      },
+      {
+        "episode": 21,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 54,
+        "arm": 1,
+        "down_start": 24,
+        "bottom": 61,
+        "up_end": 73,
+        "down_steps": 37,
+        "up_steps": 12,
+        "phase_steps": 49,
+        "excursion_m": 0.04332458972930908
+      },
+      {
+        "episode": 22,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 53,
+        "arm": 1,
+        "down_start": 53,
+        "bottom": 65,
+        "up_end": 73,
+        "down_steps": 12,
+        "up_steps": 8,
+        "phase_steps": 20,
+        "excursion_m": 0.04329824447631836
+      },
+      {
+        "episode": 23,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 1,
+        "down_start": 30,
+        "bottom": 65,
+        "up_end": 77,
+        "down_steps": 35,
+        "up_steps": 12,
+        "phase_steps": 47,
+        "excursion_m": 0.04292374849319458
+      },
+      {
+        "episode": 24,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 56,
+        "arm": 1,
+        "down_start": 27,
+        "bottom": 63,
+        "up_end": 75,
+        "down_steps": 36,
+        "up_steps": 12,
+        "phase_steps": 48,
+        "excursion_m": 0.04313313961029053
+      },
+      {
+        "episode": 25,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 8,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 0,
+        "down_start": 29,
+        "bottom": 65,
+        "up_end": 76,
+        "down_steps": 36,
+        "up_steps": 11,
+        "phase_steps": 47,
+        "excursion_m": 0.043131887912750244
+      },
+      {
+        "episode": 26,
+        "frames": 75,
+        "near_duplicate_fraction": 0.0945945945945946,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 54,
+        "arm": 0,
+        "down_start": 55,
+        "bottom": 65,
+        "up_end": 73,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.0432625412940979
+      },
+      {
+        "episode": 27,
+        "frames": 81,
+        "near_duplicate_fraction": 0.1,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 60,
+        "arm": 1,
+        "down_start": 31,
+        "bottom": 67,
+        "up_end": 79,
+        "down_steps": 36,
+        "up_steps": 12,
+        "phase_steps": 48,
+        "excursion_m": 0.04344123601913452
+      },
+      {
+        "episode": 28,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 53,
+        "arm": 1,
+        "down_start": 53,
+        "bottom": 65,
+        "up_end": 73,
+        "down_steps": 12,
+        "up_steps": 8,
+        "phase_steps": 20,
+        "excursion_m": 0.04336589574813843
+      },
+      {
+        "episode": 29,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 55,
+        "arm": 1,
+        "down_start": 55,
+        "bottom": 66,
+        "up_end": 74,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.043243348598480225
+      },
+      {
+        "episode": 30,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 1,
+        "down_start": 30,
+        "bottom": 65,
+        "up_end": 77,
+        "down_steps": 35,
+        "up_steps": 12,
+        "phase_steps": 47,
+        "excursion_m": 0.04317474365234375
+      },
+      {
+        "episode": 31,
+        "frames": 75,
+        "near_duplicate_fraction": 0.0945945945945946,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 54,
+        "arm": 1,
+        "down_start": 54,
+        "bottom": 65,
+        "up_end": 73,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.043313443660736084
+      },
+      {
+        "episode": 32,
+        "frames": 81,
+        "near_duplicate_fraction": 0.1125,
+        "motion_down_steps": 12,
+        "motion_down_up_steps": 20,
+        "motion_start": 59,
+        "arm": 1,
+        "down_start": 59,
+        "bottom": 71,
+        "up_end": 79,
+        "down_steps": 12,
+        "up_steps": 8,
+        "phase_steps": 20,
+        "excursion_m": 0.043167173862457275
+      },
+      {
+        "episode": 33,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 55,
+        "arm": 0,
+        "down_start": 56,
+        "bottom": 66,
+        "up_end": 74,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04320245981216431
+      },
+      {
+        "episode": 34,
+        "frames": 80,
+        "near_duplicate_fraction": 0.08860759493670886,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 59,
+        "arm": 1,
+        "down_start": 31,
+        "bottom": 66,
+        "up_end": 78,
+        "down_steps": 35,
+        "up_steps": 12,
+        "phase_steps": 47,
+        "excursion_m": 0.04346168041229248
+      },
+      {
+        "episode": 35,
+        "frames": 80,
+        "near_duplicate_fraction": 0.0759493670886076,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 59,
+        "arm": 1,
+        "down_start": 59,
+        "bottom": 70,
+        "up_end": 78,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04315441846847534
+      },
+      {
+        "episode": 36,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 0,
+        "down_start": 59,
+        "bottom": 69,
+        "up_end": 77,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.04308074712753296
+      },
+      {
+        "episode": 37,
+        "frames": 79,
+        "near_duplicate_fraction": 0.07692307692307693,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 58,
+        "arm": 1,
+        "down_start": 58,
+        "bottom": 69,
+        "up_end": 77,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04301750659942627
+      },
+      {
+        "episode": 38,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04306560754776001
+      },
+      {
+        "episode": 39,
+        "frames": 78,
+        "near_duplicate_fraction": 0.07792207792207792,
+        "motion_down_steps": 9,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 66,
+        "up_end": 76,
+        "down_steps": 9,
+        "up_steps": 10,
+        "phase_steps": 19,
+        "excursion_m": 0.04308074712753296
+      },
+      {
+        "episode": 40,
+        "frames": 84,
+        "near_duplicate_fraction": 0.0963855421686747,
+        "motion_down_steps": 10,
+        "motion_down_up_steps": 18,
+        "motion_start": 63,
+        "arm": 1,
+        "down_start": 34,
+        "bottom": 73,
+        "up_end": 81,
+        "down_steps": 39,
+        "up_steps": 8,
+        "phase_steps": 47,
+        "excursion_m": 0.0447615385055542
+      },
+      {
+        "episode": 41,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 55,
+        "arm": 0,
+        "down_start": 56,
+        "bottom": 66,
+        "up_end": 74,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.043239712715148926
+      },
+      {
+        "episode": 42,
+        "frames": 77,
+        "near_duplicate_fraction": 0.10526315789473684,
+        "motion_down_steps": 8,
+        "motion_down_up_steps": 20,
+        "motion_start": 55,
+        "arm": 0,
+        "down_start": 26,
+        "bottom": 63,
+        "up_end": 75,
+        "down_steps": 37,
+        "up_steps": 12,
+        "phase_steps": 49,
+        "excursion_m": 0.04326438903808594
+      },
+      {
+        "episode": 43,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 56,
+        "arm": 1,
+        "down_start": 56,
+        "bottom": 67,
+        "up_end": 75,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04316526651382446
+      },
+      {
+        "episode": 44,
+        "frames": 81,
+        "near_duplicate_fraction": 0.0875,
+        "motion_down_steps": 7,
+        "motion_down_up_steps": 19,
+        "motion_start": 60,
+        "arm": 1,
+        "down_start": 31,
+        "bottom": 67,
+        "up_end": 79,
+        "down_steps": 36,
+        "up_steps": 12,
+        "phase_steps": 48,
+        "excursion_m": 0.0435560941696167
+      },
+      {
+        "episode": 45,
+        "frames": 87,
+        "near_duplicate_fraction": 0.08139534883720931,
+        "motion_down_steps": 6,
+        "motion_down_up_steps": 20,
+        "motion_start": 65,
+        "arm": 1,
+        "down_start": 34,
+        "bottom": 71,
+        "up_end": 85,
+        "down_steps": 37,
+        "up_steps": 14,
+        "phase_steps": 51,
+        "excursion_m": 0.045487046241760254
+      },
+      {
+        "episode": 46,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 55,
+        "arm": 0,
+        "down_start": 56,
+        "bottom": 66,
+        "up_end": 74,
+        "down_steps": 10,
+        "up_steps": 8,
+        "phase_steps": 18,
+        "excursion_m": 0.043258070945739746
+      },
+      {
+        "episode": 47,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 8,
+        "motion_down_up_steps": 20,
+        "motion_start": 53,
+        "arm": 0,
+        "down_start": 23,
+        "bottom": 61,
+        "up_end": 73,
+        "down_steps": 38,
+        "up_steps": 12,
+        "phase_steps": 50,
+        "excursion_m": 0.043453991413116455
+      },
+      {
+        "episode": 48,
+        "frames": 76,
+        "near_duplicate_fraction": 0.09333333333333334,
+        "motion_down_steps": 8,
+        "motion_down_up_steps": 19,
+        "motion_start": 55,
+        "arm": 0,
+        "down_start": 27,
+        "bottom": 63,
+        "up_end": 74,
+        "down_steps": 36,
+        "up_steps": 11,
+        "phase_steps": 47,
+        "excursion_m": 0.04318016767501831
+      },
+      {
+        "episode": 49,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091,
+        "motion_down_steps": 11,
+        "motion_down_up_steps": 19,
+        "motion_start": 57,
+        "arm": 1,
+        "down_start": 57,
+        "bottom": 68,
+        "up_end": 76,
+        "down_steps": 11,
+        "up_steps": 8,
+        "phase_steps": 19,
+        "excursion_m": 0.04307222366333008
+      }
+    ],
+    "delta_m": {
+      "left": [
+        1.228781230931777e-07,
+        0.008207182995114921,
+        0.020141168954338762
+      ],
+      "right": [
+        5.2963375013224366e-05,
+        0.01414578255953664,
+        0.02255883181319056
+      ]
+    },
+    "bell_phase_estimate": {
+      "n": 50,
+      "method": "late final-height minus 30mm basin; top return within 2mm; no contact/segment labels",
+      "down_steps": {
+        "median": 11.0,
+        "p90": 37.0
+      },
+      "up_steps": {
+        "median": 8.0,
+        "p90": 12.0
+      },
+      "phase_steps": {
+        "median": 19.0,
+        "p90": 49.0
+      },
+      "motion_down_steps": {
+        "median": 11.0,
+        "p90": 12.0
+      },
+      "motion_down_up_steps": {
+        "median": 19.0,
+        "p90": 20.0
+      }
+    }
+  },
+  "lift_pot": {
+    "episodes": [
+      {
+        "episode": 0,
+        "frames": 114,
+        "near_duplicate_fraction": 0.23893805309734514
+      },
+      {
+        "episode": 1,
+        "frames": 114,
+        "near_duplicate_fraction": 0.25663716814159293
+      },
+      {
+        "episode": 2,
+        "frames": 116,
+        "near_duplicate_fraction": 0.24347826086956523
+      },
+      {
+        "episode": 3,
+        "frames": 107,
+        "near_duplicate_fraction": 0.2641509433962264
+      },
+      {
+        "episode": 4,
+        "frames": 109,
+        "near_duplicate_fraction": 0.26851851851851855
+      },
+      {
+        "episode": 5,
+        "frames": 112,
+        "near_duplicate_fraction": 0.25225225225225223
+      },
+      {
+        "episode": 6,
+        "frames": 111,
+        "near_duplicate_fraction": 0.2545454545454545
+      },
+      {
+        "episode": 7,
+        "frames": 109,
+        "near_duplicate_fraction": 0.25925925925925924
+      },
+      {
+        "episode": 8,
+        "frames": 113,
+        "near_duplicate_fraction": 0.24107142857142858
+      },
+      {
+        "episode": 9,
+        "frames": 109,
+        "near_duplicate_fraction": 0.25925925925925924
+      },
+      {
+        "episode": 10,
+        "frames": 117,
+        "near_duplicate_fraction": 0.23275862068965517
+      },
+      {
+        "episode": 11,
+        "frames": 114,
+        "near_duplicate_fraction": 0.25663716814159293
+      },
+      {
+        "episode": 12,
+        "frames": 108,
+        "near_duplicate_fraction": 0.2616822429906542
+      },
+      {
+        "episode": 13,
+        "frames": 112,
+        "near_duplicate_fraction": 0.26126126126126126
+      },
+      {
+        "episode": 14,
+        "frames": 116,
+        "near_duplicate_fraction": 0.24347826086956523
+      },
+      {
+        "episode": 15,
+        "frames": 112,
+        "near_duplicate_fraction": 0.26126126126126126
+      },
+      {
+        "episode": 16,
+        "frames": 117,
+        "near_duplicate_fraction": 0.2413793103448276
+      },
+      {
+        "episode": 17,
+        "frames": 108,
+        "near_duplicate_fraction": 0.2616822429906542
+      },
+      {
+        "episode": 18,
+        "frames": 115,
+        "near_duplicate_fraction": 0.2543859649122807
+      },
+      {
+        "episode": 19,
+        "frames": 112,
+        "near_duplicate_fraction": 0.25225225225225223
+      },
+      {
+        "episode": 20,
+        "frames": 112,
+        "near_duplicate_fraction": 0.25225225225225223
+      },
+      {
+        "episode": 21,
+        "frames": 108,
+        "near_duplicate_fraction": 0.2616822429906542
+      },
+      {
+        "episode": 22,
+        "frames": 110,
+        "near_duplicate_fraction": 0.26605504587155965
+      },
+      {
+        "episode": 23,
+        "frames": 109,
+        "near_duplicate_fraction": 0.25925925925925924
+      },
+      {
+        "episode": 24,
+        "frames": 112,
+        "near_duplicate_fraction": 0.2702702702702703
+      },
+      {
+        "episode": 25,
+        "frames": 108,
+        "near_duplicate_fraction": 0.27102803738317754
+      },
+      {
+        "episode": 26,
+        "frames": 110,
+        "near_duplicate_fraction": 0.26605504587155965
+      },
+      {
+        "episode": 27,
+        "frames": 113,
+        "near_duplicate_fraction": 0.24107142857142858
+      },
+      {
+        "episode": 28,
+        "frames": 112,
+        "near_duplicate_fraction": 0.25225225225225223
+      },
+      {
+        "episode": 29,
+        "frames": 112,
+        "near_duplicate_fraction": 0.25225225225225223
+      },
+      {
+        "episode": 30,
+        "frames": 113,
+        "near_duplicate_fraction": 0.25
+      },
+      {
+        "episode": 31,
+        "frames": 115,
+        "near_duplicate_fraction": 0.23684210526315788
+      },
+      {
+        "episode": 32,
+        "frames": 119,
+        "near_duplicate_fraction": 0.2457627118644068
+      },
+      {
+        "episode": 33,
+        "frames": 115,
+        "near_duplicate_fraction": 0.24561403508771928
+      },
+      {
+        "episode": 34,
+        "frames": 111,
+        "near_duplicate_fraction": 0.2636363636363636
+      },
+      {
+        "episode": 35,
+        "frames": 108,
+        "near_duplicate_fraction": 0.2616822429906542
+      },
+      {
+        "episode": 36,
+        "frames": 116,
+        "near_duplicate_fraction": 0.24347826086956523
+      },
+      {
+        "episode": 37,
+        "frames": 112,
+        "near_duplicate_fraction": 0.25225225225225223
+      },
+      {
+        "episode": 38,
+        "frames": 115,
+        "near_duplicate_fraction": 0.24561403508771928
+      },
+      {
+        "episode": 39,
+        "frames": 113,
+        "near_duplicate_fraction": 0.25
+      },
+      {
+        "episode": 40,
+        "frames": 109,
+        "near_duplicate_fraction": 0.25925925925925924
+      },
+      {
+        "episode": 41,
+        "frames": 113,
+        "near_duplicate_fraction": 0.24107142857142858
+      },
+      {
+        "episode": 42,
+        "frames": 115,
+        "near_duplicate_fraction": 0.2631578947368421
+      },
+      {
+        "episode": 43,
+        "frames": 108,
+        "near_duplicate_fraction": 0.2616822429906542
+      },
+      {
+        "episode": 44,
+        "frames": 109,
+        "near_duplicate_fraction": 0.26851851851851855
+      },
+      {
+        "episode": 45,
+        "frames": 108,
+        "near_duplicate_fraction": 0.2616822429906542
+      },
+      {
+        "episode": 46,
+        "frames": 113,
+        "near_duplicate_fraction": 0.25
+      },
+      {
+        "episode": 47,
+        "frames": 113,
+        "near_duplicate_fraction": 0.25
+      },
+      {
+        "episode": 48,
+        "frames": 115,
+        "near_duplicate_fraction": 0.24561403508771928
+      },
+      {
+        "episode": 49,
+        "frames": 113,
+        "near_duplicate_fraction": 0.25
+      }
+    ],
+    "delta_m": {
+      "left": [
+        0.0004180876718618673,
+        0.016064841153238415,
+        0.02284946005292902
+      ],
+      "right": [
+        0.00039165949031449326,
+        0.016200688831126797,
+        0.023805769395115504
+      ]
+    }
+  },
+  "move_can_pot": {
+    "episodes": [
+      {
+        "episode": 0,
+        "frames": 154,
+        "near_duplicate_fraction": 0.06535947712418301
+      },
+      {
+        "episode": 1,
+        "frames": 150,
+        "near_duplicate_fraction": 0.06711409395973154
+      },
+      {
+        "episode": 2,
+        "frames": 147,
+        "near_duplicate_fraction": 0.0684931506849315
+      },
+      {
+        "episode": 3,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 4,
+        "frames": 151,
+        "near_duplicate_fraction": 0.08
+      },
+      {
+        "episode": 5,
+        "frames": 157,
+        "near_duplicate_fraction": 0.0641025641025641
+      },
+      {
+        "episode": 6,
+        "frames": 145,
+        "near_duplicate_fraction": 0.08333333333333333
+      },
+      {
+        "episode": 7,
+        "frames": 152,
+        "near_duplicate_fraction": 0.0728476821192053
+      },
+      {
+        "episode": 8,
+        "frames": 145,
+        "near_duplicate_fraction": 0.0763888888888889
+      },
+      {
+        "episode": 9,
+        "frames": 144,
+        "near_duplicate_fraction": 0.07692307692307693
+      },
+      {
+        "episode": 10,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 11,
+        "frames": 149,
+        "near_duplicate_fraction": 0.06756756756756757
+      },
+      {
+        "episode": 12,
+        "frames": 153,
+        "near_duplicate_fraction": 0.06578947368421052
+      },
+      {
+        "episode": 13,
+        "frames": 156,
+        "near_duplicate_fraction": 0.07741935483870968
+      },
+      {
+        "episode": 14,
+        "frames": 157,
+        "near_duplicate_fraction": 0.07692307692307693
+      },
+      {
+        "episode": 15,
+        "frames": 150,
+        "near_duplicate_fraction": 0.08053691275167785
+      },
+      {
+        "episode": 16,
+        "frames": 158,
+        "near_duplicate_fraction": 0.06369426751592357
+      },
+      {
+        "episode": 17,
+        "frames": 150,
+        "near_duplicate_fraction": 0.08053691275167785
+      },
+      {
+        "episode": 18,
+        "frames": 152,
+        "near_duplicate_fraction": 0.0728476821192053
+      },
+      {
+        "episode": 19,
+        "frames": 151,
+        "near_duplicate_fraction": 0.06666666666666667
+      },
+      {
+        "episode": 20,
+        "frames": 143,
+        "near_duplicate_fraction": 0.07042253521126761
+      },
+      {
+        "episode": 21,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 22,
+        "frames": 144,
+        "near_duplicate_fraction": 0.08391608391608392
+      },
+      {
+        "episode": 23,
+        "frames": 155,
+        "near_duplicate_fraction": 0.07792207792207792
+      },
+      {
+        "episode": 24,
+        "frames": 157,
+        "near_duplicate_fraction": 0.07692307692307693
+      },
+      {
+        "episode": 25,
+        "frames": 159,
+        "near_duplicate_fraction": 0.06962025316455696
+      },
+      {
+        "episode": 26,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 27,
+        "frames": 160,
+        "near_duplicate_fraction": 0.06289308176100629
+      },
+      {
+        "episode": 28,
+        "frames": 147,
+        "near_duplicate_fraction": 0.0684931506849315
+      },
+      {
+        "episode": 29,
+        "frames": 142,
+        "near_duplicate_fraction": 0.07092198581560284
+      },
+      {
+        "episode": 30,
+        "frames": 150,
+        "near_duplicate_fraction": 0.0738255033557047
+      },
+      {
+        "episode": 31,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 32,
+        "frames": 150,
+        "near_duplicate_fraction": 0.10067114093959731
+      },
+      {
+        "episode": 33,
+        "frames": 145,
+        "near_duplicate_fraction": 0.08333333333333333
+      },
+      {
+        "episode": 34,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 35,
+        "frames": 164,
+        "near_duplicate_fraction": 0.06748466257668712
+      },
+      {
+        "episode": 36,
+        "frames": 167,
+        "near_duplicate_fraction": 0.06626506024096386
+      },
+      {
+        "episode": 37,
+        "frames": 172,
+        "near_duplicate_fraction": 0.07017543859649122
+      },
+      {
+        "episode": 38,
+        "frames": 150,
+        "near_duplicate_fraction": 0.0738255033557047
+      },
+      {
+        "episode": 39,
+        "frames": 148,
+        "near_duplicate_fraction": 0.06802721088435375
+      },
+      {
+        "episode": 40,
+        "frames": 167,
+        "near_duplicate_fraction": 0.0783132530120482
+      },
+      {
+        "episode": 41,
+        "frames": 156,
+        "near_duplicate_fraction": 0.06451612903225806
+      },
+      {
+        "episode": 42,
+        "frames": 147,
+        "near_duplicate_fraction": 0.10273972602739725
+      },
+      {
+        "episode": 43,
+        "frames": 144,
+        "near_duplicate_fraction": 0.07692307692307693
+      },
+      {
+        "episode": 44,
+        "frames": 151,
+        "near_duplicate_fraction": 0.08
+      },
+      {
+        "episode": 45,
+        "frames": 151,
+        "near_duplicate_fraction": 0.08666666666666667
+      },
+      {
+        "episode": 46,
+        "frames": 151,
+        "near_duplicate_fraction": 0.07333333333333333
+      },
+      {
+        "episode": 47,
+        "frames": 150,
+        "near_duplicate_fraction": 0.08053691275167785
+      },
+      {
+        "episode": 48,
+        "frames": 159,
+        "near_duplicate_fraction": 0.0759493670886076
+      },
+      {
+        "episode": 49,
+        "frames": 156,
+        "near_duplicate_fraction": 0.07096774193548387
+      }
+    ],
+    "delta_m": {
+      "left": [
+        1.0323827311807139e-07,
+        0.01164794464306287,
+        0.022004819977293186
+      ],
+      "right": [
+        3.6613610257270264e-05,
+        0.014860005645426442,
+        0.023377030019161936
+      ]
+    }
+  },
+  "click_alarmclock": {
+    "episodes": [
+      {
+        "episode": 0,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473
+      },
+      {
+        "episode": 1,
+        "frames": 97,
+        "near_duplicate_fraction": 0.07291666666666667
+      },
+      {
+        "episode": 2,
+        "frames": 84,
+        "near_duplicate_fraction": 0.0963855421686747
+      },
+      {
+        "episode": 3,
+        "frames": 90,
+        "near_duplicate_fraction": 0.07865168539325842
+      },
+      {
+        "episode": 4,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091
+      },
+      {
+        "episode": 5,
+        "frames": 83,
+        "near_duplicate_fraction": 0.08536585365853659
+      },
+      {
+        "episode": 6,
+        "frames": 86,
+        "near_duplicate_fraction": 0.08235294117647059
+      },
+      {
+        "episode": 7,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974
+      },
+      {
+        "episode": 8,
+        "frames": 93,
+        "near_duplicate_fraction": 0.09782608695652174
+      },
+      {
+        "episode": 9,
+        "frames": 83,
+        "near_duplicate_fraction": 0.08536585365853659
+      },
+      {
+        "episode": 10,
+        "frames": 98,
+        "near_duplicate_fraction": 0.09278350515463918
+      },
+      {
+        "episode": 11,
+        "frames": 79,
+        "near_duplicate_fraction": 0.10256410256410256
+      },
+      {
+        "episode": 12,
+        "frames": 80,
+        "near_duplicate_fraction": 0.10126582278481013
+      },
+      {
+        "episode": 13,
+        "frames": 100,
+        "near_duplicate_fraction": 0.06060606060606061
+      },
+      {
+        "episode": 14,
+        "frames": 85,
+        "near_duplicate_fraction": 0.08333333333333333
+      },
+      {
+        "episode": 15,
+        "frames": 82,
+        "near_duplicate_fraction": 0.09876543209876543
+      },
+      {
+        "episode": 16,
+        "frames": 102,
+        "near_duplicate_fraction": 0.04950495049504951
+      },
+      {
+        "episode": 17,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473
+      },
+      {
+        "episode": 18,
+        "frames": 88,
+        "near_duplicate_fraction": 0.08045977011494253
+      },
+      {
+        "episode": 19,
+        "frames": 103,
+        "near_duplicate_fraction": 0.058823529411764705
+      },
+      {
+        "episode": 20,
+        "frames": 82,
+        "near_duplicate_fraction": 0.07407407407407407
+      },
+      {
+        "episode": 21,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091
+      },
+      {
+        "episode": 22,
+        "frames": 88,
+        "near_duplicate_fraction": 0.08045977011494253
+      },
+      {
+        "episode": 23,
+        "frames": 94,
+        "near_duplicate_fraction": 0.07526881720430108
+      },
+      {
+        "episode": 24,
+        "frames": 80,
+        "near_duplicate_fraction": 0.10126582278481013
+      },
+      {
+        "episode": 25,
+        "frames": 78,
+        "near_duplicate_fraction": 0.09090909090909091
+      },
+      {
+        "episode": 26,
+        "frames": 81,
+        "near_duplicate_fraction": 0.0875
+      },
+      {
+        "episode": 27,
+        "frames": 96,
+        "near_duplicate_fraction": 0.07368421052631578
+      },
+      {
+        "episode": 28,
+        "frames": 83,
+        "near_duplicate_fraction": 0.07317073170731707
+      },
+      {
+        "episode": 29,
+        "frames": 94,
+        "near_duplicate_fraction": 0.07526881720430108
+      },
+      {
+        "episode": 30,
+        "frames": 86,
+        "near_duplicate_fraction": 0.07058823529411765
+      },
+      {
+        "episode": 31,
+        "frames": 96,
+        "near_duplicate_fraction": 0.09473684210526316
+      },
+      {
+        "episode": 32,
+        "frames": 100,
+        "near_duplicate_fraction": 0.050505050505050504
+      },
+      {
+        "episode": 33,
+        "frames": 80,
+        "near_duplicate_fraction": 0.10126582278481013
+      },
+      {
+        "episode": 34,
+        "frames": 86,
+        "near_duplicate_fraction": 0.09411764705882353
+      },
+      {
+        "episode": 35,
+        "frames": 84,
+        "near_duplicate_fraction": 0.12048192771084337
+      },
+      {
+        "episode": 36,
+        "frames": 85,
+        "near_duplicate_fraction": 0.08333333333333333
+      },
+      {
+        "episode": 37,
+        "frames": 77,
+        "near_duplicate_fraction": 0.09210526315789473
+      },
+      {
+        "episode": 38,
+        "frames": 81,
+        "near_duplicate_fraction": 0.0875
+      },
+      {
+        "episode": 39,
+        "frames": 85,
+        "near_duplicate_fraction": 0.09523809523809523
+      },
+      {
+        "episode": 40,
+        "frames": 88,
+        "near_duplicate_fraction": 0.08045977011494253
+      },
+      {
+        "episode": 41,
+        "frames": 79,
+        "near_duplicate_fraction": 0.08974358974358974
+      },
+      {
+        "episode": 42,
+        "frames": 82,
+        "near_duplicate_fraction": 0.1111111111111111
+      },
+      {
+        "episode": 43,
+        "frames": 80,
+        "near_duplicate_fraction": 0.08860759493670886
+      },
+      {
+        "episode": 44,
+        "frames": 83,
+        "near_duplicate_fraction": 0.07317073170731707
+      },
+      {
+        "episode": 45,
+        "frames": 83,
+        "near_duplicate_fraction": 0.08536585365853659
+      },
+      {
+        "episode": 46,
+        "frames": 85,
+        "near_duplicate_fraction": 0.08333333333333333
+      },
+      {
+        "episode": 47,
+        "frames": 95,
+        "near_duplicate_fraction": 0.07446808510638298
+      },
+      {
+        "episode": 48,
+        "frames": 86,
+        "near_duplicate_fraction": 0.09411764705882353
+      },
+      {
+        "episode": 49,
+        "frames": 83,
+        "near_duplicate_fraction": 0.0975609756097561
+      }
+    ],
+    "delta_m": {
+      "left": [
+        1.9082797281243946e-07,
+        0.01070254445339244,
+        0.019385232454872517
+      ],
+      "right": [
+        3.4866926592712695e-05,
+        0.01274044482323446,
+        0.019535759889905985
+      ]
+    }
+  },
+  "press_stapler": {
+    "episodes": [
+      {
+        "episode": 0,
+        "frames": 113,
+        "near_duplicate_fraction": 0.125
+      },
+      {
+        "episode": 1,
+        "frames": 122,
+        "near_duplicate_fraction": 0.14049586776859505
+      },
+      {
+        "episode": 2,
+        "frames": 118,
+        "near_duplicate_fraction": 0.17094017094017094
+      },
+      {
+        "episode": 3,
+        "frames": 119,
+        "near_duplicate_fraction": 0.059322033898305086
+      },
+      {
+        "episode": 4,
+        "frames": 122,
+        "near_duplicate_fraction": 0.06611570247933884
+      },
+      {
+        "episode": 5,
+        "frames": 118,
+        "near_duplicate_fraction": 0.11965811965811966
+      },
+      {
+        "episode": 6,
+        "frames": 116,
+        "near_duplicate_fraction": 0.08695652173913043
+      },
+      {
+        "episode": 7,
+        "frames": 126,
+        "near_duplicate_fraction": 0.104
+      },
+      {
+        "episode": 8,
+        "frames": 129,
+        "near_duplicate_fraction": 0.0703125
+      },
+      {
+        "episode": 9,
+        "frames": 119,
+        "near_duplicate_fraction": 0.19491525423728814
+      },
+      {
+        "episode": 10,
+        "frames": 130,
+        "near_duplicate_fraction": 0.06976744186046512
+      },
+      {
+        "episode": 11,
+        "frames": 115,
+        "near_duplicate_fraction": 0.18421052631578946
+      },
+      {
+        "episode": 12,
+        "frames": 116,
+        "near_duplicate_fraction": 0.16521739130434782
+      },
+      {
+        "episode": 13,
+        "frames": 124,
+        "near_duplicate_fraction": 0.06504065040650407
+      },
+      {
+        "episode": 14,
+        "frames": 124,
+        "near_duplicate_fraction": 0.17073170731707318
+      },
+      {
+        "episode": 15,
+        "frames": 117,
+        "near_duplicate_fraction": 0.08620689655172414
+      },
+      {
+        "episode": 16,
+        "frames": 127,
+        "near_duplicate_fraction": 0.06349206349206349
+      },
+      {
+        "episode": 17,
+        "frames": 115,
+        "near_duplicate_fraction": 0.15789473684210525
+      },
+      {
+        "episode": 18,
+        "frames": 117,
+        "near_duplicate_fraction": 0.07758620689655173
+      },
+      {
+        "episode": 19,
+        "frames": 118,
+        "near_duplicate_fraction": 0.05982905982905983
+      },
+      {
+        "episode": 20,
+        "frames": 115,
+        "near_duplicate_fraction": 0.08771929824561403
+      },
+      {
+        "episode": 21,
+        "frames": 116,
+        "near_duplicate_fraction": 0.08695652173913043
+      },
+      {
+        "episode": 22,
+        "frames": 131,
+        "near_duplicate_fraction": 0.11538461538461539
+      },
+      {
+        "episode": 23,
+        "frames": 115,
+        "near_duplicate_fraction": 0.15789473684210525
+      },
+      {
+        "episode": 24,
+        "frames": 125,
+        "near_duplicate_fraction": 0.06451612903225806
+      },
+      {
+        "episode": 25,
+        "frames": 116,
+        "near_duplicate_fraction": 0.17391304347826086
+      },
+      {
+        "episode": 26,
+        "frames": 124,
+        "near_duplicate_fraction": 0.06504065040650407
+      },
+      {
+        "episode": 27,
+        "frames": 114,
+        "near_duplicate_fraction": 0.12389380530973451
+      },
+      {
+        "episode": 28,
+        "frames": 118,
+        "near_duplicate_fraction": 0.17094017094017094
+      },
+      {
+        "episode": 29,
+        "frames": 127,
+        "near_duplicate_fraction": 0.06349206349206349
+      },
+      {
+        "episode": 30,
+        "frames": 116,
+        "near_duplicate_fraction": 0.09565217391304348
+      },
+      {
+        "episode": 31,
+        "frames": 119,
+        "near_duplicate_fraction": 0.07627118644067797
+      },
+      {
+        "episode": 32,
+        "frames": 115,
+        "near_duplicate_fraction": 0.07017543859649122
+      },
+      {
+        "episode": 33,
+        "frames": 119,
+        "near_duplicate_fraction": 0.2288135593220339
+      },
+      {
+        "episode": 34,
+        "frames": 118,
+        "near_duplicate_fraction": 0.06837606837606838
+      },
+      {
+        "episode": 35,
+        "frames": 122,
+        "near_duplicate_fraction": 0.17355371900826447
+      },
+      {
+        "episode": 36,
+        "frames": 120,
+        "near_duplicate_fraction": 0.06722689075630252
+      },
+      {
+        "episode": 37,
+        "frames": 119,
+        "near_duplicate_fraction": 0.06779661016949153
+      },
+      {
+        "episode": 38,
+        "frames": 119,
+        "near_duplicate_fraction": 0.0847457627118644
+      },
+      {
+        "episode": 39,
+        "frames": 123,
+        "near_duplicate_fraction": 0.07377049180327869
+      },
+      {
+        "episode": 40,
+        "frames": 118,
+        "near_duplicate_fraction": 0.07692307692307693
+      },
+      {
+        "episode": 41,
+        "frames": 118,
+        "near_duplicate_fraction": 0.08547008547008547
+      },
+      {
+        "episode": 42,
+        "frames": 117,
+        "near_duplicate_fraction": 0.12931034482758622
+      },
+      {
+        "episode": 43,
+        "frames": 127,
+        "near_duplicate_fraction": 0.07142857142857142
+      },
+      {
+        "episode": 44,
+        "frames": 131,
+        "near_duplicate_fraction": 0.07692307692307693
+      },
+      {
+        "episode": 45,
+        "frames": 120,
+        "near_duplicate_fraction": 0.06722689075630252
+      },
+      {
+        "episode": 46,
+        "frames": 117,
+        "near_duplicate_fraction": 0.15517241379310345
+      },
+      {
+        "episode": 47,
+        "frames": 116,
+        "near_duplicate_fraction": 0.1826086956521739
+      },
+      {
+        "episode": 48,
+        "frames": 127,
+        "near_duplicate_fraction": 0.07142857142857142
+      },
+      {
+        "episode": 49,
+        "frames": 116,
+        "near_duplicate_fraction": 0.13043478260869565
+      }
+    ],
+    "delta_m": {
+      "left": [
+        1.3657139822709083e-07,
+        0.009626172238688398,
+        0.022277368942982562
+      ],
+      "right": [
+        1.1895553675578339e-05,
+        0.01326003830108042,
+        0.02316762943836401
+      ]
+    }
+  },
+  "stamp_seal": {
+    "episodes": [
+      {
+        "episode": 0,
+        "frames": 161,
+        "near_duplicate_fraction": 0.13125
+      },
+      {
+        "episode": 1,
+        "frames": 151,
+        "near_duplicate_fraction": 0.07333333333333333
+      },
+      {
+        "episode": 2,
+        "frames": 146,
+        "near_duplicate_fraction": 0.06206896551724138
+      },
+      {
+        "episode": 3,
+        "frames": 140,
+        "near_duplicate_fraction": 0.07913669064748201
+      },
+      {
+        "episode": 4,
+        "frames": 157,
+        "near_duplicate_fraction": 0.057692307692307696
+      },
+      {
+        "episode": 5,
+        "frames": 152,
+        "near_duplicate_fraction": 0.08609271523178808
+      },
+      {
+        "episode": 6,
+        "frames": 138,
+        "near_duplicate_fraction": 0.072992700729927
+      },
+      {
+        "episode": 7,
+        "frames": 142,
+        "near_duplicate_fraction": 0.07801418439716312
+      },
+      {
+        "episode": 8,
+        "frames": 148,
+        "near_duplicate_fraction": 0.06802721088435375
+      },
+      {
+        "episode": 9,
+        "frames": 145,
+        "near_duplicate_fraction": 0.06944444444444445
+      },
+      {
+        "episode": 10,
+        "frames": 145,
+        "near_duplicate_fraction": 0.0763888888888889
+      },
+      {
+        "episode": 11,
+        "frames": 139,
+        "near_duplicate_fraction": 0.07971014492753623
+      },
+      {
+        "episode": 12,
+        "frames": 141,
+        "near_duplicate_fraction": 0.06428571428571428
+      },
+      {
+        "episode": 13,
+        "frames": 143,
+        "near_duplicate_fraction": 0.07746478873239436
+      },
+      {
+        "episode": 14,
+        "frames": 146,
+        "near_duplicate_fraction": 0.07586206896551724
+      },
+      {
+        "episode": 15,
+        "frames": 156,
+        "near_duplicate_fraction": 0.05806451612903226
+      },
+      {
+        "episode": 16,
+        "frames": 153,
+        "near_duplicate_fraction": 0.06578947368421052
+      },
+      {
+        "episode": 17,
+        "frames": 145,
+        "near_duplicate_fraction": 0.06944444444444445
+      },
+      {
+        "episode": 18,
+        "frames": 150,
+        "near_duplicate_fraction": 0.0738255033557047
+      },
+      {
+        "episode": 19,
+        "frames": 159,
+        "near_duplicate_fraction": 0.08227848101265822
+      },
+      {
+        "episode": 20,
+        "frames": 156,
+        "near_duplicate_fraction": 0.07096774193548387
+      },
+      {
+        "episode": 21,
+        "frames": 145,
+        "near_duplicate_fraction": 0.06944444444444445
+      },
+      {
+        "episode": 22,
+        "frames": 144,
+        "near_duplicate_fraction": 0.06993006993006994
+      },
+      {
+        "episode": 23,
+        "frames": 151,
+        "near_duplicate_fraction": 0.14
+      },
+      {
+        "episode": 24,
+        "frames": 144,
+        "near_duplicate_fraction": 0.06993006993006994
+      },
+      {
+        "episode": 25,
+        "frames": 140,
+        "near_duplicate_fraction": 0.07194244604316546
+      },
+      {
+        "episode": 26,
+        "frames": 155,
+        "near_duplicate_fraction": 0.09090909090909091
+      },
+      {
+        "episode": 27,
+        "frames": 135,
+        "near_duplicate_fraction": 0.08208955223880597
+      },
+      {
+        "episode": 28,
+        "frames": 152,
+        "near_duplicate_fraction": 0.06622516556291391
+      },
+      {
+        "episode": 29,
+        "frames": 144,
+        "near_duplicate_fraction": 0.06293706293706294
+      },
+      {
+        "episode": 30,
+        "frames": 160,
+        "near_duplicate_fraction": 0.05660377358490566
+      },
+      {
+        "episode": 31,
+        "frames": 135,
+        "near_duplicate_fraction": 0.08208955223880597
+      },
+      {
+        "episode": 32,
+        "frames": 143,
+        "near_duplicate_fraction": 0.07042253521126761
+      },
+      {
+        "episode": 33,
+        "frames": 141,
+        "near_duplicate_fraction": 0.07142857142857142
+      },
+      {
+        "episode": 34,
+        "frames": 158,
+        "near_duplicate_fraction": 0.05732484076433121
+      },
+      {
+        "episode": 35,
+        "frames": 147,
+        "near_duplicate_fraction": 0.0684931506849315
+      },
+      {
+        "episode": 36,
+        "frames": 138,
+        "near_duplicate_fraction": 0.072992700729927
+      },
+      {
+        "episode": 37,
+        "frames": 147,
+        "near_duplicate_fraction": 0.07534246575342465
+      },
+      {
+        "episode": 38,
+        "frames": 140,
+        "near_duplicate_fraction": 0.08633093525179857
+      },
+      {
+        "episode": 39,
+        "frames": 139,
+        "near_duplicate_fraction": 0.06521739130434782
+      },
+      {
+        "episode": 40,
+        "frames": 134,
+        "near_duplicate_fraction": 0.09022556390977443
+      },
+      {
+        "episode": 41,
+        "frames": 136,
+        "near_duplicate_fraction": 0.08148148148148149
+      },
+      {
+        "episode": 42,
+        "frames": 137,
+        "near_duplicate_fraction": 0.09558823529411764
+      },
+      {
+        "episode": 43,
+        "frames": 148,
+        "near_duplicate_fraction": 0.06802721088435375
+      },
+      {
+        "episode": 44,
+        "frames": 138,
+        "near_duplicate_fraction": 0.072992700729927
+      },
+      {
+        "episode": 45,
+        "frames": 160,
+        "near_duplicate_fraction": 0.06289308176100629
+      },
+      {
+        "episode": 46,
+        "frames": 160,
+        "near_duplicate_fraction": 0.06289308176100629
+      },
+      {
+        "episode": 47,
+        "frames": 140,
+        "near_duplicate_fraction": 0.08633093525179857
+      },
+      {
+        "episode": 48,
+        "frames": 148,
+        "near_duplicate_fraction": 0.07482993197278912
+      },
+      {
+        "episode": 49,
+        "frames": 157,
+        "near_duplicate_fraction": 0.08333333333333333
+      }
+    ],
+    "delta_m": {
+      "left": [
+        1.0323827311807139e-07,
+        0.010726847653920306,
+        0.022144177231430744
+      ],
+      "right": [
+        3.6914544436662934e-05,
+        0.013042482748595945,
+        0.022552232862804868
+      ]
+    }
+  }
+}

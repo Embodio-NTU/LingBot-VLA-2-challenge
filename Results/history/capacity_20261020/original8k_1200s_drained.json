@@ -1,0 +1,246 @@
+{
+  "health": {
+    "time_utc": "2026-10-20T04:36:38.223895+00:00",
+    "root": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2",
+    "groups": {
+      "D-original8k-k35-normal": {
+        "planned": 1000,
+        "attempted": 779,
+        "statuses": {
+          "valid": 774,
+          "runtime_error": 5
+        },
+        "runtime_denominator": 779,
+        "runtime_error_rate": 0.006418485237483954,
+        "runtime_alarm": false,
+        "all_attempted": false,
+        "errors": [
+          {
+            "task": "put_bottles_dustbin",
+            "setting": "randomized",
+            "seed": 16,
+            "status": "runtime_error",
+            "failure_stage": "worker",
+            "error": "episode process exit=124 without result",
+            "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu0/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-006"
+          },
+          {
+            "task": "put_bottles_dustbin",
+            "setting": "randomized",
+            "seed": 18,
+            "status": "runtime_error",
+            "failure_stage": "worker",
+            "error": "episode process exit=124 without result",
+            "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu1/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-007"
+          },
+          {
+            "task": "put_bottles_dustbin",
+            "setting": "randomized",
+            "seed": 7,
+            "status": "runtime_error",
+            "failure_stage": "worker",
+            "error": "episode process exit=124 without result",
+            "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu3/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-001"
+          },
+          {
+            "task": "put_bottles_dustbin",
+            "setting": "randomized",
+            "seed": 10,
+            "status": "runtime_error",
+            "failure_stage": "worker",
+            "error": "episode process exit=124 without result",
+            "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu5/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-003"
+          },
+          {
+            "task": "put_bottles_dustbin",
+            "setting": "randomized",
+            "seed": 15,
+            "status": "runtime_error",
+            "failure_stage": "worker",
+            "error": "episode process exit=124 without result",
+            "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu7/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-005"
+          }
+        ],
+        "worker_errors": [],
+        "drain_requested": true
+      }
+    },
+    "workers": {
+      "original8k-gpu0": {
+        "worker": "original8k-gpu0",
+        "gpu": 0,
+        "port": 39619,
+        "pid": 609174,
+        "server_pid": 609177,
+        "completed": 110,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu1": {
+        "worker": "original8k-gpu1",
+        "gpu": 1,
+        "port": 50653,
+        "pid": 621388,
+        "server_pid": 621396,
+        "completed": 98,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu2": {
+        "worker": "original8k-gpu2",
+        "gpu": 2,
+        "port": 45977,
+        "pid": 621392,
+        "server_pid": 621405,
+        "completed": 92,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu3": {
+        "worker": "original8k-gpu3",
+        "gpu": 3,
+        "port": 53315,
+        "pid": 621397,
+        "server_pid": 621410,
+        "completed": 97,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu4": {
+        "worker": "original8k-gpu4",
+        "gpu": 4,
+        "port": 51927,
+        "pid": 621402,
+        "server_pid": 621417,
+        "completed": 100,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu5": {
+        "worker": "original8k-gpu5",
+        "gpu": 5,
+        "port": 39581,
+        "pid": 626214,
+        "server_pid": 626263,
+        "completed": 99,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu6": {
+        "worker": "original8k-gpu6",
+        "gpu": 6,
+        "port": 42063,
+        "pid": 626251,
+        "server_pid": 626266,
+        "completed": 85,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      },
+      "original8k-gpu7": {
+        "worker": "original8k-gpu7",
+        "gpu": 7,
+        "port": 58987,
+        "pid": 618856,
+        "server_pid": 618861,
+        "completed": 98,
+        "planned": 125,
+        "state": "drained",
+        "current": null,
+        "reason": "Known 1200s infrastructure cutoff truncates progressing long episodes; complete current episode, preserve group, full fresh rerun7200s.\n"
+      }
+    },
+    "all_workers_terminal": true,
+    "all_attempted": false
+  },
+  "timeout_diagnosis": [
+    {
+      "task": "put_bottles_dustbin",
+      "setting": "randomized",
+      "seed": 16,
+      "status": "runtime_error",
+      "failure_stage": "worker",
+      "error": "episode process exit=124 without result",
+      "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu0/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-006",
+      "last_action_log": [
+        "1632",
+        "1700"
+      ],
+      "complete_inference_records": 46,
+      "trace_sha256": "b5818b83680157b2ca4d6dcef9a0a8ffddbec7f5edd17d7f2e4b2061a6833217"
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "setting": "randomized",
+      "seed": 18,
+      "status": "runtime_error",
+      "failure_stage": "worker",
+      "error": "episode process exit=124 without result",
+      "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu1/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-007",
+      "last_action_log": [
+        "1521",
+        "1700"
+      ],
+      "complete_inference_records": 43,
+      "trace_sha256": "42c4c2bfc756991895c2cccf9702364868cc0717ba98c449fea67409be0a5e19"
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "setting": "randomized",
+      "seed": 7,
+      "status": "runtime_error",
+      "failure_stage": "worker",
+      "error": "episode process exit=124 without result",
+      "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu3/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-001",
+      "last_action_log": [
+        "1652",
+        "1700"
+      ],
+      "complete_inference_records": 47,
+      "trace_sha256": "288f38a63c9d4717c192f8fb1e83af4fc8124138ee6432b5186bd1b55402c772"
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "setting": "randomized",
+      "seed": 10,
+      "status": "runtime_error",
+      "failure_stage": "worker",
+      "error": "episode process exit=124 without result",
+      "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu5/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-003",
+      "last_action_log": [
+        "1607",
+        "1700"
+      ],
+      "complete_inference_records": 45,
+      "trace_sha256": "50433620ed179548dfbeeaaba39c0294ce162161353fa0312e29f6241c44f6a3"
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "setting": "randomized",
+      "seed": 15,
+      "status": "runtime_error",
+      "failure_stage": "worker",
+      "error": "episode process exit=124 without result",
+      "job_dir": "/mnt/cyh/lingbot-history-resume-20261019_192900/evaluation/d8k35_v2/workers/original8k-gpu7/episodes/D-original8k-k35-normal-randomized-put_bottles_dustbin-005",
+      "last_action_log": [
+        "1652",
+        "1700"
+      ],
+      "complete_inference_records": 47,
+      "trace_sha256": "365d77bd996c94a2826750916aa8bb3ae42a11cba25cd4f3b46cc37e1dcbe669"
+    }
+  ]
+}

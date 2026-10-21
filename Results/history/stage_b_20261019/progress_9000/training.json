@@ -1,0 +1,116 @@
+{
+  "time_utc": "2026-10-20T01:26:27.776086+00:00",
+  "arms": {
+    "history": {
+      "status": "training",
+      "first_step": 8001,
+      "last_step": 9013,
+      "steps": 1013,
+      "finite": true,
+      "steady_step_seconds_median": 17.070146441459656,
+      "final_100_loss": 0.01536698341369629,
+      "checkpoints": [
+        {
+          "path": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z/output/checkpoints/global_step_9000",
+          "step": 9000,
+          "model_shards": 128,
+          "optimizer_shards": 128,
+          "extra_states": 8
+        }
+      ],
+      "attempts": [
+        {
+          "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z",
+          "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z.log",
+          "resume_step": 8000,
+          "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+          "lr_multiplier": 10.0,
+          "pid": 2763976,
+          "started": 1792441766.7451353
+        }
+      ],
+      "events": [],
+      "history_first": {
+        "step": 8001,
+        "ranks": 8,
+        "output_weight_norm": 0.002111201174557209,
+        "history_lr": 9.690766700109659e-06,
+        "min_layer_grad_norm": 0.0,
+        "max_layer_grad_norm": 0.002197611378505826,
+        "residual_ratio_mean": 0.0,
+        "residual_ratio_micro_p95_mean": 0.0,
+        "residual_ratio_max": 0.0,
+        "valid_fraction": 0.8427734375,
+        "used_fraction": 0.490234375
+      },
+      "history_last": {
+        "step": 9013,
+        "ranks": 8,
+        "output_weight_norm": 1.2457197904586792,
+        "history_lr": 0.0009609809204147993,
+        "min_layer_grad_norm": 5.94599696341902e-05,
+        "max_layer_grad_norm": 0.00032068739528767765,
+        "residual_ratio_mean": 0.0011563897132873535,
+        "residual_ratio_micro_p95_mean": 0.0036613941192626953,
+        "residual_ratio_max": 0.0118408203125,
+        "valid_fraction": 0.8681640625,
+        "used_fraction": 0.529296875
+      },
+      "gradient50": [
+        {
+          "step": 8050,
+          "ranks": 8,
+          "output_weight_norm": 0.10992424935102463,
+          "history_lr": 0.0004843524156136355,
+          "min_layer_grad_norm": 5.477789818542078e-05,
+          "max_layer_grad_norm": 0.0014025687705725431,
+          "residual_ratio_mean": 0.0006377547979354858,
+          "residual_ratio_micro_p95_mean": 0.002129793167114258,
+          "residual_ratio_max": 0.007781982421875,
+          "valid_fraction": 0.869140625,
+          "used_fraction": 0.5439453125
+        }
+      ]
+    },
+    "control": {
+      "status": "training",
+      "first_step": 8001,
+      "last_step": 9016,
+      "steps": 1016,
+      "finite": true,
+      "steady_step_seconds_median": 16.96934223175049,
+      "final_100_loss": 0.01540597915649414,
+      "checkpoints": [
+        {
+          "path": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z/output/checkpoints/global_step_9000",
+          "step": 9000,
+          "model_shards": 128,
+          "optimizer_shards": 128,
+          "extra_states": 8
+        }
+      ],
+      "attempts": [
+        {
+          "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z",
+          "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z.log",
+          "resume_step": 8000,
+          "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+          "lr_multiplier": 10.0,
+          "pid": 1503510,
+          "started": 1792441766.7160347
+        }
+      ],
+      "events": []
+    }
+  },
+  "paired": {
+    "control__history": {
+      "batch_fingerprint_pairs": 24,
+      "batch_mismatches": []
+    }
+  },
+  "representation": "target trajectory memory",
+  "clean_training_only": true,
+  "final": false,
+  "divergent_windows": null
+}

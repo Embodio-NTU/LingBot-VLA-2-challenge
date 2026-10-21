@@ -1,0 +1,86 @@
+{
+  "time_utc": "2026-10-19T20:39:10.471111+00:00",
+  "arms": {
+    "history": {
+      "status": "training",
+      "first_step": 8001,
+      "last_step": 8013,
+      "steps": 13,
+      "finite": true,
+      "steady_step_seconds_median": 17.788254499435425,
+      "final_100_loss": 0.016484627356896035,
+      "checkpoints": [],
+      "attempts": [
+        {
+          "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z",
+          "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/history/attempt_20261019T202926741844Z.log",
+          "resume_step": 8000,
+          "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+          "lr_multiplier": 10.0,
+          "pid": 2763976,
+          "started": 1792441766.7451353
+        }
+      ],
+      "events": [],
+      "history_first": {
+        "step": 8001,
+        "ranks": 8,
+        "output_weight_norm": 0.002111201174557209,
+        "history_lr": 9.690766700109659e-06,
+        "min_layer_grad_norm": 0.0,
+        "max_layer_grad_norm": 0.002197611378505826,
+        "residual_ratio_mean": 0.0,
+        "residual_ratio_micro_p95_mean": 0.0,
+        "residual_ratio_max": 0.0,
+        "valid_fraction": 0.8427734375,
+        "used_fraction": 0.490234375
+      },
+      "history_last": {
+        "step": 8013,
+        "ranks": 8,
+        "output_weight_norm": 0.030100569128990173,
+        "history_lr": 0.00012596815391160095,
+        "min_layer_grad_norm": 1.448634429834783e-05,
+        "max_layer_grad_norm": 0.0025482047349214554,
+        "residual_ratio_mean": 0.00028662383556365967,
+        "residual_ratio_micro_p95_mean": 0.0009366869926452637,
+        "residual_ratio_max": 0.004058837890625,
+        "valid_fraction": 0.8828125,
+        "used_fraction": 0.525390625
+      },
+      "gradient50": []
+    },
+    "control": {
+      "status": "training",
+      "first_step": 8001,
+      "last_step": 8010,
+      "steps": 10,
+      "finite": true,
+      "steady_step_seconds_median": 17.88120460510254,
+      "final_100_loss": 0.0165985107421875,
+      "checkpoints": [],
+      "attempts": [
+        {
+          "run": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z",
+          "log": "/mnt/cyh/lingbot-history-resume-20261019_192900/stage_b/control/attempt_20261019T202926713160Z.log",
+          "resume_step": 8000,
+          "checkpoint": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015/checkpoints/global_step_8000",
+          "lr_multiplier": 10.0,
+          "pid": 1503510,
+          "started": 1792441766.7160347
+        }
+      ],
+      "events": []
+    }
+  },
+  "paired": {
+    "control__history": {
+      "batch_fingerprint_pairs": 24,
+      "batch_mismatches": []
+    }
+  },
+  "representation": "target trajectory memory",
+  "clean_training_only": true,
+  "final": false,
+  "divergent_windows": null
+}
