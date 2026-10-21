@@ -7,6 +7,12 @@ def add_residual_fp32(token,residual):
     return (token.float()+residual.float()).to(token.dtype)
 
 
+@torch.compiler.disable
+def bf16_unchanged_elements(token,residual):
+    with torch.no_grad():
+        return (token.float()+residual.float()).to(torch.bfloat16)==token.to(torch.bfloat16)
+
+
 def residual_metrics(residual, state_token, active=None):
     with torch.no_grad():
         values=residual.float()
@@ -19,7 +25,7 @@ def residual_metrics(residual, state_token, active=None):
         centered=(values-values.mean(0,keepdim=True)).norm(dim=-1)/denominator
         active_mean=(values*active[:,None]).sum(0,keepdim=True)/count
         active_centered=(values-active_mean).norm(dim=-1)/denominator
-        unchanged=(state_token.float()+values).to(torch.bfloat16)==state_token.to(torch.bfloat16)
+        unchanged=bf16_unchanged_elements(state_token,values)
         return {'history/residual_ratio_mean':ratio.mean(),
                 'history/residual_ratio_p95':torch.quantile(ratio,.95),
                 'history/residual_ratio_max':ratio.max(),

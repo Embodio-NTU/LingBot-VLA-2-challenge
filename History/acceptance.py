@@ -73,7 +73,7 @@ def verify(root):
         raise ValueError('History/control resumed batches or RNG differ')
     protocol=json.loads((root/'protocol/result.json').read_text())
     if not protocol['passed']:raise ValueError('Live server protocol failed')
-    for name in ('fk','information_probe'):
+    for name in ('fk','information_probe','compiled_metrics'):
         evidence=json.loads((root/f'{name}_evidence.json').read_text())
         if not evidence['passed']:raise ValueError(f'{name} acceptance failed')
         proof[name]=evidence

@@ -95,7 +95,9 @@ class AcceptanceRunner:
             if not information['passed']:raise RuntimeError('Information probe near majority; investigate features before optimizer updates')
             fk=read(self.primary,self.config['root']+'/fk_validation.json')
             if not fk or not fk['passed']:raise RuntimeError('Actual URDF verification missing/failed')
-            for name,evidence in (('fk',fk),('information_probe',information),('signal',signal)):
+            compiled=read(self.primary,self.config['compiled_metrics_result'])
+            if not compiled or not compiled['passed']:raise RuntimeError('Compiled BF16 metric verification missing/failed')
+            for name,evidence in (('fk',fk),('information_probe',information),('signal',signal),('compiled_metrics',compiled)):
                 remote(self.primary,'import json\nwith open('+repr(str(self.root/(name+'_evidence.json')))+',"x") as stream:json.dump('+repr(evidence)+',stream,indent=2)\nprint("null")\n')
             self.state['stage']='train50';self.event('diagnostic_gates_passed')
         elif stage=='train50':
