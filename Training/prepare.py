@@ -67,6 +67,9 @@ def prepare(a):
     if a.save_steps is not None:
         if a.save_steps<=0:raise ValueError('Checkpoint interval must be positive')
         cfg['train']['save_steps']=a.save_steps
+    if a.fixed_probe_manifest:
+        if not Path(a.fixed_probe_manifest).is_file():raise ValueError('Fixed probe manifest missing')
+        cfg['train']['fixed_probe_manifest']=str(Path(a.fixed_probe_manifest).resolve())
     if cfg['train']['max_steps'] <= expected:
         raise ValueError('Stop step must exceed resume step')
     run.mkdir(parents=True, exist_ok=False)
@@ -124,6 +127,7 @@ if __name__ == '__main__':
     p.add_argument('--history-dropout', type=float)
     p.add_argument('--history-warmup-steps',type=int)
     p.add_argument('--save-steps',type=int)
+    p.add_argument('--fixed-probe-manifest')
     p.add_argument('--task-weights')
     p.add_argument('--resume-probe-batches',type=int,default=0)
     prepare(p.parse_args())

@@ -21,15 +21,17 @@
          time_emb = create_sinusoidal_pos_embedding( # 1, 1024
 --- a/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py
 +++ b/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py
-@@ -781,6 +781,7 @@
+@@ -781,6 +781,9 @@
          future_video_targets=None,
          future_video_cls_targets=None,
          future_video_current_patch=None,
 +        state_residual=None,
++        history_active=None,
++        probe_action_only=False,
      ) -> Tensor:
          dtype = state.dtype
          device = state.device
-@@ -808,7 +809,7 @@
+@@ -808,7 +811,7 @@
              image_grid_thw=image_grid_thw,
          )
          time_embs, suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(
@@ -38,17 +40,24 @@
          )
  
          pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
-@@ -913,6 +914,13 @@
+@@ -843,7 +846,7 @@
+             deepstack_visual_embeds=deepstack_visual_embeds,
+         )
+         align_metrics = {}
+-        if self.config.align_params != {}:
++        if self.config.align_params != {} and not probe_action_only:
+             loss_depth, loss_future_depth, depth_preds, future_depth_preds = self.depth_emb_forward(outputs_embeds, depth_targets, img_masks,future_depth_targets,)
+             loss_depth = loss_depth * self.config.align_params["depth_loss_weight"]
+             loss_future_depth = loss_future_depth * self.config.align_params.get("future_depth_loss_weight", 1.0)
+@@ -913,6 +916,11 @@
          seq_wise_loss, router_z_loss, moe_metrics = self._moe_losses_and_metrics(
              router_logits_list, losses
          )
 +        if state_residual is not None:
 +            with torch.no_grad():
 +                token = self._fp32_linear(self.state_proj, state) if getattr(self.config, "action_fp32", False) else self.state_proj(state)
-+                ratio = state_residual.float().norm(dim=-1) / token.float().norm(dim=-1).clamp_min(1e-12)
-+                moe_metrics.update({"history/residual_ratio_mean": ratio.mean(),
-+                                    "history/residual_ratio_p95": torch.quantile(ratio, .95),
-+                                    "history/residual_ratio_max": ratio.max()})
++                from History.metrics import residual_metrics
++                moe_metrics.update(residual_metrics(state_residual, token, history_active))
          if align_metrics:
              moe_metrics.update(align_metrics)
          return losses, loss_depth, loss_future_depth, loss_future_video, depth_preds, seq_wise_loss, router_z_loss, moe_metrics, future_depth_preds, future_video_preds, current_video_preds
@@ -84,19 +93,23 @@
          )
  
          suffix_len = suffix_pad_masks.shape[1]
-@@ -1251,6 +1263,7 @@
+@@ -1251,6 +1263,9 @@
          future_video_targets=None,
          future_video_cls_targets=None,
          future_video_current_patch=None,
 +        state_residual=None,
++        history_active=None,
++        probe_action_only=False,
          **kwargs
      ) -> tuple[Tensor, dict[str, Tensor]]:
          loss_dict = {}
-@@ -1285,6 +1298,7 @@
+@@ -1285,6 +1300,9 @@
              future_video_targets=future_video_targets,
              future_video_cls_targets=future_video_cls_targets,
              future_video_current_patch=future_video_current_patch,
 +            state_residual=state_residual,
++            history_active=history_active,
++            probe_action_only=probe_action_only,
          )
  
          if joint_mask is not None:

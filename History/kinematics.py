@@ -27,10 +27,14 @@ def rpy_matrix(values):
             [-sine_pitch,cosine_pitch*sine_roll,cosine_pitch*cosine_roll]]
 
 
-def urdf_kinematics(path,robot_config,base='base_link'):
+def urdf_kinematics(path,robot_config,base=None):
     content=Path(path).read_bytes()
     robot=ET.fromstring(content)
     parents={joint.find('child').get('link'):joint for joint in robot.findall('joint')}
+    roots={joint.find('parent').get('link') for joint in robot.findall('joint')}-set(parents)
+    if base is None:
+        if len(roots)!=1:raise ValueError('URDF must have exactly one fixed articulation root')
+        base=next(iter(roots))
     chains=[]
     for arm,tip in enumerate(robot_config['move_group']):
         link=tip;chain=[];visited=set()

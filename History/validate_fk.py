@@ -24,7 +24,7 @@ def verify(urdf, config):
     expected=np.zeros((128,2,4,4))
     for arm,tip in enumerate(config['move_group']):
         path=[];link=tip
-        while link!='base_link':
+        while link!=contract['base']:
             joint=parents[link];path.insert(0,joint);link=joint.find('parent').get('link')
         for row,target in enumerate(targets):
             transform=np.eye(4)
@@ -56,7 +56,7 @@ def verify(urdf, config):
             valid=torch.tensor(online['history_valid'])[None],kind='target_v2',fk=fk)
         exact=exact and torch.equal(offline_features,online_features)
     passed=position_error<=1e-6 and rotation_error<=1e-6 and exact
-    return dict(passed=passed,urdf_sha256=contract['urdf_sha256'],samples=128,
+    return dict(passed=passed,urdf_sha256=contract['urdf_sha256'],base=contract['base'],samples=128,
         position_max_abs_m=position_error,rotation_matrix_max_abs=rotation_error,
         train_online_features_bitwise_exact=exact,reference='independent XML chain + scipy homogeneous transforms',
         gripper_representation='absolute_and_full_prefix_clock_v1')

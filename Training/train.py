@@ -125,6 +125,7 @@ class MyTrainingArguments(TrainingArguments):
     history_dropout: float = field(default=0.4)
     history_lr_multiplier: float = field(default=10.0)
     history_warmup_steps: int = field(default=100)
+    fixed_probe_manifest: str = field(default="")
     task_weights: str = field(default="")
     resume_probe_batches: int = field(default=0)
     freeze_vit: bool = field(
@@ -654,6 +655,8 @@ def main():
     )
 
     history = HistoryTraining(args.train)
+    from History.probes import FixedProbes
+    fixed_probes = FixedProbes(args.train.fixed_probe_manifest, train_dataset, data_collate_fn[0], args.train.output_dir)
     load_checkpoint_path = None
     candidates = []
     if args.train.load_checkpoint_path or args.train.enable_resume:
@@ -1159,6 +1162,7 @@ def main():
                                     current_pred_feats=future_video_current_preds,
                                 )
 
+            fixed_probes.run(model, history, global_step, model_fwd_context)
             if args.train.save_steps and global_step % args.train.save_steps == 0:
                 helper.empty_cache()
                 save_checkpoint_path = os.path.join(args.train.save_checkpoint_path, f"global_step_{global_step}")
