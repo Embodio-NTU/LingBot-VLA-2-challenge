@@ -49,6 +49,8 @@ class Pipeline:
         self.env=dict(PYTHONPATH=str(self.repo)+':'+config['source'],LD_LIBRARY_PATH=config['model_env']+'/lib',
                       HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='4')
         self.python=config['model_env']+'/bin/python'
+        self.stop_step=config.get('stop_step',10000)
+        self.label_suffix=f'{self.stop_step//1000}k' if self.stop_step%1000==0 else str(self.stop_step)
         if self.s.get('needs_diagnosis'):
             raise RuntimeError('Recorded failure requires module-specific repair before coordinator resume')
         self.save()
@@ -98,7 +100,7 @@ class Pipeline:
             if status['status']=='history_abandoned':continue
             key='export_'+arm;node=self.c['nodes'][arm]['alias']
             if key not in self.s['jobs']:
-                out=self.r/'exports'/(arm+'10k_'+stamp())
+                out=self.r/'exports'/(arm+self.label_suffix+'_'+stamp())
                 remote(node,'from pathlib import Path\nimport json\nPath('+repr(str(out.parent))+').mkdir(exist_ok=True)\nprint("null")\n')
                 cmd=[self.python,'-m','History.export','--checkpoint',status['checkpoint'],'--base-weights',self.c['base_weights'],'--output',str(out)]
                 if arm=='history':cmd+=['--history']
@@ -106,7 +108,7 @@ class Pipeline:
                 self.s['jobs'][key]=job;self.event('export_started',arm=arm,**job)
             job=self.s['jobs'][key];proof=read(node,Path(job['output'])/'VERIFIED.json')
             if proof:
-                if proof['step']!=10000 or not proof['export_tensor_exact_match']:raise RuntimeError('Export proof failed')
+                if proof['step']!=self.stop_step or not proof['export_tensor_exact_match']:raise RuntimeError('Export proof failed')
                 job['verified']=True
             else:
                 if not still_running(node,job):raise RuntimeError('Export exited without verified bundle: '+job['log'])
@@ -122,7 +124,7 @@ class Pipeline:
     def model(self,arm):
         weights=self.s['jobs']['export_'+arm]['output']
         has_history=arm.startswith('history')
-        return dict(label=arm+'10k',weights=weights,has_history=has_history,history=weights+'/history.pt' if has_history else None)
+        return dict(label=arm+self.label_suffix,weights=weights,has_history=has_history,history=weights+'/history.pt' if has_history else None)
 
     def dropout60(self):
         """Additional matched 2000-step arm, only after registered dependence warning."""
@@ -131,14 +133,15 @@ class Pipeline:
             root=self.r/('stage_b_dropout60_'+stamp())
             not_before=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
             notice='\n## History dependence-triggered additional training notice — '+datetime.now(timezone.utc).isoformat()+\
-                '\n- History60: same original8k, clean-only2000steps, dropout60%, '+node+\
+                '\n- History60: same original8k, clean-only'+str(self.stop_step-8000)+'steps, dropout60%, '+node+\
                 ' all8GPUs, earliest '+not_before+'. Existing evaluation episodes/workers finish first; no other task interrupted. '+\
                 'Run '+str(root)+'. Original history/control D continue with registered k.\n'
             remote(self.primary,'import json,fcntl\nwith open('+repr(self.c['coord'])+',"a") as f:\n fcntl.flock(f,fcntl.LOCK_EX)\n f.write('+repr(notice)+')\nprint("null")\n')
             cmd=['/usr/bin/python3','-m','History.train_watchdog','--root',str(root),'--arm','history60',
                  '--repo',str(self.repo),'--paths',self.c['paths'],'--checkpoint',self.c['original_checkpoint'],
                  '--stage-a-gate',self.c['stage_a_gate'],'--not-before',not_before,
-                 '--control-status',str(self.r/'stage_b/control/status.json'),'--dropout','.6']
+                 '--control-status',str(self.r/'stage_b/control/status.json'),'--dropout','.6','--stop-step',str(self.stop_step)]
+            if self.c.get('task_weights'):cmd+=['--task-weights',self.c['task_weights']]
             job=launch(node,cmd,str(root)+'.log',self.repo,dict(PYTHONPATH=str(self.repo)))
             job.update(root=str(root),status_file=str(root/'history60/status.json'),node=node)
             self.s['jobs'][key]=job;self.event('dropout60_training_scheduled',**job)
@@ -149,7 +152,7 @@ class Pipeline:
             self.s['dropout60_abandoned']=True;return True
         if status['status']!='complete':return False
         if 'export_history60' not in self.s['jobs']:
-            out=self.r/'exports'/('history6010k_'+stamp())
+            out=self.r/'exports'/('history60'+self.label_suffix+'_'+stamp())
             cmd=[self.python,'-m','History.export','--checkpoint',status['checkpoint'],'--base-weights',self.c['base_weights'],
                  '--output',str(out),'--history']
             job=launch(node,cmd,str(out)+'.log',self.repo,self.env);job.update(output=str(out),node=node)
@@ -157,7 +160,7 @@ class Pipeline:
         proof=read(node,Path(self.s['jobs']['export_history60']['output'])/'VERIFIED.json')
         if proof is None and not still_running(node,self.s['jobs']['export_history60']):
             raise RuntimeError('Dropout60 export exited without proof')
-        return bool(proof and proof['step']==10000 and proof['export_tensor_exact_match'])
+        return bool(proof and proof['step']==self.stop_step and proof['export_tensor_exact_match'])
 
     def start_cohort(self,name,phase,ks,seed,modes='normal',arms=('history','control')):
         arms=[a for a in arms if not(a=='history' and self.s.get('history_abandoned'))]
@@ -166,11 +169,11 @@ class Pipeline:
         allocation={a:self.c.get('eval_nodes',{}).get(a,[self.c['nodes'][a]]) for a in arms}
         placement={}
         for arm in arms:
-            placement[arm+'10k']=[]
+            placement[arm+self.label_suffix]=[]
             for node in allocation[arm]:
                 entry=dict(hostname=node['hostname'],gpus=node.get('gpus',list(range(8))))
                 if node.get('output_base'):entry['output_base']=str(Path(node['output_base'])/root.name)
-                placement[arm+'10k'].append(entry)
+                placement[arm+self.label_suffix].append(entry)
         placementfile=str(root)+'_placement.json'
         script='from pathlib import Path\nimport json,subprocess,os\n'+\
                'with open('+repr(modelsfile)+',"x") as f:json.dump('+repr(models)+',f)\n'
@@ -191,7 +194,7 @@ class Pipeline:
             for node in allocation[arm]:
                 state=(str(Path(node['output_base'])/(root.name+'_queue_'+arm))
                        if node.get('output_base') else str(root)+'_queue_'+arm+'_'+node['hostname'])
-                cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',arm+'10k',
+                cmd=['/usr/bin/python3','-m','History.evaluation.node_queue','--root',str(root),'--label',arm+self.label_suffix,
                      '--repo',str(self.repo),'--hostname',node['hostname'],'--output',state]
                 for key in ['source','simulator','runtime','model_env','sim_env','cuda','config']:
                     cmd+=['--'+key.replace('_','-'),self.c[key]]
@@ -222,7 +225,8 @@ class Pipeline:
         key='report_'+name
         if key not in self.s['jobs']:
             out=self.r/'reports'/(name+'_'+stamp())
-            cmd=[self.python,'-m','History.evaluation.report','--output',str(out)]+list(options)
+            cmd=[self.python,'-m','History.evaluation.report','--output',str(out),
+                 '--history-label','history'+self.label_suffix,'--control-label','control'+self.label_suffix]+list(options)
             for root in roots:cmd+=['--root',root]
             job=launch(self.primary,cmd,str(out)+'.log',self.repo,self.env);job['output']=str(out)
             self.s['jobs'][key]=job;self.event('report_started',name=name,**job)

@@ -7,6 +7,15 @@ from History.pipeline import Pipeline
 
 
 class PipelineSafety(unittest.TestCase):
+    def test_9k_export_label_tracks_the_registered_stop(self):
+        with tempfile.TemporaryDirectory() as root:
+            config=dict(root='/newrun',repo='/immutable',source='/source',model_env='/env',stop_step=9000,
+                        nodes=dict(history=dict(alias='history-node'),control=dict(alias='control-node')))
+            pipeline=Pipeline(config,Path(root)/'status.json')
+            pipeline.s['jobs']['export_history']=dict(output='/new9k')
+            self.assertEqual(pipeline.model('history')['label'],'history9k')
+            self.assertEqual(pipeline.stop_step,9000)
+
     def pipeline(self,root):
         config=dict(root='/newrun',repo='/immutable',source='/source',model_env='/env',
                     nodes=dict(history=dict(alias='history-node'),control=dict(alias='control-node')))

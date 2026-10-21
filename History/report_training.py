@@ -125,7 +125,7 @@ def main(a):
         ('Clean-only, target trajectory memory from 8k → 10k versus reused existing baseline10k. '+
          'Legacy control curves come from original TensorBoard events. Matching batch order/RNG is unverified; this is not an exactly paired stochastic continuation. '
          if any(s.get('provenance',{}).get('kind')=='reused_existing_baseline10k' for s in states.values()) else
-         'Clean-only, original full 8k checkpoint → 10k, target trajectory memory versus matched continuation. ')+
+         'Clean-only, original full 8k checkpoint → '+str(max(r['last_step'] for r in report['arms'].values()))+', target trajectory memory versus matched continuation. ')+
         'This report does not estimate policy success rates.\n\n![Curves](training_curves.png)\n\n'+
         '| Arm | Status | Step | Logged updates | Last ≤100 loss mean |\n| --- | --- | ---: | ---: | ---: |\n'+
         ''.join(f"| {label} | {r['status']} | {r['last_step']} | {r['steps']} | {r['final_100_loss']:.7f} |\n" for label,r in report['arms'].items())+
