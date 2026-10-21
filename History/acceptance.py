@@ -18,7 +18,7 @@ def verify(root):
     proof={}
     for precision in ('bf16','fp32'):
         result=json.loads((root/f'identity_{precision}/result.json').read_text())
-        if not result['passed'] or result['history_spec']['kind']!='target_sparse96':
+        if not result['passed'] or result['history_spec']['kind']!='target_v2':
             raise ValueError('Real8k sparse identity failed')
         proof['identity_'+precision]=result
     arms={}

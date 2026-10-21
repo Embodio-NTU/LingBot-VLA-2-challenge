@@ -62,5 +62,5 @@ def main(a):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--cache',required=True);p.add_argument('--output',required=True);p.add_argument('--port',type=int,required=True)
-    p.add_argument('--kind',choices=['target','target_sparse96'],default='target')
+    p.add_argument('--kind',choices=['target','target_sparse96','target_v2'],default='target')
     main(p.parse_args())

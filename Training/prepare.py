@@ -61,6 +61,12 @@ def prepare(a):
         if a.profile != 'history_8k' or not 0 <= a.history_dropout <= 1:
             raise ValueError('Invalid history dropout override')
         cfg['train']['history_dropout'] = a.history_dropout
+    if a.history_warmup_steps is not None:
+        if a.history_warmup_steps<=0:raise ValueError('History warmup must be positive')
+        cfg['train']['history_warmup_steps']=a.history_warmup_steps
+    if a.save_steps is not None:
+        if a.save_steps<=0:raise ValueError('Checkpoint interval must be positive')
+        cfg['train']['save_steps']=a.save_steps
     if cfg['train']['max_steps'] <= expected:
         raise ValueError('Stop step must exceed resume step')
     run.mkdir(parents=True, exist_ok=False)
@@ -116,6 +122,8 @@ if __name__ == '__main__':
     p.add_argument('--resume-step', type=int)
     p.add_argument('--history-lr-multiplier', type=float)
     p.add_argument('--history-dropout', type=float)
+    p.add_argument('--history-warmup-steps',type=int)
+    p.add_argument('--save-steps',type=int)
     p.add_argument('--task-weights')
     p.add_argument('--resume-probe-batches',type=int,default=0)
     prepare(p.parse_args())

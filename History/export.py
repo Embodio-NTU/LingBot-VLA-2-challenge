@@ -50,9 +50,11 @@ def main(a):
         if a.history != (h is not None):
             raise ValueError('History/control checkpoint mismatch')
         if h:
-            if h['kind'] not in ('target','target_sparse96') or h['updates']!=step-8000:
+            if h['kind'] not in ('target','target_sparse96','target_v2') or h['updates']!=step-8000:
                 raise ValueError('Wrong history kind/updates')
             common={k:h[k] for k in ['encoder','optimizer','updates','normalization_sha256','dropout','lr_multiplier','kind']}
+            if h['kind']=='target_v2':
+                common.update({key:h[key] for key in ('kinematics','warmup_steps','perturbation_version')})
             hh=fingerprint(common)
             if history_hash is not None and hh!=history_hash:
                 raise ValueError('History parameters/optimizer diverge between ranks')

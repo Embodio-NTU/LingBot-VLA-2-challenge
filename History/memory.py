@@ -40,21 +40,28 @@ def relative_features(current, history, world_from_base):
 
 
 class HistoryEncoder(nn.Module):
-    def __init__(self, mean=None, std=None, kind='target'):
+    def __init__(self, mean=None, std=None, kind='target', kinematics=None):
         super().__init__()
         from .target_memory import target_spec
         self.spec = target_spec(kind)
         self.kind = kind
+        self.fk=None
+        if kind=='target_v2':
+            from .kinematics import DualArmFK
+            if kinematics is None:raise ValueError('History v2 requires the saved FK contract')
+            self.fk=DualArmFK(kinematics)
         self.frame = nn.Linear(self.spec['input_dim'], 32)
-        self.temporal = nn.Linear(320, 64)
-        self.output = nn.Linear(64, 768, bias=False)
+        self.temporal = nn.Linear(320+self.spec.get('global_dim',0), self.spec['temporal_dim'])
+        self.output = nn.Linear(self.spec['temporal_dim'], 768, bias=False)
         nn.init.zeros_(self.output.weight)
-        self.register_buffer('mean', torch.zeros(18) if mean is None else torch.as_tensor(mean).float())
-        self.register_buffer('std', torch.ones(18) if std is None else torch.as_tensor(std).float())
-        if self.mean.shape != (18,) or self.std.shape != (18,) or not torch.isfinite(self.mean).all() or not torch.isfinite(self.std).all() or (self.std < 1e-6).any():
+        dimensions=self.spec['norm_dim']
+        shape=(10,dimensions) if kind=='target_v2' else (dimensions,)
+        self.register_buffer('mean', torch.zeros(shape) if mean is None else torch.as_tensor(mean).float())
+        self.register_buffer('std', torch.ones(shape) if std is None else torch.as_tensor(std).float())
+        if self.mean.shape != shape or self.std.shape != shape or not torch.isfinite(self.mean).all() or not torch.isfinite(self.std).all() or (self.std < 1e-6).any():
             raise ValueError('Invalid clean history normalization')
 
-    def forward(self, features, enabled, state_token):
+    def forward(self, features, enabled, state_token, global_features=None):
         """Only enabled samples enter the encoder; dropout handled explicitly outside.
 
         Missing features are legal only when every sample is disabled. Returning
@@ -70,15 +77,29 @@ class HistoryEncoder(nn.Module):
         x = features[index].to(device=self.mean.device, dtype=self.mean.dtype)
         if not torch.isfinite(x).all():
             raise ValueError('Enabled history is nonfinite')
-        normalized = (x[..., :18]-self.mean)/self.std
-        if self.spec['input_dim'] == 20:
+        dimensions=self.spec['norm_dim']
+        normalized = (x[..., :dimensions]-self.mean)/self.std
+        if self.spec['per_frame']:
             valid = x[..., -1]
             if not ((valid == 0) | (valid == 1)).all() or (valid.sum(-1) < 2).any():
                 raise ValueError('Enabled sparse memory needs at least two valid frames')
             normalized = normalized.masked_fill(~valid.bool()[..., None], 0)
-        x = torch.cat((normalized, x[..., 18:]), -1)
+            if self.kind=='target_v2':
+                ages=-x[...,-2]*96
+                delta=ages-torch.cat((torch.zeros_like(ages[:,:1]),ages[:,:-1]),1)
+                previous_valid=torch.cat((torch.ones_like(valid[:,:1]),valid[:,:-1]),1).bool()
+                velocity_valid=valid.bool() & previous_valid & (delta.abs()>1e-6)
+                normalized[...,18:24]=normalized[...,18:24].masked_fill(~velocity_valid[...,None],0)
+        x = torch.cat((normalized, x[..., dimensions:]), -1)
         x = torch.nn.functional.silu(self.frame(x.to(self.frame.weight.dtype)))
-        x = torch.nn.functional.silu(self.temporal(x.flatten(1)))
+        encoded_frames=x.flatten(1)
+        if self.kind=='target_v2':
+            from .gripper import validate_global
+            if global_features is None or global_features.shape!=(len(state_token),4):
+                raise ValueError('Enabled v2 memory needs full-prefix gripper clocks')
+            globals_valid=validate_global(global_features[index]).to(encoded_frames)
+            encoded_frames=torch.cat((encoded_frames,globals_valid),-1)
+        x = torch.nn.functional.silu(self.temporal(encoded_frames))
         encoded = self.output(x).to(state_token.dtype)
         residual = torch.zeros_like(state_token).index_copy(0, index, encoded)
         # Preserve exact bypass for disabled samples, even after training.

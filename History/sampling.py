@@ -73,6 +73,41 @@ class TaskWeightedSampler(DistributedSampler):
         self.next_yielded = state['yielded']
 
 
+class AmbiguityWeightedSampler(TaskWeightedSampler):
+    def __init__(self,dataset,*,weights_path,allow_legacy_resume=False,**kwargs):
+        import numpy as np
+        DistributedSampler.__init__(self,dataset,**kwargs)
+        config=json.loads(Path(weights_path).read_text())
+        if config.get('version')!=2 or config.get('policy')!='ambiguity_frame_weighted':
+            raise ValueError('Unknown ambiguity sampling contract')
+        tasks=[Path(path).name for path in dataset.original.repo_ids]
+        sizes=[len(part) for part in dataset.original._datasets]
+        entries={entry['task']:entry for entry in config['tasks']}
+        weights=[];hashes=[]
+        for task,size in zip(tasks,sizes):
+            path=Path(config['sidecars'])/f'{task}.weight.npy'
+            digest=hashlib.sha256(path.read_bytes()).hexdigest()
+            values=np.load(path)
+            if values.shape!=(size,) or digest!=entries[task]['weight_sha256'] or not np.isin(values,[1.,2.5]).all():
+                raise ValueError('Ambiguity weights/clean frames/hash mismatch')
+            weights.append(torch.from_numpy(values.copy()).double());hashes.append(digest)
+        self.weights=torch.cat(weights)
+        if len(self.weights)!=len(dataset):raise ValueError('Ambiguity dataset length mismatch')
+        value=dict(version=2,policy=config['policy'],tasks=tasks,sizes=sizes,seed=self.seed,
+            frame_weight_sha256=hashes,manifest_sha256=config['manifest_sha256'])
+        value['sha256']=hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
+        self.contract=value
+        self.allow_legacy_resume=allow_legacy_resume
+        self.yielded=0;self.next_yielded=None
+
+    def indices(self):
+        generator=torch.Generator().manual_seed(self.seed+self.epoch)
+        indices=torch.multinomial(self.weights,self.total_size,replacement=True,generator=generator)
+        boundaries=torch.tensor(self.contract['sizes']).cumsum(0)
+        tasks=torch.searchsorted(boundaries,indices,right=True)
+        return indices,tasks
+
+
 def build_task_weighted_dataloader(*, weights_path, allow_legacy_resume, **kwargs):
     from lingbotvla.data.data_loader import DistributedDataloader
     from lingbotvla.data.data_collator import CollatePipeline, MakeMicroBatchCollator
@@ -84,7 +119,9 @@ def build_task_weighted_dataloader(*, weights_path, allow_legacy_resume, **kwarg
     collator = MakeMicroBatchCollator(
         num_micro_batch=kwargs['global_batch_size']//(kwargs['micro_batch_size']*parallel.dp_size),
         internal_data_collator=collator)
-    sampler = TaskWeightedSampler(kwargs['dataset'], weights_path=weights_path,
+    policy=json.loads(Path(weights_path).read_text())['policy']
+    sampler_class=AmbiguityWeightedSampler if policy=='ambiguity_frame_weighted' else TaskWeightedSampler
+    sampler = sampler_class(kwargs['dataset'], weights_path=weights_path,
         allow_legacy_resume=allow_legacy_resume, num_replicas=parallel.dp_size,
         rank=parallel.dp_rank, shuffle=True, seed=kwargs['seed'])
     return DistributedDataloader(kwargs['dataset'], sampler=sampler, collate_fn=collator,

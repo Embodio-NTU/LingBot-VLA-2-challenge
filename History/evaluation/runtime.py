@@ -31,9 +31,10 @@ class SessionMemory:
         if raw is None:
             return None, False
         state = torch.as_tensor(request['observation.state'], dtype=torch.float32)
-        if state.shape != (14,) or not torch.allclose(raw[0], state[list(ARM_INDICES)], atol=1e-6, rtol=0):
+        current=state if self.encoder.spec['target_dim']==14 else state[list(ARM_INDICES)]
+        if state.shape != (14,) or not torch.allclose(raw[0], current, atol=1e-6, rtol=0):
             raise ValueError('History current t does not equal current observation drive target')
-        valid = torch.as_tensor(request['history_valid'], dtype=torch.bool) if self.encoder.kind=='target_sparse96' else None
+        valid = torch.as_tensor(request['history_valid'], dtype=torch.bool) if self.encoder.spec['per_frame'] else None
         if self.mode == 'shuffle':
             raw = raw.clone()
             indices = torch.arange(10) if valid is None else valid.nonzero().flatten()
@@ -41,9 +42,11 @@ class SessionMemory:
         device = self.encoder.mean.device
         with torch.inference_mode():
             features = target_features(raw[None].to(device),kind=self.encoder.kind,
-                valid=valid[None].to(device) if valid is not None else None)
+                valid=valid[None].to(device) if valid is not None else None,fk=self.encoder.fk)
             _, residual = self.encoder(features, torch.ones(1, device=device, dtype=torch.bool),
-                                       torch.zeros(1, 768, device=device))
+                                       torch.zeros(1, 768, device=device),
+                                       global_features=torch.as_tensor(request['history_gripper_global'],device=device)[None]
+                                       if self.encoder.kind=='target_v2' else None)
         return residual, True
 
     def acknowledge(self, used):

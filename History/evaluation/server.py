@@ -93,7 +93,7 @@ def main(a):
         target_spec(history_meta['kind'])
         if history_meta['updates']!=proof['step']-8000:
             raise ValueError('Wrong history representation')
-        encoder = HistoryEncoder(kind=history_meta['kind']).cuda().eval()
+        encoder = HistoryEncoder(kind=history_meta['kind'],kinematics=history_meta.get('kinematics')).cuda().eval()
         encoder.load_state_dict(history_meta['encoder'], strict=True)
         if not all(torch.isfinite(p).all() for p in encoder.parameters()):
             raise ValueError('Nonfinite history weights')

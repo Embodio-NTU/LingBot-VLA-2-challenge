@@ -10,6 +10,7 @@ import torch
 import torch.distributed as dist
 from .memory import HistoryEncoder, history_enabled
 from .target_memory import target_features, target_spec
+from .perturbations import make_generators,perturb_history
 
 
 class HistoryTraining:
@@ -23,12 +24,13 @@ class HistoryTraining:
         self.norm_hash=hashlib.sha256(content).hexdigest();stats=json.loads(content)
         self.kind=stats['kind'];self.spec=target_spec(self.kind)
         if tuple(stats['offsets'])!=self.spec['offsets']:raise ValueError('Target offsets mismatch')
-        if self.kind=='target_sparse96' and any(stats[key]!=self.spec[key] for key in ('age_scale','input_dim','min_valid')):
+        if self.spec['per_frame'] and any(stats[key]!=self.spec[key] for key in ('age_scale','input_dim','min_valid')):
             raise ValueError('Sparse target contract mismatch')
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
             torch.manual_seed(8042)
-            self.encoder=HistoryEncoder(stats['mean'],stats['std'],kind=self.kind).cuda()
+            self.encoder=HistoryEncoder(stats['mean'],stats['std'],kind=self.kind,kinematics=stats.get('kinematics')).cuda()
         self.generator=torch.Generator(device='cuda').manual_seed(90042+self.rank)
+        self.streams=make_generators('cuda',190042+self.rank*10000) if self.kind=='target_v2' else None
         self.optimizer=torch.optim.AdamW(self.encoder.parameters(),lr=args.lr*args.history_lr_multiplier,betas=(.9,.95),eps=1e-8,weight_decay=0)
         if self.world>1:
             for p in self.encoder.parameters():dist.broadcast(p.data,src=0)
@@ -38,25 +40,47 @@ class HistoryTraining:
     def prepare(self,batch):
         if not self.enabled:return
         raw=batch.pop('history_raw').float();frame_valid=batch.pop('history_valid').bool()
-        if frame_valid.shape != ((len(raw),10) if self.kind=='target_sparse96' else (len(raw),)):
+        if frame_valid.shape != ((len(raw),10) if self.spec['per_frame'] else (len(raw),)):
             raise ValueError('Training validity shape disagrees with history representation')
-        valid=frame_valid.sum(-1)>=self.spec['min_valid'] if self.kind=='target_sparse96' else frame_valid
-        keep=history_enabled(valid,training=True,generator=self.generator,dropout=self.args.history_dropout)
+        valid=frame_valid.sum(-1)>=self.spec['min_valid'] if self.spec['per_frame'] else frame_valid
+        generator=self.streams['dropout'] if self.kind=='target_v2' else self.generator
+        keep=history_enabled(valid,training=True,generator=generator,dropout=self.args.history_dropout)
         # Dropout samples never pass noise/geometry/encoder, including mixed batches.
         features=torch.zeros(len(raw),10,self.spec['input_dim'],device=raw.device)
-        if keep.any():features[keep]=target_features(raw[keep],generator=self.generator,noise_std=.002,
-            kind=self.kind,valid=frame_valid[keep] if self.kind=='target_sparse96' else None)
+        global_features=None
+        metrics=dict(eligible_samples=int(valid.sum()),whole_dropout_samples=int((valid & ~keep).sum()),batch_samples=len(raw))
+        if self.kind=='target_v2':
+            dense=batch.pop('history_dense').float();steps=batch.pop('history_step').long()
+            grippers=batch.pop('history_gripper_sequence').float()
+            global_features=batch.pop('history_gripper_global').float()
+            if keep.any():
+                augmented,active,events,details=perturb_history(dense[keep],steps[keep],self.streams,self.encoder.fk,grippers[keep])
+                features[keep]=augmented
+                global_features[keep]=details['global_features']
+                selected=keep.nonzero().flatten()
+                keep[selected]=active
+                metrics.update(events)
+                if self.rank==0 and not (self.log_path.parent/'perturbation_examples.json').exists():
+                    def serial(value):
+                        if isinstance(value,dict):return {key:serial(item) for key,item in value.items()}
+                        return value[:8].detach().cpu().tolist()
+                    examples=dict(original=raw[selected][:8].detach().cpu().tolist(),perturbed=serial(details),
+                        steps=steps[selected][:8].tolist(),global_update=self.updates+1)
+                    with (self.log_path.parent/'perturbation_examples.json').open('x') as stream:json.dump(examples,stream)
+        elif keep.any():features[keep]=target_features(raw[keep],generator=self.generator,noise_std=.002,
+            kind=self.kind,valid=frame_valid[keep] if self.spec['per_frame'] else None)
         zero=torch.zeros(len(raw),768,device=raw.device)
-        _,res=self.encoder(features,keep,zero)
+        _,res=self.encoder(features,keep,zero,global_features=global_features)
         batch['state_residual']=res
-        self.micro_metrics.append(dict(valid=float(valid.float().mean()),used=float(keep.float().mean())))
+        batch['history_active']=keep
+        self.micro_metrics.append(dict(valid=float(valid.float().mean()),used=float(keep.float().mean()),augmentation=metrics))
 
     def note_loss(self,loss_log):
         if not self.enabled:return
         m=self.micro_metrics[-1]
-        for k in ['mean','p95','max']:
-            key='history/residual_ratio_'+k
-            if key in loss_log:m[key]=float(loss_log[key].detach())
+        for key,value in loss_log.items():
+            if key.startswith('history/'):
+                m[key]=float(value.detach())
 
     def synchronize_and_clip(self,base_clip,max_norm):
         if not self.enabled:return base_clip(max_norm)
@@ -78,7 +102,7 @@ class HistoryTraining:
     def step(self,base_lr,global_step):
         if not self.enabled:return
         self.updates+=1
-        lr=base_lr*self.args.history_lr_multiplier*min(self.updates/100.,1.)
+        lr=base_lr*self.args.history_lr_multiplier*min(self.updates/float(self.args.history_warmup_steps),1.)
         for group in self.optimizer.param_groups:group['lr']=lr
         self.optimizer.step();self.optimizer.zero_grad(set_to_none=True)
         metrics=dict(step=global_step,updates=self.updates,lr=lr,grad_norms=self.grad_metrics,
@@ -91,9 +115,13 @@ class HistoryTraining:
 
     def state_dict(self):
         if not self.enabled:return None
-        return dict(encoder=self.encoder.state_dict(),optimizer=self.optimizer.state_dict(),updates=self.updates,
+        state=dict(encoder=self.encoder.state_dict(),optimizer=self.optimizer.state_dict(),updates=self.updates,
                     generator=self.generator.get_state(),normalization_sha256=self.norm_hash,
                     dropout=self.args.history_dropout,lr_multiplier=self.args.history_lr_multiplier,kind=self.kind)
+        if self.kind=='target_v2':
+            state.update(augmentation_rng={name:generator.get_state() for name,generator in self.streams.items()},
+                warmup_steps=self.args.history_warmup_steps,perturbation_version=2,kinematics=self.encoder.fk.config)
+        return state
 
     def load(self,extra,step):
         state=extra.get('history')
@@ -107,12 +135,17 @@ class HistoryTraining:
         self.encoder.load_state_dict(state['encoder'],strict=True)
         self.optimizer.load_state_dict(state['optimizer']);self.updates=state['updates']
         self.generator.set_state(state['generator'].cpu())
+        if self.kind=='target_v2':
+            if state['warmup_steps']!=self.args.history_warmup_steps or state['perturbation_version']!=2:
+                raise ValueError('History schedule/perturbation resume mismatch')
+            for name,generator in self.streams.items():generator.set_state(state['augmentation_rng'][name].cpu())
         if state['dropout']!=self.args.history_dropout:raise ValueError('Resume dropout mismatch')
         if self.updates!=step-8000:raise ValueError('History scheduler step mismatch')
         from .state_audit import assert_same
         restored=self.state_dict()
-        hashes={key:assert_same(state[key],restored[key],f'history.{key}')
-                for key in ['encoder','optimizer','generator','updates','normalization_sha256','dropout','kind']}
+        keys=['encoder','optimizer','generator','updates','normalization_sha256','dropout','kind']
+        if self.kind=='target_v2':keys+=['augmentation_rng','warmup_steps','perturbation_version','kinematics']
+        hashes={key:assert_same(state[key],restored[key],f'history.{key}') for key in keys}
         print(f'STRICT_HISTORY_CONTENT_RESTORED rank={self.rank} '+json.dumps(hashes),flush=True)
 
 

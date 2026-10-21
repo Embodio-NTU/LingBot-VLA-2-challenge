@@ -124,6 +124,7 @@ class MyTrainingArguments(TrainingArguments):
     history_sidecars: str = field(default="")
     history_dropout: float = field(default=0.4)
     history_lr_multiplier: float = field(default=10.0)
+    history_warmup_steps: int = field(default=100)
     task_weights: str = field(default="")
     resume_probe_batches: int = field(default=0)
     freeze_vit: bool = field(

@@ -89,7 +89,7 @@ def run(a):
         assert meta['precision']=='bf16' and meta['vision_attention']=='flash_attention_2'
         assert meta['moe_backend']=='robby_fixed_order_v1'
         assert not any(meta[k] for k in ['temporal_ensemble','rtc','async_inference','policy_action_interpolation'])
-        has_history=meta['history_kind'] in ('target','target_sparse96')
+        has_history=meta['history_kind'] in ('target','target_sparse96','target_v2')
         history=TargetEpisodeHistory(kind=meta['history_kind'] if has_history else 'target')
         assert has_history==job['has_history'],'Wrong history model'
         client.infer(dict(reset=True,robo_name='robotwin',policy_seed=0,_eval_k=job['k'],_history_mode=job['history_mode']))

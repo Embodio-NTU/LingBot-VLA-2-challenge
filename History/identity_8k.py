@@ -40,7 +40,7 @@ def main(a):
         return original(self,state,noisy_actions,timestep)
     base=types.MethodType(baseline,flow)
     stats=json.loads(Path(a.history_norm).read_text());spec=target_spec(stats['kind'])
-    encoder=HistoryEncoder(stats['mean'],stats['std'],kind=stats['kind']).to('cuda').eval()
+    encoder=HistoryEncoder(stats['mean'],stats['std'],kind=stats['kind'],kinematics=stats.get('kinematics')).to('cuda').eval()
     records=[]
     for task,cache in [('click_bell',a.bell_cache),('lift_pot',a.lift_cache),('move_can_pot',a.move_cache)]:
         frames=[]
@@ -59,10 +59,19 @@ def main(a):
             x=prepared[k];return x.unsqueeze(0).cuda()
         args=[batch('images').to(dtype),batch('img_masks'),batch('lang_tokens'),batch('lang_masks'),batch('state').to(dtype)]
         grid=prepared.get('image_grid_thw');grid=None if grid is None else grid.cuda().long()
-        raw=torch.tensor(np.stack([frame['joint_action']['vector'][list(ARM_INDICES)] if frame is not None else np.zeros(12) for frame in frames]),dtype=torch.float32,device='cuda')[None]
-        valid=torch.tensor([[frame is not None for frame in frames[1:]]],device='cuda') if stats['kind']=='target_sparse96' else None
+        selected=list(range(14)) if spec['target_dim']==14 else list(ARM_INDICES)
+        raw=torch.tensor(np.stack([frame['joint_action']['vector'][selected] if frame is not None else np.zeros(spec['target_dim']) for frame in frames]),dtype=torch.float32,device='cuda')[None]
+        valid=torch.tensor([[frame is not None for frame in frames[1:]]],device='cuda') if spec['per_frame'] else None
+        global_features=None
+        if stats['kind']=='target_v2':
+            from History.gripper import switch_features
+            grippers=[]
+            for frame_step in range(61):
+                with (Path(cache)/f'{frame_step}.pkl').open('rb') as stream:
+                    grippers.append(np.asarray(pickle.load(stream)['joint_action']['vector'])[[6,13]])
+            global_features=switch_features(torch.tensor(np.stack(grippers),device='cuda')[None])
         token=torch.zeros(1,768,device='cuda',dtype=dtype)
-        with torch.inference_mode(): _,residual=encoder(target_features(raw,valid=valid,kind=stats['kind']),torch.ones(1,device='cuda',dtype=torch.bool),token)
+        with torch.inference_mode(): _,residual=encoder(target_features(raw,valid=valid,kind=stats['kind'],fk=encoder.fk),torch.ones(1,device='cuda',dtype=torch.bool),token,global_features=global_features)
         noise=torch.randn((1,50,55),generator=torch.Generator().manual_seed(42)).to(device='cuda',dtype=dtype)
         def infer(method,res=None):
             flow.embed_suffix=method
