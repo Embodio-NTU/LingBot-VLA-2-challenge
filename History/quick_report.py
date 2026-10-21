@@ -39,6 +39,7 @@ def probe_rows(status):
             for path in sorted(output.glob('fixed_probes_rank*.jsonl')):
                 for line in path.read_text().splitlines():
                     row=json.loads(line)
+                    if row['step']!=run['step']:raise ValueError('Offline probe checkpoint step mismatch')
                     if not row.get('input_sha256') or row['loss_path']!='full_training_forward' or not row['eval_mode']:
                         raise ValueError('Offline probe violated frozen full-loss contract')
                     identity=(row['step'],row['cohort'],row['condition'],row['rank'])

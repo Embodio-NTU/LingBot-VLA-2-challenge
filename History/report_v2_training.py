@@ -58,7 +58,7 @@ def low_residuals(rows,label):
 
 def write(out,states,metrics):
     import matplotlib.pyplot as plt
-    report=dict(arms={},uniform_probes={},probe_errors={},action_loss_ratios=[],low_residual_after300=[])
+    report=dict(arms={},uniform_probes={},probe_errors={},offline_probe_runs={},action_loss_ratios=[],low_residual_after300=[])
     figure,axes=plt.subplots(3,2,figsize=(14,12),constrained_layout=True)
     for label,state in states.items():
         rows=effective_history(state['attempts'])
@@ -81,14 +81,17 @@ def write(out,states,metrics):
             report['low_residual_after300'].extend(low_residuals(aggregated,label))
         uniform={}
         report['uniform_probes'][label]=[]
+        report['offline_probe_runs'][label]=state.get('offline_probe_index',{}).get('runs',[])
         try:
             for row in probe_rows(state):
                 if row['cohort']=='uniform':uniform.setdefault(row['step'],[]).append(row)
             for step,rows in sorted(uniform.items()):
                 if len(rows)!=8 or {row['rank'] for row in rows}!=set(range(8)):raise ValueError('Incomplete uniform probe')
+                if sum(len(row['action_losses']) for row in rows)!=128:raise ValueError('Uniform probe needs all128 samples')
                 report['uniform_probes'][label].append(dict(step=step,n=sum(len(row['action_losses']) for row in rows),
                     mean_action_loss=float(np.mean([value for row in rows for value in row['action_losses']]))))
-            if not uniform:raise ValueError('Uniform checkpoint probes unavailable')
+            expected={step for step in (8500,9000) if step in metrics.get(label,{})}
+            if expected-set(uniform):raise ValueError('Uniform checkpoint probes unavailable at '+str(sorted(expected-set(uniform))))
         except Exception as error:
             report['probe_errors'][label]=dict(error=repr(error),index=state.get('offline_probe_index'))
         for attempt_index,attempt in enumerate(state['attempts']):

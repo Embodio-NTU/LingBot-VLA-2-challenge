@@ -1,9 +1,23 @@
 import unittest
+from pathlib import Path
+import tempfile
+from unittest.mock import patch
 
-from History.report_v2_training import aggregate,low_residuals
+from History.report_v2_training import aggregate,low_residuals,write
 
 
 class V2ReportingTests(unittest.TestCase):
+    def test_missing_final_probe_is_reported_without_losing_earlier_result(self):
+        import matplotlib
+        matplotlib.use('Agg')
+        rows=[dict(step=8500,cohort='uniform',rank=rank,action_losses=[.02]*16) for rank in range(8)]
+        state=dict(attempts=[],offline_probe_index=dict(runs=[dict(status='failed',step=9000)]))
+        with tempfile.TemporaryDirectory() as directory,patch('History.report_v2_training.probe_rows',return_value=rows):
+            report=write(Path(directory),dict(history=state),dict(history={8500:{},9000:{}}))
+        self.assertEqual(report['uniform_probes']['history'][0]['step'],8500)
+        self.assertIn('9000',report['probe_errors']['history']['error'])
+        self.assertEqual(report['offline_probe_runs']['history'][0]['status'],'failed')
+
     def test_active_metrics_weight_samples_and_exclude_empty_microbatches(self):
         micro=[]
         for active_fraction,ratio in ((.25,1.),(.75,3.),(0.,0.)):

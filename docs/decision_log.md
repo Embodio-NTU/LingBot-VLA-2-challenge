@@ -394,3 +394,15 @@ motion烟测clean seed10、randomized seed12（共享清单索引均10）各完�
 按用户最新指令移除训练中的FixedProbes实例及调用；训练只训练和保存。首个真实训练批次只做无随机数、非致命的形状审计。探针改为完整checkpoint保存后的独立进程，固定批次由同一dataset __getitem__/collator生成并落盘，关闭随机增强/时序扰动/丢弃，使用eval模式的完整训练loss前向；按每批隔离全部五项视觉缓存。固定检查只在8500/9000执行，不再在8050或每100步执行。任何探针失败记录缺失证据，不终止训练、不计作正向信号。
 
 第二轮8050未保存任何完整checkpoint，两组必须从原8k重新开始，50步验收不含固定样本检查；保留原目录和全部失败日志。归一化、歧义权重、初始数据顺序/RNG、20倍历史LR及主干配置均不变。另用原8k和旧history10k在独立空闲GPU验证离线探针；旧10k须使用原target表征，不能输入新FK28维。新的训练/探针输出使用新的时间戳目录，B6/B7继续已登记预约，不操作RTC。
+
+## 2026-10-21 06:38 UTC：离线探针完成真实模型验证，第三轮A运行中
+
+真实训练首批与冻结批次审计完成：训练/uniform的`images`（即pixel_values）为[16,3,256,1536]，`image_grid_thw`为[16,3,3]；ambiguous分别为[12,3,256,1536]与[12,3,3]，所有grid为[1,16,16]。每图merge2后64视觉token，实测模型内部占位token/视觉特征为3072/3072或2304/2304。两组真实训练、两个探针cohort均含当前和未来教师图像tensor[B,3,3,256,256]。因此纠正早期猜测：旧代码tensor过滤**没有**丢掉教师图像tensor；差异是旧探针没有构造教师target且跳过辅助loss。
+
+全部uniform128+ambiguous96及供体由同一dataset/collator落盘；原样保存教师输入，并调用训练相同depth/video教师函数冻结target[B,256,1024]。固定noise/time由独立CPU generator生成一次后落盘，这次与旧失败在线探针的CUDA随机实现不混比。输入READY SHA885d597e5a93aab55374694a6e29042138eb3c3c1692b9683fd71c3e3ad15ef2；样本manifest SHA8575b796e614ca8c0b29cea07cac3db77d090ba2a633b762f4faac3be7a9a571。数据统计与样本选择没有变更。
+
+首轮离线资格测试暴露另一运行路径差异：eval/no_grad自动启用robby_moe推理快捷kernel，未经过FSDP混精度处理的FP32权重与BF16输入不匹配；异常fallback还引用未定义logger。没有改官方文件或改用宽松精度阈值。离线改用训练同一个`build_parallelize_model`及FSDP2 mixed-precision policy（单rank诊断），且仅在独立进程的上下文内禁用推理快捷kernel，调用训练原fused_moe_forward；模型仍eval、完整loss前向、无更新。第一轮错误目录保留。
+
+第二轮资格测试全通过：原8k完整DCP，16批/224样本条件；旧history10k，40批/512样本条件（128 normal +96×4），全部loss有限且视觉token核对一致。原8k均匀loss0.0204576023、歧义0.0191034053；旧10k均匀0.0172301543，歧义normal/off/other_episode/oscillation分别0.0158191937/0.0158847730/0.0158296429/0.0158615107。这里只验证检查链路，不能用这组旧模型数值替代新9k正向信号或策略成功率。
+
+89项生产环境CPU回归通过，包括16→12→16完整五缓存重建/异常恢复、同dataset/collator冻结复用/篡改拒绝、旧10k表征适配、完整保存标记检查、探针服务失败不阻止训练、缺失诊断不触发探针信号。真实8k双零门控FP32/BF16动作maxabs均0；两组第三轮从原8k于06:29UTC启动前50步，仍待完整50步/恢复验收。新quick控制器只认第三轮A gate，B8独立观察器只检查正式8500/9000已保存checkpoint；所有错误独立记录。
