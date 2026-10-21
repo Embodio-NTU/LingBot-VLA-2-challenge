@@ -45,6 +45,9 @@ def main(a):
     import matplotlib.pyplot as plt
     out=Path(a.output);out.mkdir(parents=True,exist_ok=False)
     states={label:json.loads(Path(path).read_text()) for label,path in (v.split('=',1) for v in a.status)}
+    if getattr(a,'probe_index',None):
+        from History.quick_report import attach_offline_probes
+        states={label:attach_offline_probes(state,a.probe_index,label) for label,state in states.items()}
     metrics={label:effective_metrics(s['attempts']) for label,s in states.items()}
     report=dict(time_utc=datetime.now(timezone.utc).isoformat(),arms={},paired={},representation='target trajectory memory',
                 clean_training_only=True,final=all(s['status'] in ('complete','history_abandoned') for s in states.values()))
@@ -141,4 +144,4 @@ def main(a):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--status',action='append',required=True,help='label=/absolute/status.json')
-    p.add_argument('--output',required=True);main(p.parse_args())
+    p.add_argument('--output',required=True);p.add_argument('--probe-index');main(p.parse_args())

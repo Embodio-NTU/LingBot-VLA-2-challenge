@@ -58,7 +58,7 @@ def low_residuals(rows,label):
 
 def write(out,states,metrics):
     import matplotlib.pyplot as plt
-    report=dict(arms={},uniform_probes={},action_loss_ratios=[],low_residual_after300=[])
+    report=dict(arms={},uniform_probes={},probe_errors={},action_loss_ratios=[],low_residual_after300=[])
     figure,axes=plt.subplots(3,2,figsize=(14,12),constrained_layout=True)
     for label,state in states.items():
         rows=effective_history(state['attempts'])
@@ -80,13 +80,17 @@ def write(out,states,metrics):
                     [row[f'history/{injection}_bf16_unchanged_active_fraction'] for row in aggregated],label=label+' active')
             report['low_residual_after300'].extend(low_residuals(aggregated,label))
         uniform={}
-        for row in probe_rows(state):
-            if row['cohort']=='uniform':uniform.setdefault(row['step'],[]).append(row)
         report['uniform_probes'][label]=[]
-        for step,rows in sorted(uniform.items()):
-            if len(rows)!=8 or {row['rank'] for row in rows}!=set(range(8)):raise ValueError('Incomplete uniform probe')
-            report['uniform_probes'][label].append(dict(step=step,n=sum(len(row['action_losses']) for row in rows),
-                mean_action_loss=float(np.mean([value for row in rows for value in row['action_losses']]))))
+        try:
+            for row in probe_rows(state):
+                if row['cohort']=='uniform':uniform.setdefault(row['step'],[]).append(row)
+            for step,rows in sorted(uniform.items()):
+                if len(rows)!=8 or {row['rank'] for row in rows}!=set(range(8)):raise ValueError('Incomplete uniform probe')
+                report['uniform_probes'][label].append(dict(step=step,n=sum(len(row['action_losses']) for row in rows),
+                    mean_action_loss=float(np.mean([value for row in rows for value in row['action_losses']]))))
+            if not uniform:raise ValueError('Uniform checkpoint probes unavailable')
+        except Exception as error:
+            report['probe_errors'][label]=dict(error=repr(error),index=state.get('offline_probe_index'))
         for attempt_index,attempt in enumerate(state['attempts']):
             path=Path(attempt['run'])/'output/perturbation_examples.json'
             if not path.exists():continue
@@ -131,4 +135,6 @@ def write(out,states,metrics):
         stream.write('\n## Dual injection diagnostics\n\n![Residuals](dual_injection_curves.png)\n\n![Fixed uniform probes](uniform_probe_curves.png)\n\n')
         stream.write('Gates start at0.05; W is normally initialized. Active means exclude strict bypass. Centered ratios measure variation across samples. BF16 equality measures rounding, not action equality.\n\n')
         stream.write(f"Injection-step observations after300 with mean residual ratio below0.5%: {len(report['low_residual_after300'])}. Each injection is checked separately. Threshold is diagnostic, not a target to force.\n")
+        stream.write('Fixed probes run offline only at saved8500/9000 checkpoints. Missing or failed diagnostics do not stop training.\n')
+        for label,error in report['probe_errors'].items():stream.write(label+' probe unavailable: '+error['error']+'\n')
     return report

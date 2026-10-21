@@ -229,7 +229,13 @@ B6历史/B7无历史各8×A10080，允许空闲替代节点。预约2026-10-21 0
 
 硬验收包括：真实URDF独立参考FK与两入口逐元素一致；掩码/夹爪计时/扰动的边界和旁路测试；**测试时将两个门控均置0**，真实8k固定初始噪声完整动作FP32≤1e−6/BF16≤1e−3并报告逐元素相等情况；真实训练恢复.05初值；编译与eager的BF16舍入统计一致、残差加法逐元素一致（全有效/半有效/全部旁路）；第50步各层与门控梯度/更新启动；8rank完整DCP及独立RNG恢复；前3批及两次无更新恢复探针逐rank数据/RNG一致；真实WebSocket字段缺失拒绝与使用次数统计。旧实验验收不代替本轮证据。
 
-记录state/动作**各注入点**含/不含旁路的残差/原token范数比、微批内中心化残差比例、g、BF16逐元素加后等于加前的比例、有效帧直方图、各扰动requested/applied触发率、两组动作loss比；300更新后分别标注残差比例仍<.5%的点（含/不含旁路均报告）。保存扰动前后可视化。固定均匀128样本每100步计算动作loss；固定六任务各16个歧义样本（含bell/alarmclock/lift_pot）于8500/9000做正常/off/其他回合/振荡四条件，固定noise/time，报告逐样本配对b−a、c−a、d−a及变化。探针保存/恢复所有训练RNG与模式，不能消耗训练采样流或推进训练计数。
+记录state/动作**各注入点**含/不含旁路的残差/原token范数比、微批内中心化残差比例、g、BF16逐元素加后等于加前的比例、有效帧直方图、各扰动requested/applied触发率、两组动作loss比；300更新后分别标注残差比例仍<.5%的点（含/不含旁路均报告）。保存扰动前后可视化。按8050故障后的最新指令，固定均匀128样本与固定六任务各16个歧义样本（含bell/alarmclock/lift_pot）**只在8500/9000完整checkpoint保存之后，在独立进程离线运行**；取消8050及每100步的训练内探针。歧义样本计算正常/off/其他回合/振荡四条件，固定noise/time，报告逐样本配对b−a、c−a、d−a及变化。前50步验收仍包含数据/RNG一致性、梯度/门控启动、完整保存恢复与模型接入，但不包含固定样本检查。
+
+离线输入与训练同源：`HistoryDataset.__getitem__`调用原dataset的同帧`getdata`，之后调用`VLADataCollatorWithPacking`。关闭图像增强、团队增强、时序扰动及历史丢弃，固定样本清单不变；完整collated batch、供体batch、noise/time、当前/未来教师输入和同源教师target落盘，按文件及tensor内容SHA校验，跨checkpoint复用，禁止手工构造图像或文本序列。正常条件不调用训练扰动器；显式振荡条件独立施加预登记诊断扰动。使用训练构建的模型和完整训练loss forward，在eval/no_grad及BF16 autocast下运行，不用推理server或`probe_action_only`捷径。
+
+`precompute_grid_thw`存在与batch相关的五项缓存，uniform每rank16样本对应3072视觉token，ambiguous每rank12样本对应2304。离线每批清空并在finally恢复`pos_embeds/position_embeddings/cu_seqlens/visual_split_sizes/visual_max_seqlen`，同时核对实际视觉特征数与模型内部生成的图像占位token数；当前三视角policy前缀与未来图像教师监督分开。原8k与旧history10k先跑通同一冻结输入；旧10k按其原3…30/12关节表征从完整驱动目标上下文取历史，不能输入新FK表征。
+
+独立观察器只读checkpoint和训练日志；确认保存后的barrier完成日志、model/optimizer metadata及8份extra_state后才发起检查，运行时再严格验证128+128分片和步数。所有诊断异常写独立error/result/index，不向训练发送信号、不阻止checkpoint保存。报告必须标明缺失/失败，缺失探针不能触发正向信号；成功率和运动指标仍按原预登记规则判断。第二轮8050没有完整checkpoint，因此两组从原8k重跑，旧目录原样保留。
 
 不含旁路的统计在跨rank/微批汇总时按实际active样本数加权；全旁路微批不占分母。含旁路均值覆盖全部样本；中心化仍先在各微批内计算，P95汇总明确是微批P95的均值，不冒充全局分位数。
 

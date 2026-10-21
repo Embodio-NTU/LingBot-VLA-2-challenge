@@ -26,6 +26,25 @@ def clustered_mean(values,clusters):
 
 def probe_rows(status):
     rows={}
+    if 'offline_probe_index' in status:
+        from History.probe_watchdog import effective_checkpoints
+        index=status['offline_probe_index']
+        selected=effective_checkpoints(status)
+        for run in index.get('runs',[]):
+            if run['arm']!=status['probe_arm'] or run['status']!='passed' or selected.get(run['step'])!=run['checkpoint']:
+                continue
+            output=Path(run['output'])
+            if not json.loads((output/'result.json').read_text()).get('passed'):
+                raise ValueError('Offline probe missing successful completion evidence')
+            for path in sorted(output.glob('fixed_probes_rank*.jsonl')):
+                for line in path.read_text().splitlines():
+                    row=json.loads(line)
+                    if not row.get('input_sha256') or row['loss_path']!='full_training_forward' or not row['eval_mode']:
+                        raise ValueError('Offline probe violated frozen full-loss contract')
+                    identity=(row['step'],row['cohort'],row['condition'],row['rank'])
+                    if identity in rows:raise ValueError('Duplicate offline probe evidence')
+                    rows[identity]=row
+        return list(rows.values())
     for attempt in status['attempts']:
         rows={identity:row for identity,row in rows.items() if identity[0]<=attempt['resume_step']}
         for path in sorted((Path(attempt['run'])/'output').glob('fixed_probes_rank*.jsonl')):
@@ -35,6 +54,26 @@ def probe_rows(status):
                 if identity in rows:raise ValueError('Duplicate fixed probe evidence')
                 rows[identity]=row
     return list(rows.values())
+
+
+def attach_offline_probes(status,path,arm):
+    try:
+        index=json.loads(Path(path).read_text())
+    except Exception as error:
+        index=dict(runs=[],errors=[dict(error=repr(error),path=str(path))])
+    return dict(status,offline_probe_index=index,probe_arm=arm)
+
+
+def available_probe_analysis(status):
+    try:
+        report=probe_analysis(probe_rows(status))
+        report['available']=True
+    except Exception as error:
+        report=dict(available=False,signal=False,steps={},growth={},error=repr(error),
+            rule='Unavailable diagnostics cannot trigger the probe continuation signal')
+    report['offline_errors']=status.get('offline_probe_index',{}).get('errors',[])
+    report['failed_runs']=[run for run in status.get('offline_probe_index',{}).get('runs',[]) if run['status']=='failed']
+    return report
 
 
 def probe_analysis(rows,steps=(8500,9000)):
@@ -48,7 +87,7 @@ def probe_analysis(rows,steps=(8500,9000)):
             if len(selected)!=8 or {row['rank'] for row in selected}!=set(range(8)):
                 raise ValueError(f'Missing eight-rank fixed probe at {step}/{condition}')
             for row in selected:
-                signature=(row['manifest_sha256'],row['noise_sha256'],row['time_sha256'])
+                signature=(row['manifest_sha256'],row['noise_sha256'],row['time_sha256'],row.get('input_sha256'))
                 rank=row['rank']
                 if rank in signatures and signatures[rank]!=signature:
                     raise ValueError('Fixed probe manifest/noise/time changed')
@@ -197,7 +236,8 @@ def main(args):
         return [row for row in rows if row['model']==label and row['history_mode']=='normal' and row['k']==k and row['setting']==setting]
     motion={setting:motion_comparison(subset(args.history_label,setting),subset(args.control_label,setting)) for setting in ('clean','randomized')}
     status=json.loads(Path(args.history_status).read_text())
-    probes=probe_analysis(probe_rows(status))
+    if getattr(args,'probe_index',None):status=attach_offline_probes(status,args.probe_index,'history')
+    probes=available_probe_analysis(status)
     decision=continuation_decision(selection,probes,motion)
     dependencies=dependency(rows,args.history_label,args.control_label,20)
     baseline,baseline_motion=baseline_analysis(rows,args.history_label,args.control_label,args.baseline_label)
@@ -212,6 +252,7 @@ def main(args):
     with (out/'README.md').open('a') as stream:
         stream.write('\n## Quick-validation decision\n\n'+decision['reason']+'.\n\n')
         stream.write('Dependency warnings: '+str(dependencies['warning'])+'. Fixed probe signal: '+str(probes['signal'])+'.\n\n')
+        if not probes['available']:stream.write('Fixed probes unavailable: '+probes['error']+'. Training and other decision signals are unaffected.\n\n')
         stream.write('| Checkpoint | Condition − normal | Mean | Episode-cluster95%CI |\n| --- | --- | ---: | --- |\n')
         for step,conditions in probes['steps'].items():
             for condition,result in conditions.items():
@@ -236,4 +277,5 @@ if __name__=='__main__':
     parser.add_argument('--history-label',default='history9k')
     parser.add_argument('--control-label',default='control9k')
     parser.add_argument('--baseline-label',default='baseline8k')
+    parser.add_argument('--probe-index')
     main(parser.parse_args())

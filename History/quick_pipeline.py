@@ -90,7 +90,31 @@ class QuickPipeline(Pipeline):
         arguments=[]
         for arm in ('history','control'):
             arguments+=['--status',arm+'='+self.s['jobs'][f'train{self.stop_step}_{arm}']['status_file']]
+        if self.c.get('probe_service'):arguments+=['--probe-index',self.c['probe_service']['output']+'/index.json']
         return self.result_job('training'+self.label_suffix,'History.report_training',arguments,'v2_training.json')
+
+    def service_probes(self):
+        service=self.c.get('probe_service')
+        if not service:return True
+        if self.s.get('probe_service_failed'):return True
+        try:
+            key='offline_probes'
+            if key not in self.s['jobs']:
+                job=launch(service['node'],['/usr/bin/python3','-m','History.probe_watchdog','--config',service['config']],
+                    service['output']+'_controller.log',self.repo,dict(PYTHONPATH=str(self.repo)))
+                job.update(node=service['node'],output=service['config']);self.s['jobs'][key]=job
+                self.event('independent_probes_started',**job)
+            job=self.s['jobs'][key]
+            result=read(service['node'],service['output']+'/result.json')
+            if result:
+                self.s['probe_service_result']=result
+                return True
+            if not still_running(service['node'],job):raise RuntimeError('Independent probe service exited; see '+job['log'])
+            return False
+        except Exception as error:
+            self.s['probe_service_failed']=repr(error)
+            self.event('independent_probe_error',error=repr(error),training_unaffected=True)
+            return True
 
     def cohort(self,name,phase,ks,seed,modes='normal',arms=('history','control')):
         if name not in self.s['jobs']:self.start_cohort(name,phase,ks,seed,modes,arms)
@@ -109,6 +133,7 @@ class QuickPipeline(Pipeline):
         self.s['extension_not_before']=not_before;self.event('extension_reserved',not_before=not_before)
 
     def advance(self):
+        self.service_probes()
         stage=self.s['stage']
         if stage=='waiting_A':
             gate=read(self.primary,self.c['stage_a_gate'])
@@ -120,6 +145,7 @@ class QuickPipeline(Pipeline):
             if self.start_training():self.s['stage']='B9'
         elif stage in ('B9','B12'):
             if not self.watch_training():return
+            if not self.service_probes():return
             if not self.training_report():return
             if stage=='B9':self.s['training9']=self.s['training']
             self.s['stage']='export';self.event('paired_training_completed',stop_step=self.stop_step)
@@ -140,6 +166,7 @@ class QuickPipeline(Pipeline):
         elif stage=='quick_decision':
             arguments=['--history-status',self.s['jobs']['train9000_history']['status_file'],
                 '--closure-reference',self.c['sidecars']+'/gripper_closure_reference.json']
+            if self.c.get('probe_service'):arguments+=['--probe-index',self.c['probe_service']['output']+'/index.json']
             for name in ('C9','dependency9','baseline9'):arguments+=['--root',self.s['jobs'][name]['root']]
             report=self.result_job('quick9k','History.quick_report',arguments,'quick_validation.json')
             if not report:return
