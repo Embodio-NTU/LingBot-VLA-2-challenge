@@ -1,0 +1,388 @@
+[
+  {
+    "index": 1,
+    "requested_seed": 200001,
+    "seed": 200001,
+    "instruction": "Click the bell with raised round top's top center on the table.",
+    "expert_attempts": [
+      {
+        "seed": 200001,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 63,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 56,
+    "elapsed_s": 19.629702119000285
+  },
+  {
+    "index": 2,
+    "requested_seed": 200101,
+    "seed": 200101,
+    "instruction": "Use the right arm to press the palm-sized bell's top center.",
+    "expert_attempts": [
+      {
+        "seed": 200101,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 64,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 69,
+    "elapsed_s": 18.1177724879999
+  },
+  {
+    "index": 3,
+    "requested_seed": 200201,
+    "seed": 200202,
+    "instruction": "Use the left arm to press the palm-sized bell's top center.",
+    "expert_attempts": [
+      {
+        "seed": 200201,
+        "success": false,
+        "invalid_env": true,
+        "error": "Objects is unstable in seed(200201), unstable objects: spoon"
+      },
+      {
+        "seed": 200202,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 65,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 75,
+    "elapsed_s": 18.040971078999974
+  },
+  {
+    "index": 4,
+    "requested_seed": 200301,
+    "seed": 200301,
+    "instruction": "Use the left arm to press the lightweight bell with smooth surface's top center.",
+    "expert_attempts": [
+      {
+        "seed": 200301,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 62,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 53,
+    "elapsed_s": 17.28347765999979
+  },
+  {
+    "index": 5,
+    "requested_seed": 200401,
+    "seed": 200401,
+    "instruction": "Use the right arm to press the bell with raised round top's top center.",
+    "expert_attempts": [
+      {
+        "seed": 200401,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 400,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 323,
+    "elapsed_s": 82.5062946969997
+  },
+  {
+    "index": 6,
+    "requested_seed": 200501,
+    "seed": 200501,
+    "instruction": "Find the palm-sized bell and click its top center.",
+    "expert_attempts": [
+      {
+        "seed": 200501,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 66,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 23,
+    "elapsed_s": 18.666002623999702
+  },
+  {
+    "index": 7,
+    "requested_seed": 200601,
+    "seed": 200601,
+    "instruction": "Find the smooth metal bell and click its top center.",
+    "expert_attempts": [
+      {
+        "seed": 200601,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 57,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 70,
+    "elapsed_s": 16.610550238000087
+  },
+  {
+    "index": 8,
+    "requested_seed": 200701,
+    "seed": 200701,
+    "instruction": "Click the top center of the lightweight bell with smooth surface.",
+    "expert_attempts": [
+      {
+        "seed": 200701,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 64,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 69,
+    "elapsed_s": 17.699378576000072
+  },
+  {
+    "index": 9,
+    "requested_seed": 200801,
+    "seed": 200801,
+    "instruction": "Click the bell with raised round top's top center on the table.",
+    "expert_attempts": [
+      {
+        "seed": 200801,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 65,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 80,
+    "elapsed_s": 18.353517848000138
+  },
+  {
+    "index": 10,
+    "requested_seed": 200901,
+    "seed": 200901,
+    "instruction": "Use the right arm to press the medium-sized bell's top center.",
+    "expert_attempts": [
+      {
+        "seed": 200901,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 63,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 63,
+    "elapsed_s": 17.425196787999994
+  },
+  {
+    "index": 11,
+    "requested_seed": 201001,
+    "seed": 201001,
+    "instruction": "Use the right arm to press the palm-sized bell's top center.",
+    "expert_attempts": [
+      {
+        "seed": 201001,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 62,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 90,
+    "elapsed_s": 17.90845003300001
+  },
+  {
+    "index": 12,
+    "requested_seed": 201101,
+    "seed": 201101,
+    "instruction": "Click the top center of the blue bell with glossy finish.",
+    "expert_attempts": [
+      {
+        "seed": 201101,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 400,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 143,
+    "elapsed_s": 82.3711293020001
+  },
+  {
+    "index": 13,
+    "requested_seed": 201201,
+    "seed": 201201,
+    "instruction": "Click the lightweight bell with smooth surface's top center on the table.",
+    "expert_attempts": [
+      {
+        "seed": 201201,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 58,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 71,
+    "elapsed_s": 17.41310667899961
+  },
+  {
+    "index": 14,
+    "requested_seed": 201301,
+    "seed": 201301,
+    "instruction": "Find the smooth metal bell and click its top center.",
+    "expert_attempts": [
+      {
+        "seed": 201301,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 64,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 49,
+    "elapsed_s": 17.77277123499971
+  },
+  {
+    "index": 15,
+    "requested_seed": 201401,
+    "seed": 201401,
+    "instruction": "Click the top center of the palm-sized bell.",
+    "expert_attempts": [
+      {
+        "seed": 201401,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 64,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 77,
+    "elapsed_s": 17.363336414000514
+  },
+  {
+    "index": 16,
+    "requested_seed": 201501,
+    "seed": 201501,
+    "instruction": "Use the right arm to press the lightweight bell with smooth surface's top center.",
+    "expert_attempts": [
+      {
+        "seed": 201501,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 400,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 480,
+    "elapsed_s": 77.72633131600014
+  },
+  {
+    "index": 17,
+    "requested_seed": 201601,
+    "seed": 201601,
+    "instruction": "Click the smooth metal bell's top center on the table.",
+    "expert_attempts": [
+      {
+        "seed": 201601,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 65,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 92,
+    "elapsed_s": 17.95525508999981
+  },
+  {
+    "index": 18,
+    "requested_seed": 201701,
+    "seed": 201701,
+    "instruction": "Use the left arm to press the smooth metal bell's top center.",
+    "expert_attempts": [
+      {
+        "seed": 201701,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 65,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 88,
+    "elapsed_s": 17.768944800999634
+  },
+  {
+    "index": 19,
+    "requested_seed": 201801,
+    "seed": 201801,
+    "instruction": "Click the smooth metal bell's top center on the table.",
+    "expert_attempts": [
+      {
+        "seed": 201801,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 62,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 56,
+    "elapsed_s": 17.973199199999726
+  },
+  {
+    "index": 20,
+    "requested_seed": 201901,
+    "seed": 201901,
+    "instruction": "Use the right arm to press the palm-sized bell's top center.",
+    "expert_attempts": [
+      {
+        "seed": 201901,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 400,
+    "native_step_limit": 400,
+    "native_gripper_saturation_commands": 364,
+    "elapsed_s": 79.89482098000008
+  }
+]

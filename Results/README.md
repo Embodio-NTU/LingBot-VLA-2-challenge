@@ -9,6 +9,7 @@
 
 | 路径 | 内容与状态 |
 | --- | --- |
+| [evaluation/prism-s1-step15-colab-20261022/](evaluation/prism-s1-step15-colab-20261022/README.md) | PrismWAM-port step15 Colab G4: randomized/unseen click_bell 16/20; hanging_mug/open_microwave followups in progress; early checkpoint exploratory evaluation |
 | [smoke/input-perturbation-20261021/](smoke/input-perturbation-20261021/README.md) | 状态噪声/丢弃、视觉 token 掩码、相对特征噪声；16 项新增 CPU 测试与 5 项 V6 回归通过，含单进程 DCP 迁移；尚未进行 8 卡训练验证 |
 | [rtc/](rtc/README.md) | RTC/组合推理结项：六任务 A 960回合、k37复核480回合、用户指定RTC240回合；默认组合k35，后续阶段跳过 |
 | [history/](history/README.md) | clean-only 目标轨迹记忆：A验收、B训练进度、旧baseline10k及评测回合复用证据；C/D状态以该索引为准 |

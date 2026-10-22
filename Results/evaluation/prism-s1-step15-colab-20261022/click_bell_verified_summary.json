@@ -1,0 +1,160 @@
+{
+  "task": "click_bell",
+  "configuration": "demo_randomized",
+  "instruction_split": "unseen",
+  "checkpoint_step": 15,
+  "requested_episodes": 20,
+  "successes": 16,
+  "completed_valid": 20,
+  "invalid_env": 0,
+  "runtime_errors": 0,
+  "started_utc": "2026-10-22T21:40:10.841396+00:00",
+  "finished_utc": "2026-10-22T21:56:48.183548+00:00",
+  "success_rate": 0.8,
+  "wilson_95_percent_interval": [
+    58.39825677481064,
+    91.9342337420202
+  ],
+  "action_arrays": 116,
+  "action_shape": [
+    32,
+    14
+  ],
+  "all_predicted_actions_finite": true,
+  "policy_episode_statuses": [
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE",
+    "COMPLETE"
+  ],
+  "latency_s": {
+    "min": 2.6223242400001254,
+    "median": 2.626821560000053,
+    "mean": 2.6406152328447816,
+    "max": 3.3178658599999835
+  },
+  "peak_torch_allocated_GiB": 59.277464866638184,
+  "peak_torch_reserved_GiB": 59.69140625,
+  "peak_sampled_whole_gpu_GiB": 68.1259765625,
+  "native_gripper_saturation_commands": 2391,
+  "expert_rejections": 1,
+  "videos": [
+    {
+      "episode": 1,
+      "frames": 63,
+      "bytes": 61668
+    },
+    {
+      "episode": 2,
+      "frames": 64,
+      "bytes": 42942
+    },
+    {
+      "episode": 3,
+      "frames": 65,
+      "bytes": 60070
+    },
+    {
+      "episode": 4,
+      "frames": 62,
+      "bytes": 68390
+    },
+    {
+      "episode": 5,
+      "frames": 400,
+      "bytes": 273428
+    },
+    {
+      "episode": 6,
+      "frames": 66,
+      "bytes": 46538
+    },
+    {
+      "episode": 7,
+      "frames": 57,
+      "bytes": 40122
+    },
+    {
+      "episode": 8,
+      "frames": 64,
+      "bytes": 42177
+    },
+    {
+      "episode": 9,
+      "frames": 65,
+      "bytes": 58911
+    },
+    {
+      "episode": 10,
+      "frames": 63,
+      "bytes": 56360
+    },
+    {
+      "episode": 11,
+      "frames": 62,
+      "bytes": 51408
+    },
+    {
+      "episode": 12,
+      "frames": 400,
+      "bytes": 277125
+    },
+    {
+      "episode": 13,
+      "frames": 58,
+      "bytes": 41214
+    },
+    {
+      "episode": 14,
+      "frames": 64,
+      "bytes": 63314
+    },
+    {
+      "episode": 15,
+      "frames": 64,
+      "bytes": 41343
+    },
+    {
+      "episode": 16,
+      "frames": 400,
+      "bytes": 369085
+    },
+    {
+      "episode": 17,
+      "frames": 65,
+      "bytes": 259852
+    },
+    {
+      "episode": 18,
+      "frames": 65,
+      "bytes": 56387
+    },
+    {
+      "episode": 19,
+      "frames": 62,
+      "bytes": 41416
+    },
+    {
+      "episode": 20,
+      "frames": 400,
+      "bytes": 419461
+    }
+  ],
+  "scope": "Early step15, one randomly selected task, expert-feasibility screened; not an all-task benchmark"
+}

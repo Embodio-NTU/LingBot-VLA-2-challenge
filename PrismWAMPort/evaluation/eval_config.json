@@ -1,0 +1,33 @@
+{
+  "purpose": "Step-15 engineering smoke only; not a trained-quality benchmark",
+  "source_revision": "d15c2adbd46d39c4c44114aa431dc3dc67125d8d",
+  "adapter_step": 15,
+  "adapter_sha256": "6c68191bee580dfca30a27ea4531372291c0f5b5df02de7421438153333dad2d",
+  "target_accelerator": "G4; verify actual hardware before load",
+  "minimum_free_vram_GiB": 72,
+  "quantization": false,
+  "policy_dtype": "bfloat16",
+  "rgb_vae_dtype": "float32",
+  "clip_dtype": "float16",
+  "teacher_parameter_dtype": "float32, native teacher autocast unchanged",
+  "depth_tokens": 1200,
+  "depth_input": "RGB-estimated raw metric depth, FP16-meter round trip; no simulator depth",
+  "history_frames": 5,
+  "history_stride_native_actions": 4,
+  "action_shape": [
+    32,
+    14
+  ],
+  "execute_actions": 24,
+  "action_start_offset": 1,
+  "denoising_steps": 10,
+  "depth_and_action_sigma_shift": 5.0,
+  "default_task": "adjust_bottle",
+  "default_configuration": "demo_clean",
+  "default_seed": 100001,
+  "max_actions": 400,
+  "max_expert_attempts": 3,
+  "max_policy_chunks": 40,
+  "headless_renderer": "SAPIEN native; GPU preflight passed on Colab G4 RTX PRO6000, full rollout pending",
+  "no_production_gpu_or_training_changes": true
+}

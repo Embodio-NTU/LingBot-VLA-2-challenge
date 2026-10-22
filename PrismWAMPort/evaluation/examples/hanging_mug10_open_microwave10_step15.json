@@ -1,0 +1,133 @@
+{
+  "configuration": "demo_randomized",
+  "instruction_split": "unseen",
+  "checkpoint_step": 15,
+  "adapter_sha256": "6c68191bee580dfca30a27ea4531372291c0f5b5df02de7421438153333dad2d",
+  "created_utc": "2026-10-22T21:51:48.341233+00:00",
+  "expert_precheck": "At most 10 consecutive seeds within each predeclared 100-seed block; preserve every rejection and failure; never replace a failed policy rollout",
+  "episodes": [
+    {
+      "task": "hanging_mug",
+      "task_episode": 1,
+      "seed": 300001,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 2,
+      "seed": 300101,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 3,
+      "seed": 300201,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 4,
+      "seed": 300301,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 5,
+      "seed": 300401,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 6,
+      "seed": 300501,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 7,
+      "seed": 300601,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 8,
+      "seed": 300701,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 9,
+      "seed": 300801,
+      "native_action_limit": 900
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode": 10,
+      "seed": 300901,
+      "native_action_limit": 900
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 1,
+      "seed": 400001,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 2,
+      "seed": 400101,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 3,
+      "seed": 400201,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 4,
+      "seed": 400301,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 5,
+      "seed": 400401,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 6,
+      "seed": 400501,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 7,
+      "seed": 400601,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 8,
+      "seed": 400701,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 9,
+      "seed": 400801,
+      "native_action_limit": 1500
+    },
+    {
+      "task": "open_microwave",
+      "task_episode": 10,
+      "seed": 400901,
+      "native_action_limit": 1500
+    }
+  ],
+  "requested_episodes": 20,
+  "max_policy_chunks": 1010,
+  "max_expert_attempts": 10
+}

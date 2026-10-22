@@ -1,0 +1,209 @@
+{
+  "status": "BOUNDED_INFERENCE_COMPLETE",
+  "scope": "step15 exploratory evaluation, not a trained-quality benchmark",
+  "episodes": [
+    {
+      "index": 0,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 1,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 2,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 3,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 4,
+      "status": "COMPLETE",
+      "chunks": 17
+    },
+    {
+      "index": 5,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 6,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 7,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 8,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 9,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 10,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 11,
+      "status": "COMPLETE",
+      "chunks": 17
+    },
+    {
+      "index": 12,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 13,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 14,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 15,
+      "status": "COMPLETE",
+      "chunks": 17
+    },
+    {
+      "index": 16,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 17,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 18,
+      "status": "COMPLETE",
+      "chunks": 3
+    },
+    {
+      "index": 19,
+      "status": "COMPLETE",
+      "chunks": 17
+    }
+  ],
+  "load_s": 31.271751936999863,
+  "load": {
+    "status": "LOADED_NOT_ROLLOUT_VERIFIED",
+    "step": 15,
+    "run_id": "d8d441a417b242a4bb0680fcd5505d37",
+    "snapshot": "/content/prism_eval_s15/snapshot",
+    "adapter_sha256": "6c68191bee580dfca30a27ea4531372291c0f5b5df02de7421438153333dad2d",
+    "source_checkpoint_state_sha256": "de4dba6c1c94989ca2df6214548c143e17eee965397e333ba801876c475b9ece",
+    "snapshot_files_verified": 8,
+    "tensor_count": 202,
+    "parameters": 29492520,
+    "all_finite": true,
+    "source_files_verified": 19,
+    "exact_source_master_match": null,
+    "frozen_model_strict_load": "PASS",
+    "pentas_gpu_inference": "PENDING",
+    "robotwin_episodes": 0,
+    "t5_load": {
+      "strict": true,
+      "tensor_count": 242,
+      "parameters": 5680910336,
+      "dtype": "bfloat16",
+      "initialization": "meta, strict assign; original BF16 tensors unchanged"
+    },
+    "vae_layout": {
+      "enabled": true,
+      "policy": "frozen_conv3d_channels_last_v1",
+      "conv3d_modules": 61,
+      "input_gradient_fallback": true,
+      "registered_weights_changed": false
+    },
+    "adapter_load": {
+      "strict_adapter_load": true,
+      "parameters_loaded": 202
+    },
+    "moge_load": {
+      "loaded": 337,
+      "explicit_unused": []
+    },
+    "mdm_load": {
+      "loaded": 479,
+      "explicit_unused": [
+        "normal_head.input_blocks.0.bias",
+        "normal_head.input_blocks.0.weight",
+        "normal_head.input_blocks.1.bias",
+        "normal_head.input_blocks.1.weight",
+        "normal_head.input_blocks.2.bias",
+        "normal_head.input_blocks.2.weight",
+        "normal_head.input_blocks.3.bias",
+        "normal_head.input_blocks.3.weight",
+        "normal_head.input_blocks.4.bias",
+        "normal_head.input_blocks.4.weight",
+        "normal_head.output_blocks.4.bias",
+        "normal_head.output_blocks.4.weight",
+        "normal_head.res_blocks.1.0.layers.2.bias",
+        "normal_head.res_blocks.1.0.layers.2.weight",
+        "normal_head.res_blocks.1.0.layers.5.bias",
+        "normal_head.res_blocks.1.0.layers.5.weight",
+        "normal_head.res_blocks.2.0.layers.2.bias",
+        "normal_head.res_blocks.2.0.layers.2.weight",
+        "normal_head.res_blocks.2.0.layers.5.bias",
+        "normal_head.res_blocks.2.0.layers.5.weight",
+        "normal_head.res_blocks.3.0.layers.2.bias",
+        "normal_head.res_blocks.3.0.layers.2.weight",
+        "normal_head.res_blocks.3.0.layers.5.bias",
+        "normal_head.res_blocks.3.0.layers.5.weight",
+        "normal_head.resamplers.0.0.bias",
+        "normal_head.resamplers.0.0.weight",
+        "normal_head.resamplers.0.1.bias",
+        "normal_head.resamplers.0.1.weight",
+        "normal_head.resamplers.1.0.bias",
+        "normal_head.resamplers.1.0.weight",
+        "normal_head.resamplers.1.1.bias",
+        "normal_head.resamplers.1.1.weight",
+        "normal_head.resamplers.2.0.bias",
+        "normal_head.resamplers.2.0.weight",
+        "normal_head.resamplers.2.1.bias",
+        "normal_head.resamplers.2.1.weight",
+        "normal_head.resamplers.3.1.bias",
+        "normal_head.resamplers.3.1.weight"
+      ]
+    },
+    "shared_rgb_depth_blocks": true,
+    "unique_parameter_storage_bytes": 61426032514,
+    "unique_parameter_storage_by_module": {
+      "model": 50769925228,
+      "prefix": 8933334126,
+      "adapter": 6556160,
+      "moge": 418974368,
+      "mdm": 1297242632
+    },
+    "unique_parameter_storage_by_dtype": {
+      "torch.bfloat16": 57938091628,
+      "torch.float32": 2223787284,
+      "torch.float16": 1264153602
+    },
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_total_bytes": 101974081536,
+    "resident_allocated": 61619735040,
+    "resident_reserved": 61819846656
+  },
+  "load_peak_allocated_bytes": 61619735040,
+  "load_peak_reserved_bytes": 61819846656
+}
