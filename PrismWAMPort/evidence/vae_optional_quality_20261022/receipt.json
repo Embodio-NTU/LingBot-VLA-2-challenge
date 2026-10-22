@@ -1,0 +1,268 @@
+{
+  "status": "COMPLETE_OPTIONAL_VAE_QUALITY_ASSESSMENT",
+  "pid": 2254296,
+  "gpu": "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+  "quality": [
+    {
+      "label": "reference_B8",
+      "loss_depth_action": [
+        0.7647076845169067,
+        0.0066535742953419685
+      ],
+      "gradient_norm": 0.049612514674663544
+    },
+    {
+      "label": "repeat_B8",
+      "loss_depth_action": [
+        0.7647076845169067,
+        0.0066535742953419685
+      ],
+      "gradient_norm": 0.049612514674663544,
+      "gradient_vs_reference": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "norm_ratio": 1.0,
+        "cosine": 1.0001567602157593,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "latents_vs_reference": {
+        "condition": {
+          "exact": true,
+          "relative_l2": 0.0,
+          "norm_ratio": 1.0,
+          "cosine": 0.9999758005142212,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "target": {
+          "exact": true,
+          "relative_l2": 0.0,
+          "norm_ratio": 1.0,
+          "cosine": 0.9999279379844666,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      },
+      "loss_relative_difference": [
+        0.0,
+        0.0
+      ],
+      "action_targets_timesteps_masks_exact": true
+    },
+    {
+      "label": "reference_B4",
+      "loss_depth_action": [
+        0.7647076845169067,
+        0.0066535742953419685
+      ],
+      "gradient_norm": 0.04959016293287277,
+      "gradient_vs_reference": {
+        "exact": false,
+        "relative_l2": 0.0031191366724669933,
+        "norm_ratio": 0.9995494484901428,
+        "cosine": 1.0001263618469238,
+        "max_abs": 3.2421667128801346e-05,
+        "finite": true
+      },
+      "latents_vs_reference": {
+        "condition": {
+          "exact": true,
+          "relative_l2": 0.0,
+          "norm_ratio": 1.0,
+          "cosine": 0.9999758005142212,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        "target": {
+          "exact": true,
+          "relative_l2": 0.0,
+          "norm_ratio": 1.0,
+          "cosine": 0.9999279379844666,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      },
+      "loss_relative_difference": [
+        0.0,
+        0.0
+      ],
+      "action_targets_timesteps_masks_exact": true
+    },
+    {
+      "label": "candidate_B8",
+      "loss_depth_action": [
+        0.7644674777984619,
+        0.006654523313045502
+      ],
+      "gradient_norm": 0.048077113926410675,
+      "gradient_vs_reference": {
+        "exact": false,
+        "relative_l2": 0.1508776694536209,
+        "norm_ratio": 0.9690521359443665,
+        "cosine": 0.9888673424720764,
+        "max_abs": 0.0025193553883582354,
+        "finite": true
+      },
+      "latents_vs_reference": {
+        "condition": {
+          "exact": false,
+          "relative_l2": 0.007069110870361328,
+          "norm_ratio": 0.9998053908348083,
+          "cosine": 0.9999542236328125,
+          "max_abs": 0.0390625,
+          "finite": true
+        },
+        "target": {
+          "exact": false,
+          "relative_l2": 0.00632086955010891,
+          "norm_ratio": 0.999884307384491,
+          "cosine": 0.9999082684516907,
+          "max_abs": 0.0546875,
+          "finite": true
+        }
+      },
+      "loss_relative_difference": [
+        -0.0003141157376973025,
+        0.0001426327656997173
+      ],
+      "action_targets_timesteps_masks_exact": true
+    }
+  ],
+  "timing": [
+    {
+      "mode": "reference",
+      "update": 0,
+      "warmup": true,
+      "elapsed_s": 21.042022960959002,
+      "loss": 0.8244004547595978,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.05108864605426788
+      },
+      "peak_allocated": 185345873920,
+      "peak_reserved": 194999484416
+    },
+    {
+      "mode": "reference",
+      "update": 1,
+      "warmup": false,
+      "elapsed_s": 17.31605059397407,
+      "loss": 0.7496044635772705,
+      "optimizer": {
+        "lr": 1e-06,
+        "grad_norm": 0.04605213180184364
+      },
+      "peak_allocated": 185587297792,
+      "peak_reserved": 195003678720
+    },
+    {
+      "mode": "reference",
+      "update": 2,
+      "warmup": false,
+      "elapsed_s": 16.904562673997134,
+      "loss": 1.0680692195892334,
+      "optimizer": {
+        "lr": 1.5e-06,
+        "grad_norm": 0.02933943271636963
+      },
+      "peak_allocated": 185585466368,
+      "peak_reserved": 195003678720
+    },
+    {
+      "mode": "candidate",
+      "update": 0,
+      "warmup": true,
+      "elapsed_s": 14.131710791029036,
+      "loss": 0.824000284075737,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.05126626417040825
+      },
+      "peak_allocated": 185349992448,
+      "peak_reserved": 195003678720
+    },
+    {
+      "mode": "candidate",
+      "update": 1,
+      "warmup": false,
+      "elapsed_s": 13.985666950931773,
+      "loss": 0.7492115870118141,
+      "optimizer": {
+        "lr": 1e-06,
+        "grad_norm": 0.045826371759176254
+      },
+      "peak_allocated": 185584947712,
+      "peak_reserved": 195003678720
+    },
+    {
+      "mode": "candidate",
+      "update": 2,
+      "warmup": false,
+      "elapsed_s": 13.965650379890576,
+      "loss": 1.0679203867912292,
+      "optimizer": {
+        "lr": 1.5e-06,
+        "grad_norm": 0.028860224410891533
+      },
+      "peak_allocated": 185584717824,
+      "peak_reserved": 195003678720
+    }
+  ],
+  "candidate_optional": true,
+  "full_S1_started": false,
+  "source_sha256": "61d01934b19d06e33ecd2bdf78995d2e5f4e67b7f13ad2e001dc5156e0997b97",
+  "manifest_sha256": "16915bb9bdc72e57a82f722ddeeddc82f45540a19997b010577adb0a4eb36ca1",
+  "scope": "eight held-out tasks; quality on eight windows including terminal; timing32 distinct held-out windows; diagnostic weights discarded; no checkpoint",
+  "torch": "2.9.1+cu130",
+  "cudnn": 91300,
+  "heldout_identities": [
+    [
+      "adjust_bottle",
+      18,
+      143
+    ],
+    [
+      "beat_block_hammer",
+      33,
+      37
+    ],
+    [
+      "blocks_ranking_rgb",
+      39,
+      157
+    ],
+    [
+      "blocks_ranking_size",
+      36,
+      468
+    ],
+    [
+      "click_alarmclock",
+      18,
+      29
+    ],
+    [
+      "click_bell",
+      40,
+      28
+    ],
+    [
+      "dump_bin_bigbin",
+      17,
+      315
+    ],
+    [
+      "grab_roller",
+      9,
+      33
+    ]
+  ],
+  "terminal_windows": 3,
+  "means": {
+    "reference": 17.1103066339856,
+    "candidate": 13.975658665411174
+  },
+  "throughput_ratio": 1.2242933978011692,
+  "frozen_unchanged": true
+}

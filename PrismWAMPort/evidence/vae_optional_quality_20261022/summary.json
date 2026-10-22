@@ -1,0 +1,122 @@
+{
+  "means": {
+    "reference": 17.1103066339856,
+    "candidate": 13.975658665411174
+  },
+  "throughput_ratio": 1.2242933978011692,
+  "quality": [
+    {
+      "label": "reference_B8",
+      "loss_depth_action": [
+        0.7647076845169067,
+        0.0066535742953419685
+      ]
+    },
+    {
+      "label": "repeat_B8",
+      "loss_depth_action": [
+        0.7647076845169067,
+        0.0066535742953419685
+      ],
+      "loss_relative_difference": [
+        0.0,
+        0.0
+      ],
+      "gradient": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "norm_ratio": 1.0,
+        "max_abs": 0.0,
+        "finite": true,
+        "cosine_from_norms": 1.0
+      },
+      "condition": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "norm_ratio": 1.0,
+        "max_abs": 0.0,
+        "finite": true,
+        "cosine_from_norms": 1.0
+      },
+      "target": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "norm_ratio": 1.0,
+        "max_abs": 0.0,
+        "finite": true,
+        "cosine_from_norms": 1.0
+      }
+    },
+    {
+      "label": "reference_B4",
+      "loss_depth_action": [
+        0.7647076845169067,
+        0.0066535742953419685
+      ],
+      "loss_relative_difference": [
+        0.0,
+        0.0
+      ],
+      "gradient": {
+        "exact": false,
+        "relative_l2": 0.0031191366724669933,
+        "norm_ratio": 0.9995494484901428,
+        "max_abs": 3.2421667128801346e-05,
+        "finite": true,
+        "cosine_from_norms": 0.9999952348445929
+      },
+      "condition": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "norm_ratio": 1.0,
+        "max_abs": 0.0,
+        "finite": true,
+        "cosine_from_norms": 1.0
+      },
+      "target": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "norm_ratio": 1.0,
+        "max_abs": 0.0,
+        "finite": true,
+        "cosine_from_norms": 1.0
+      }
+    },
+    {
+      "label": "candidate_B8",
+      "loss_depth_action": [
+        0.7644674777984619,
+        0.006654523313045502
+      ],
+      "loss_relative_difference": [
+        -0.0003141157376973025,
+        0.0001426327656997173
+      ],
+      "gradient": {
+        "exact": false,
+        "relative_l2": 0.1508776694536209,
+        "norm_ratio": 0.9690521359443665,
+        "max_abs": 0.0025193553883582354,
+        "finite": true,
+        "cosine_from_norms": 0.9887486441434344
+      },
+      "condition": {
+        "exact": false,
+        "relative_l2": 0.007069110870361328,
+        "norm_ratio": 0.9998053908348083,
+        "max_abs": 0.0390625,
+        "finite": true,
+        "cosine_from_norms": 0.9999750279123177
+      },
+      "target": {
+        "exact": false,
+        "relative_l2": 0.00632086955010891,
+        "norm_ratio": 0.999884307384491,
+        "max_abs": 0.0546875,
+        "finite": true,
+        "cosine_from_norms": 0.9999800276858066
+      }
+    }
+  ],
+  "cosine_method": "Derived from saved relative L2 e and norm ratio q: (1+q*q-e*e)/(2*q); original FP32 dot cosines show rounding error for long vectors. Approximate values, no extra GPU run."
+}
