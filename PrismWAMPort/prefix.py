@@ -76,7 +76,7 @@ def load_reference(package,export,device):
 
 
 class FrozenPrefix(nn.Module):
-    def __init__(self,reference):
+    def __init__(self,reference,*,optimize_patch=False):
         super().__init__()
         flow=copy.copy(reference)
         flow._modules=dict(reference._modules)
@@ -87,6 +87,9 @@ class FrozenPrefix(nn.Module):
         wrapper._modules=dict(wrapper._modules)
         del wrapper._modules['qwen_expert']
         wrapper.qwen_expert=types.SimpleNamespace(model=None)
+        if optimize_patch:
+            from prefix_patch import install_frozen_patch_projection
+            install_frozen_patch_projection(wrapper)
         flow.qwenvl_with_expert=wrapper
         flow._parameters={k:v for k,v in reference._parameters.items()}
         if any(p.is_meta for p in flow.parameters()):

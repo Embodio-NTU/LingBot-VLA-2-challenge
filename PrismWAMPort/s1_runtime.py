@@ -12,7 +12,7 @@ from s1_cache import TextCache
 
 
 class S1Runtime:
-    def __init__(self,root,prefix_export,device):
+    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True):
         root=Path(root);package=root/'reference/formal-10500-utils'
         _,Config,_=import_source(package)
         from lingbotvla.data.vla_data.utils import FeatureTransform
@@ -28,7 +28,7 @@ class S1Runtime:
             build_processor(str(package/'model_assets')),chunk_size=cfg.chunk_size,norm_stats_path=str(norm))
         self.resize=Resize((data.img_size,data.img_size))
         reference,_=load_reference(package,prefix_export,device)
-        self.prefix=FrozenPrefix(reference);del reference
+        self.prefix=FrozenPrefix(reference,optimize_patch=optimize_prefix_patch);del reference
         release=root/'weights/THUSI-Lab/PrismWAM-Star/robotwin'
         if sha256(release/'action_stats.pt')!=STATS_SHA256:raise ValueError('Released Star action stats changed')
         self.stats=ActionStatistics.load(release/'action_stats.pt',14)

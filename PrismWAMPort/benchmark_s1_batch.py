@@ -9,7 +9,10 @@ def main():
     for name in ('root','manifest','prefix-export','ready-receipt','out','gpu','lock-root'):
         p.add_argument('--'+name,required=True)
     p.add_argument('--exclude-gpu',required=True)
+    p.add_argument('--batches',type=int,nargs='+',choices=(1,2,4),default=[1,2,4])
     a=p.parse_args()
+    if a.batches != sorted(set(a.batches)):
+        p.error('--batches must be distinct and increasing')
     assert a.gpu!=a.exclude_gpu
     assert json.loads(Path(a.ready_receipt).read_text())['status'] in ('COMPLETE','PASS_CACHE_MANIFEST_MODEL_COMPATIBILITY')
     out=Path(a.out);out.mkdir(exist_ok=False,parents=True)
@@ -101,7 +104,7 @@ def main():
     deadline=time.monotonic()+600
     previous_peak=None;baseline=torch.cuda.memory_allocated()
     try:
-        for batch in (1,2,4):
+        for batch in a.batches:
             if time.monotonic()>deadline:report['stop_reason']='ten-minute measured-test budget';break
             free,total=torch.cuda.mem_get_info()
             if previous_peak is not None and baseline+2.5*max(0,previous_peak-baseline)>.8*total:

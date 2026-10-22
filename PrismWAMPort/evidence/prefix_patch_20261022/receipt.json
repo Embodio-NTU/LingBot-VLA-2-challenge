@@ -1,0 +1,258 @@
+{
+  "status": "PASS_EXACT_PREFIX_OPTIMIZATION",
+  "optimizer_updates": 0,
+  "full_training_started": false,
+  "world_size": 1,
+  "source_hashes": {
+    "profile_prefix.py": "23182525a5e4c1d981f1717d81a3e6270aa5548746cfc26a6f4285300ffd58af",
+    "s1_runtime.py": "53a99df8328c2425f3bf7d671d1e3b7b3a14d2ed0d4107af1e15d1003b328a08",
+    "prefix_patch.py": "e1ed44e2183f338d73e2d22857b53ee3dc804ff3d1396b837f66ef920fd278c9",
+    "prefix.py": "912d4384614fc70718ed9164867317b1c36da27979b2387d5aa56ea584ac6686"
+  },
+  "timings": {
+    "B1_original": {
+      "samples": [
+        {
+          "warmup": true,
+          "preparation_wall_s": 0.004169193096458912,
+          "prefix_wall_s": 2.686431194888428,
+          "prefix_cuda_event_ms": 2686.354736328125
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.0036473798099905252,
+          "prefix_wall_s": 2.703987091081217,
+          "prefix_cuda_event_ms": 2703.922607421875
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.00423273304477334,
+          "prefix_wall_s": 2.7174819940701127,
+          "prefix_cuda_event_ms": 2717.416748046875
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.004266602918505669,
+          "prefix_wall_s": 2.677707119146362,
+          "prefix_cuda_event_ms": 2677.64697265625
+        }
+      ],
+      "peak_allocated_bytes": 60162239488,
+      "peak_reserved_bytes": 60309897216
+    },
+    "B1_optimized": {
+      "samples": [
+        {
+          "warmup": true,
+          "preparation_wall_s": 0.004144623875617981,
+          "prefix_wall_s": 0.18688328401185572,
+          "prefix_cuda_event_ms": 186.84800720214844
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.003791989991441369,
+          "prefix_wall_s": 0.18711698707193136,
+          "prefix_cuda_event_ms": 187.08221435546875
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.003345437813550234,
+          "prefix_wall_s": 0.18703218596056104,
+          "prefix_cuda_event_ms": 186.99766540527344
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.003695680061355233,
+          "prefix_wall_s": 0.1871508047915995,
+          "prefix_cuda_event_ms": 187.0984344482422
+        }
+      ],
+      "peak_allocated_bytes": 60162239488,
+      "peak_reserved_bytes": 60309897216
+    },
+    "B4_original": {
+      "samples": [
+        {
+          "warmup": true,
+          "preparation_wall_s": 0.014577818801626563,
+          "prefix_wall_s": 10.312148435041308,
+          "prefix_cuda_event_ms": 10312.0234375
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.01377465482801199,
+          "prefix_wall_s": 10.20853505609557,
+          "prefix_cuda_event_ms": 10208.421875
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.012809850042685866,
+          "prefix_wall_s": 10.2468920359388,
+          "prefix_cuda_event_ms": 10246.7783203125
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.011992685962468386,
+          "prefix_wall_s": 10.282221900997683,
+          "prefix_cuda_event_ms": 10282.0966796875
+        }
+      ],
+      "peak_allocated_bytes": 60735050752,
+      "peak_reserved_bytes": 61335404544
+    },
+    "B4_optimized": {
+      "samples": [
+        {
+          "warmup": true,
+          "preparation_wall_s": 0.013583004008978605,
+          "prefix_wall_s": 0.19420821499079466,
+          "prefix_cuda_event_ms": 194.17494201660156
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.0126656589563936,
+          "prefix_wall_s": 0.1991137422155589,
+          "prefix_cuda_event_ms": 199.08018493652344
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.01724865287542343,
+          "prefix_wall_s": 0.19436780619435012,
+          "prefix_cuda_event_ms": 194.33453369140625
+        },
+        {
+          "warmup": false,
+          "preparation_wall_s": 0.012714199023321271,
+          "prefix_wall_s": 0.19397445395588875,
+          "prefix_cuda_event_ms": 193.94374084472656
+        }
+      ],
+      "peak_allocated_bytes": 60735050752,
+      "peak_reserved_bytes": 61335404544
+    }
+  },
+  "parity": {
+    "1": {
+      "hidden_exact": true,
+      "hidden_max_abs_difference": 0.0,
+      "mask_exact": true,
+      "kv_layers": 36,
+      "kv_exact": true
+    },
+    "4": {
+      "hidden_exact": true,
+      "hidden_max_abs_difference": 0.0,
+      "mask_exact": true,
+      "kv_layers": 36,
+      "kv_exact": true
+    }
+  },
+  "identities": [
+    [
+      "adjust_bottle",
+      0,
+      139
+    ],
+    [
+      "beat_block_hammer",
+      5,
+      0
+    ],
+    [
+      "blocks_ranking_rgb",
+      2,
+      231
+    ],
+    [
+      "blocks_ranking_size",
+      4,
+      444
+    ]
+  ],
+  "cudnn": {
+    "enabled": true,
+    "available": true,
+    "version": 91300,
+    "deterministic": true
+  },
+  "input_shapes_B1": {
+    "images": [
+      1,
+      3,
+      256,
+      1536
+    ],
+    "img_masks": [
+      1,
+      3
+    ],
+    "lang_tokens": [
+      1,
+      72
+    ],
+    "lang_masks": [
+      1,
+      72
+    ],
+    "image_grid_thw": [
+      1,
+      3,
+      3
+    ]
+  },
+  "input_shapes_B4": {
+    "images": [
+      4,
+      3,
+      256,
+      1536
+    ],
+    "img_masks": [
+      4,
+      3
+    ],
+    "lang_tokens": [
+      4,
+      72
+    ],
+    "lang_masks": [
+      4,
+      72
+    ],
+    "image_grid_thw": [
+      4,
+      3,
+      3
+    ]
+  },
+  "zero_gate_and_backward": [
+    {
+      "identity": [
+        "adjust_bottle",
+        0,
+        139
+      ],
+      "zero_gate_predictions_exact": [
+        true,
+        true
+      ],
+      "loss": 0.3183658719062805,
+      "all_adapter_gradients_finite": true,
+      "frozen_gradients_absent": true
+    },
+    {
+      "identity": [
+        "beat_block_hammer",
+        5,
+        0
+      ],
+      "zero_gate_predictions_exact": [
+        true,
+        true
+      ],
+      "loss": 0.43975913524627686,
+      "all_adapter_gradients_finite": true,
+      "frozen_gradients_absent": true
+    }
+  ]
+}

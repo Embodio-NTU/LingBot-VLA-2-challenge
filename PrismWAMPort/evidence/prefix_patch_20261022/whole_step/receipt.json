@@ -1,0 +1,274 @@
+{
+  "status": "PASS_BOUNDED_SINGLE_GPU_BATCH_TEST",
+  "gpu_uuid": "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+  "pid": 2220964,
+  "world_size_measured": 1,
+  "production_world_size": 4,
+  "production_global_batch": 64,
+  "local_examples_per_update": 16,
+  "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
+  "source_manifest_sha256": "fc25e4e72946f80ed1cb4fdd0366bcd4a0b24b7673e3539516f698b57b7087d6",
+  "stages": {
+    "prefix": "batched",
+    "rgb_prefill": "batched",
+    "clip": "serial released B1 helper",
+    "condition_vae": "serial released B1 helper",
+    "rgb_and_target_vaes": "batched API; implementation may loop"
+  },
+  "encoded_feature_cache": false,
+  "text_cache": "exact-prompt CPU LRU256MiB",
+  "disk_scope": "real HDF5/JPEG decode and augmentation; OS page cache is not flushed, not cold-storage bandwidth",
+  "optimizer_scope": "one local rank of four: sixteen samples per optimizer step; distributed allreduce not timed",
+  "initialization": "diagnostic gates0.01 to exercise VLM paths; weights/outputs never used as a training checkpoint",
+  "rows": [
+    {
+      "batch": 1,
+      "mode": "resident_inputs",
+      "local_accumulation": 16,
+      "local_examples": 16,
+      "production_global_batch_if_four_ranks": 64,
+      "elapsed_s": 21.631140039069578,
+      "samples_per_s": 0.7396743755114725,
+      "stages_s": {
+        "prefix": 3.2891480706166476,
+        "rgb_vae": 0.3464997480623424,
+        "clip_serial": 0.17146692448295653,
+        "condition_vae_serial": 0.371875170385465,
+        "target_depth_vae": 1.7529132049530745,
+        "text_state": 0.22176278824917972,
+        "rgb_prefill": 1.209972642827779,
+        "flow_masks": 0.012677870923653245,
+        "io_augmentation": 0.0001393535640090704,
+        "encoders_prefill": 7.393050142098218,
+        "forward": 2.6290514054708183,
+        "backward": 5.728898535715416,
+        "optimizer": 3.39130730018951
+      },
+      "loss": 0.712004092609277,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.03941848874092102
+      },
+      "peak_allocated": 76808796160,
+      "peak_reserved": 77988888576,
+      "process_peak_MiB": 75028
+    },
+    {
+      "batch": 1,
+      "mode": "real_file_decode",
+      "local_accumulation": 16,
+      "local_examples": 16,
+      "production_global_batch_if_four_ranks": 64,
+      "elapsed_s": 19.382485046051443,
+      "samples_per_s": 0.825487545172103,
+      "stages_s": {
+        "prefix": 3.2805686108767986,
+        "rgb_vae": 0.33938102633692324,
+        "clip_serial": 0.17193044302985072,
+        "condition_vae_serial": 0.3653993357438594,
+        "target_depth_vae": 1.7368348941672593,
+        "text_state": 0.006631714524701238,
+        "rgb_prefill": 1.2143899819348007,
+        "flow_masks": 0.01269159116782248,
+        "io_augmentation": 1.7610799768008292,
+        "encoders_prefill": 7.130131648620591,
+        "forward": 2.6079945692326874,
+        "backward": 5.730015398701653,
+        "optimizer": 0.007247176021337509
+      },
+      "loss": 0.712004092609277,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.03941848874092102
+      },
+      "peak_allocated": 76806651904,
+      "peak_reserved": 77988888576,
+      "process_peak_MiB": 75196
+    },
+    {
+      "batch": 4,
+      "mode": "resident_inputs",
+      "local_accumulation": 4,
+      "local_examples": 16,
+      "production_global_batch_if_four_ranks": 64,
+      "elapsed_s": 10.404404975939542,
+      "samples_per_s": 1.5378101906836976,
+      "stages_s": {
+        "prefix": 0.8331097590271384,
+        "rgb_vae": 0.332942666253075,
+        "clip_serial": 0.16361190285533667,
+        "condition_vae_serial": 0.3618211867287755,
+        "target_depth_vae": 1.7387742560822517,
+        "text_state": 0.0031929409597069025,
+        "rgb_prefill": 0.9900189752224833,
+        "flow_masks": 0.00855481089092791,
+        "io_augmentation": 3.067986108362675e-05,
+        "encoders_prefill": 4.434970248024911,
+        "forward": 1.7862009301315993,
+        "backward": 3.514035461936146,
+        "optimizer": 0.007967573823407292
+      },
+      "loss": 0.7117395401000977,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.03906741738319397
+      },
+      "peak_allocated": 123248736768,
+      "peak_reserved": 128899350528,
+      "process_peak_MiB": 123748
+    },
+    {
+      "batch": 4,
+      "mode": "real_file_decode",
+      "local_accumulation": 4,
+      "local_examples": 16,
+      "production_global_batch_if_four_ranks": 64,
+      "elapsed_s": 12.122086228104308,
+      "samples_per_s": 1.3199048166234775,
+      "stages_s": {
+        "prefix": 0.8292427361011505,
+        "rgb_vae": 0.3417214748915285,
+        "clip_serial": 0.1644482461269945,
+        "condition_vae_serial": 0.361328539904207,
+        "target_depth_vae": 1.7404850260354578,
+        "text_state": 0.003231803886592388,
+        "rgb_prefill": 0.9902741580735892,
+        "flow_masks": 0.008360585197806358,
+        "io_augmentation": 1.7700416068546474,
+        "encoders_prefill": 4.439830678049475,
+        "forward": 1.783116308040917,
+        "backward": 3.5136364698410034,
+        "optimizer": 0.007660208968445659
+      },
+      "loss": 0.7117395401000977,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.03906741738319397
+      },
+      "peak_allocated": 123245140480,
+      "peak_reserved": 128899350528,
+      "process_peak_MiB": 123748
+    }
+  ],
+  "correctness": {
+    "B1_original_targets_exact": true,
+    "B1_original_timesteps_exact": true,
+    "B1_original_loss_abs_difference": 0.0,
+    "1": {
+      "batch": 1,
+      "timesteps_exact": true,
+      "target_max_abs_difference": [
+        0.0,
+        0.0
+      ],
+      "masks_exact": true,
+      "mean_single_loss": 0.3175404965877533,
+      "batched_loss": 0.3175404965877533,
+      "loss_relative_difference": 0.0,
+      "all_adapter_gradients_finite": true,
+      "frozen_gradients_absent": true
+    },
+    "4": {
+      "batch": 4,
+      "timesteps_exact": true,
+      "target_max_abs_difference": [
+        0.0,
+        0.0
+      ],
+      "masks_exact": true,
+      "mean_single_loss": 0.5490738414227962,
+      "batched_loss": 0.5491905212402344,
+      "loss_relative_difference": 0.000212502961597619,
+      "all_adapter_gradients_finite": true,
+      "frozen_gradients_absent": true
+    }
+  },
+  "initial_file_decode_augmentation_s": 1.7820036709308624,
+  "identities": [
+    [
+      "adjust_bottle",
+      0,
+      139
+    ],
+    [
+      "beat_block_hammer",
+      5,
+      0
+    ],
+    [
+      "blocks_ranking_rgb",
+      2,
+      231
+    ],
+    [
+      "blocks_ranking_size",
+      4,
+      444
+    ],
+    [
+      "click_alarmclock",
+      20,
+      0
+    ],
+    [
+      "click_bell",
+      22,
+      38
+    ],
+    [
+      "dump_bin_bigbin",
+      29,
+      173
+    ],
+    [
+      "grab_roller",
+      21,
+      0
+    ],
+    [
+      "handover_block",
+      40,
+      139
+    ],
+    [
+      "handover_mic",
+      48,
+      224
+    ],
+    [
+      "hanging_mug",
+      8,
+      0
+    ],
+    [
+      "lift_pot",
+      2,
+      58
+    ],
+    [
+      "move_can_pot",
+      4,
+      150
+    ],
+    [
+      "move_pillbottle_pad",
+      16,
+      0
+    ],
+    [
+      "move_playingcard_away",
+      15,
+      58
+    ],
+    [
+      "move_stapler_pad",
+      32,
+      159
+    ]
+  ],
+  "terminal_examples": 6,
+  "model_load_and_resident_setup_s": 50.15901502012275,
+  "largest_tested_batch": 4,
+  "best_real_file_batch": 4,
+  "long_S1_started": false
+}

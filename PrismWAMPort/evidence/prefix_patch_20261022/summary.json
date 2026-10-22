@@ -1,0 +1,58 @@
+{
+  "status": "PASS_LOCALIZED_EXACT_PREFIX_FIX",
+  "cause": "PyTorch2.9.1 disables cuDNN for contiguous BF16 Conv3D with cuDNN9.8-9.14; fallback initializes every patch/output-channel scalar separately",
+  "source_guard": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/Convolution.cpp#L386-L406",
+  "fallback_source": "https://github.com/pytorch/pytorch/blob/v2.9.1/aten/src/ATen/native/cuda/NaiveDilatedConvolution.cu#L249-L292",
+  "fix": "For already-extracted non-overlapping patches, batch the same bias-plus-GEMM using torch.baddbmm; preserve original weights, BF16 accumulation, FP32 attention, masks, positions and augmentations",
+  "prefix_seconds": {
+    "B1_original": 2.699725401432564,
+    "B1_optimized": 0.18709999260803065,
+    "B4_original": 10.24588299767735,
+    "B4_optimized": 0.1958186674552659
+  },
+  "prefix_B1_speedup": 14.429318589490352,
+  "prefix_B4_speedup": 52.32332101339617,
+  "prefix_timing_repetitions": "one warmup plus three measured calls per mode/batch; CUDA events and synchronized wall times",
+  "whole_step": [
+    {
+      "batch": 1,
+      "before_seconds": 60.52844230993651,
+      "after_seconds": 19.382485046051443,
+      "speedup": 3.1228422034700465,
+      "loss_exact": true,
+      "gradient_norm_and_lr_exact": true
+    },
+    {
+      "batch": 4,
+      "before_seconds": 53.19243346597068,
+      "after_seconds": 12.122086228104308,
+      "speedup": 4.38805932122866,
+      "loss_exact": true,
+      "gradient_norm_and_lr_exact": true
+    }
+  ],
+  "whole_step_scope": "one single-GPU update per mode at16 local examples, global64-compatible accumulation; actual I/O and optimizer; distributed allreduce excluded",
+  "whole_step_caveats": "OS page cache not flushed; per-microstep memory polling included; first resident optimizer includes lazy initialization",
+  "correctness": [
+    "B1 and B4 hidden/mask/all36KV tensors bit-exact on four distinct real observations",
+    "Installed optimized FrozenPrefix matches original sample_actions prefix exactly and leaves reference method unchanged",
+    "Early and terminal windows have exact zero-gate predictions, finite adapter gradients and no frozen gradients",
+    "Whole-step losses/gradient norms/LR match pre-fix receipts exactly"
+  ],
+  "alternative": "channels_last_3d is fast but patch maximum difference0.015625, relativeL2=7.58754e-5,0.0278473% elements differ; retain the exact batched GEMM",
+  "rejected_linear_candidate": "An all-patches F.linear changed BF16 reduction layout and failed full-prefix exactness (max hidden difference0.9375); not adopted",
+  "original_trace": {
+    "remote_path": "<SIM_ROOT>/results/prefix_profile_initial_v1/trace.json",
+    "bytes": 10394567518,
+    "aggregation_stopped_after_export": true,
+    "summary": "streaming_summary.tsv",
+    "note": "Profiler instrumentation inflates observed durations; use non-profiled timing receipts. Large trace remains remote, outside Git."
+  },
+  "cpu_tests": 34,
+  "production_world_size": 4,
+  "production_microbatch": 1,
+  "production_global_batch": 64,
+  "full_S1_started": false,
+  "original_inference_unchanged": true,
+  "source_provenance_includes_prefix_patch": true
+}

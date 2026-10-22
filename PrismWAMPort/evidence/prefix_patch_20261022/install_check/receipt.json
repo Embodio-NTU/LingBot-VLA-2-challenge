@@ -1,0 +1,24 @@
+{
+  "hidden_exact": true,
+  "kv_exact": true,
+  "prefix_shape": [
+    1,
+    286,
+    2560
+  ],
+  "unmasked_tokens": [
+    233
+  ],
+  "cache_layers": 36,
+  "reference": "original sample_actions prefix fill at matching BF16 precision/backend; no suffix executed",
+  "status": "PASS_INSTALLED_PREFIX_REFERENCE_PARITY",
+  "original_reference_method_unchanged": true,
+  "parameter_objects_shared": true,
+  "optimizer_updates": 0,
+  "source_hashes": {
+    "prefix.py": "443bea8cb48a86c1a6c42ad4139fef53960e010dce3285bbd5f0d4d004786fb9",
+    "prefix_patch.py": "bb6390b632e3169b277810dc7559131c1c1d6a0ca0305be2bb18397120ec80a8",
+    "s1_runtime.py": "9aacc0112dcb642063d6324f409a5f1eda889d9d704e4b1703f83d6fde873765",
+    "s1_train.py": "d01edb3b375546bbb50323747a435599739e104f80afbbcb751e985868fe0821"
+  }
+}

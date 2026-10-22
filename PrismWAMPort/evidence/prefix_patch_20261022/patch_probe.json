@@ -1,0 +1,75 @@
+{
+  "environment": {
+    "torch": "2.9.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 91300,
+    "cudnn_enabled": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "deterministic_algorithms": true,
+    "input_dtype": "torch.bfloat16",
+    "weight_dtype": "torch.bfloat16",
+    "input_strides": [
+      1536,
+      512,
+      256,
+      16,
+      1
+    ],
+    "channels_last_strides": [
+      1536,
+      1,
+      768,
+      48,
+      3
+    ]
+  },
+  "batched_gemm": {
+    "exact": true,
+    "max_abs": 0.0,
+    "fraction_different": 0.0,
+    "relative_l2": 0.0,
+    "timings": [
+      {
+        "warmup": true,
+        "seconds": 0.0018460091669112444
+      },
+      {
+        "warmup": false,
+        "seconds": 0.00018545100465416908
+      },
+      {
+        "warmup": false,
+        "seconds": 0.00013704109005630016
+      },
+      {
+        "warmup": false,
+        "seconds": 0.00012890109792351723
+      }
+    ]
+  },
+  "channels_last_3d": {
+    "exact": false,
+    "max_abs": 0.015625,
+    "fraction_different": 0.000278472900390625,
+    "relative_l2": 7.587543950648978e-05,
+    "timings": [
+      {
+        "warmup": true,
+        "seconds": 0.1244115550071001
+      },
+      {
+        "warmup": false,
+        "seconds": 0.0003061220049858093
+      },
+      {
+        "warmup": false,
+        "seconds": 0.00016197096556425095
+      },
+      {
+        "warmup": false,
+        "seconds": 0.00015943078324198723
+      }
+    ]
+  }
+}

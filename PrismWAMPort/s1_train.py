@@ -59,7 +59,8 @@ def main():
     provenance={'data_manifest':sha256(a.manifest),'config':config.as_dict(),
                 'photo_config':sha256(Path(__file__).with_name('s1_photometric.json')),
                 'source':{f.name:sha256(f) for f in [*Path(__file__).parent.glob('s1_*.py'),
-                    Path(__file__).with_name('adapter.py'),Path(__file__).with_name('prefix.py')]},
+                    Path(__file__).with_name('adapter.py'),Path(__file__).with_name('prefix.py'),
+                    Path(__file__).with_name('prefix_patch.py')]},
                 'augmentation_source':sha256(Path(__file__).parent.parent/'Augmentation/V6/augment.py'),
                 'star_stats':sha256(root/'weights/THUSI-Lab/PrismWAM-Star/robotwin/action_stats.pt'),
                 'prefix_manifest':sha256(Path(a.prefix_export)/'manifest.json')}

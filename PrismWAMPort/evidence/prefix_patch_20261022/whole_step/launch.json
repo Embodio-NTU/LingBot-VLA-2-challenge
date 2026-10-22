@@ -1,0 +1,7 @@
+{
+  "pid": 2220964,
+  "gpu_uuid": "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+  "excluded_finalizer_gpu": "GPU-69267ce8-0a02-31e0-5e91-01f4ef73f477",
+  "lock_held": true,
+  "started_unix": 1792678737.5639083
+}
