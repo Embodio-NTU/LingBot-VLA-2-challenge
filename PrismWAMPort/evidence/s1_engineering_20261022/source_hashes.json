@@ -34,6 +34,6 @@
   "test_adapter.py": "60cf0de78e4d43d0fad5a3cce25d2a68750884248b33700a34e00fdf482cb267",
   "test_s1.py": "b159a4879a3d6f3af78d82df629411c352b61d4d309dff166a4700b90218ca39",
   "test_stage_clean.py": "c5cbcd2b9a2ab088bfc815f346bb368f1dfd1ca7827258b2e9fc2cbdfd539964",
-  "verify_depth_cache.py": "07cf5adf0958bc63220250ec190b81b4a534382688a9dad39dfdbfb452ae0781",
+  "verify_depth_cache.py": "290124143427dce55199bc0431dfe4345771e10be84189b75fa5b09421e6c6f3",
   "verify_resume_state.py": "fd7dc59528070fcef3f7c977d47c5484ee87219c514c461d90e105fcc1937274"
 }

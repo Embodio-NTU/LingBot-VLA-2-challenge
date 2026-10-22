@@ -1,0 +1,274 @@
+{
+  "status": "PASS_EXACT_1200_PILOT_REUSE",
+  "episodes": 32,
+  "views": 20916,
+  "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
+  "recipe": {
+    "version": "raw_moge2_mdm_metric_v1",
+    "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+    "num_tokens": 1200,
+    "batch_size": 16,
+    "resolution_level": 3,
+    "rgb_decoder": "official XPolicyLab legacy helper, no extra channel swap",
+    "input_hw": [
+      240,
+      320
+    ],
+    "intrinsics": "original per-frame normalized K; MDM output point construction only",
+    "fov": "MoGe estimated, unchanged original pipeline",
+    "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+    "mdm_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+    "worker_source_sha256": "54116123bedc8621f1481d3ff1775df2df279801a5032382f95b26b8139994f7",
+    "decoder_source_sha256": "e044e627eb2677907e9227eda8458c857208913bd484c5e922b53025010eef0b",
+    "precision": "FP32 parameters, source MoGe FP16 / MDM BF16 autocast, FP16 raw meters on disk",
+    "calibration": "none; raw versioned outputs retained for later optional correction",
+    "ground_truth_depth_used": false
+  },
+  "both_teacher_files_rehashed": true,
+  "all_32_source_output_hashes_verified": true,
+  "schema_verified": true,
+  "pilot_256_outputs_reused": false,
+  "pilot_clipping_by_camera": {
+    "head": {
+      "pixels": 535449600,
+      "above_1_5m": 52528547,
+      "fraction_above_1_5m": 0.09810175784985178
+    },
+    "left": {
+      "pixels": 535449600,
+      "above_1_5m": 210943179,
+      "fraction_above_1_5m": 0.39395524620804645
+    },
+    "right": {
+      "pixels": 535449600,
+      "above_1_5m": 169151939,
+      "fraction_above_1_5m": 0.31590636915220405
+    }
+  },
+  "verified_episodes": [
+    {
+      "task": "move_pillbottle_pad",
+      "episode": 31,
+      "frames": 136,
+      "output_sha256": "de5b658c65bd286facbe6598ba5f5aabaf7346c44b58bea590050e923e562cf0",
+      "source_sha256": "0d4a02a754efba8eb2cca876ae4faeb1acc4e2a7209265f514191cc995838911"
+    },
+    {
+      "task": "place_bread_basket",
+      "episode": 12,
+      "frames": 310,
+      "output_sha256": "8795b1d701ed0796843b2962e92d4f4f153cf8168cd591e73e0e6e0834f61c74",
+      "source_sha256": "2e662686f6b280883fabcdcfcd0640b8b1b31f31785f22c49285012f208f02ac"
+    },
+    {
+      "task": "place_fan",
+      "episode": 27,
+      "frames": 147,
+      "output_sha256": "2ff86688b2572c9457e3551d564fc9ec5793e252742b632af8d0fbdbc8b1d087",
+      "source_sha256": "1136c7f2158a96a5369fe67bd892f5aaa4ca63ee6b6e09647eaefdbef25f22c4"
+    },
+    {
+      "task": "move_playingcard_away",
+      "episode": 9,
+      "frames": 129,
+      "output_sha256": "e73fade16f96020d1915157174630e2c3d71dfad84855e0d711d835df26d76a4",
+      "source_sha256": "47f98161ac54ede3ece33ff4f92a21fa7f742bf714ff8f017e2c4528b10ab63a"
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 24,
+      "frames": 253,
+      "output_sha256": "b8779c0a86014871783b9ecfdf300e2a3024625288ae6c42ca7f5e03aff47fbf",
+      "source_sha256": "16ef77f08af44aee423f5f04d58a04acf54ab7203d7b2589892bbcb5cbd87683"
+    },
+    {
+      "task": "put_object_cabinet",
+      "episode": 9,
+      "frames": 266,
+      "output_sha256": "58dea5ca48224a842cca55d530e4ded582a02205cb670d97fa95fb97cea32755",
+      "source_sha256": "efb8cd4588136096744e17dbee5dc59fcbda16c1bc23da99c9e6ca6633deb6f9"
+    },
+    {
+      "task": "scan_object",
+      "episode": 43,
+      "frames": 174,
+      "output_sha256": "5d0f24f62c10d4a9b0cdf6ed1bc6d9633158ab5bd1f511465e2abc5656c07bb7",
+      "source_sha256": "a3356fc3416162fa6e99d1c79bad428ff09de8076076a85a129f38e2c433085d"
+    },
+    {
+      "task": "stack_blocks_three",
+      "episode": 5,
+      "frames": 466,
+      "output_sha256": "3f609856ebf227a24421ff4f68ad6c6c876e9597381156ca0722ee6ef03d10dd",
+      "source_sha256": "7ace1b94ff6eeda473d5a092cb92a27a80da6d2574618b919bc98743f61552bb"
+    },
+    {
+      "task": "stack_blocks_three",
+      "episode": 6,
+      "frames": 462,
+      "output_sha256": "41b6c15f0a37d83e68dd13ddff4df6ff65da30dddc91677bba8676b063625674",
+      "source_sha256": "41d6ce4854b3e8213f1fea962a3b6e3761aa75f505e072a1c0084a773ed491bf"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 17,
+      "frames": 150,
+      "output_sha256": "aa8992c6ffa510f52d391475de78e160ca28b5f1b6638751faa0a07fbe29920a",
+      "source_sha256": "4a1b00f89f14a51b81505a20943b53b9cf5810fcf68750be4f9ee144acfb78c9"
+    },
+    {
+      "task": "place_burger_fries",
+      "episode": 5,
+      "frames": 244,
+      "output_sha256": "7bbc62120f4e1db0bdb8d7699ab564d0b5c58b7b6f8ed1f21f027b50632327a4",
+      "source_sha256": "0448449cf66fd61ead1cd7aa5de7bf207cd95d3f07c2e6f7f28375c8d5b00fb1"
+    },
+    {
+      "task": "place_container_plate",
+      "episode": 9,
+      "frames": 170,
+      "output_sha256": "28bb7adace216570a3c2fffcc51ea99b0eff19aaab99126177f3fca7ee0b5472",
+      "source_sha256": "0c2bd72306fb4b094b28aa74d6f875fac99a9bd01e114c4a3d051f2a7b8f72a7"
+    },
+    {
+      "task": "place_burger_fries",
+      "episode": 36,
+      "frames": 240,
+      "output_sha256": "3efc17c38f06604c2c5b0509010222ac9695a4b87d3e27c7541fdb7e5c874efc",
+      "source_sha256": "d8d6b935f5e167fae64568c1c64334350b8f31a87d1811f6309940f75177b7b0"
+    },
+    {
+      "task": "place_shoe",
+      "episode": 42,
+      "frames": 204,
+      "output_sha256": "a3fb5b09da5f21b0b87ff81ceccf38d14973319cf19fd22814c6ca457ef1ed3c",
+      "source_sha256": "c9c1a11915d34bc72c949fec2e7c4bae0b99cb261d3f74a71450d800ac5ae296"
+    },
+    {
+      "task": "place_fan",
+      "episode": 32,
+      "frames": 142,
+      "output_sha256": "018f17061fcb3decdbf70dc2a7451deb632335bb4d3f5f24887bbadd5492e094",
+      "source_sha256": "3c73b971c3a1b74ff203694f9335bb949a5e593970a41927f958e796c4c74dbf"
+    },
+    {
+      "task": "move_stapler_pad",
+      "episode": 44,
+      "frames": 158,
+      "output_sha256": "f3b501bdbab2d732110711d244bf270613469c8066e03eb8c393665785341dfc",
+      "source_sha256": "f8a74fbcd5d8a2e148f5293432eaa2c63ed711cf626b220d839567a3732280d2"
+    },
+    {
+      "task": "click_bell",
+      "episode": 18,
+      "frames": 76,
+      "output_sha256": "14440f44b7bca738f6ae4b8adb99adf8580add3610f25d12ad0969233767431f",
+      "source_sha256": "e821156bb78d0f4f578c42a993cf2433c0729db417ee2537ec96d2278f50d903"
+    },
+    {
+      "task": "place_can_basket",
+      "episode": 48,
+      "frames": 250,
+      "output_sha256": "cee1a80592a5b2f203d1bfc68f4b89ef5dbea46c6e9df2242fbe0322793dc689",
+      "source_sha256": "22eeb98d3a6e8bc1178d1598f64b058c66971d2126efde94b680415674bf399a"
+    },
+    {
+      "task": "place_a2b_left",
+      "episode": 35,
+      "frames": 149,
+      "output_sha256": "d5869395ae52a8fbfc65d3edc31967bb8ea24a29c0f02f500f5e9aa130cdf56f",
+      "source_sha256": "44c4f42f96c0853059e665f858d6b2baaaf5ecd3bd265967067696b82be80c4a"
+    },
+    {
+      "task": "place_a2b_left",
+      "episode": 6,
+      "frames": 144,
+      "output_sha256": "7dc548add00c03ddf65b0a25aae8f3e646757eadc03ee47dc0906ff4231fec46",
+      "source_sha256": "52372b113633fe93a74e2e12e640cbcec1dc52e6065d7508e50bb2bdfa7c5034"
+    },
+    {
+      "task": "stack_bowls_three",
+      "episode": 6,
+      "frames": 463,
+      "output_sha256": "35a72a890ee0d6b08a36ad2724c90c142b0470eca4ea249d40f900f3328f3c5d",
+      "source_sha256": "19fbcbe46a69114d5dda3139749410ecb643334572038daecfde33efa3befcaf"
+    },
+    {
+      "task": "blocks_ranking_size",
+      "episode": 24,
+      "frames": 459,
+      "output_sha256": "8624a3d9c73fea3947e58f3d1661ea70f9c804971e4069a31331390711b0f577",
+      "source_sha256": "0d14ff22965fbb2977268e9e7dfce892555bc614c70faf2a1d8c0c0597d08575"
+    },
+    {
+      "task": "put_object_cabinet",
+      "episode": 37,
+      "frames": 274,
+      "output_sha256": "fb7c9195808eec347aaee4703fe81b406daec303baf8b1a32be987eb58f2a8d4",
+      "source_sha256": "410123b4191d52f3218dca8af006d286429c7eeb0199558b45d81b77d331d5eb"
+    },
+    {
+      "task": "scan_object",
+      "episode": 41,
+      "frames": 168,
+      "output_sha256": "1265eed8d17ee565ea8ced10d556f5ed56cbbc976bc6fcf08d64c807682a904a",
+      "source_sha256": "944397b60a163da0f9a50f679bd8376f037281609b935cd362a1b66a655e9817"
+    },
+    {
+      "task": "stack_bowls_two",
+      "episode": 48,
+      "frames": 317,
+      "output_sha256": "cd7f181a5c75dd9501e5e2f938e172b33db6c1077618614f084596de77279a34",
+      "source_sha256": "9374743d68d16af8a6dc9c224b7754ec4cb7386ec22612a50e2280a6c52acec9"
+    },
+    {
+      "task": "place_a2b_right",
+      "episode": 8,
+      "frames": 146,
+      "output_sha256": "814f5b4febac63a0b855bd80b0ca3e0831631e6b87e89dd46b56732a975157ed",
+      "source_sha256": "7ff2c68f1cae9530500c3e3453802739212fc0793515e65ffa3089753a6ddb1c"
+    },
+    {
+      "task": "place_a2b_left",
+      "episode": 27,
+      "frames": 149,
+      "output_sha256": "ec8b1f391d9868b769c5f2fbf4e11ef00dfe59575b5cbd3c10dac8383487e12a",
+      "source_sha256": "7d100f74d5a43a7b98d298e87cb16d4159f29fc94e3809b81006d1aae5934f6b"
+    },
+    {
+      "task": "place_object_stand",
+      "episode": 29,
+      "frames": 147,
+      "output_sha256": "bbdcb551dac06abb54bd8ed64dda43a0f7c11c057375898ee6a87363927dc550",
+      "source_sha256": "a5a58b1b606d07160583c472af89a1b8dcaf4b643173ac23a7a34210c392bc1d"
+    },
+    {
+      "task": "place_shoe",
+      "episode": 32,
+      "frames": 182,
+      "output_sha256": "5d6659e68ffb619d1c6035775b27b79b34713ce57b99cfd34a7bc69629b7c064",
+      "source_sha256": "40800d76e44d6ab8c7e777b22d880f7584dd79224f734b0036203fc0ad30034d"
+    },
+    {
+      "task": "click_bell",
+      "episode": 13,
+      "frames": 77,
+      "output_sha256": "f8e8676232b8a73868758914b848fca60203511c933c1cc0372dbf2c7ecd6de8",
+      "source_sha256": "98c7afb9ea7361dbd981e6b5ae1c9738393df7f5fed321e1f140025c69e2cc3b"
+    },
+    {
+      "task": "place_empty_cup",
+      "episode": 44,
+      "frames": 170,
+      "output_sha256": "631549c58ebd176e2b8748c7eecb0a5579c413a319d8cd46db0294f166e3a26b",
+      "source_sha256": "99744ee31ce1b9a99f3abb96bd7de60174c9a510c5be9137d1d0accd879d0fdc"
+    },
+    {
+      "task": "move_can_pot",
+      "episode": 38,
+      "frames": 150,
+      "output_sha256": "3c7786188ccacc25ad6f1ca27ed297e935f6d1b91110bc35b79e33929acda964",
+      "source_sha256": "511585950bc619a088e0f0ae547bb7c7fa51146d88ceff2c78e272d0c5c912bd"
+    }
+  ]
+}
