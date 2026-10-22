@@ -1,0 +1,190 @@
+{
+  "model": {
+    "shards": 128,
+    "bytes": 25524884588,
+    "metadata_sha256": "b3677370bf53a885544dc0e0ef6841b62316e14489aca0f9005b5cc9290b12e5"
+  },
+  "optimizer": {
+    "shards": 128,
+    "bytes": 27111318263,
+    "metadata_sha256": "6ff70b36606f3a1fd09a936cbc90c07a70e9349d33047d9273ccb0e9868a8925"
+  },
+  "extra_state": [
+    {
+      "file": "extra_state_rank_0.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "63991f0f9ebba2ea899593511dc823ad258997de1ee22f2c40b0a231982feb56"
+    },
+    {
+      "file": "extra_state_rank_1.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "01cfacdcb11a35b41070b9320b2d0fe94a6a4f4a4514060a5a41ff5677a14196"
+    },
+    {
+      "file": "extra_state_rank_2.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "d1491b5af3d4dabba11836eb58415e0603e3bba6d9cedec3a3120febe07f8b35"
+    },
+    {
+      "file": "extra_state_rank_3.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "0f49cdeae46a3ce504822f17693ffbc7c10addb1d8ef2c1c14e15c532504dfea"
+    },
+    {
+      "file": "extra_state_rank_4.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "20cfa1b661b42c85826722287e149e8124ab5e7c5cce7b938afa2c79eecdce65"
+    },
+    {
+      "file": "extra_state_rank_5.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "6a4748c94d94c82acddbc87d00f34ca1ceb4a3f8f55162ffb181de9640399f59"
+    },
+    {
+      "file": "extra_state_rank_6.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "3850006138ce53ffb8a73e2070e1726d034feac716a04d0922ffd81ca3c2402c"
+    },
+    {
+      "file": "extra_state_rank_7.pt",
+      "step": 10500,
+      "keys": [
+        "cuda_rng_state",
+        "data_epoch",
+        "data_epoch_step",
+        "environ_meter",
+        "global_step",
+        "input_mixture",
+        "input_perturbation",
+        "lr_scheduler",
+        "numpy_rng_state",
+        "python_rng_state",
+        "scheduler_steps",
+        "torch_rng_state",
+        "train_dataloader"
+      ],
+      "data_epoch": 1,
+      "data_epoch_step": 489,
+      "sha256": "174958296ef6ce8d53a20354967761d323ccb223ea4965653cbe5aff51be9204"
+    }
+  ]
+}

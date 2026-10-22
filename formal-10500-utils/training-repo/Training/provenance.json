@@ -1,0 +1,530 @@
+{
+  "extracted_at": "2026-10-19T16:48:35.581247+00:00",
+  "phase": "extraction_only_paths_and_smoke_pending",
+  "record_scope": "Historical extraction snapshot; phase and file hashes below describe extraction time, not the current refactored tree.",
+  "subsequent_verification": "Results/smoke/path-refactor-20261020/verification.json",
+  "official_commit": "be969b8fd117fb70550c5d4bf4bc328211b5b1b6",
+  "augmentation_commit": "d148a77a7b72c179c7503d3aa8719b603a009c20",
+  "deployed_camera_fix": {
+    "upstream_commit": "d148a77a7b72c179c7503d3aa8719b603a009c20",
+    "upstream_aug_sha256": "51f8877a52a0a1fd9db92094fd4dc79247412f3c0450c0552458b8f1f861b142",
+    "deployed_aug_sha256": "6ea0532b1c8d1ddfab8179e74ec311f1ccc2e3231ce90b36816945456b71e9da",
+    "local_change": "Camera key adapter only; same as validated prior deployment, before v2b branch dispatch."
+  },
+  "remote_sources": {
+    "captured_at": "2026-10-19T16:46:19.784051+00:00",
+    "files": [
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/baseline_initial_cli.yaml",
+        "alias": "a4",
+        "hostname": "lyg2108",
+        "remote_path": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_20261015_0207/lingbotvla_cli.yaml",
+        "sha256": "1fdf927e9915993350da1eec5db370acf6e1d43edc4c5db659b6fba893a1e54f"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/baseline_resume1000.yaml",
+        "alias": "a4",
+        "hostname": "lyg2108",
+        "remote_path": "/media/home/chenyuhong/lingbot/checkpoints/train_clean_50k_mbs16_resume1000_20261015.config/run_config.yaml",
+        "sha256": "20be7ea2a32cdb16b599e2f5344d02157c3a7295ba34e958746e89131995c3dc"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/baseline_resume9000.yaml",
+        "alias": "a4",
+        "hostname": "lyg2108",
+        "remote_path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/control/run_config.yaml",
+        "sha256": "70f7583143ebf8990e9c8a1ead2d82988df53855470c405824c8f2a38635f18f"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/baseline_resume9000.py",
+        "alias": "a4",
+        "hostname": "lyg2108",
+        "remote_path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/control/train_strict_resume.py",
+        "sha256": "bc3f2aaa2440626014f2c5abd342917760612bf80ca2ac6b0888ad257006b1fd"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/baseline_launch.sh",
+        "alias": "a4",
+        "hostname": "lyg2108",
+        "remote_path": "/mnt/cyh/lingbot_vla2_resume9000_20261017_123458/control/launch.sh",
+        "sha256": "ac7b7118ef87991db0b2f682c8197e9c1a358effb78d8388dad297997361d578"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/activate-native.sh",
+        "alias": "a4",
+        "hostname": "lyg2108",
+        "remote_path": "/media/home/chenyuhong/lingbot/activate-native.sh",
+        "sha256": "af3a288eee1a5567c74a62f80e778dff5114b44be41543d818aedadf574106c2"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/finetune_v2b.yaml",
+        "alias": "B4",
+        "hostname": "lyg2103",
+        "remote_path": "/mnt/cyh/lingbot_aug_v2b_resume8000_20261019/control/run_config.yaml",
+        "sha256": "6bc272a73cdc8b9c5bfff7fa0e4806a08cad711316f282404a05e45c7a7d1adf"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/finetune_v2b.py",
+        "alias": "B4",
+        "hostname": "lyg2103",
+        "remote_path": "/mnt/cyh/lingbot_aug_v2b_resume8000_20261019/control/train_strict_aug_resume.py",
+        "sha256": "d0a1b5183552c5938c3299ba293d1e13ddf11b5238c72cf78b4e1601066db8ac"
+      },
+      {
+        "local_file": "Operations/_archive/current-training-extraction-20261020/finetune_launch.sh",
+        "alias": "B4",
+        "hostname": "lyg2103",
+        "remote_path": "/mnt/cyh/lingbot_aug_v2b_resume8000_20261019/control/launch.sh",
+        "sha256": "a585a71af4ba4fa5deb0a2bdcb10241ce1e01eccdb393aafdab1d24df3668447"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "Training/configs/baseline_initial.yaml",
+      "source": "Operations/_archive/current-training-extraction-20261020/baseline_initial_cli.yaml",
+      "sha256": "1fdf927e9915993350da1eec5db370acf6e1d43edc4c5db659b6fba893a1e54f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/configs/baseline_resume1k.yaml",
+      "source": "Operations/_archive/current-training-extraction-20261020/baseline_resume1000.yaml",
+      "sha256": "20be7ea2a32cdb16b599e2f5344d02157c3a7295ba34e958746e89131995c3dc",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/configs/baseline_10k.yaml",
+      "source": "Operations/_archive/current-training-extraction-20261020/baseline_resume9000.yaml",
+      "sha256": "70f7583143ebf8990e9c8a1ead2d82988df53855470c405824c8f2a38635f18f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/configs/finetune_v2b.yaml",
+      "source": "Operations/_archive/current-training-extraction-20261020/finetune_v2b.yaml",
+      "sha256": "6bc272a73cdc8b9c5bfff7fa0e4806a08cad711316f282404a05e45c7a7d1adf",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/train_baseline.py",
+      "source": "Operations/_archive/current-training-extraction-20261020/baseline_resume9000.py",
+      "sha256": "bc3f2aaa2440626014f2c5abd342917760612bf80ca2ac6b0888ad257006b1fd",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/launch_baseline.sh",
+      "source": "Operations/_archive/current-training-extraction-20261020/baseline_launch.sh",
+      "sha256": "ac7b7118ef87991db0b2f682c8197e9c1a358effb78d8388dad297997361d578",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/train_finetune.py",
+      "source": "Operations/_archive/current-training-extraction-20261020/finetune_v2b.py",
+      "sha256": "d0a1b5183552c5938c3299ba293d1e13ddf11b5238c72cf78b4e1601066db8ac",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/launch_finetune.sh",
+      "source": "Operations/_archive/current-training-extraction-20261020/finetune_launch.sh",
+      "sha256": "a585a71af4ba4fa5deb0a2bdcb10241ce1e01eccdb393aafdab1d24df3668447",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/activate.sh",
+      "source": "Operations/_archive/current-training-extraction-20261020/activate-native.sh",
+      "sha256": "af3a288eee1a5567c74a62f80e778dff5114b44be41543d818aedadf574106c2",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/resume_baseline.py",
+      "source": "Operations/aug-finetune/train_strict_resume_original.py",
+      "sha256": "8739ac191977a5a09988634f7f0a18486ab5714c3545f7d9744b10f6f1cafc44",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Augmentation/augment.py",
+      "source": "Operations/aug-v2b-20261019/package/repos/lingbot-vla-v2/lingbotvla/data/vla_data/augment.py",
+      "sha256": "6ea0532b1c8d1ddfab8179e74ec311f1ccc2e3231ce90b36816945456b71e9da",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Augmentation/build_distractors.py",
+      "source": "Operations/aug-v2b-20261019/package/scripts/build_distractor_library.py",
+      "sha256": "f4af4de98eb4176494856bdb87dc181291410b3ce2de114c8b5cd8fa3723151f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Augmentation/integration.patch",
+      "source": "Operations/aug-v2b-20261019/package/repos/lingbot-vla-v2",
+      "mode": "diff against Competition/Code/lingbot-vla-v2; six integration files; augment.py separate",
+      "sha256": "c8f3a936da5cc6a10c4846ceb41505670a0683ed1e0b8d416f563a7d90570a4c",
+      "files": [
+        {
+          "path": "lingbotvla/data/data_loader.py",
+          "base_sha256": "3e50b30313a5178295ccc524cbb17cda40fbb0d7c18b85736d2ab1599fabe819",
+          "patched_sha256": "76b82eb21eb388c2e77ec0920816f88c574a9f46d6de53c6da0e44f29e242ab8"
+        },
+        {
+          "path": "lingbotvla/data/vla_data/base_dataset.py",
+          "base_sha256": "3d1550e644778ab4ec15c22fae4a9ed799ff5b0f27d7d81b83b218d2c777da65",
+          "patched_sha256": "ecf8ea03385dd29e90be824c759765c5c47122fad596d6a55af1e7b6e82f1a9a"
+        },
+        {
+          "path": "lingbotvla/data/vla_data/multi_vla_dataset.py",
+          "base_sha256": "c484c0c10236b35eb133fdc3cb9488fe7c0df0bde4830cdf545b96d3f7de5085",
+          "patched_sha256": "04f16c6fe8f7988dd010db4ed7384927df1d5a8e9f56bbc400eca3d0362c3581"
+        },
+        {
+          "path": "lingbotvla/data/vla_data/transform.py",
+          "base_sha256": "e8f237c99ebf6cb4b16178b9bca7fba147337071f004aca8a135ac11f8ca2e49",
+          "patched_sha256": "532a7d5351cd5c756e8fb3eccf55ec6f0eabba183ff1aacf76f7e59a9a2a7fe7"
+        },
+        {
+          "path": "lingbotvla/data/vla_data/utils.py",
+          "base_sha256": "cfbd6e08dda8f7a3a462c50f6c230c372189f8148b3ffe6a962e240dccd86a16",
+          "patched_sha256": "7366f95434e997990a5cb0850fd7b15fbd789a2c2612dab9b3c4d2e669f0d4e3"
+        },
+        {
+          "path": "lingbotvla/utils/arguments.py",
+          "base_sha256": "72a898580d7eeb68dd76395f376aa12a971ae7b0e87fe32a2e5816f7c8683351",
+          "patched_sha256": "16dfbf1641a4b95f51f64a68518c632780f977a1b9f4dbeb61677e2172953262"
+        }
+      ]
+    },
+    {
+      "path": "Training/data/clean_episodes_adjust_bottle.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_adjust_bottle.manifest.json",
+      "sha256": "ed04788bbd7e21427ad0bbaa5d18ab6157a86b6054555ab9da3164b164b36154",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_beat_block_hammer.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_beat_block_hammer.manifest.json",
+      "sha256": "28510aea57db0168152839621e4c86ce73afc601ad981cd23ec2fc893ea279d7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_blocks_ranking_rgb.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_blocks_ranking_rgb.manifest.json",
+      "sha256": "b7a2eb283c8d4d58a0177d3ca8e7404e13aef7d84c03b52e04572a164e2be0e7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_blocks_ranking_size.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_blocks_ranking_size.manifest.json",
+      "sha256": "13a9b5ab01637695f3a5c17659e93abfa740cd85b955ca1eb4a77813931d028d",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_click_alarmclock.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_click_alarmclock.manifest.json",
+      "sha256": "6123f3f64358a04685e4602ead380abfeb225a0dca2759c8222cfa42dfebf6b9",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_click_bell.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_click_bell.manifest.json",
+      "sha256": "c8af1e34b5cdc36c5b7c5ffcc929210f2b25b52d311c149f44d8e6a36a2a1af6",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_dump_bin_bigbin.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_dump_bin_bigbin.manifest.json",
+      "sha256": "d6d6e345911455af067cddd35fc6a423b8daf4ebe4833b1c13fb184538fb79a7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_grab_roller.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_grab_roller.manifest.json",
+      "sha256": "8b8037150976c4922c3d9a338df50d410f41422558c817aedc5972de867f132f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_handover_block.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_handover_block.manifest.json",
+      "sha256": "cb47f98518c0f38edd2377ccc13390160366b09a7b99a09eb74faa1e9c3137f2",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_handover_mic.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_handover_mic.manifest.json",
+      "sha256": "fdeb3efd044fe6542a50778f11d45ea99e8252e7a8dc688c08b8545fa5e2aaf3",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_hanging_mug.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_hanging_mug.manifest.json",
+      "sha256": "c5ad7d178c9c15b0a37673d60a7fb3635f5cbb4ad592d9cb4bfe5048558efacb",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_lift_pot.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_lift_pot.manifest.json",
+      "sha256": "517a28a1cbeec30ecad00845cc45088095358177bfd3c1a1e1d62880c0e9db0d",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_move_can_pot.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_move_can_pot.manifest.json",
+      "sha256": "ecad08b02aa2e9b3c8dc8773370fe4e0a22edb651a07f148fb1b5840f53d0d54",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_move_pillbottle_pad.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_move_pillbottle_pad.manifest.json",
+      "sha256": "884d2578671c0b00cb9a8d30ac5fb5682da104374c79bf5b25c2e3c17693be31",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_move_playingcard_away.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_move_playingcard_away.manifest.json",
+      "sha256": "38d1a5d02878b54150851318817a3968bb8dadff0e45140f801339fb8c3ae3d7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_move_stapler_pad.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_move_stapler_pad.manifest.json",
+      "sha256": "984bf5b260888dc497fd65f43de2ae11f22e61ead52fcd0ebc4cb9d6b59785ca",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_open_laptop.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_open_laptop.manifest.json",
+      "sha256": "02dcafa8f6375768d7bab0972e505dae8b50b38632a7c5ec024ea9e8ba4ef21c",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_open_microwave.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_open_microwave.manifest.json",
+      "sha256": "b6da63ad5cfb45264063a93aacf1627218d52281af1b465bb27a04052f98f48f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_pick_diverse_bottles.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_pick_diverse_bottles.manifest.json",
+      "sha256": "42bf92c8b2ddcc6f9a348db3bc66e74f04175ff87c05ef006837c6d7f0e79758",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_pick_dual_bottles.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_pick_dual_bottles.manifest.json",
+      "sha256": "b42d23000a8cf29a31e00b7f7dc61c68f69f74da8a812a4988bf18243e28e80a",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_a2b_left.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_a2b_left.manifest.json",
+      "sha256": "13737ed715402b74ed54ad5eb5b1ab4a1655120a58cb797189bc1c477156b3c2",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_a2b_right.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_a2b_right.manifest.json",
+      "sha256": "c8ae97bc65e8ff69ee1b51170338fb5aacb1e27b17bd9e90b12e4f5bb6d08768",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_bread_basket.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_bread_basket.manifest.json",
+      "sha256": "e9717b7fa475409aa2d5f3affa10d7905f9f002fba1074ed1a4d811a6a7833f7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_bread_skillet.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_bread_skillet.manifest.json",
+      "sha256": "72a64a5e14038b86a35c4c79a622341461de17bb4ec9382c3186326dfc220504",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_burger_fries.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_burger_fries.manifest.json",
+      "sha256": "7684b3d5afb64b50e84ef8a6342426f8f5fadecc5ba5c99afb4862feecc696db",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_can_basket.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_can_basket.manifest.json",
+      "sha256": "1528fda9b5d639a1f6360b941b85ffa9e88c59979506d6bf2bad39d01b37ffa7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_cans_plasticbox.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_cans_plasticbox.manifest.json",
+      "sha256": "b92cdfa41e68fd19daf4860b4113c4150ee9c1d921c16ae87a38d907ae827da3",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_container_plate.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_container_plate.manifest.json",
+      "sha256": "126a568da81264f3c9ff1090c2d35a9e5be239a5223e07a2afc1380b05e05356",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_dual_shoes.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_dual_shoes.manifest.json",
+      "sha256": "3deb664082a6f7ffcfa65615454e409108c9190701adf7531ac52b880e6d523d",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_empty_cup.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_empty_cup.manifest.json",
+      "sha256": "4ddb5812a59515ec7aec13ff78f9e1b0d65fed8f47368fccdf3c2021eeb46259",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_fan.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_fan.manifest.json",
+      "sha256": "b41353303d3e58ec43af5ee37ca67c5a696fb267d287b0a9df27d32b899abad4",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_mouse_pad.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_mouse_pad.manifest.json",
+      "sha256": "9ea32d107193280f1d4d92eb33c9ca36cfa0f58c204f94e263b3a5047e07f0e0",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_object_basket.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_object_basket.manifest.json",
+      "sha256": "e027e9d8f725a2679ef0bf2c336fa8b9ad1fdb2b74606637ba7afd0b183fd768",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_object_scale.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_object_scale.manifest.json",
+      "sha256": "fd07c17067082617eca55ee48ae9871ff8bf405f808b2dcc0d7f28b5b04b1d6c",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_object_stand.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_object_stand.manifest.json",
+      "sha256": "3e8f343e42220d25e0c08f6494e6ec54054f5bb6ea0844b4c34209114cecd1b8",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_phone_stand.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_phone_stand.manifest.json",
+      "sha256": "df6a449f390a4f4b846397714b36db5d7da4590ff3c75687a27fe979acc77c4e",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_place_shoe.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_place_shoe.manifest.json",
+      "sha256": "f4f03a1d793c2614afc77d40548fd883f51a5dc4216ccbf929d573e3a7be6eed",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_press_stapler.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_press_stapler.manifest.json",
+      "sha256": "75732684fe068fd6abbf18e539b8ff49531fd2179ce5701125ed48e038c42847",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_put_bottles_dustbin.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_put_bottles_dustbin.manifest.json",
+      "sha256": "30fc4fee9456a37154b5ca934f60dea03ccac89140a0de032a49b48aecfc06fb",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_put_object_cabinet.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_put_object_cabinet.manifest.json",
+      "sha256": "267d07d4dbe054645d3af37e7ecc1eb9d01b80ff4da8e314121b2149462baaf7",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_rotate_qrcode.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_rotate_qrcode.manifest.json",
+      "sha256": "68d22d88e934b82c9be971a155416a2488fa1a509c02ec37ffe998abc99cd185",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_scan_object.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_scan_object.manifest.json",
+      "sha256": "8c1e7e4fa8ebab304685bb33790a207a3609f5511784fa0b390ffabefd8e9f62",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_shake_bottle.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_shake_bottle.manifest.json",
+      "sha256": "a383ca8f8a426fa153777c7fc18e2ac863e4a8d716ebfd0b16a158b064c529df",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_shake_bottle_horizontally.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_shake_bottle_horizontally.manifest.json",
+      "sha256": "df613932c0b1f6e5cc693fdd9a6044268b68c0179af399033db899489347872e",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_stack_blocks_three.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_stack_blocks_three.manifest.json",
+      "sha256": "4fc19e875579a2070f108e3fc432b978fc071124ac2576b1933213258fbb0614",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_stack_blocks_two.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_stack_blocks_two.manifest.json",
+      "sha256": "a11707fc98154d20a714f3d21d82bd4e934460da69d472bf9d770fcf575855d9",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_stack_bowls_three.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_stack_bowls_three.manifest.json",
+      "sha256": "4d32fe366148048973e14cc4173d131e780516f6d0423ae06e7c7d08ad75f99f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_stack_bowls_two.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_stack_bowls_two.manifest.json",
+      "sha256": "ead3efc91764ae0998ea5f92f45d310e9f939e3017469c4b61b7f6b0e6eef424",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_stamp_seal.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_stamp_seal.manifest.json",
+      "sha256": "a1e8935a46f0369195fa9441f2dab5ec641ee9705414098bd6ea543941d1c07a",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes_turn_switch.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes_turn_switch.manifest.json",
+      "sha256": "5d66d94e9bfd87afe02952f837b1925201a204d33cd060e216a7daf0efcfac64",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/clean_episodes.manifest.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_episodes.manifest.json",
+      "sha256": "4a3d8889720dbfff26743243831752c8cab7101efd96f5513bfb9ca3126ec2d4",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/normalization.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_norm/robotwin.json",
+      "sha256": "bccf8d00c0bae955802c9d9522383b8f38761e568af6a49852b64184f095a4bc",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/normalization_provenance.json",
+      "source": "Operations/aug-v2b-20261019/package/configs/clean_norm/input_provenance.json",
+      "sha256": "92103d2f4f283aba3b18c34dcfbeb01bf2806aa3c199aca4f4b6be4488d462b0",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/robotwin.yaml",
+      "source": "Operations/aug-v2b-20261019/package/configs/robot_configs/robotwin.yaml",
+      "sha256": "3404c5135291b93cb317cb3498e510c1cd450a9140bc24985cbd35a139cd5a49",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Training/data/train_clean.txt",
+      "source": "Operations/aug-v2b-20261019/package/configs/train_clean.txt",
+      "sha256": "5b7a010f8a88d53e3b4166965bb1bcd4ad88957125282ba8f406f52af83ac20f",
+      "mode": "unchanged"
+    },
+    {
+      "path": "Augmentation/test_augmentation.py",
+      "source": "Operations/aug-v2b-20261019/package/tests/test_dataloader_aug.py",
+      "mode": "removed only test_shortcut_probe_idle_frame_selection; unused probe not retained; path adaptation deferred",
+      "sha256": "90ab3f22241622332b2f2f7f43880458f768ee78da7170c8dbc85492076ba9f2"
+    }
+  ]
+}

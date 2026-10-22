@@ -1,0 +1,2 @@
+[console_scripts]
+moge = moge.scripts.cli:main

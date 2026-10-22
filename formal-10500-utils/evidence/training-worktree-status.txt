@@ -1,0 +1,32 @@
+ M .gitignore
+ M AGENTS.md
+ M Augmentation/README.md
+ M Augmentation/augment.py
+ M Augmentation/integration.patch
+ M Augmentation/test_augmentation.py
+ M Results/README.md
+ M Results/augmentation/README.md
+ M Results/evaluation/README.md
+ M Training/README.md
+ M Training/input_perturbation/README.md
+ M Training/input_perturbation/config.py
+ M Training/input_perturbation/install.py
+ M Training/input_perturbation/module.py
+ M Training/input_perturbation/test_input_perturbation.py
+ M Training/prepare.py
+ M Training/train.py
+?? Results/augmentation/eval-no-copy-paste-20261020/
+?? Results/evaluation/hard-p1-11000-final-20261020/
+?? Results/evaluation/hard-p1-11000-startup-20261020/
+?? Results/smoke/hard-p1-20261020/
+?? Results/smoke/hard-p1p2-mixture-20261021/
+?? Results/smoke/v2b-no-objects-20261020/
+?? Results/technical-assessments/
+?? Training/configs/finetune_hard_p1.NOT_FOR_SUBMISSION
+?? Training/configs/finetune_hard_p1p2_v6.yaml
+?? Training/configs/finetune_v2b_no_objects.NOT_FOR_SUBMISSION
+?? Training/configs/finetune_v2b_no_objects.yaml
+?? Training/data/hard_p1p2_v6/
+?? Training/hard_tasks/
+?? Training/input_perturbation/gating.py
+?? Training/input_perturbation/test_mixture.py

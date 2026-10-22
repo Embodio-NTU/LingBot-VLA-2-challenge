@@ -1,0 +1,11 @@
+click
+opencv-python
+scipy
+matplotlib
+trimesh
+pillow
+huggingface_hub
+numpy
+torch==2.6.0
+torchvision
+xformers==v0.0.29.post2

@@ -1,0 +1,51 @@
+{
+  "package": "formal——10500 utils",
+  "date": "2026-10-22",
+  "frozen_files_sha256_verified": 885,
+  "original_training_delivery_files_sha256_verified": 29,
+  "training_provenance_files_sha256_verified": 111,
+  "local_utility_tests": {
+    "command": "python3 -B formal-10500-utils/test_utils.py -v",
+    "tests": 4,
+    "result": "passed",
+    "scope": "real configuration compatibility, real DCP key hierarchy, deployment relocation and overwrite refusal, same-size shard corruption detection with fixtures"
+  },
+  "training_deployment_cpu_tests": {
+    "hostname": "lyg2103",
+    "repository": "/var/tmp/chenyuhong/lingbot-hard-p1p2-v6-9500-11500-20261021/repo",
+    "python": "/media/home/chenyuhong/lingbot/envs/lingbotvla/bin/python",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONPATH": "$PWD/Training:$PWD"
+    },
+    "unittest_modules": [
+      "Training.input_perturbation.test_input_perturbation",
+      "Augmentation.V6.test_v6",
+      "Training.input_perturbation.test_mixture",
+      "Training.hard_tasks.test_sampling"
+    ],
+    "tests": 32,
+    "seconds": 43.549,
+    "result": "passed"
+  },
+  "real_checkpoint_metadata_probe": {
+    "source_alias": "a4",
+    "perturbation_tensors": 5,
+    "flattened_prefix": "state.model.model.input_perturbation.",
+    "planner_prefix": ["state", "model"],
+    "result": "names and shapes inspected read-only; matched export evidence"
+  },
+  "historical_evidence": {
+    "native_tensors": 1708,
+    "excluded_training_only_tensors": 5,
+    "finite_and_exact_roundtrip": true,
+    "source": "VERIFIED.json and EXCLUDED_INPUT_PERTURBATION.json copied unchanged from the original evaluation deployment"
+  },
+  "not_performed_for_this_package": [
+    "new full checkpoint export",
+    "target-machine model load",
+    "GPU rollout or new evaluation score",
+    "competition compliance certification"
+  ]
+}

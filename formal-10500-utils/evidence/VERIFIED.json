@@ -1,0 +1,48 @@
+{
+  "label": "hard_p1p2_v6_10500",
+  "source": "/mnt4/cyh/lingbot-hard-p1p2-v6-9500-11500-20261021/output/checkpoints/global_step_10500",
+  "step": 10500,
+  "tensors": 1708,
+  "excluded_input_perturbation": 5,
+  "shards": [
+    {
+      "file": "model-00001-of-00007.safetensors",
+      "bytes": 3985138092,
+      "sha256": "d3426d8e0bb12b32a1a55eb45ae35e98b8d02ab808b01213a44d499b99070386"
+    },
+    {
+      "file": "model-00002-of-00007.safetensors",
+      "bytes": 3767206584,
+      "sha256": "609bd0b8f294ed9cccd42525985c896b9df27bdfda6eec89034d4aebfd026d46"
+    },
+    {
+      "file": "model-00003-of-00007.safetensors",
+      "bytes": 3978185456,
+      "sha256": "849083932cbefdef031f91af4d20c21bb7a1b57564db757aa4066ae8583d385b"
+    },
+    {
+      "file": "model-00004-of-00007.safetensors",
+      "bytes": 3984810872,
+      "sha256": "72ab8f5a11d29076734ea6615328df210112f3fd4802afbdcbdcd8c51bf8a002"
+    },
+    {
+      "file": "model-00005-of-00007.safetensors",
+      "bytes": 3995306512,
+      "sha256": "d018b670c9049bd27ba06d9be467bbf181bd39a2699c8674b87ef16f66225b6b"
+    },
+    {
+      "file": "model-00006-of-00007.safetensors",
+      "bytes": 3927138456,
+      "sha256": "31941884ca91cef25292c33f31b8fc4658825eab63053a51a182a8806cf8dfc8"
+    },
+    {
+      "file": "model-00007-of-00007.safetensors",
+      "bytes": 1866103664,
+      "sha256": "a554f55fa7f517fa3bb2d43e0d880f3a7c3a95877ba1faff96173cacc7e226d2"
+    }
+  ],
+  "keys_shapes_match": true,
+  "all_finite": true,
+  "export_tensor_exact_match": true,
+  "seconds": 376.2634708881378
+}

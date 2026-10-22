@@ -1,0 +1,45 @@
+{
+  "reason": "training-only; identity when module.training is False; not in native inference model",
+  "tensors": {
+    "model.input_perturbation.deepstack_masks.0": {
+      "shape": [
+        2560
+      ],
+      "dtype": "torch.float32",
+      "l2": 0.1443859040737152,
+      "finite": true
+    },
+    "model.input_perturbation.deepstack_masks.1": {
+      "shape": [
+        2560
+      ],
+      "dtype": "torch.float32",
+      "l2": 0.15833553671836853,
+      "finite": true
+    },
+    "model.input_perturbation.deepstack_masks.2": {
+      "shape": [
+        2560
+      ],
+      "dtype": "torch.float32",
+      "l2": 0.1573808342218399,
+      "finite": true
+    },
+    "model.input_perturbation.mask_embedding": {
+      "shape": [
+        2560
+      ],
+      "dtype": "torch.float32",
+      "l2": 0.11154664307832718,
+      "finite": true
+    },
+    "model.input_perturbation.null_state": {
+      "shape": [
+        55
+      ],
+      "dtype": "torch.float32",
+      "l2": 0.012533380649983883,
+      "finite": true
+    }
+  }
+}

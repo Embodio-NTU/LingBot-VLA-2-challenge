@@ -1,0 +1,12 @@
+{
+  "step": 10500,
+  "shards": {
+    "model": 128,
+    "optimizer": 128
+  },
+  "checkpoint_bytes": 52636202851,
+  "remaining_saves": 2,
+  "output_free_bytes": 3878749732864,
+  "conservative_required_bytes": 330758188742,
+  "space_ok": true
+}

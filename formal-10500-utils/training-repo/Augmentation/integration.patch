@@ -1,0 +1,188 @@
+--- a/lingbotvla/data/data_loader.py
++++ b/lingbotvla/data/data_loader.py
+@@ -134,6 +134,8 @@
+     sampler: "StatefulDistributedSampler"
+ 
+     def set_epoch(self, epoch: int) -> None:
++        if hasattr(self.dataset, "augmentation_set_epoch"):
++            self.dataset.augmentation_set_epoch(epoch)
+         if self.sampler is not None and hasattr(self.sampler, "set_epoch"):
+             self.sampler.set_epoch(epoch)
+         elif hasattr(self.dataset, "set_epoch"):
+@@ -204,6 +206,9 @@
+     else:
+         collate_fn = MakeMicroBatchCollator(num_micro_batch=num_micro_batch, internal_data_collator=collate_fn)
+ 
++    if hasattr(dataset, "configure_augmentation_clock"):
++        dataset.configure_augmentation_clock(seed)
++
+     sampler = None
+     if not isinstance(dataset, IterableDataset):
+         sampler = StatefulDistributedSampler(
+--- a/lingbotvla/data/vla_data/base_dataset.py
++++ b/lingbotvla/data/vla_data/base_dataset.py
+@@ -173,6 +173,12 @@
+         if do_nomalize and config is None:
+             raise ValueError("VLADataset requires a model config; pass model.config via build_vla_dataset.")
+ 
++        from .augment import enabled, seen_index
++        self.aug_config = getattr(dataset_config, "aug", {}) or {}
++        self.aug_repo = str(Path(repo_id).expanduser().resolve())
++        self.aug_index = seen_index(os.environ["LINGBOT_ROOT"]) if enabled(self.aug_config) else None
++        self.aug_clock = torch.zeros(2, dtype=torch.int64).share_memory_()
++        self.aug_offset = 0
+         self.processor = processor
+         self.config = config
+         self.chunk_size = chunk_size
+@@ -265,6 +271,12 @@
+                     item[state_feature] = item[state_feature].unsqueeze(-1)
+         return item
+ 
++    def configure_augmentation_clock(self, seed):
++        self.aug_clock[0] = seed
++
++    def augmentation_set_epoch(self, epoch):
++        self.aug_clock[1] = epoch
++
+     def getitem(self, idx):
+         raw_item = self.check_lerobot_item(self.dataset[idx])
+         if (
+@@ -276,7 +288,15 @@
+                 float(self.dataset_meta.fps) / float(max(1, self.chunk_size - 1)),
+                 dtype=torch.float32,
+             )
+-        item = self.feature_transform.apply(raw_item)
++        context = None
++        from .augment import sample_enabled
++        if self.aug_index is not None and sample_enabled(self.aug_config, int(self.aug_clock[0]), int(self.aug_clock[1]), self.aug_offset + idx):
++            from .augment import SampleAugment
++            episode = int(raw_item["episode_index"])
++            seen, raw_path, task = self.aug_index[(self.aug_repo, episode)]
++            context = SampleAugment(self.aug_config, int(self.aug_clock[0]), int(self.aug_clock[1]), self.aug_offset + idx, raw_path, task)
++            context.seen = seen
++        item = self.feature_transform.apply(raw_item, aug_context=context)
+         if self.transform is not None:
+             item = self.transform(item, raw_item, self.feature_transform.feature_config.images, self.feature_transform.key_mapping)
+         return item
+--- a/lingbotvla/data/vla_data/multi_vla_dataset.py
++++ b/lingbotvla/data/vla_data/multi_vla_dataset.py
+@@ -109,6 +109,16 @@
+             dataset_start_index.append(start_index)
+             start_index += dataset.dataset.num_frames
+         self.dataset_start_index = dataset_start_index
++        for child, offset in zip(self._datasets, dataset_start_index):
++            child.aug_offset = offset
++
++    def configure_augmentation_clock(self, seed):
++        for child in self._datasets:
++            child.configure_augmentation_clock(seed)
++
++    def augmentation_set_epoch(self, epoch):
++        for child in self._datasets:
++            child.augmentation_set_epoch(epoch)
+ 
+ 
+     @property
+@@ -147,6 +157,8 @@
+ 
+         if idx < 0 or idx >= len(self):
+             raise IndexError(f"Index {idx} out of bounds.")
++        if self._datasets and self._datasets[0].aug_index is not None:
++            return self.getdata(idx)
+         max_retries = 200
+         attempts = 0
+         cur = idx
+--- a/lingbotvla/data/vla_data/transform.py
++++ b/lingbotvla/data/vla_data/transform.py
+@@ -285,6 +285,7 @@
+     return_image_grid_thw=False,
+     augment_params=None,
+     return_augment_params=False,
++    teacher_images=None,
+ ):
+     """Normalize, resize, and pad images and stack them into a tensor.
+ 
+@@ -325,7 +326,7 @@
+             )
+ 
+         if use_depth_align:
+-            pil_image_dict[key] = img.cpu().numpy()
++            pil_image_dict[key] = (teacher_images[key] if teacher_images is not None else img).cpu().numpy()
+ 
+         if image_processor is None:
+             img = img.to(dtype) / 127.5 - 1.0 # to [-1, 1]
+--- a/lingbotvla/data/vla_data/utils.py
++++ b/lingbotvla/data/vla_data/utils.py
+@@ -372,7 +372,12 @@
+         return out_item
+ 
+ 
+-    def apply(self, item, policy_eval=False):
++    def apply(self, item, policy_eval=False, aug_context=None):
++        if policy_eval:
++            aug_context = None
++        if aug_context is not None and aug_context.config.get("instruction_swap", {}).get("enabled", True):
++            item = dict(item)
++            item["task"] = str(aug_context.rng.choice(aug_context.seen))
+         w_action = not policy_eval
+         if w_action:
+             item['action_is_pad'] = item[f"{self.org_features['actions'][0]}_is_pad"] if not len(self.actions_convert_from_state)>0 else item[f"{self.org_features['states'][0]}_is_pad"][1:]
+@@ -399,6 +404,8 @@
+ 
+         if self.normalizer is not None:
+             item = self.normalizer.normalize(item)
++        if aug_context is not None and w_action:
++            aug_context.observe_actions(item)  # V2b idle-arm detection; no-op otherwise
+ 
+         if self.return_item_befor_padding:
+             return item
+@@ -407,6 +414,14 @@
+ 
+         state = prepare_state(batch_dict, self.model_config.max_state_dim) 
+         actions = prepare_action(batch_dict, self.model_config.max_action_dim)
++        teacher_images, future_teacher_images = None, None
++        if aug_context is not None:
++            state = aug_context.perturb_state(state)  # relative action labels already computed
++            if not self.disabled_image_features:
++                student, teacher_images, future_student, future_teacher_images = aug_context.apply_pair(batch_dict["image"], batch_dict.get("future_image"))
++                batch_dict["image"] = student
++                if future_student:
++                    batch_dict["future_image"] = future_student
+         return_image_grid_thw = getattr(self.model_config, "return_image_grid_thw", False)
+         if not self.disabled_image_features:
+             (
+@@ -419,20 +434,22 @@
+                 self.processor.image_processor,
+                 batch_dict,
+                 image_keys=self.feature_config.images,
+-                train=self.image_augment and not policy_eval,
++                train=self.image_augment and not policy_eval and aug_context is None,
+                 use_depth_align=self.use_depth_align,
+                 return_image_grid_thw=return_image_grid_thw,
+                 return_augment_params=True,
++                teacher_images=teacher_images,
+             )
+             if self.use_future_image and len(batch_dict.get("future_image", {})) > 0:
+                 future_obs = {**batch_dict, "image": batch_dict["future_image"]}
+                 future_images, _, future_pil_images, _ = prepare_images(
+                     self.processor.image_processor, future_obs,
+                     image_keys=self.feature_config.images,
+-                    train=self.image_augment and not policy_eval,
++                    train=self.image_augment and not policy_eval and aug_context is None,
+                     use_depth_align=self.use_depth_align,
+                     return_image_grid_thw=False,
+                     augment_params=image_augment_params,
++                    teacher_images=future_teacher_images,
+                 )
+             else:
+                 future_images, future_pil_images = None, None
+--- a/lingbotvla/utils/arguments.py
++++ b/lingbotvla/utils/arguments.py
+@@ -230,6 +230,7 @@
+             )
+         },
+     )
++    aug: dict = field(default_factory=dict, metadata={"help": "Optional deterministic VLA augmentation; profile defaults to none."})
+     image_augment: bool = field(
+         default=False,
+         metadata={
