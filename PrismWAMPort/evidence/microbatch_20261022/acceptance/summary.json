@@ -1,0 +1,12 @@
+{
+  "status": "PASS_B8_PREFETCH_PRODUCTION_ACCEPTANCE",
+  "warmup_seconds": 149.33001876994967,
+  "measured_uninterrupted_seconds": 143.44780249497853,
+  "measured_replay_seconds": 144.14279495808296,
+  "peak_allocated_GiB": 172.6098437309265,
+  "peak_reserved_GiB": 181.275390625,
+  "all_rank_resume_exact": true,
+  "distinct_global_examples_each_update": 1024,
+  "rank0_frozen_hash_exact": true,
+  "full_S1_started": false
+}

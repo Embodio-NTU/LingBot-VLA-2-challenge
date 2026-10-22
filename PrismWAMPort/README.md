@@ -131,3 +131,5 @@ Prescribed sample: `TianxingChen/RoboTwin2.0`, revision`3dc3b798668feb99ac61cc90
 The bounded data script requires local `MOGE_WEIGHTS`, `LINGBOT_DEPTH_WEIGHTS`, `SIM_DATA_GPU_UUID`, `SIM_ROOT`, `SIM_LOCK_ROOT` and optionally a fresh `SIM_DATA_RUN_ID`. It reuses estimator weights without changing them and refuses an existing result directory. All original/failed outputs are preserved outside Git.
 
 The upstream MIT notice is retained in `LICENSE`; imported Wan components retain upstream Apache-2.0 notices in the pinned checkout. Weights/data retain their own licenses and are excluded from Git.
+
+B8 batching and one-batch-ahead CPU prefetch now pass exact production checkpoint/replay. The default launcher remains global64; an explicit B8/global1024 preset is provided without launching training. See [measurements and caveats](evidence/microbatch_20261022/README.md) and [frozen-model compute audit](evidence/microbatch_20261022/COMPUTE_AUDIT.md).

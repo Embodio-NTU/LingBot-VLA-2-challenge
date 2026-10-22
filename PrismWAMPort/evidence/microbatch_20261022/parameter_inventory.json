@@ -1,0 +1,63 @@
+{
+  "parameter_inventory": {
+    "model_unique_parameters": 25258070043,
+    "prefix_unique_parameters": 4466667063,
+    "children_shared_counts_not_additive": {
+      "video_expert": {
+        "parameters": 16421093224,
+        "trainable": 26214440,
+        "training": true
+      },
+      "action_expert": {
+        "parameters": 2028813326,
+        "trainable": 0,
+        "training": true
+      },
+      "mot": {
+        "parameters": 18691246774,
+        "trainable": 26214440,
+        "training": true
+      },
+      "vae": {
+        "parameters": 126882161,
+        "trainable": 0,
+        "training": false
+      },
+      "text_encoder": {
+        "parameters": 5680910336,
+        "trainable": 0,
+        "training": false
+      },
+      "proprio_encoder": {
+        "parameters": 61440,
+        "trainable": 0,
+        "training": false
+      },
+      "rgb_expert": {
+        "parameters": 16421093224,
+        "trainable": 26214440,
+        "training": true
+      },
+      "rgb_vae": {
+        "parameters": 126892531,
+        "trainable": 0,
+        "training": false
+      },
+      "clip_encoder": {
+        "parameters": 632076801,
+        "trainable": 0,
+        "training": false
+      }
+    },
+    "video_blocks": 40,
+    "mixed_attention_checkpointing": true,
+    "video_post_block_checkpointing": false,
+    "action_post_block_checkpointing": false,
+    "mot_training": true,
+    "active_nonzero_dropout_modules": []
+  },
+  "trainable_parameters": 29492520,
+  "trainable_tensors": 202,
+  "frozen_encoding_detached": true,
+  "status": "PASS_BOUNDED_S1_ENGINEERING"
+}

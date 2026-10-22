@@ -23,7 +23,8 @@ def main():
     a = p.parse_args()
     if len(set(a.gpus)) != 4: raise ValueError('Four distinct GPU UUIDs required')
     config = json.loads(Path(a.config).read_text())
-    if config['accumulation'] != 16: raise ValueError('This measured launcher requires global64: four ranks times16')
+    if config.get('microbatch',1) not in (1,4,8) or 4*config.get('microbatch',1)*config['accumulation'] not in (64,1024):
+        raise ValueError('Require validated microbatch and explicit global64 or1024')
     if not 1 <= a.updates <= config['total_updates']: raise ValueError('Explicit valid stopping update required')
     records = json.loads(Path(a.manifest).read_text())['episodes']
     counts, identities = {}, set()

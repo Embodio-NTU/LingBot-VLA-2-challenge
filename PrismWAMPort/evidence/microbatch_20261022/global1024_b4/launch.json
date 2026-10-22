@@ -1,0 +1,57 @@
+{
+  "pid": 2222509,
+  "gpus": [
+    "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+    "GPU-69267ce8-0a02-31e0-5e91-01f4ef73f477",
+    "GPU-dcfce9cb-011d-937c-9df1-33e4933d53cb",
+    "GPU-45134e56-dca2-0b45-deca-fdf05a161f44"
+  ],
+  "inventory": [
+    [
+      "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-69267ce8-0a02-31e0-5e91-01f4ef73f477",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-dcfce9cb-011d-937c-9df1-33e4933d53cb",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-c837f0dc-1909-27bf-fb57-1257b191226d",
+      " 0",
+      " 0"
+    ],
+    [
+      "GPU-a7b4c08b-4add-9057-4e48-24f2fc1eef3d",
+      " 0",
+      " 0"
+    ]
+  ],
+  "lock_held": true,
+  "started_unix": 1792679110.76657,
+  "global_batch": 1024,
+  "microbatch": 4,
+  "accumulation": 64,
+  "updates": 3
+}

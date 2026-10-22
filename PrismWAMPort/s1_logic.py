@@ -88,6 +88,8 @@ class S1Config:
     lr: float = 1e-4
     min_lr: float = 2e-5
     accumulation: int = 16
+    microbatch: int = 1
+    cpu_prefetch: bool = False
     ramp_updates: int = 300
     clip_drop: float = .5
     text_drop: float = .2
@@ -101,6 +103,8 @@ class S1Config:
     max_grad_norm: float = 1.
 
     def __post_init__(self):
+        if self.microbatch not in (1, 4, 8, 16):
+            raise ValueError('Unsupported microbatch')
         if not 0 < self.warmup_updates < self.total_updates or self.accumulation < 1:
             raise ValueError('Invalid schedule or accumulation')
         if self.timestep_coupling not in ('shared', 'independent'):

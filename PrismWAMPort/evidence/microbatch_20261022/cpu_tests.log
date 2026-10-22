@@ -1,0 +1,42 @@
+test_accumulation_matches_large_batch (test_s1.LogicTests) ... ok
+test_camera_geometry_and_rejection (test_s1.LogicTests) ... ok
+test_causal_first_terminal_short (test_s1.LogicTests) ... ok
+test_conservative_latent_padding (test_s1.LogicTests) ... ok
+test_exact_parameter_allowlist (test_s1.LogicTests) ... ok
+test_fp32_master_preserves_sub_bf16_updates (test_s1.LogicTests) ... ok
+test_heldout_episodes (test_s1.LogicTests) ... ok
+test_interrupted_resume_full_state (test_s1.LogicTests) ... ok
+test_loader_future_rgb_and_terminal_contract (test_s1.LogicTests) ... ok
+test_photo_stateless_and_condition_only (test_s1.LogicTests) ... ok
+test_rank_sampling_coverage_resume (test_s1.LogicTests) ... ok
+test_recover_published_sidecar_without_receipt (test_s1.LogicTests) ... ok
+test_schedule_ramp (test_s1.LogicTests) ... ok
+test_selective_masks (test_s1.LogicTests) ... ok
+test_valid_element_normalization (test_s1.LogicTests) ... ok
+test_clip_path_unchanged_after_adapter_changes (test_adapter.CrossAttentionTests) ... ok
+test_depth_clip_drop_excludes_image_attention_only (test_adapter.CrossAttentionTests) ... ok
+test_padding_excluded_from_vlm_softmax (test_adapter.CrossAttentionTests) ... ok
+test_zero_gate_exact_and_gradient (test_adapter.CrossAttentionTests) ... ok
+test_cache_byte_limit_lru_detached (test_s1_monitor.MonitorTests) ... ok
+test_nonfinite_loss_rejected_before_accumulation (test_s1_monitor.MonitorTests) ... ok
+test_task_balanced_indices (test_s1_monitor.MonitorTests) ... ok
+test_validation_restores_rng_gates_and_pairs_noise (test_s1_monitor.MonitorTests) ... ok
+test_flow_randomness_independent_of_batch_grouping (test_s1_batched.BatchedTests) ... ok
+test_prefix_language_padding_is_masked (test_s1_batched.BatchedTests) ... ok
+test_accepts_small_bfloat16_loss_difference (test_s1_batch_validation.BatchValidationTests) ... ok
+test_rejects_changed_or_nonfinite_targets (test_s1_batch_validation.BatchValidationTests) ... ok
+test_rejects_large_or_nonfinite_loss_difference (test_s1_batch_validation.BatchValidationTests) ... ok
+test_rejects_missing_or_failed_semantics (test_s1_batch_validation.BatchValidationTests) ... ok
+test_single_example_requires_exact_loss (test_s1_batch_validation.BatchValidationTests) ... ok
+test_batch_boundary_resume_matches_uninterrupted (test_s1_microbatch.MicrobatchTests) ... ok
+test_grouping_preserves_ordinal_rng_and_epoch_crossing (test_s1_microbatch.MicrobatchTests) ... ok
+test_prefetch_matches_serial_and_drains_at_update_boundary (test_s1_microbatch.MicrobatchTests) ... ok
+test_patch_install_does_not_change_other_instances (test_prefix_patch.PrefixPatchTests) ... ok
+test_projection_matches_convolution_for_distinct_patches (test_prefix_patch.PrefixPatchTests) ... ok
+test_rejects_overlapping_padded_or_dilated_convolution (test_prefix_patch.PrefixPatchTests) ... ok
+test_shared_reference_modules_remain_unmodified (test_prefix_patch.PrefixPatchTests) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.915s
+
+OK

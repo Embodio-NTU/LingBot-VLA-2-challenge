@@ -1,0 +1,261 @@
+{
+  "status": "PASS_EXACT_PREFETCH_COMPARISON",
+  "pid": 2231414,
+  "gpu": "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+  "rows": [
+    {
+      "cpu_prefetch": false,
+      "update": 0,
+      "warmup": true,
+      "elapsed_s": 32.610689495923,
+      "samples_per_s": 0.9812733338251144,
+      "loss": 0.9482059627771378,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.05571810528635979
+      },
+      "trace": [
+        "cab58b012d04b8a375c77438311a091a39f95ea5627ed4ec42feee13ec2d10ce",
+        "926448a84db0d8868f7f3e9902655d439f76a3a63141c2aeb31a859791e2ed19",
+        "0de5ab1986381019fd35cad921857e0344200b2713adc9ad92da07c141ef5018",
+        "91ebf1af93362f5d9a20df4436482cc1ced323d1f37edff548de9e08ab6fda71"
+      ],
+      "stages_s": {
+        "prefix": 11.496783199254423,
+        "rgb_vae": 0.857497822958976,
+        "clip_serial": 0.5568261730950326,
+        "condition_vae_serial": 0.7692592996172607,
+        "target_depth_vae": 3.5344266302417964,
+        "text_state": 0.18564507504925132,
+        "rgb_prefill": 1.9250771570950747,
+        "flow_masks": 0.015707870945334435,
+        "io_wait": 3.210161673137918,
+        "encoders_prefill": 19.342923706863075,
+        "forward": 3.3814357817173004,
+        "backward": 5.934876248240471,
+        "optimizer": 0.13462108606472611
+      },
+      "peak_allocated": 185101237248,
+      "peak_reserved": 194609414144,
+      "process_peak_MiB": 186196,
+      "frozen_unchanged": true
+    },
+    {
+      "cpu_prefetch": false,
+      "update": 1,
+      "warmup": false,
+      "elapsed_s": 21.068692981963977,
+      "samples_per_s": 1.5188412507313034,
+      "loss": 0.8986513763666153,
+      "optimizer": {
+        "lr": 1e-06,
+        "grad_norm": 0.09643509984016418
+      },
+      "trace": [
+        "b84bd13332349b53707f1ab19bb396680577e1587416677fcc4860b7fd6733f6",
+        "09a1fd5e596009135e085297351c16257add916ecb7000777d11359f30edad5d",
+        "afdf53ba1fb166166f22aa5adb12961667cf60c2e212d00579a3b9a8e3e59d06",
+        "c4419e38f477a08b0b73c12129a43f416e4fcfb71445a5747d43159be3424116"
+      ],
+      "stages_s": {
+        "prefix": 0.9095103950239718,
+        "rgb_vae": 0.6900904278736562,
+        "clip_serial": 0.3215377477463335,
+        "condition_vae_serial": 0.7237738631665707,
+        "target_depth_vae": 3.494975682813674,
+        "text_state": 0.005646999459713697,
+        "rgb_prefill": 1.91276518185623,
+        "flow_masks": 0.014858405804261565,
+        "io_wait": 3.0772291887551546,
+        "encoders_prefill": 8.073973199119791,
+        "forward": 3.37014755490236,
+        "backward": 5.897747058887035,
+        "optimizer": 0.005255095893517137
+      },
+      "peak_allocated": 185347252224,
+      "peak_reserved": 194615705600,
+      "process_peak_MiB": 186414,
+      "frozen_unchanged": true
+    },
+    {
+      "cpu_prefetch": false,
+      "update": 2,
+      "warmup": false,
+      "elapsed_s": 20.97876120917499,
+      "samples_per_s": 1.5253522207977137,
+      "loss": 1.2053760886192322,
+      "optimizer": {
+        "lr": 1.5e-06,
+        "grad_norm": 0.03342468664050102
+      },
+      "trace": [
+        "dc1bd3526f63b63deabaef3a2825301fdda06434200fc2c87e715975fde2f3f4",
+        "27ff576e44db2701e63d8f9aabe449b3d6b0085fffe7faa34abebf63ca3e5906",
+        "a04a47d354a968f252abc93b34f5f05bd5c53b69e440f8ab621c0b41cb8d71ea",
+        "e004d4fe01a8d05ba29388b34fdb177d26861cebd6db36ebcd1cd086213109ae"
+      ],
+      "stages_s": {
+        "prefix": 0.9067491530440748,
+        "rgb_vae": 0.6635387840215117,
+        "clip_serial": 0.3211573150474578,
+        "condition_vae_serial": 0.719847597880289,
+        "target_depth_vae": 3.481755801010877,
+        "text_state": 0.004393063019961119,
+        "rgb_prefill": 1.906370272161439,
+        "flow_masks": 0.015053109964355826,
+        "io_wait": 3.0658292276784778,
+        "encoders_prefill": 8.01962069934234,
+        "forward": 3.3543996340595186,
+        "backward": 5.89582894789055,
+        "optimizer": 0.004552963189780712
+      },
+      "peak_allocated": 185339752960,
+      "peak_reserved": 194615705600,
+      "process_peak_MiB": 186420,
+      "frozen_unchanged": true
+    },
+    {
+      "cpu_prefetch": true,
+      "update": 0,
+      "warmup": true,
+      "elapsed_s": 19.09412563103251,
+      "samples_per_s": 1.6759081100834679,
+      "loss": 0.9482059627771378,
+      "optimizer": {
+        "lr": 5e-07,
+        "grad_norm": 0.05571810528635979
+      },
+      "trace": [
+        "cab58b012d04b8a375c77438311a091a39f95ea5627ed4ec42feee13ec2d10ce",
+        "926448a84db0d8868f7f3e9902655d439f76a3a63141c2aeb31a859791e2ed19",
+        "0de5ab1986381019fd35cad921857e0344200b2713adc9ad92da07c141ef5018",
+        "91ebf1af93362f5d9a20df4436482cc1ced323d1f37edff548de9e08ab6fda71"
+      ],
+      "stages_s": {
+        "prefix": 1.2150177781004459,
+        "rgb_vae": 0.6687612789683044,
+        "clip_serial": 0.35749392909929156,
+        "condition_vae_serial": 0.7415012018755078,
+        "target_depth_vae": 3.504788068123162,
+        "text_state": 0.004307820927351713,
+        "rgb_prefill": 1.9038760720286518,
+        "flow_masks": 0.014430446084588766,
+        "io_wait": 0.864674739073962,
+        "encoders_prefill": 8.410926288925111,
+        "forward": 3.351321346126497,
+        "backward": 5.896232177037746,
+        "optimizer": 0.008543536067008972
+      },
+      "peak_allocated": 185099811328,
+      "peak_reserved": 194615705600,
+      "process_peak_MiB": 186420,
+      "frozen_unchanged": true
+    },
+    {
+      "cpu_prefetch": true,
+      "update": 1,
+      "warmup": false,
+      "elapsed_s": 18.97001438913867,
+      "samples_per_s": 1.6868727320692853,
+      "loss": 0.8986513763666153,
+      "optimizer": {
+        "lr": 1e-06,
+        "grad_norm": 0.09643509984016418
+      },
+      "trace": [
+        "b84bd13332349b53707f1ab19bb396680577e1587416677fcc4860b7fd6733f6",
+        "09a1fd5e596009135e085297351c16257add916ecb7000777d11359f30edad5d",
+        "afdf53ba1fb166166f22aa5adb12961667cf60c2e212d00579a3b9a8e3e59d06",
+        "c4419e38f477a08b0b73c12129a43f416e4fcfb71445a5747d43159be3424116"
+      ],
+      "stages_s": {
+        "prefix": 1.077604209072888,
+        "rgb_vae": 0.6946002659387887,
+        "clip_serial": 0.3810136809479445,
+        "condition_vae_serial": 0.7691784622147679,
+        "target_depth_vae": 3.546414884040132,
+        "text_state": 0.010947147151455283,
+        "rgb_prefill": 1.9173793538939208,
+        "flow_masks": 0.01654394785873592,
+        "io_wait": 0.7326059583574533,
+        "encoders_prefill": 8.415417860960588,
+        "forward": 3.371904619736597,
+        "backward": 5.907543031964451,
+        "optimizer": 0.007340088952332735
+      },
+      "peak_allocated": 185340688384,
+      "peak_reserved": 194619899904,
+      "process_peak_MiB": 186420,
+      "frozen_unchanged": true
+    },
+    {
+      "cpu_prefetch": true,
+      "update": 2,
+      "warmup": false,
+      "elapsed_s": 18.767153545981273,
+      "samples_per_s": 1.7051067399004873,
+      "loss": 1.2053760886192322,
+      "optimizer": {
+        "lr": 1.5e-06,
+        "grad_norm": 0.03342468664050102
+      },
+      "trace": [
+        "dc1bd3526f63b63deabaef3a2825301fdda06434200fc2c87e715975fde2f3f4",
+        "27ff576e44db2701e63d8f9aabe449b3d6b0085fffe7faa34abebf63ca3e5906",
+        "a04a47d354a968f252abc93b34f5f05bd5c53b69e440f8ab621c0b41cb8d71ea",
+        "e004d4fe01a8d05ba29388b34fdb177d26861cebd6db36ebcd1cd086213109ae"
+      ],
+      "stages_s": {
+        "prefix": 1.0476810485124588,
+        "rgb_vae": 0.6791148018091917,
+        "clip_serial": 0.38274906179867685,
+        "condition_vae_serial": 0.7504351229872555,
+        "target_depth_vae": 3.5180194780696183,
+        "text_state": 0.007285668980330229,
+        "rgb_prefill": 1.9121438988950104,
+        "flow_masks": 0.017797364154830575,
+        "io_wait": 0.4342011483386159,
+        "encoders_prefill": 8.316548682982102,
+        "forward": 3.3623153178486973,
+        "backward": 5.905859002145007,
+        "optimizer": 0.007497359067201614
+      },
+      "peak_allocated": 185330529792,
+      "peak_reserved": 194619899904,
+      "process_peak_MiB": 186424,
+      "frozen_unchanged": true
+    }
+  ],
+  "source_hashes": {
+    "s1_batch_validation.py": "25a9555e970e22ccc4e6800e835dc587abd6b9ff216874ac69d880b7da3c9129",
+    "s1_train.py": "7a0a2151ce4499b2ea7bbb5e123442f3ead161a992528e6633ba11a0bce56f42",
+    "s1_runtime.py": "9aacc0112dcb642063d6324f409a5f1eda889d9d704e4b1703f83d6fde873765",
+    "s1_cache.py": "a8db7da632306385a80ad47b19cd15daf423eca371624c37ad438097fc9a9798",
+    "s1_optim.py": "904339a7abab1b6c3a5b9a986af12130806793374a120eca5c46f3cf595c139d",
+    "s1_microbatch.py": "912269c2a02ed4ced7e513032b2f56ab81100aa66243d51d6f2b9a1daf9a9138",
+    "s1_monitor.py": "fd1228053d65710ba2799f7e29d58d8a1fd2ed4447e7e4c1e7900b632e49d870",
+    "s1_data.py": "1d22da0939d99c2e8ba3cc497c79a27aae06fb77e5de4fb70bf6464fa7502f3c",
+    "s1_batched.py": "c01d001f11a52b99738401e4270776820ba26058f2db2e8bc88719308e8c9fb4",
+    "s1_calibration.py": "601ec9c7fa3b7296be8107a3b2e6278417dcd32de9c2276c6f028d0bca138623",
+    "benchmark_s1_prefetch.py": "13e17d1089d250fe9e22141330c2d6c3f78b598f34e320399815aac75de24352",
+    "adapter.py": "8a6e9bcb7ab66065026374cda416a521c146ef5b7f0d13a49e2868202da80781",
+    "s1_logic.py": "bed0885ddffbb1169ef024c938c937adfdae4143d388a52e46af5262eb88eded",
+    "prefix_patch.py": "bb6390b632e3169b277810dc7559131c1c1d6a0ca0305be2bb18397120ec80a8",
+    "prefix.py": "443bea8cb48a86c1a6c42ad4139fef53960e010dce3285bbd5f0d4d004786fb9"
+  },
+  "disk_scope": "actual HDF5/JPEG and CPU augmentation; warm OS cache; no encoded feature cache",
+  "serial_state_digest": "27906cbc57e022e598e2892a3e6f523df2c0bf7a113fd53e93eb7ebbe62d95db",
+  "prefetch_state_digest": "27906cbc57e022e598e2892a3e6f523df2c0bf7a113fd53e93eb7ebbe62d95db",
+  "exact_comparison": {
+    "trace": true,
+    "loss": true,
+    "optimizer": true,
+    "final_master_optimizer_state": true
+  },
+  "means": {
+    "False": 21.023727095569484,
+    "True": 18.86858396755997
+  },
+  "throughput_ratio": 1.1142185938125917,
+  "full_S1_started": false
+}

@@ -14,6 +14,7 @@ from s1_data import CleanWindows
 from s1_runtime import S1Runtime
 from adapter import predict_noise
 from s1_monitor import evaluate,validation_indices
+from s1_microbatch import iter_microbatches,encode_microbatch
 
 
 def digest(values):
@@ -44,9 +45,9 @@ def main():
     torch.backends.cudnn.deterministic=True
     config=S1Config(**json.loads(Path(a.config).read_text())) if a.config else S1Config()
     if not 1<=a.updates<=config.total_updates or a.validate_every<1:raise ValueError('Invalid stopping update/validation cadence')
-    if a.mode=='train' and (world!=4 or config.accumulation!=16):raise ValueError('Measured production configuration requires four ranks/global64')
+    if world!=4 or config.microbatch not in (1,4,8) or world*config.microbatch*config.accumulation not in (64,1024):
+        raise ValueError('Require four ranks, validated microbatch1/4/8, and explicit global64 or1024')
     if a.mode=='pilot' and a.updates!=3:raise ValueError('Pilot has exactly three diagnostic updates including replay')
-    if a.mode=='pilot' and (world!=4 or config.accumulation!=16):raise ValueError('Acceptance requires actual global64')
     torch.manual_seed(config.seed)
     out=Path(a.out)
     if rank==0:out.mkdir(exist_ok=False,parents=True)
@@ -64,12 +65,25 @@ def main():
                 'augmentation_source':sha256(Path(__file__).parent.parent/'Augmentation/V6/augment.py'),
                 'star_stats':sha256(root/'weights/THUSI-Lab/PrismWAM-Star/robotwin/action_stats.pt'),
                 'prefix_manifest':sha256(Path(a.prefix_export)/'manifest.json')}
-    report={'status':'RUNNING','rank':rank,'world':world,'microbatch':1,'accumulation':config.accumulation,
-            'global_batch':world*config.accumulation,'mode':a.mode,'train_windows':len(train),'val_windows':len(val),
+    report={'status':'RUNNING','rank':rank,'world':world,'microbatch':config.microbatch,'accumulation':config.accumulation,
+            'global_batch':world*config.microbatch*config.accumulation,'mode':a.mode,'train_windows':len(train),'val_windows':len(val),
             'train_episodes':len(train.records),'val_episodes':len(val.records),'trainable_tensors':len(named),
             'trainable_parameters':sum(p.numel() for p in named.values()),'precision':'BF16 forward; FP32 masters/accumulation/Adam moments',
             'calibration':'raw diagnostic override' if a.mode=='pilot' else ('explicit versioned raw recipe '+train.approved_raw_recipe if train.approved_raw_recipe else 'accepted calibrated sidecars'),
             'config':config.as_dict(),'updates':[]}
+    report['parameter_inventory']={
+        'model_unique_parameters':sum(p.numel() for p in runtime.model.parameters()),
+        'prefix_unique_parameters':sum(p.numel() for p in runtime.prefix.parameters()),
+        'children_shared_counts_not_additive':{name:{'parameters':sum(p.numel() for p in module.parameters()),
+            'trainable':sum(p.numel() for p in module.parameters() if p.requires_grad),
+            'training':module.training} for name,module in runtime.model.named_children()},
+        'video_blocks':len(runtime.model.video_expert.blocks),
+        'mixed_attention_checkpointing':runtime.model.mot.mot_checkpoint_mixed_attn,
+        'video_post_block_checkpointing':getattr(runtime.model.video_expert,'use_gradient_checkpointing',False),
+        'action_post_block_checkpointing':getattr(runtime.model.action_expert,'use_gradient_checkpointing',False),
+        'mot_training':runtime.model.mot.training,
+        'active_nonzero_dropout_modules':[name for name,module in runtime.model.named_modules()
+            if isinstance(module,torch.nn.Dropout) and module.training and module.p>0]}
     def save():
         pending=out/f'rank{rank}.json.tmp';pending.write_text(json.dumps(report,indent=2));os.replace(pending,out/f'rank{rank}.json')
     def stamp():torch.cuda.synchronize();return time.perf_counter()
@@ -79,6 +93,8 @@ def main():
     frozen=[report.get('frozen_before')]
     if dist.is_initialized():dist.broadcast_object_list(frozen,src=0);dist.barrier()
     provenance['frozen_loaded_weights_sha256']=frozen[0]
+    report['provenance']=provenance
+    report['full_S1_started']=a.mode=='train'
     # Actual causal temporal-VAE test: arbitrary future padding cannot alter
     # earlier valid latents. All three Star positions remain targets when real.
     with torch.no_grad():
@@ -112,20 +128,30 @@ def main():
     def update(label):
         if dist.is_initialized():dist.barrier()
         torch.cuda.reset_peak_memory_stats();start=stamp();totals={k:0. for k in ('io_augmentation','encoders_prefill','forward','backward')};trace=[];losses=[];decisions_count={k:0 for k in ('photo','style','clip','text','edge')}
+        batches=iter_microbatches(train,stream,config,optim.update,config.accumulation)
         for _ in range(config.accumulation):
-            begin=stamp();index,ordinal=stream.next();gen=generator(config.seed,'train',ordinal)
-            decisions=config.decisions(optim.update,gen)
-            sample=train.get(index,gen,bool(decisions['photo']),bool(decisions['style']));loaded=stamp()
-            encoded=runtime.encode(sample,gen,decisions,config);encoded_at=stamp()
+            begin=stamp()
+            samples,gens,decisions,positions=next(batches);loaded=stamp()
+            encoded=encode_microbatch(runtime,samples,gens,decisions,config);encoded_at=stamp()
+            if 'frozen_encoding_detached' not in report:
+                def detached(value):
+                    if isinstance(value,torch.Tensor):return not value.requires_grad
+                    if isinstance(value,dict):return all(detached(v) for v in value.values())
+                    if isinstance(value,(tuple,list)):return all(detached(v) for v in value)
+                    return True
+                report['frozen_encoding_detached']=detached(encoded)
+                assert report['frozen_encoding_detached']
             loss,parts=runtime.loss(encoded);forward=stamp();optim.backward(loss);backward=stamp()
             for key,left,right in [('io_augmentation',begin,loaded),('encoders_prefill',loaded,encoded_at),('forward',encoded_at,forward),('backward',forward,backward)]:totals[key]+=right-left
-            trace.append({'index':index,'ordinal':ordinal,'identity':sample['identity'],'timestep':[t.tolist() for t in encoded[4]],
-                          'noise_target_sha256':digest(encoded[3]),'decisions':{k:bool(v) for k,v in decisions.items()}})
-            for k,v in decisions.items():decisions_count[k]+=int(v)
+            for j,(sample,decision,(index,ordinal)) in enumerate(zip(samples,decisions,positions)):
+                trace.append({'index':index,'ordinal':ordinal,'identity':sample['identity'],'timestep':[t[j:j+1].tolist() for t in encoded[4]],
+                              'noise_target_sha256':digest([t[j:j+1] for t in encoded[3]]),'decisions':{k:bool(v) for k,v in decision.items()}})
+                for k,v in decision.items():decisions_count[k]+=int(v)
             losses.append([float(x.detach()) for x in parts])
             assert all(p.grad is None for p in runtime.prefix.parameters())
             assert all(p.grad is None for p in runtime.model.parameters() if not p.requires_grad)
-            del encoded,loss,parts,sample
+            del encoded,loss,parts,sample,samples,gens,decisions
+        batches.close()
         before={n:p.detach().clone() for n,p in named.items()}
         optstart=stamp();stats=optim.step();done=stamp()
         changed={family:sum(int((p!=before[n]).sum()) for n,p in named.items() if family in n) for family in ('projection','theta','vlm_k','vlm_v')}
