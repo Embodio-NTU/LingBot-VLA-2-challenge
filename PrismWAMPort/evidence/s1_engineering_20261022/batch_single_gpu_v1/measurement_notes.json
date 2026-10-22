@@ -1,0 +1,27 @@
+{
+  "status": "COMPLETE_BOUNDED_MEASUREMENT",
+  "timed_repetitions_per_batch_per_mode": 1,
+  "warmup": "Original/new B1 comparison and four B1 reference encodes; then one encode/loss/backward correctness pass before each B. No separate optimizer warmup.",
+  "caveats": [
+    "B1 first resident optimizer step includes3.478s lazy initialization; later optimizer steps are about0.007-0.008s.",
+    "CUDA-synchronized timings and per-microstep nvidia-smi polling add instrumentation cost. Total includes this; stage sum excludes polling and Python overhead.",
+    "Real-file phase reads actual HDF5/JPEG and augments; OS page cache is warm and not flushed.",
+    "Resident-input phase caches only decoded/augmented CPU input tensors, not encoded model features. Exact-prompt CPU text LRU is shared across phases.",
+    "One repetition per condition, not a statistical speed estimate. Single-GPU local accumulation only; distributed allreduce not measured.",
+    "Production trainer remains four ranks, microbatch1, accumulation16, global64. B2/B4 production checkpoint/resume integration is not claimed."
+  ],
+  "numerical_checks": {
+    "targets": "exact depth/action targets",
+    "timesteps": "exact",
+    "valid_masks": "exact",
+    "original_B1_loss_absolute_difference": 0.0,
+    "B2_loss_relative_difference": 0.0005186561563895487,
+    "B4_loss_relative_difference": 0.000212502961597619
+  },
+  "bug_fixed": "The benchmark previously only recorded target/loss deltas. It now rejects nonexact targets, nonfinite losses, B1 loss changes, or B2/B4 mean-loss disagreement beyond the documented numerical smoke tolerance.",
+  "saved_run_rechecked": "postfix_validation.json; no repeat GPU run required because the existing complete receipt contains every value checked",
+  "stopped_at_B4": "B2-to-B4 real-file throughput gain4.16%; prefix still41.94s of53.19s. B4 is the largest tested batch, not the proven memory limit.",
+  "cpu_tests": 30,
+  "archive_tests_previously_passed": 3,
+  "long_S1_started": false
+}

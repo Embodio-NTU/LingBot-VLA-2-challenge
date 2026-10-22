@@ -1,0 +1,12 @@
+{
+  "status": "PASS_EXISTING_RECEIPT_POSTFIX_VALIDATION",
+  "receipt_sha256": "533ab2a2d13f31deac419e711e781983a97565795ee9722cb9e7987d91bb4092",
+  "validated_batches": [
+    1,
+    2,
+    4
+  ],
+  "exact_targets_required": true,
+  "loss_numeric_tolerance": "B1 exact; B2/B4 relative1% with absolute1e-6 floor; numerical diagnostic only",
+  "new_gpu_run": false
+}

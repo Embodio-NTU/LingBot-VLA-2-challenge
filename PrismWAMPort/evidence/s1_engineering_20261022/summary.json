@@ -173,12 +173,17 @@
     }
   ],
   "deterministic_training_only": "does not change original inference entrypoint/backend",
-  "cpu_tests": 23,
+  "cpu_tests": 30,
   "safe_archive_tests": 3,
   "full_corpus_teacher_started": true,
   "S1_or_S2_started": false,
   "selected_raw_recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
   "full_preprocessing_run": "depth_full1200_8gpu_v1",
   "full_preprocessing_tokens": 1200,
-  "full_preprocessing_world_size": 8
+  "full_preprocessing_world_size": 8,
+  "full_corpus_teacher_complete": true,
+  "full_cache_verified": true,
+  "full_manifest_verified": true,
+  "actual_cache_model_compatibility_pass": true,
+  "bounded_batch_test": "B1/B2/B4 passed on one GPU; production remains B1"
 }

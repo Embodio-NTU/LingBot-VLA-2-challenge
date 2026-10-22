@@ -1,0 +1,213 @@
+{
+  "status": "PASS_GENERATED_CACHE_MODEL",
+  "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
+  "manifest_sha256": "d03934af5853306c2f38330674965bf67ecf356a627fd6c2e3960760ae98e526",
+  "diagnostic_override": false,
+  "train_episodes": 3,
+  "val_episodes": 1,
+  "windows": [
+    {
+      "identity": [
+        "adjust_bottle",
+        0,
+        0
+      ],
+      "shapes": {
+        "history": [
+          3,
+          5,
+          384,
+          320
+        ],
+        "current_rgb": [
+          3,
+          3,
+          240,
+          320
+        ],
+        "depth": [
+          1,
+          9,
+          384,
+          320
+        ],
+        "condition": [
+          1,
+          384,
+          320
+        ],
+        "actions": [
+          32,
+          14
+        ],
+        "state": [
+          14
+        ]
+      },
+      "valid_actions": 32,
+      "valid_depth_frames": 9
+    },
+    {
+      "identity": [
+        "adjust_bottle",
+        0,
+        139
+      ],
+      "shapes": {
+        "history": [
+          3,
+          5,
+          384,
+          320
+        ],
+        "current_rgb": [
+          3,
+          3,
+          240,
+          320
+        ],
+        "depth": [
+          1,
+          9,
+          384,
+          320
+        ],
+        "condition": [
+          1,
+          384,
+          320
+        ],
+        "actions": [
+          32,
+          14
+        ],
+        "state": [
+          14
+        ]
+      },
+      "valid_actions": 0,
+      "valid_depth_frames": 1
+    }
+  ],
+  "actual_model": [
+    {
+      "identity": [
+        "adjust_bottle",
+        0,
+        0
+      ],
+      "loss": 0.03672562167048454,
+      "parts": [
+        0.03645727038383484,
+        0.0002683495404198766
+      ],
+      "adapter_gradients_finite": true,
+      "frozen_gradients_absent": true
+    },
+    {
+      "identity": [
+        "adjust_bottle",
+        0,
+        139
+      ],
+      "loss": 0.004819340072572231,
+      "parts": [
+        0.004819340072572231,
+        0.0
+      ],
+      "adapter_gradients_finite": true,
+      "frozen_gradients_absent": true
+    }
+  ],
+  "optimizer_updates": 0,
+  "monitoring_diagnostic": {
+    "cases": [
+      {
+        "identity": [
+          "adjust_bottle",
+          11,
+          0
+        ],
+        "clip_dropped": false,
+        "vlm_on": true,
+        "losses": [
+          1.446945309638977,
+          0.016101239249110222
+        ]
+      },
+      {
+        "identity": [
+          "adjust_bottle",
+          11,
+          0
+        ],
+        "clip_dropped": false,
+        "vlm_on": false,
+        "losses": [
+          1.446945309638977,
+          0.016101239249110222
+        ]
+      },
+      {
+        "identity": [
+          "adjust_bottle",
+          11,
+          0
+        ],
+        "clip_dropped": true,
+        "vlm_on": true,
+        "losses": [
+          1.394191861152649,
+          0.018120944499969482
+        ]
+      },
+      {
+        "identity": [
+          "adjust_bottle",
+          11,
+          0
+        ],
+        "clip_dropped": true,
+        "vlm_on": false,
+        "losses": [
+          1.394191861152649,
+          0.018120944499969482
+        ]
+      }
+    ],
+    "paired_vlm_loss_deltas": [
+      {
+        "identity": [
+          "adjust_bottle",
+          11,
+          0
+        ],
+        "clip_dropped": false,
+        "depth_loss_off_minus_on": 0.0,
+        "action_loss_off_minus_on": 0.0
+      },
+      {
+        "identity": [
+          "adjust_bottle",
+          11,
+          0
+        ],
+        "clip_dropped": true,
+        "depth_loss_off_minus_on": 0.0,
+        "action_loss_off_minus_on": 0.0
+      }
+    ],
+    "heldout_windows": 1,
+    "gate_effective_min_max": [
+      0.0,
+      0.0
+    ],
+    "scientific_auto_stop": false,
+    "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration"
+  },
+  "text_cache": {
+    "device": "cpu",
+    "bytes": 2097408,
+    "max_bytes": 268435456
+  }
+}

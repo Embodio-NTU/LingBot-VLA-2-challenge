@@ -1,0 +1,50 @@
+{
+  "status": "BOUNDED_B1_B2_B4_TEST_COMPLETE_PRODUCTION_TRAINER_REMAINS_B1",
+  "training_gpus_max": 4,
+  "global_batch_unchanged": 64,
+  "B2_accumulation": 8,
+  "B4_accumulation": 4,
+  "actual_hazards": [
+    {
+      "source": "<SIM_ROOT>/PrismWAM/src/prismwam/models/prismwam_star/model.py:88",
+      "finding": "_encode_clip indexes history[0], silently excluding other examples if merely stacked"
+    },
+    {
+      "source": "<SIM_ROOT>/PrismWAM/src/prismwam/models/wan22/prismwam.py:264",
+      "finding": "_encode_input_image_latents_tensor explicitly requires batch dimension1"
+    },
+    {
+      "source": "PrismWAMPort/s1_runtime.py",
+      "finding": "prefix inputs, history/actions/state/condition and valid masks explicitly add singleton batch; task prompt assumes one instruction"
+    },
+    {
+      "source": "PrismWAMPort/s1_logic.py:sample_flow",
+      "finding": "One RNG per batched call would change per-occurrence noise/timestep sequence; preserve independent example generators"
+    }
+  ],
+  "minimum_changes": [
+    "collate each independently augmented example and its masks without future-RGB leakage",
+    "preserve per-occurrence generators for augmentation/dropout/RGB noise/depth-action noise/timesteps",
+    "wrap B1-only CLIP/current-depth encoders per example then concatenate their outputs; verify temporal VAE batch independence",
+    "batch or safely concatenate frozen prefix/text contexts with exact padding masks and proprio",
+    "retain per-example valid-element normalization before batch mean and loss/accumulation",
+    "advance consumed sampler cursor for every example and require batch geometry in checkpoint provenance"
+  ],
+  "reusable_evidence": [
+    "frozen LingBot prefix B1/B2 parity",
+    "B2 selective masks and per-example masked loss CPU tests",
+    "B1 complete four-rank global64 accumulation/restore tests"
+  ],
+  "bounded_proposal": {
+    "completed": true,
+    "GPU_count": 1,
+    "order": "B1,B2,B4",
+    "measured_loop_budget_seconds": 600,
+    "setup_excluded_from_budget": true,
+    "receipt": "batch_single_gpu_v1/receipt.json",
+    "production_B2_B4_resume_not_tested": true
+  },
+  "expected_benefit": "fewer microsteps and improved kernel occupancy; allreduce already happens once per update, so no promised16x gain",
+  "speedup_measured": true,
+  "long_training_launched": false
+}

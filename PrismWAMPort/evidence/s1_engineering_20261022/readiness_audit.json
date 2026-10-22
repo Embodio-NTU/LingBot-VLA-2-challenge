@@ -19,9 +19,7 @@
     "shared-timestep flow objective and selective dropouts",
     "FP32 gradient accumulation and Adam masters",
     "all-rank optimizer/RNG/sampler restoration",
-    "real generated-cache CPU loader without diagnostic override"
-  ],
-  "pending": [
+    "real generated-cache CPU loader without diagnostic override",
     "full cache hashes/coverage and task-camera clipping audit",
     "2250/250 full manifest",
     "zero-update real-cache model and monitoring check"
@@ -42,5 +40,9 @@
     "all2500 refit protocol"
   ],
   "raw_depth_limitation": "Original reader clips to1.5m; raw versioned disk values remain preserved and are not labeled calibrated",
-  "launch_authorization": "required separately; no full S1 authorized or started"
+  "launch_authorization": "required separately; no full S1 authorized or started",
+  "pending": [],
+  "final_full_manifest_sha256": "059e1a75e9dc602c0d6b0334e2dedf417dd6af209bb411925c65eddda98f5f34",
+  "final_evidence": "finalize_v1/summary.json",
+  "bounded_batching": "B1/B2/B4 diagnostic passed; production B1 remains unchanged"
 }

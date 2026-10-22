@@ -1,0 +1,11 @@
+{
+  "status": "PASS_FULL_MANIFEST",
+  "sha256": "059e1a75e9dc602c0d6b0334e2dedf417dd6af209bb411925c65eddda98f5f34",
+  "episodes": 2500,
+  "tasks": 50,
+  "split_counts": {
+    "train": 2250,
+    "val": 250
+  },
+  "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETE",
+  "returncodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "elapsed_including_load_s": 2969.9092750549316,
+  "views": 1635945,
+  "completed_episodes": 2468,
+  "skipped_verified": 32,
+  "streaming_views_per_s": 550.8400589003654,
+  "projected_full_hours": 0.83552232491122,
+  "bytes_written": 251287647940,
+  "gpus": [
+    "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+    "GPU-69267ce8-0a02-31e0-5e91-01f4ef73f477",
+    "GPU-dcfce9cb-011d-937c-9df1-33e4933d53cb",
+    "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+    "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+    "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+    "GPU-c837f0dc-1909-27bf-fb57-1257b191226d",
+    "GPU-a7b4c08b-4add-9057-4e48-24f2fc1eef3d"
+  ],
+  "pids": [
+    2195061,
+    2195062,
+    2195063,
+    2195064,
+    2195065,
+    2195066,
+    2195067,
+    2195068
+  ]
+}
