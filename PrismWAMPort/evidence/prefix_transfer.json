@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "tensor_count": 726,
+  "archive_sha256": "c49634ad25d44e6bfb206f13097a395cce61cb034509e02124fabd53e63608f8",
+  "archive_md5": "a5655781327382ec78b24f3275d33720",
+  "all_runtime_tensor_hashes_match": true,
+  "size_bytes": 8935260160,
+  "drive_md5": "a5655781327382ec78b24f3275d33720",
+  "permissions_verified": "folder and archive each shared=false, sole user owner permission; no sharing changes",
+  "upload_completed_singapore": "2026-10-22 18:16:45",
+  "download_completed_utc": "2026-10-22 10:19:33",
+  "download_duration_s_approx": 85,
+  "download_duration_method": "inferred start 10:18:08 UTC from first 30-second stats at10:18:38; completed10:19:33; not a direct stopwatch",
+  "original_partial_transfer": "verified task-owned PID251774 interrupted once; partial files preserved"
+}

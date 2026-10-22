@@ -1,0 +1,10 @@
+{
+  "local_remote_hashes_verified_equal": true,
+  "sha256": {
+    "prefix.py": "912d4384614fc70718ed9164867317b1c36da27979b2387d5aa56ea584ac6686",
+    "adapter.py": "92fc62b98a626af38b6298f0e2365fa1de079db4fa9f923fd6cb2b95c72c9229",
+    "s0_prefix.py": "2d813bdc6f4e6c8450412d48fddcb372e9f87cfb5d34ca4b272532d2b1ffccb8",
+    "s0_integrated.py": "fcfa91c03aa8315c3369eabb814581f0417c148a9fe15154782c40aff2bac5b2",
+    "launch_s0.py": "5235c42bd5d2454150c42748605f89dc3b90982ca10e5430457f8fb544e0e6f8"
+  }
+}

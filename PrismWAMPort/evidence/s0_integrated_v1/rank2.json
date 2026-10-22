@@ -1,0 +1,210 @@
+{
+  "status": "PASS_INTEGRATION_CALIBRATION_PENDING",
+  "host": "jumbotron2",
+  "gpu_uuid": "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+  "rank": 2,
+  "world_size": 4,
+  "microbatch": 1,
+  "accumulation": 1,
+  "optimizer_updates": 5,
+  "scope": "S0 diagnostic only, one official clean window; no S1/S2",
+  "table_plane_calibration": "PENDING; same uncalibrated RGB-estimated depth as s0_data_v2",
+  "batch": "one clean window replicated across four ranks for bounded diagnostics; effective batch4",
+  "timing_includes": "VLM, RGB VAE, CLIP, T5, current/future depth VAE, RGB prefill, P/img_emb, depth/action, loss, backward, gradient all-reduce, AdamW",
+  "timing_excludes": "model load, disk IO, JPEG decode, mosaic/FeatureTransform, online depth teachers, simulation",
+  "zero_gate_ten_step_noise_exact": [
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "zero_gate_final_action_exact": true,
+  "integrated_zero_gate_decoded_depth": {
+    "shape": [
+      1,
+      1,
+      9,
+      384,
+      320
+    ],
+    "finite": true
+  },
+  "real_encoder_b2": {
+    "clip_exact": true,
+    "depth_exact": true,
+    "clip_distinct": true,
+    "depth_distinct": true,
+    "clip_shape": [
+      2,
+      257,
+      1280
+    ],
+    "depth_shape": [
+      2,
+      16,
+      1,
+      48,
+      40
+    ]
+  },
+  "zero_gate_gradients": [
+    0.06396484375,
+    0.01300048828125,
+    -0.0712890625,
+    0.05712890625,
+    -0.00701904296875,
+    0.08349609375,
+    0.0546875,
+    0.05615234375,
+    -0.00147247314453125,
+    0.08203125,
+    0.038330078125,
+    0.08984375,
+    -0.09228515625,
+    0.0267333984375,
+    0.02294921875,
+    -0.0208740234375,
+    0.017578125,
+    0.0024871826171875,
+    -0.004058837890625,
+    0.00579833984375,
+    0.0235595703125,
+    0.0120849609375,
+    -0.01226806640625,
+    0.002288818359375,
+    0.0247802734375,
+    0.003143310546875,
+    -0.0169677734375,
+    -0.006103515625,
+    -0.0084228515625,
+    0.0003910064697265625,
+    -0.004730224609375,
+    0.00011587142944335938,
+    -0.00457763671875,
+    -0.007659912109375,
+    -0.00162506103515625,
+    0.00830078125,
+    0.000301361083984375,
+    -0.0037841796875,
+    -0.0107421875,
+    0.007232666015625
+  ],
+  "timings": [
+    {
+      "step": 0,
+      "warmup": true,
+      "encoders_and_rgb_prefill_s": 2.707602848066017,
+      "forward_loss_s": 0.15977426408790052,
+      "backward_s": 0.7107798128854483,
+      "allreduce_optimizer_s": 2.591296460945159,
+      "total_s": 6.169453385984525,
+      "loss": 1.565402865409851,
+      "peak_allocated": 76516758528,
+      "peak_reserved": 77072433152
+    },
+    {
+      "step": 1,
+      "warmup": true,
+      "encoders_and_rgb_prefill_s": 2.712262568064034,
+      "forward_loss_s": 0.12432855390943587,
+      "backward_s": 0.19684881903231144,
+      "allreduce_optimizer_s": 0.18887269194237888,
+      "total_s": 3.22231263294816,
+      "loss": 1.5658597946166992,
+      "peak_allocated": 76625989632,
+      "peak_reserved": 77246496768
+    },
+    {
+      "step": 2,
+      "warmup": false,
+      "encoders_and_rgb_prefill_s": 2.707098981132731,
+      "forward_loss_s": 0.1242133539635688,
+      "backward_s": 0.19707507896237075,
+      "allreduce_optimizer_s": 0.20131146092899144,
+      "total_s": 3.229698874987662,
+      "loss": 1.5649688243865967,
+      "peak_allocated": 76626933760,
+      "peak_reserved": 77359742976
+    },
+    {
+      "step": 3,
+      "warmup": false,
+      "encoders_and_rgb_prefill_s": 2.7003996788989753,
+      "forward_loss_s": 0.12426072312518954,
+      "backward_s": 0.1965293779503554,
+      "allreduce_optimizer_s": 0.19191468507051468,
+      "total_s": 3.213104465045035,
+      "loss": 1.5654408931732178,
+      "peak_allocated": 76637634560,
+      "peak_reserved": 77359742976
+    },
+    {
+      "step": 4,
+      "warmup": false,
+      "encoders_and_rgb_prefill_s": 2.7208514539524913,
+      "forward_loss_s": 0.12435842398554087,
+      "backward_s": 0.19625475606881082,
+      "allreduce_optimizer_s": 0.19763474282808602,
+      "total_s": 3.239099376834929,
+      "loss": 1.5652321577072144,
+      "peak_allocated": 76629995520,
+      "peak_reserved": 77359742976
+    }
+  ],
+  "actual_prefix_shape": [
+    1,
+    286,
+    2560
+  ],
+  "actual_context_shape": [
+    1,
+    129,
+    4096
+  ],
+  "actual_depth_target_shape": [
+    1,
+    16,
+    3,
+    48,
+    40
+  ],
+  "frozen_gradients_absent": true,
+  "opened_projection_grad_max": 0.0001964569091796875,
+  "opened_lora_b_grad_max": 1.7508864402770996e-07
+}

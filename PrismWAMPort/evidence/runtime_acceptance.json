@@ -1,0 +1,17 @@
+{
+  "python": "3.10.21 (main, Sep  1 2026, 14:16:49) [Clang 22.1.3 ]",
+  "torch": "2.9.1+cu130",
+  "transformers": "4.57.3",
+  "flash_attn": "2.8.3.post2",
+  "flash_attn_module": "/data/jiarui/lingbot/runtime-extra/flash_attn/__init__.py",
+  "flash_attn_extension": "/data/jiarui/lingbot/runtime-extra/flash_attn_2_cuda.cpython-310-x86_64-linux-gnu.so",
+  "cuda_toolkit": "13.1",
+  "build_archs": "100",
+  "build_jobs": 8,
+  "nvcc_threads": 2,
+  "wheel_sha256": "3fd274a043c9c037adaeabb73c9c0eb7d233da13c4c9b38fb5a5c4f828b55440",
+  "shared_environment_modified": false,
+  "source_float32_matmul_precision": "high (frozen policy constructor)",
+  "star_attention": "source SDPA",
+  "prefix_attention": "vision FA2; VLM flex_cached"
+}

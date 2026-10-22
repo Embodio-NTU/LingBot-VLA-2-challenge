@@ -1,0 +1,48 @@
+{
+  "status": "CALIBRATION_UNVERIFIED",
+  "source_revision": "13c3c47ff4312dd62484bcd51be034af55c062d1",
+  "revision_role": "pinned official LingBot evaluation instructions; NOT established as dataset generation commit",
+  "archive_episode0_seed": 0,
+  "scene_info_episode0": {
+    "cluttered_table_info": [],
+    "texture_info": {
+      "wall_texture": null,
+      "table_texture": null
+    },
+    "info": {
+      "{A}": "050_bell/base0",
+      "{a}": "left"
+    }
+  },
+  "candidate_table_height_m": 0.74,
+  "candidate_conditions": "this exact simulator source, clean random_table_height=0, default table_height_bias=0; task adds no table override",
+  "camera_config_consistency": {
+    "width": 320,
+    "height": 240,
+    "fovy_degrees": 37,
+    "implied_fy": 358.6421955291472
+  },
+  "reason_not_applied": "Archive scene_info/seed and HDF5 do not identify simulator generation commit or table plane. Matching D435 geometry alone does not establish plane provenance. No guessed scale/offset or simulator depth labels used.",
+  "sources": [
+    {
+      "path": "envs/_base_task.py",
+      "url": "https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/13c3c47ff4312dd62484bcd51be034af55c062d1/envs/_base_task.py",
+      "sha256": "448f7152b65cb9102217cf5463aa821d72810ca56f63d5a797ec7bd43e23e101"
+    },
+    {
+      "path": "envs/click_bell.py",
+      "url": "https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/13c3c47ff4312dd62484bcd51be034af55c062d1/envs/click_bell.py",
+      "sha256": "a0b7673e6ef842738999acbccaaa3d01f86d62a147bb8387cb92163218db48ac"
+    },
+    {
+      "path": "task_config/demo_clean.yml",
+      "url": "https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/13c3c47ff4312dd62484bcd51be034af55c062d1/task_config/demo_clean.yml",
+      "sha256": "8ee5d0d07daecf7599b8d89b44776b700c7c60da24cd6317e176e6798d8cb11e"
+    },
+    {
+      "path": "task_config/_camera_config.yml",
+      "url": "https://raw.githubusercontent.com/RoboTwin-Platform/RoboTwin/13c3c47ff4312dd62484bcd51be034af55c062d1/task_config/_camera_config.yml",
+      "sha256": "dc80a40552e0fad25d58cf0141302ceba66d22409b5091bed235ad2f10cbce7f"
+    }
+  ]
+}

@@ -8,5 +8,8 @@ weights/
 data/
 results/
 runtime-extra/
+runtime-build/
+*.tar
+prefix_drive_verified/
 PrismWAM/
 prefix10500/

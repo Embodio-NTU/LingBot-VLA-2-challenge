@@ -1,0 +1,217 @@
+{
+  "status": "PASS_INTEGRATION_CALIBRATION_PENDING",
+  "world_size": 4,
+  "microbatch": 1,
+  "accumulation": 1,
+  "warmup_steps": 2,
+  "measured_steps": 3,
+  "ranks": [
+    {
+      "rank": 0,
+      "means_s": {
+        "encoders_and_rgb_prefill_s": 2.8853274340120456,
+        "forward_loss_s": 0.12581829734457037,
+        "backward_s": 0.19720939733088017,
+        "allreduce_optimizer_s": 0.019983612311383087,
+        "total_s": 3.228338740998879
+      },
+      "measured_total_range_s": [
+        3.2147135429549962,
+        3.2405947051011026
+      ],
+      "peak_allocated": 76637634560,
+      "peak_reserved": 77359742976,
+      "zero_gate_action_exact": true,
+      "zero_gate_steps_exact": true,
+      "encoder_b2": {
+        "clip_exact": true,
+        "depth_exact": true,
+        "clip_distinct": true,
+        "depth_distinct": true,
+        "clip_shape": [
+          2,
+          257,
+          1280
+        ],
+        "depth_shape": [
+          2,
+          16,
+          1,
+          48,
+          40
+        ]
+      },
+      "prefix_shape": [
+        1,
+        286,
+        2560
+      ],
+      "decoded_depth": {
+        "shape": [
+          1,
+          1,
+          9,
+          384,
+          320
+        ],
+        "finite": true
+      }
+    },
+    {
+      "rank": 1,
+      "means_s": {
+        "encoders_and_rgb_prefill_s": 2.871130586368963,
+        "forward_loss_s": 0.1249584296407799,
+        "backward_s": 0.19615222971575955,
+        "allreduce_optimizer_s": 0.03552112262696028,
+        "total_s": 3.227762368352463
+      },
+      "measured_total_range_s": [
+        3.213120216038078,
+        3.239108226960525
+      ],
+      "peak_allocated": 76637634560,
+      "peak_reserved": 77359742976,
+      "zero_gate_action_exact": true,
+      "zero_gate_steps_exact": true,
+      "encoder_b2": {
+        "clip_exact": true,
+        "depth_exact": true,
+        "clip_distinct": true,
+        "depth_distinct": true,
+        "clip_shape": [
+          2,
+          257,
+          1280
+        ],
+        "depth_shape": [
+          2,
+          16,
+          1,
+          48,
+          40
+        ]
+      },
+      "prefix_shape": [
+        1,
+        286,
+        2560
+      ],
+      "decoded_depth": {
+        "shape": [
+          1,
+          1,
+          9,
+          384,
+          320
+        ],
+        "finite": true
+      }
+    },
+    {
+      "rank": 2,
+      "means_s": {
+        "encoders_and_rgb_prefill_s": 2.7094500379947326,
+        "forward_loss_s": 0.12427750035809974,
+        "backward_s": 0.19661973766051233,
+        "allreduce_optimizer_s": 0.19695362960919738,
+        "total_s": 3.227300905622542
+      },
+      "measured_total_range_s": [
+        3.213104465045035,
+        3.239099376834929
+      ],
+      "peak_allocated": 76637634560,
+      "peak_reserved": 77359742976,
+      "zero_gate_action_exact": true,
+      "zero_gate_steps_exact": true,
+      "encoder_b2": {
+        "clip_exact": true,
+        "depth_exact": true,
+        "clip_distinct": true,
+        "depth_distinct": true,
+        "clip_shape": [
+          2,
+          257,
+          1280
+        ],
+        "depth_shape": [
+          2,
+          16,
+          1,
+          48,
+          40
+        ]
+      },
+      "prefix_shape": [
+        1,
+        286,
+        2560
+      ],
+      "decoded_depth": {
+        "shape": [
+          1,
+          1,
+          9,
+          384,
+          320
+        ],
+        "finite": true
+      }
+    },
+    {
+      "rank": 3,
+      "means_s": {
+        "encoders_and_rgb_prefill_s": 2.698144684312865,
+        "forward_loss_s": 0.1241439519605289,
+        "backward_s": 0.19721838102365533,
+        "allreduce_optimizer_s": 0.20778554833183685,
+        "total_s": 3.2272925656288862
+      },
+      "measured_total_range_s": [
+        3.213108235038817,
+        3.2390945069491863
+      ],
+      "peak_allocated": 76637634560,
+      "peak_reserved": 77359742976,
+      "zero_gate_action_exact": true,
+      "zero_gate_steps_exact": true,
+      "encoder_b2": {
+        "clip_exact": true,
+        "depth_exact": true,
+        "clip_distinct": true,
+        "depth_distinct": true,
+        "clip_shape": [
+          2,
+          257,
+          1280
+        ],
+        "depth_shape": [
+          2,
+          16,
+          1,
+          48,
+          40
+        ]
+      },
+      "prefix_shape": [
+        1,
+        286,
+        2560
+      ],
+      "decoded_depth": {
+        "shape": [
+          1,
+          1,
+          9,
+          384,
+          320
+        ],
+        "finite": true
+      }
+    }
+  ],
+  "teacher_27_views_s": 19.92577740806155,
+  "timing_includes": "VLM, RGB VAE, CLIP, T5, current/future depth VAE, RGB prefill, P/img_emb, depth/action, loss, backward, gradient all-reduce, AdamW",
+  "timing_excludes": "model load, disk IO, JPEG decode, mosaic/FeatureTransform, online depth teachers, simulation"
+}

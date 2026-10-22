@@ -148,4 +148,5 @@ def encode_clip_batch(model, history):
 
 @torch.no_grad()
 def encode_depth_batch(model, depth):
-    return torch.cat([model._encode_input_image_latents_tensor(item[None]) for item in depth], dim=0)
+    return torch.cat([model._encode_input_image_latents_tensor(
+        item[None].to(device=model.device,dtype=model.torch_dtype)) for item in depth],dim=0)

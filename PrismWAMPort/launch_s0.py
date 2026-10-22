@@ -23,9 +23,9 @@ if any(uuid in apps for uuid in GPUS):
     raise RuntimeError('A selected GPU has a compute process')
 import time
 (ROOT/'results'/f'launch_inventory_{time.time_ns()}.json').write_text(json.dumps({'gpus':rows,'selected':GPUS,'apps':apps,'max_idle_driver_mib':8,'all_four_cooperative_locks_held':True},indent=2))
-env=dict(os.environ,CUDA_VISIBLE_DEVICES=','.join(GPUS),PYTHONPATH=str(ROOT/'PrismWAM/src'),OMP_NUM_THREADS='4',TOKENIZERS_PARALLELISM='false')
+env=dict(os.environ,CUDA_VISIBLE_DEVICES=','.join(GPUS),PYTHONPATH=str(ROOT/'runtime-extra')+os.pathsep+str(ROOT/'PrismWAM/src'),OMP_NUM_THREADS='4',TOKENIZERS_PARALLELISM='false')
 script=sys.argv[1] if len(sys.argv)>1 else 's0_core.py'
-if script not in ('s0_core.py','s0_extended.py'):
+if script not in ('s0_core.py','s0_extended.py','s0_integrated.py'):
     raise ValueError('Only bounded S0 scripts are allowed')
 cmd=[sys.executable,'-m','torch.distributed.run','--standalone','--nproc-per-node=4',str(ROOT/script)]
 log_path=ROOT/'results'/(Path(script).stem+'.log')
