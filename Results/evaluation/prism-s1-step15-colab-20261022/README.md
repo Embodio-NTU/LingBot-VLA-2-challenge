@@ -87,3 +87,28 @@ Two earlier engineering `adjust_bottle` smoke episodes also succeeded:
 clean/seen seed 100001 in 114 actions and randomized/unseen seed 100002 in 111.
 They are separate from the requested 20-episode result and do not enter its
 numerator or denominator. B300 training and its supervisor were untouched.
+
+
+## Read-only adapter integration audit
+
+The deployed wrapper matches the audited source hash and temporarily replaces
+Star's `_predict_depth_action_noise` for every complete `infer_action` call.
+Each replacement calls `adapter.predict_noise(..., vlm_payload=vlm)` using the
+current frozen LingBot prefix; the hook is restored only after denoising.
+All 116 recorded click_bell replans counted exactly ten adapted denoising calls
+(1160 total). The 202 loaded adapter tensors passed exact dtype-cast comparison.
+
+The inspected MoT dispatch preserves the appended VLM context/mask and invokes
+all 40 installed gated depth cross-attention blocks per denoising call. Thus 400
+gated depth branch evaluations per replan follow from source control flow;
+there was no separate dynamic per-layer counter. RGB prefill intentionally uses
+the unchanged two-item image/text context; the VLM branch is depth-only and
+can influence action predictions through joint depth/action attention.
+
+All 40 checkpoint gates are nonzero, but their effective `0.5*tanh(theta)`
+values are only about ±3.02e-5 at step15. All 80 LoRA B tensors and the projection
+are nonzero. This establishes adapter routing and checkpoint loading, not a
+numerically measurable final-action difference under BF16 or improvement over
+bare Star. No gate-off ablation, extra rollout, or active-process modification
+was performed. Exact source hashes and recorded counters are in
+[the routing audit](adapter_routing_audit.json).
