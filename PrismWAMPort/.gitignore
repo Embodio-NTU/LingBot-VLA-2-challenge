@@ -1,0 +1,12 @@
+__pycache__/
+*.pt
+*.pth
+*.safetensors
+*.hdf5
+*.zip
+weights/
+data/
+results/
+runtime-extra/
+PrismWAM/
+prefix10500/

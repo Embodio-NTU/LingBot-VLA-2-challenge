@@ -1,0 +1,25 @@
+[
+  [
+    "THUSI-Lab/PrismWAM-Star",
+    "4bee934a2e0c3b0244afadf0821e990e738d4c78",
+    [
+      "robotwin/*"
+    ]
+  ],
+  [
+    "Wan-AI/Wan2.2-TI2V-5B",
+    "921dbaf3f1674a56f47e83fb80a34bac8a8f203e",
+    [
+      "models_t5*",
+      "google/umt5-xxl/*"
+    ]
+  ],
+  [
+    "Wan-AI/Wan2.1-I2V-14B-480P",
+    "6b73f84e66371cdfe870c72acd6826e1d61cf279",
+    [
+      "models_clip*",
+      "xlm-roberta-large/*"
+    ]
+  ]
+]

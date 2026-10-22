@@ -1,0 +1,119 @@
+{
+  "rank": 2,
+  "fixture": "synthetic; full 384x320 latent grid",
+  "batches": [
+    {
+      "batch": 1,
+      "zero_gate_train_parity": [
+        true,
+        true
+      ],
+      "final_gate_action_only_grad": null,
+      "final_gate_depth_only_grad": -0.0002422332763671875,
+      "depth_shape": [
+        1,
+        16,
+        3,
+        48,
+        40
+      ],
+      "rgb_shape": [
+        1,
+        16,
+        2,
+        48,
+        40
+      ],
+      "text_with_proprio_shape": [
+        1,
+        129,
+        4096
+      ],
+      "clip_shape": [
+        1,
+        257,
+        1280
+      ],
+      "vlm_shape": [
+        1,
+        290,
+        2560
+      ],
+      "rgb_tokens": 960,
+      "depth_tokens": 1440,
+      "action_tokens": 32
+    },
+    {
+      "batch": 2,
+      "zero_gate_train_parity": [
+        true,
+        true
+      ],
+      "final_gate_action_only_grad": null,
+      "final_gate_depth_only_grad": -0.0002765655517578125,
+      "depth_shape": [
+        2,
+        16,
+        3,
+        48,
+        40
+      ],
+      "rgb_shape": [
+        2,
+        16,
+        2,
+        48,
+        40
+      ],
+      "text_with_proprio_shape": [
+        2,
+        129,
+        4096
+      ],
+      "clip_shape": [
+        2,
+        257,
+        1280
+      ],
+      "vlm_shape": [
+        2,
+        290,
+        2560
+      ],
+      "rgb_tokens": 960,
+      "depth_tokens": 1440,
+      "action_tokens": 32
+    }
+  ],
+  "load_receipt": {
+    "mot_missing": [],
+    "mot_unexpected": [],
+    "proprio_missing": [],
+    "proprio_unexpected": [],
+    "unique_loaded_parameters": 18665093774,
+    "policy_payload_keys": [
+      "format",
+      "mot",
+      "proprio_encoder",
+      "step"
+    ],
+    "included": "all policy mot and proprio_encoder tensors; RGB/depth/action experts",
+    "excluded": "VAE, CLIP, T5, actual VLM and action denormalization",
+    "random_frozen_parameters": false
+  },
+  "precision": "BF16 core; FP32 theta and timestep; source FP32 norms",
+  "gpu_uuid": "7819dc34-985a-59a8-30fc-daafe87073f6",
+  "ten_step_elementwise_parity": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "status": "PASS_EXTENDED_CORE_ONLY"
+}

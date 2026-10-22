@@ -1,0 +1,13 @@
+{
+  "star_code_revision": "db87a67bc0e23c2572224078fdb67daab4a58f3d",
+  "star_core_last_change": "d6670b01d782aef29592daf75a727cd7e3d08917",
+  "star_weights_revision": "4bee934a2e0c3b0244afadf0821e990e738d4c78",
+  "star_policy_sha256": "bd9c95e04d760f06db040a4bc58b3752defdabd754ccc59e73fe3e25463d69bf",
+  "coauthor_source_revision": "03b7cb787ce6e01731e907bede236488d2ab1134",
+  "prefix_retained_tensors": 726,
+  "prefix_explicitly_excluded_tensors": 987,
+  "prefix_runtime_bytes": 8933445294,
+  "prefix_runtime_dtype": "BF16, explicit conversion from FP32 DCP; all converted tensors differ in FP32",
+  "prefix_numeric_parity": "PENDING",
+  "contest_eligibility": "NOT ESTABLISHED"
+}

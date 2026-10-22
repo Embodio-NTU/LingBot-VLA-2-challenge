@@ -1,0 +1,141 @@
+{
+  "host": "jumbotron2",
+  "rank": 2,
+  "world_size": 4,
+  "microbatch": 1,
+  "accumulation": 1,
+  "fixture": "synthetic latents/context/prefix; full released Star weights",
+  "torch": "2.9.1+cu130",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_uuid": "7819dc34-985a-59a8-30fc-daafe87073f6",
+  "differentiable_core_baseline_exact": [
+    true,
+    true
+  ],
+  "trainable_parameters": 29492520,
+  "frozen_parameters": 18665093774,
+  "shared_blocks": true,
+  "zero_gate_inference_exact": [
+    true,
+    true
+  ],
+  "zero_gate_training_exact": [
+    true,
+    true
+  ],
+  "zero_gate_gradients": [
+    0.000885009765625,
+    4.5299530029296875e-05,
+    -0.0034637451171875,
+    -0.000415802001953125,
+    -0.0028076171875,
+    -0.00099945068359375,
+    0.00225830078125,
+    -5.555152893066406e-05,
+    0.00286865234375,
+    -0.0019989013671875,
+    0.004241943359375,
+    -0.007171630859375,
+    -0.006683349609375,
+    -0.000728607177734375,
+    -0.0029144287109375,
+    0.00066375732421875,
+    0.000885009765625,
+    -0.0020294189453125,
+    0.000560760498046875,
+    -0.003021240234375,
+    -0.0002765655517578125,
+    0.0016021728515625,
+    -0.0003528594970703125,
+    -0.0006866455078125,
+    0.0003299713134765625,
+    0.00016117095947265625,
+    0.00225830078125,
+    -0.0006866455078125,
+    -0.0008087158203125,
+    0.00145721435546875,
+    0.00061798095703125,
+    0.0003032684326171875,
+    0.000690460205078125,
+    0.0002689361572265625,
+    4.5299530029296875e-05,
+    0.00128173828125,
+    -0.0002956390380859375,
+    0.000621795654296875,
+    0.00066375732421875,
+    -0.0004634857177734375
+  ],
+  "zero_gate_projection_grad_max": 0.0,
+  "opened_gate_projection_grad_max": 0.00262451171875,
+  "opened_gate_lora_b_grad_max": 5.626678466796875e-05,
+  "timings": [
+    {
+      "step": 0,
+      "warmup": true,
+      "forward_s": 0.2684504808858037,
+      "backward_s": 0.24921061703935266,
+      "allreduce_optimizer_s": 2.4565771780908108,
+      "total_s": 2.974238276015967,
+      "loss": 129.0604248046875,
+      "allocated_peak_bytes": 45915858944,
+      "reserved_peak_bytes": 47414509568
+    },
+    {
+      "step": 1,
+      "warmup": true,
+      "forward_s": 0.12475866707973182,
+      "backward_s": 0.24828819907270372,
+      "allreduce_optimizer_s": 0.013263514963909984,
+      "total_s": 0.3863103811163455,
+      "loss": 129.00579833984375,
+      "allocated_peak_bytes": 46035028992,
+      "reserved_peak_bytes": 47414509568
+    },
+    {
+      "step": 2,
+      "warmup": false,
+      "forward_s": 0.12384950299747288,
+      "backward_s": 0.2473860450554639,
+      "allreduce_optimizer_s": 0.012263579992577434,
+      "total_s": 0.3834991280455142,
+      "loss": 128.98492431640625,
+      "allocated_peak_bytes": 46035028992,
+      "reserved_peak_bytes": 47414509568
+    },
+    {
+      "step": 3,
+      "warmup": false,
+      "forward_s": 0.123480130918324,
+      "backward_s": 0.24740695301443338,
+      "allreduce_optimizer_s": 0.011971729109063745,
+      "total_s": 0.3828588130418211,
+      "loss": 129.02618408203125,
+      "allocated_peak_bytes": 46035028992,
+      "reserved_peak_bytes": 47414509568
+    },
+    {
+      "step": 4,
+      "warmup": false,
+      "forward_s": 0.2507841701153666,
+      "backward_s": 0.2482452169060707,
+      "allreduce_optimizer_s": 0.012551641091704369,
+      "total_s": 0.5115810281131417,
+      "loss": 128.9830322265625,
+      "allocated_peak_bytes": 46035028992,
+      "reserved_peak_bytes": 47414509568
+    }
+  ],
+  "staged_lora_a_grad_max": 3.2633543014526367e-06,
+  "reload_exact": [
+    true,
+    true
+  ],
+  "status": "PASS_CORE_ONLY",
+  "not_tested": [
+    "actual LingBot prefix",
+    "RGB/CLIP/T5/VAE end-to-end",
+    "estimated-depth future decode",
+    "full inference rollout",
+    "batch >1"
+  ]
+}
