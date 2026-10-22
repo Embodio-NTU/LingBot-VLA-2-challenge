@@ -90,6 +90,7 @@ class S1Config:
     accumulation: int = 16
     microbatch: int = 1
     cpu_prefetch: bool = False
+    vae_channels_last: bool = False
     ramp_updates: int = 300
     clip_drop: float = .5
     text_drop: float = .2
@@ -103,6 +104,8 @@ class S1Config:
     max_grad_norm: float = 1.
 
     def __post_init__(self):
+        if not isinstance(self.vae_channels_last, bool):
+            raise TypeError('VAE execution mode must be an explicit bool')
         if self.microbatch not in (1, 4, 8, 16):
             raise ValueError('Unsupported microbatch')
         if not 0 < self.warmup_updates < self.total_updates or self.accumulation < 1:
