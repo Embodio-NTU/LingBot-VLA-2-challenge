@@ -10,10 +10,11 @@ from prefix import import_source,load_reference,FrozenPrefix
 from adapter import DepthAdapter,predict_noise,flow_loss
 from s1_cache import TextCache
 from s1_wan_patch import install_frozen_wan_patch
+from s1_vae_layout import install_vae_channels_last
 
 
 class S1Runtime:
-    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True,optimize_wan_patch=True):
+    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True,optimize_wan_patch=True,optimize_vae_channels_last=False):
         root=Path(root);package=root/'reference/formal-10500-utils'
         _,Config,_=import_source(package)
         from lingbotvla.data.vla_data.utils import FeatureTransform
@@ -38,6 +39,8 @@ class S1Runtime:
         self.model.eval().requires_grad_(False)
         if optimize_wan_patch:
             install_frozen_wan_patch(self.model)
+        self.vae_layout_receipt=install_vae_channels_last(self.model.vae,enabled=optimize_vae_channels_last)
+        self.vae_layout_receipt['helper_sha256']=sha256(Path(__file__).with_name('s1_vae_layout.py'))
         self.adapter=DepthAdapter(self.model)
         self.model.mot.mot_checkpoint_mixed_attn=True
         self.model.mot.train()

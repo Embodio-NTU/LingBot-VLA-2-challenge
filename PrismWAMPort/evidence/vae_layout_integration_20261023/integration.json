@@ -1,0 +1,14 @@
+{
+  "status": "PASS_7_CPU_LAYOUT_GUARD_TESTS",
+  "gpu_test_started_by_performance_worker": false,
+  "integrated_model_probe_owner": "elastic training worker; pending after existing baseline three-rank probe",
+  "runtime_keyword": "optimize_vae_channels_last",
+  "config_key_owned_by_elastic_worker": "vae_channels_last",
+  "runtime_compatibility_default": false,
+  "approved_next_run_config_value": true,
+  "sources": {
+    "s1_runtime.py": "724d4c98e56149444ebbe23d32eea746d59f4846ebcabaa26418b26f97e17c8c",
+    "s1_vae_layout.py": "90d31c99c4776a8df5e830e5f3679c96ba091e66539a421c095ea7ba6d423311",
+    "test_s1_vae_layout.py": "5d824b375b9588768227822480f15e8f7d56727002a1580ae64bb6e4b6e0f8f9"
+  }
+}
