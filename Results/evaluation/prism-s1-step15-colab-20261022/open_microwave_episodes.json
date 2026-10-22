@@ -1,0 +1,282 @@
+[
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400001,
+        "success": true
+      }
+    ],
+    "actions_executed": 1071,
+    "native_gripper_saturation_commands": 931,
+    "seed": 400001,
+    "instruction": "Use the left arm to open the kitchen microwave with slanted shape.",
+    "native_step_limit": 1500,
+    "success": true,
+    "elapsed_s": 198.01043237199974,
+    "index": 11,
+    "task_episode": 1,
+    "requested_seed": 400001,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_11/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400101,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 1148,
+    "seed": 400101,
+    "instruction": "Grab the medium-sized microwave with angled walls's handle and pull to open it.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 274.34764024300057,
+    "index": 12,
+    "task_episode": 2,
+    "requested_seed": 400101,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_12/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400201,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 740,
+    "seed": 400201,
+    "instruction": "Open the medium-sized rectangular microwave with textured top by pulling its door handle.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 275.9469381709996,
+    "index": 13,
+    "task_episode": 3,
+    "requested_seed": 400201,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_13/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400301,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 613,
+    "seed": 400301,
+    "instruction": "Use the left arm to open the dark gray microwave.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 279.4167291900003,
+    "index": 14,
+    "task_episode": 4,
+    "requested_seed": 400301,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_14/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400401,
+        "success": true
+      }
+    ],
+    "actions_executed": 1167,
+    "native_gripper_saturation_commands": 1297,
+    "seed": 400401,
+    "instruction": "Move the left arm and open the kitchen microwave with slanted shape.",
+    "native_step_limit": 1500,
+    "success": true,
+    "elapsed_s": 219.94619642599991,
+    "index": 15,
+    "task_episode": 5,
+    "requested_seed": 400401,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_15/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400501,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 220,
+    "seed": 400501,
+    "instruction": "Grab the gray and yellow rectangular microwave's handle and pull to open it.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 272.90405661600016,
+    "index": 16,
+    "task_episode": 6,
+    "requested_seed": 400501,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_16/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400601,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 1368,
+    "seed": 400601,
+    "instruction": "Open the medium-sized microwave with angled walls using the left arm.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 281.9113920230002,
+    "index": 17,
+    "task_episode": 7,
+    "requested_seed": 400601,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_17/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400701,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 1085,
+    "seed": 400701,
+    "instruction": "Use the left arm to open the gray and yellow rectangular microwave.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 275.44454099299946,
+    "index": 18,
+    "task_episode": 8,
+    "requested_seed": 400701,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_18/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400802,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 604,
+    "seed": 400802,
+    "instruction": "Use the left arm to pull the handle of the kitchen microwave with slanted shape.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 275.5051826279996,
+    "index": 1,
+    "task_episode": 9,
+    "requested_seed": 400802,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_open_microwave_slot09_recovery_v1/episode_01/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_open_microwave_slot09_recovery_v1"
+  },
+  {
+    "status": "EPISODE_COMPLETE",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [
+      {
+        "seed": 400901,
+        "success": true
+      }
+    ],
+    "actions_executed": 1500,
+    "native_gripper_saturation_commands": 1341,
+    "seed": 400901,
+    "instruction": "Open the medium gray microwave with top vents by pulling its door handle.",
+    "native_step_limit": 1500,
+    "success": false,
+    "elapsed_s": 291.16605275999973,
+    "index": 20,
+    "task_episode": 10,
+    "requested_seed": 400901,
+    "exit_code": 0,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_20/rollout.json",
+    "classification": "valid",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  }
+]

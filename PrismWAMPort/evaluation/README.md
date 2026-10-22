@@ -152,3 +152,16 @@ remain within the user's allocation deadline; scripts do not extend it.
 "$EVAL_ROOT/sim-env/bin/python" "$EVAL_ROOT/verify_task_series.py" \
   "$EVAL_ROOT/results/unique_followup_run"
 ```
+
+
+The requested randomized/unseen batches completed: click_bell16/20,
+hanging_mug6/10, open_microwave2/10. See the hash-pinned
+[completed report](../../Results/evaluation/prism-s1-step15-colab-20261022/README.md).
+`run_task_series_recovery.py` and `run_robotwin_smoke_recovery.py` preserve the
+single unexecuted microwave slot recovery; they catch only the recorded native
+expert-precheck `target_pose cannot be None for move action.` assertion before
+policy connection. They do not retry policy failures. The original raw failure
+remains in the final archive. `verify_microwave_combined.py` checks the nine
+original completed trials plus that recovery as ten unique task slots.
+`benchmark_transfers.py` is the bounded1.316 GB same-file test with fixed revision
+and hashes; it refuses to run until both policy controllers finish cleanup.

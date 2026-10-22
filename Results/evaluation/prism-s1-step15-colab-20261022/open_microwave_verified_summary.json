@@ -1,0 +1,94 @@
+{
+  "status": "VERIFIED_COMPLETED_TASK",
+  "task": "open_microwave",
+  "checkpoint_step": 15,
+  "configuration": "demo_randomized",
+  "instruction_split": "unseen",
+  "requested_episodes": 10,
+  "completed_valid": 10,
+  "successes": 2,
+  "success_rate": 0.2,
+  "wilson_95_percent_interval": [
+    5.668215145437519,
+    50.983752846335825
+  ],
+  "policy_runtime_errors": 0,
+  "prepolicy_native_planner_exceptions": 1,
+  "precheck_exception_recovery": "Original slot9 seed400801 asserted before RPC/action; only unexecuted slot resumed at next seed400802 within original ten-seed block. No completed policy failure repeated. Original raw error receipt retained.",
+  "expert_rejections_in_completed_receipts": 0,
+  "action_arrays": 598,
+  "all_predicted_actions_finite": true,
+  "all_replans_have_10_adapted_denoise_calls": true,
+  "peak_torch_allocated_GiB": 59.277464866638184,
+  "peak_torch_reserved_GiB": 59.69140625,
+  "latency_s": {
+    "min": 2.621753101999275,
+    "median": 2.629098329500266,
+    "mean": 2.6338657607876153,
+    "max": 3.305440553000153
+  },
+  "native_gripper_saturation_commands": 9347,
+  "videos": [
+    {
+      "task_episode": 1,
+      "frames": 1071,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "e814a1e80cf0291c18b21bfb690c042e9301739a224a91303901fe2e06c11897"
+    },
+    {
+      "task_episode": 2,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "9c4a32ac7586809728b212c0948128ca7c77dd5663a307249e2d0a0126e4e26b"
+    },
+    {
+      "task_episode": 3,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "7102f317f20215919fe959ec00d15374f1b11d460a3fc037b3d30cd6d634e8f0"
+    },
+    {
+      "task_episode": 4,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "bc32f7299dedfbc1cd4cc13df53b487b675e5ea0dd40721b9f5bb95bca4bc82c"
+    },
+    {
+      "task_episode": 5,
+      "frames": 1167,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "9b2fd9c5e32d14e6d41668ce6b114cca0662e66264e9d69882201ad1f9e0b217"
+    },
+    {
+      "task_episode": 6,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "d409dc601d24fde61c3fcf9b00d26c1c78941bb5eeac890bf4972ab98abafef0"
+    },
+    {
+      "task_episode": 7,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "eb42af7e325a742a820fdc54960a6433afb626990a71ae7db3af0c39e85d8192"
+    },
+    {
+      "task_episode": 8,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "f1aaebbbc89fe4e1c7e1e90dfcd156a195ee2c10e3d495bde399d11b9928a541"
+    },
+    {
+      "task_episode": 10,
+      "frames": 1500,
+      "source_run": "g4_step15_hanging_mug10_open_microwave10_v1",
+      "sha256": "6a7f68abb5b4db0596bb32be37bb72bcb3bdce0f44e86734fa55dac3acb6a46e"
+    },
+    {
+      "task_episode": 9,
+      "frames": 1500,
+      "source_run": "g4_step15_open_microwave_slot09_recovery_v1",
+      "sha256": "374af1fe27c90adb42bf209c122ee76df05112240fbc9aa26bfb1135250136cf"
+    }
+  ],
+  "scope": "Early step15 exploratory task result, expert-feasibility screened, no gate-off comparison or quality improvement claim."
+}

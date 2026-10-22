@@ -1,0 +1,22 @@
+[
+  {
+    "status": "FAILED",
+    "scope": "early step15 task-specific exploratory evaluation",
+    "task": "open_microwave",
+    "configuration": "demo_randomized",
+    "instruction_split": "unseen",
+    "expert_attempts": [],
+    "actions_executed": 0,
+    "native_gripper_saturation_commands": 0,
+    "error": "AssertionError('target_pose cannot be None for move action.')",
+    "traceback": "Traceback (most recent call last):\n  File \"/content/prism_eval_s15/run_robotwin_smoke.py\", line 48, in <module>\n    info=env.play_once();ok=bool(env.plan_success and env.check_success())\n  File \"/content/prism_eval_s15/robotwin/envs/open_microwave.py\", line 65, in play_once\n    self.move(self.grasp_actor(self.microwave, arm_tag=arm_tag, contact_point_id=1))\n  File \"/content/prism_eval_s15/robotwin/envs/_base_task.py\", line 1205, in grasp_actor\n    Action(arm_tag, \"move\", target_pose=pre_grasp_pose),\n  File \"/content/prism_eval_s15/robotwin/envs/utils/action.py\", line 76, in __init__\n    assert (target_pose is not None), \"target_pose cannot be None for move action.\"\nAssertionError: target_pose cannot be None for move action.\n",
+    "index": 19,
+    "task_episode": 9,
+    "requested_seed": 400801,
+    "exit_code": 1,
+    "timed_out": false,
+    "receipt": "/content/prism_eval_s15/results/g4_step15_hanging_mug10_open_microwave10_v1/episode_19/rollout.json",
+    "classification": "runtime_error",
+    "source_run": "g4_step15_hanging_mug10_open_microwave10_v1"
+  }
+]

@@ -10,7 +10,13 @@ replaced by the next predetermined seed before any policy execution. The
 `hanging_mug` subsequently completed ten randomized/unseen episodes with six
 successes (60%) and four native-limit failures. All ten videos and 243 action
 chunks were verified; 16 expert-infeasible scenes were rejected before these
-policy rollouts. Ten `open_microwave` episodes are still running.
+policy rollouts. `open_microwave` completed ten policy episodes with two successes
+(20%) and eight native-limit failures; all ten videos and 598 predicted action
+chunks were verified. One additional scene hit a native expert-planner assertion
+before any policy action. Its unexecuted slot was resumed at the next seed within
+the original ten-seed feasibility block; no completed policy failure was rerun.
+The original error receipt remains preserved. The microwave Wilson 95% interval
+is 5.67–50.98%.
 
 This is an early step15 adapter and a small exploratory evaluation, not a
 trained-model quality claim, official benchmark, or competition submission.
@@ -29,6 +35,10 @@ comparison in this experiment.
   immutable snapshot files verified before loading.
 - Strict 202-tensor adapter load, matching the checkpoint's FP32 masters;
  726 custom-prefix tensors; strict 242-tensor T5 load; strict teacher loads.
+- Custom10500 prefix manifest SHA256:
+  `16eed99038b4f75bb65f66f7126a9424d53c4721bc07871c6f1f18f001c1bc20`.
+  Verified prefix archive SHA256:
+  `c49634ad25d44e6bfb206f13097a395cce61cb034509e02124fabd53e63608f8`.
 - Official frozen assets and hashes:
   [manifest](../../../PrismWAMPort/evaluation/frozen_assets.json).
 - RoboTwin revision `13c3c47ff4312dd62484bcd51be034af55c062d1`.
@@ -113,3 +123,44 @@ numerically measurable final-action difference under BF16 or improvement over
 bare Star. No gate-off ablation, extra rollout, or active-process modification
 was performed. Exact source hashes and recorded counters are in
 [the routing audit](adapter_routing_audit.json).
+
+
+## Completed followups and artifact preservation
+
+| Task | Randomized/unseen successes | Native action limit | Verified action chunks |
+| --- | ---: | ---: | ---: |
+| click_bell, selected by recorded random draw |16/20 (80%) |400 |116 |
+| hanging_mug |6/10 (60%) |900 |243 |
+| open_microwave |2/10 (20%) |1500 |598 |
+
+All 957 predicted action chunks were finite 32x14 arrays with exactly ten
+adapter-aware denoising calls each. These three task-specific rates should not
+be pooled into an all-task benchmark. Videos contain one pre-action frame per
+executed action; native simulator checks, not a terminal screenshot, score
+success. Microwave median replan latency was2.629 seconds; native gripper
+saturation occurred for9347 individual commands, with raw outputs preserved.
+No policy runtime or action-validation error occurred in the40 completed trials.
+The separate prepolicy planner exception is recorded explicitly in
+[its receipt](open_microwave_precheck_exceptions.json), alongside
+[the microwave summary](open_microwave_verified_summary.json) and
+[episode outcomes](open_microwave_episodes.json).
+
+The final23,646,542-byte archive contains full raw results, all videos/actions,
+logs, exact deployed wrappers, recovery code/plan, materialization receipts and
+transfer benchmark evidence. SHA256:
+`0f4a1e650e93c555fbd92143eba7d1e6f098b19e91ce46bff6b31f94aee9756d`.
+Local SHA256 and private Drive server MD5/size matched. Private path:
+`evaluation_step15/results/g4_final_results.tar.gz`. Duplicate benchmark weight
+payloads and credentials are excluded. Historical unsuccessful engineering
+startup attempts are retained separately and are not scored episodes.
+
+Most frozen checkpoints are public, including the Star policy. The custom10500
+prefix and step15 adapter remain private and required. A bounded same-file
+transfer test after policy cleanup measured145.01 MiB/s from HF/Xet and75.31 MiB/s
+from mounted Drive; both SHA256 hashes matched. See
+[exact sources, methods and cache limitations](weight_sources_and_transfers.md).
+
+The task-owned G4 was released at2026-10-22 23:14:58 UTC (07:14:58 Singapore),
+after all requested experiments and preservation completed, under the user’s
+explicit early-release exception. Colab confirmed zero active assignments and
+0.00 compute units/hour; the now-unneeded task deadline timer was stopped.

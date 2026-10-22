@@ -1,0 +1,20 @@
+{
+  "configuration": "demo_randomized",
+  "instruction_split": "unseen",
+  "checkpoint_step": 15,
+  "adapter_sha256": "6c68191bee580dfca30a27ea4531372291c0f5b5df02de7421438153333dad2d",
+  "requested_episodes": 1,
+  "max_policy_chunks": 63,
+  "max_expert_attempts": 9,
+  "created_utc": "2026-10-22T23:02:40.558587+00:00",
+  "episodes": [
+    {
+      "task": "open_microwave",
+      "task_episode": 9,
+      "seed": 400802,
+      "native_action_limit": 1500
+    }
+  ],
+  "reason": "Original slot9 seed400801 failed in native expert planner before RPC connection or any policy action. Resume only remaining9 seeds in that original predeclared100-seed block; do not repeat any executed policy rollout.",
+  "original_failure_receipt": "results/g4_step15_hanging_mug10_open_microwave10_v1/episode_19/rollout.json"
+}

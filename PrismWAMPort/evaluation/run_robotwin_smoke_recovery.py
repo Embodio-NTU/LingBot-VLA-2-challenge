@@ -1,0 +1,95 @@
+"""Bounded native RoboTwin rollouts; only RGB/K/joints cross into the policy.
+
+Uses official expert feasibility check and instruction generation. The bounded
+precheck is reported; these engineering episodes are not an official benchmark.
+"""
+import argparse,importlib,json,os,random,sys,time,traceback
+from pathlib import Path
+import numpy as np,yaml
+from eval_rpc import Client
+p=argparse.ArgumentParser();p.add_argument('--robotwin',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--port',type=int,default=18715);p.add_argument('--config',choices=['demo_clean','demo_randomized'],default='demo_clean');p.add_argument('--seed',type=int,default=100001);p.add_argument('--task',default='adjust_bottle');p.add_argument('--max-actions',type=int,default=None);p.add_argument('--max-expert-attempts',type=int,default=3);p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+root=a.robotwin.resolve();out=a.out.resolve();out.mkdir(exist_ok=False,parents=True)
+os.chdir(root);sys.path[:0]=[str(root),str(root/'description/utils')]
+from generate_episode_instructions import generate_episode_descriptions
+import imageio.v2 as imageio
+args=yaml.safe_load((root/'task_config'/f'{a.config}.yml').read_text())
+args.update(task_name=a.task,task_config=a.config,ckpt_setting='prism_s1_step15_smoke',policy_name='s1_eval',eval_mode=True,render_freq=0,save_data=False,eval_video_save_dir=None)
+args['data_type'].update(rgb=True,qpos=True,depth=False,pointcloud=False,mesh_segmentation=False,actor_segmentation=False)
+embodiments=yaml.safe_load((root/'task_config/_embodiment_config.yml').read_text())
+assert args['embodiment']==['aloha-agilex']
+robot_path=Path(embodiments['aloha-agilex']['file_path']);robot_path=root/robot_path if not robot_path.is_absolute() else robot_path
+args.update(left_robot_file=str(robot_path),right_robot_file=str(robot_path),dual_arm_embodied=True)
+args['left_embodiment_config']=yaml.safe_load((robot_path/'config.yml').read_text());args['right_embodiment_config']=args['left_embodiment_config']
+cameras=yaml.safe_load((root/'task_config/_camera_config.yml').read_text());cam=cameras[args['camera']['head_camera_type']]
+args.update(head_camera_h=cam['h'],head_camera_w=cam['w'])
+if not a.task.replace('_','').isalnum() or not (root/'envs'/f'{a.task}.py').is_file(): raise ValueError('Unknown task')
+Task=getattr(importlib.import_module(f'envs.{a.task}'),a.task)
+from envs.utils.create_actor import UnStableError
+report={'status':'RUNNING','scope':'early step15 task-specific exploratory evaluation','task':a.task,'configuration':a.config,'instruction_split':'seen' if a.config=='demo_clean' else 'unseen','expert_attempts':[],'chunks':[],'actions_executed':0,'native_gripper_saturation_commands':0}
+writer=None;env=None;client=None
+
+def save(): (out/'rollout.json').write_text(json.dumps(report,indent=2))
+def validate_action(env,action):
+ if action.shape!=(14,) or not np.isfinite(action).all():raise ValueError('Invalid action shape/value')
+ # RoboTwin's native Robot.set_gripper clips to [0,1]. Preserve that public
+ # interface and record saturation; keep the raw predicted actions unchanged.
+ report['native_gripper_saturation_commands']+=int(((action[[6,13]]<0)|(action[[6,13]]>1)).sum())
+ joints=env.robot.left_arm_joints+env.robot.right_arm_joints
+ values=np.r_[action[:6],action[7:13]]
+ for joint,value in zip(joints,values):
+  lim=np.asarray(joint.get_limits()).reshape(-1,2)[0]
+  if not lim[0]<=value<=lim[1]:raise ValueError(f'Joint command outside limits: {joint.get_name()} {value} {lim.tolist()}')
+try:
+ save();accepted=None
+ for attempt in range(a.max_expert_attempts):
+  seed=a.seed+attempt;env=Task();random.seed(seed)
+  try:
+   env.setup_demo(now_ep_num=0,seed=seed,is_test=True,**args)
+   info=env.play_once();ok=bool(env.plan_success and env.check_success())
+   report['expert_attempts'].append({'seed':seed,'success':ok})
+   if ok:accepted=(seed,info);break
+  except UnStableError as error:
+   report['expert_attempts'].append({'seed':seed,'success':False,'invalid_env':True,'error':str(error)})
+  except AssertionError as error:
+   if str(error) != 'target_pose cannot be None for move action.': raise
+   report['expert_attempts'].append({'seed':seed,'success':False,'invalid_env':True,'stage':'expert_precheck','error':str(error)})
+  finally:env.close_env();env=None
+ if accepted is None:raise RuntimeError('Bounded expert precheck found no feasible episode')
+ seed,info=accepted;random.seed(seed)
+ env=Task();env.setup_demo(now_ep_num=0,seed=seed,is_test=True,**args)
+ descriptions=generate_episode_descriptions(a.task,[info['info']],1)
+ instruction=str(np.random.choice(descriptions[0][report['instruction_split']]))
+ report.update(seed=seed,instruction=instruction)
+ env.set_instruction(instruction=instruction)
+ report['native_step_limit']=int(env.step_lim)
+ if a.prepare_only:
+  obs=env.get_obs();g=obs['observation'];names=('head_camera','left_camera','right_camera')
+  rgb=np.stack([g[c]['rgb'] for c in names]);ks=np.stack([g[c]['intrinsic_cv'] for c in names]);state=np.asarray(obs['joint_action']['vector'],dtype=np.float32)
+  assert rgb.shape==(3,240,320,3) and rgb.dtype==np.uint8
+  assert ks.shape==(3,3,3) and state.shape==(14,) and np.isfinite(ks).all() and np.isfinite(state).all()
+  np.savez(out/'initial_observation.npz',rgb=rgb,intrinsics=ks,state=state,instruction=np.array(instruction))
+  imageio.imwrite(out/'initial_rgb.png',rgb[0])
+  report.update(status='ENVIRONMENT_PREFLIGHT_PASS',camera_order=list(names),rgb_shape=list(rgb.shape));save()
+ else:
+  client=Client(a.port);client.call('reset')
+  writer=imageio.get_writer(str(out/'episode.mp4'),fps=10,codec='libx264',pixelformat='yuv420p',macro_block_size=1)
+  step=0;pending=None;idx=0;started=time.perf_counter()
+  while step<min(a.max_actions if a.max_actions is not None else env.step_lim,env.step_lim) and not env.eval_success:
+   obs=env.get_obs();g=obs['observation'];names=('head_camera','left_camera','right_camera')
+   rgb=np.stack([g[c]['rgb'] for c in names]);ks=np.stack([g[c]['intrinsic_cv'] for c in names]);state=np.asarray(obs['joint_action']['vector'],dtype=np.float32)
+   writer.append_data(rgb[0]);client.call('observe',rgb=rgb,intrinsics=ks,state=state,instruction=np.array(instruction),step=np.array(step))
+   if pending is None or idx==24:
+    result=client.call('predict',seed=np.array(seed+len(report['chunks'])))
+    pending=result['actions'];idx=0
+    if pending.shape!=(32,14):raise ValueError('Wrong action horizon')
+    report['chunks'].append(json.loads(str(result['metric'])));save()
+   validate_action(env,pending[idx]);env.take_action(pending[idx],action_type='qpos')
+   idx+=1;step+=1;report['actions_executed']=step
+  report.update(status='EPISODE_COMPLETE' if env.eval_success or step>=env.step_lim else 'BOUNDED_EPISODE_TRUNCATED',success=bool(env.eval_success),elapsed_s=time.perf_counter()-started)
+  save();client.call('finish')
+except BaseException as e:
+ report.update(status='FAILED',error=repr(e),traceback=traceback.format_exc());save();raise
+finally:
+ if writer is not None:writer.close()
+ if client is not None:client.close()
+ if env is not None:env.close_env()

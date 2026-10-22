@@ -1,0 +1,44 @@
+{
+  "status": "COMPLETE",
+  "started_utc": "2026-10-22T23:12:13.151282+00:00",
+  "file": "depth/model.pt",
+  "repo": "robbyant/lingbot-vla-v2-6b",
+  "revision": "11c703bf6a5c1f45b3b69168482da11fdbba53d7",
+  "bytes": 1316220456,
+  "sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+  "order": [
+    "hf",
+    "drive"
+  ],
+  "versions": {
+    "huggingface_hub": "0.36.0",
+    "hf_xet": "1.7.0"
+  },
+  "hf_method": "hf_hub_download, public token=False, force_download, fresh hub and Xet directories; installed hf_xet adaptive concurrency, high-performance mode unset",
+  "drive_method": "existing authenticated DriveFS mount, four workers, 128 MiB ranges, local pwrite and fsync",
+  "cache_limitations": "HF local destinations/cache fresh; remote CDN state uncontrolled. Drive source read during prior restore, DriveFS/kernel caches uncontrolled; fresh destination does not prove cold network. No global cache flushing. Single trial each; not a general speed guarantee.",
+  "gpu_compute_for_benchmark": false,
+  "hf": {
+    "method": "hf",
+    "bytes": 1316220456,
+    "transfer_elapsed_s": 8.65638823900008,
+    "transfer_MiB_s": 145.008011304345,
+    "sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+    "hash_verify_s": 0.7425358060008875,
+    "verified_total_s": 9.398924045000967,
+    "verified_MiB_s": 133.55205740633193,
+    "destination": "/content/prism_eval_s15/results/transfer_benchmark/fresh_hf_cache/models--robbyant--lingbot-vla-v2-6b/snapshots/11c703bf6a5c1f45b3b69168482da11fdbba53d7/depth/model.pt"
+  },
+  "drive": {
+    "method": "drive",
+    "bytes": 1316220456,
+    "transfer_elapsed_s": 16.666958970999985,
+    "transfer_MiB_s": 75.31341775064142,
+    "sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+    "hash_verify_s": 0.7090259560009144,
+    "verified_total_s": 17.3759849270009,
+    "verified_MiB_s": 72.24025854587217,
+    "destination": "/content/prism_eval_s15/results/transfer_benchmark/fresh_drive_model.pt"
+  },
+  "finished_utc": "2026-10-22T23:12:40.067692+00:00"
+}
