@@ -1,0 +1,274 @@
+[
+  {
+    "index": 1,
+    "task_episode": 1,
+    "requested_seed": 300001,
+    "seed": 300001,
+    "instruction": "Lift the beige mug, rotate it, put it down, then attach it to the medium-sized rack.",
+    "expert_attempts": [
+      {
+        "seed": 300001,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 900,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 819,
+    "elapsed_s": 176.37820100200042
+  },
+  {
+    "index": 2,
+    "task_episode": 2,
+    "requested_seed": 300101,
+    "seed": 300102,
+    "instruction": "Pick the rounded mug with glossy shine with the left arm, rotate, place it, then hang it on the medium-sized rack.",
+    "expert_attempts": [
+      {
+        "seed": 300101,
+        "success": false
+      },
+      {
+        "seed": 300102,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 508,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 207,
+    "elapsed_s": 106.0107791219998
+  },
+  {
+    "index": 3,
+    "task_episode": 3,
+    "requested_seed": 300201,
+    "seed": 300201,
+    "instruction": "Pick up the beige mug, rotate it, place it on the table, and hang it on the medium-sized rack.",
+    "expert_attempts": [
+      {
+        "seed": 300201,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 316,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 264,
+    "elapsed_s": 70.09986150299937
+  },
+  {
+    "index": 4,
+    "task_episode": 4,
+    "requested_seed": 300301,
+    "seed": 300304,
+    "instruction": "Grab the beige coffee mug from the table, rotate it, and set it in the center. Then hang the beige coffee mug on the rack with straight and slanted rods.",
+    "expert_attempts": [
+      {
+        "seed": 300301,
+        "success": false
+      },
+      {
+        "seed": 300302,
+        "success": false
+      },
+      {
+        "seed": 300303,
+        "success": false
+      },
+      {
+        "seed": 300304,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 900,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 505,
+    "elapsed_s": 177.9663495600007
+  },
+  {
+    "index": 5,
+    "task_episode": 5,
+    "requested_seed": 300401,
+    "seed": 300404,
+    "instruction": "Grab the cylindrical mug with Starbucks logo on the table, rotate it, set it down in the middle, then hang it onto the medium-sized rack.",
+    "expert_attempts": [
+      {
+        "seed": 300401,
+        "success": false
+      },
+      {
+        "seed": 300402,
+        "success": false,
+        "invalid_env": true,
+        "error": "Objects is unstable in seed(300402), unstable objects: 001_bottle"
+      },
+      {
+        "seed": 300403,
+        "success": false
+      },
+      {
+        "seed": 300404,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 331,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 216,
+    "elapsed_s": 70.09626374399977
+  },
+  {
+    "index": 6,
+    "task_episode": 6,
+    "requested_seed": 300501,
+    "seed": 300504,
+    "instruction": "Lift the cylindrical drinking mug black color, rotate it, put it down, then attach it to the rack with straight and slanted rods.",
+    "expert_attempts": [
+      {
+        "seed": 300501,
+        "success": false
+      },
+      {
+        "seed": 300502,
+        "success": false
+      },
+      {
+        "seed": 300503,
+        "success": false,
+        "invalid_env": true,
+        "error": "Objects is unstable in seed(300503), unstable objects: 086_woodenblock"
+      },
+      {
+        "seed": 300504,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 317,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 224,
+    "elapsed_s": 67.90405322099923
+  },
+  {
+    "index": 7,
+    "task_episode": 7,
+    "requested_seed": 300601,
+    "seed": 300605,
+    "instruction": "Pick up the mug with smooth texture, rotate it, place it on the table, and hang it on the rack with straight and slanted rods.",
+    "expert_attempts": [
+      {
+        "seed": 300601,
+        "success": false
+      },
+      {
+        "seed": 300602,
+        "success": false
+      },
+      {
+        "seed": 300603,
+        "success": false,
+        "invalid_env": true,
+        "error": "Objects is unstable in seed(300603), unstable objects: 066_vinegar"
+      },
+      {
+        "seed": 300604,
+        "success": false
+      },
+      {
+        "seed": 300605,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 900,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 370,
+    "elapsed_s": 177.57695613299984
+  },
+  {
+    "index": 8,
+    "task_episode": 8,
+    "requested_seed": 300701,
+    "seed": 300701,
+    "instruction": "Lift the matte black mug from the table, spin it, set it down, and hang it on the medium-sized rack.",
+    "expert_attempts": [
+      {
+        "seed": 300701,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 311,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 257,
+    "elapsed_s": 65.14277188799952
+  },
+  {
+    "index": 9,
+    "task_episode": 9,
+    "requested_seed": 300801,
+    "seed": 300803,
+    "instruction": "Pick the simple white cylindrical mug with the left arm, rotate, place it, then hang it on the dark gray rack with flat back.",
+    "expert_attempts": [
+      {
+        "seed": 300801,
+        "success": false,
+        "invalid_env": true,
+        "error": "Objects is unstable in seed(300801), unstable objects: spoon"
+      },
+      {
+        "seed": 300802,
+        "success": false
+      },
+      {
+        "seed": 300803,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": true,
+    "classification": "valid",
+    "actions_executed": 328,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 260,
+    "elapsed_s": 70.02369351699963
+  },
+  {
+    "index": 10,
+    "task_episode": 10,
+    "requested_seed": 300901,
+    "seed": 300901,
+    "instruction": "Grab the beige mug on the table, rotate it, set it down in the middle, then hang it onto the medium-sized rack.",
+    "expert_attempts": [
+      {
+        "seed": 300901,
+        "success": true
+      }
+    ],
+    "status": "EPISODE_COMPLETE",
+    "success": false,
+    "classification": "valid",
+    "actions_executed": 900,
+    "native_step_limit": 900,
+    "native_gripper_saturation_commands": 481,
+    "elapsed_s": 183.71465571600038
+  }
+]

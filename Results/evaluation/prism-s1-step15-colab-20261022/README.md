@@ -7,9 +7,10 @@ error occurred. One initial scene failed the expert feasibility check and was
 replaced by the next predetermined seed before any policy execution. The
 95% Wilson interval for this task-specific sample is 58.40–91.93%.
 
-Ten randomized/unseen `hanging_mug` episodes and ten `open_microwave` episodes
-were subsequently requested and are running. Their results must not be inferred
-from `click_bell`; this report will be updated from their verified receipts.
+`hanging_mug` subsequently completed ten randomized/unseen episodes with six
+successes (60%) and four native-limit failures. All ten videos and 243 action
+chunks were verified; 16 expert-infeasible scenes were rejected before these
+policy rollouts. Ten `open_microwave` episodes are still running.
 
 This is an early step15 adapter and a small exploratory evaluation, not a
 trained-model quality claim, official benchmark, or competition submission.

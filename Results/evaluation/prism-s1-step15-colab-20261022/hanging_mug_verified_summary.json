@@ -1,0 +1,83 @@
+{
+  "status": "VERIFIED_COMPLETED_TASK",
+  "task": "hanging_mug",
+  "checkpoint_step": 15,
+  "configuration": "demo_randomized",
+  "instruction_split": "unseen",
+  "requested_episodes": 10,
+  "completed_valid": 10,
+  "successes": 6,
+  "success_rate": 0.6,
+  "wilson_95_percent_interval": [
+    31.267376973365824,
+    83.18196702937638
+  ],
+  "invalid_env": 0,
+  "runtime_errors": 0,
+  "expert_rejections": 16,
+  "action_arrays": 243,
+  "all_predicted_actions_finite": true,
+  "all_replans_have_10_adapted_denoise_calls": true,
+  "peak_torch_allocated_GiB": 59.277464866638184,
+  "peak_torch_reserved_GiB": 59.69140625,
+  "latency_s": {
+    "min": 2.621482995000406,
+    "median": 2.625366464000763,
+    "mean": 2.633429333082301,
+    "max": 3.318859175000398
+  },
+  "native_gripper_saturation_commands": 3603,
+  "videos": [
+    {
+      "task_episode": 1,
+      "frames": 900,
+      "bytes": 860172
+    },
+    {
+      "task_episode": 2,
+      "frames": 508,
+      "bytes": 583336
+    },
+    {
+      "task_episode": 3,
+      "frames": 316,
+      "bytes": 338008
+    },
+    {
+      "task_episode": 4,
+      "frames": 900,
+      "bytes": 1139080
+    },
+    {
+      "task_episode": 5,
+      "frames": 331,
+      "bytes": 386896
+    },
+    {
+      "task_episode": 6,
+      "frames": 317,
+      "bytes": 327583
+    },
+    {
+      "task_episode": 7,
+      "frames": 900,
+      "bytes": 789858
+    },
+    {
+      "task_episode": 8,
+      "frames": 311,
+      "bytes": 297147
+    },
+    {
+      "task_episode": 9,
+      "frames": 328,
+      "bytes": 355400
+    },
+    {
+      "task_episode": 10,
+      "frames": 900,
+      "bytes": 769627
+    }
+  ],
+  "scope": "Early step15; expert-feasibility screened; no gate-off comparison or all-task benchmark"
+}
