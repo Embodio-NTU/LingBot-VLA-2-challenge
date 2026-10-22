@@ -1,0 +1,8 @@
+test_clip_path_unchanged_after_adapter_changes (test_adapter.CrossAttentionTests) ... ok
+test_padding_excluded_from_vlm_softmax (test_adapter.CrossAttentionTests) ... ok
+test_zero_gate_exact_and_gradient (test_adapter.CrossAttentionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.355s
+
+OK

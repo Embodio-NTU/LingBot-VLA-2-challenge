@@ -1,0 +1,200 @@
+{
+  "repo": "TianxingChen/RoboTwin2.0",
+  "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+  "archive": "dataset/click_bell/aloha-agilex_clean_50.zip",
+  "archive_sha256": "4b959d712791792a6dba9a97fa31d81cb4393acd39874470ee19070f8dbeb212",
+  "archive_bytes": 139515715,
+  "selected": [
+    "aloha-agilex_clean_50/data/episode0.hdf5",
+    "aloha-agilex_clean_50/instructions/episode0.json"
+  ],
+  "episode_sha256": "b684ede1ef311df6adcd6f6c82fe9d4615c471a0ae8ad11a8c3aaca8e2d82a9d",
+  "hdf5_schema": {
+    "endpose/left_endpose": {
+      "shape": [
+        81,
+        7
+      ],
+      "dtype": "float64"
+    },
+    "endpose/left_gripper": {
+      "shape": [
+        81
+      ],
+      "dtype": "float64"
+    },
+    "endpose/right_endpose": {
+      "shape": [
+        81,
+        7
+      ],
+      "dtype": "float64"
+    },
+    "endpose/right_gripper": {
+      "shape": [
+        81
+      ],
+      "dtype": "float64"
+    },
+    "joint_action/left_arm": {
+      "shape": [
+        81,
+        6
+      ],
+      "dtype": "float64"
+    },
+    "joint_action/left_gripper": {
+      "shape": [
+        81
+      ],
+      "dtype": "float64"
+    },
+    "joint_action/right_arm": {
+      "shape": [
+        81,
+        6
+      ],
+      "dtype": "float64"
+    },
+    "joint_action/right_gripper": {
+      "shape": [
+        81
+      ],
+      "dtype": "float64"
+    },
+    "joint_action/vector": {
+      "shape": [
+        81,
+        14
+      ],
+      "dtype": "float64"
+    },
+    "observation/front_camera/cam2world_gl": {
+      "shape": [
+        81,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/front_camera/extrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/front_camera/intrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "observation/front_camera/rgb": {
+      "shape": [
+        81
+      ],
+      "dtype": "|S12581"
+    },
+    "observation/head_camera/cam2world_gl": {
+      "shape": [
+        81,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/head_camera/extrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/head_camera/intrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "observation/head_camera/rgb": {
+      "shape": [
+        81
+      ],
+      "dtype": "|S15741"
+    },
+    "observation/left_camera/cam2world_gl": {
+      "shape": [
+        81,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/left_camera/extrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/left_camera/intrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "observation/left_camera/rgb": {
+      "shape": [
+        81
+      ],
+      "dtype": "|S14375"
+    },
+    "observation/right_camera/cam2world_gl": {
+      "shape": [
+        81,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/right_camera/extrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "observation/right_camera/intrinsic_cv": {
+      "shape": [
+        81,
+        3,
+        3
+      ],
+      "dtype": "float32"
+    },
+    "observation/right_camera/rgb": {
+      "shape": [
+        81
+      ],
+      "dtype": "|S6009"
+    },
+    "pointcloud": {
+      "shape": [
+        81,
+        0
+      ],
+      "dtype": "float64"
+    }
+  }
+}

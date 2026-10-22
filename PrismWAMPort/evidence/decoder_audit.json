@@ -1,0 +1,40 @@
+{
+  "decoder_revision": "fa431ecd893ee706883e64fe5fe1464ec8cd928d",
+  "decoder_repo": "XPolicyLab/XPolicyLab",
+  "cameras": {
+    "head_camera": {
+      "frames": 81,
+      "marked_rgb_frames": 0,
+      "legacy_frames": 81,
+      "decoded_shape": [
+        240,
+        320,
+        3
+      ],
+      "decoded_frame16_sha256": "e16b4679a0b2d9bfa4dc7d3d7b8003df7fec1eaab6f16ecf45c84ebb56fe45b4"
+    },
+    "left_camera": {
+      "frames": 81,
+      "marked_rgb_frames": 0,
+      "legacy_frames": 81,
+      "decoded_shape": [
+        240,
+        320,
+        3
+      ],
+      "decoded_frame16_sha256": "e7005bc96c9f221d483d0d2324b8c2f2a5195ad086b3b9ab01af90927d121442"
+    },
+    "right_camera": {
+      "frames": 81,
+      "marked_rgb_frames": 0,
+      "legacy_frames": 81,
+      "decoded_shape": [
+        240,
+        320,
+        3
+      ],
+      "decoded_frame16_sha256": "55555461f56881f4f3f337033e446d531eac87497e8bf71ca1e345bee168a580"
+    }
+  },
+  "decoder_sha256": "e044e627eb2677907e9227eda8458c857208913bd484c5e922b53025010eef0b"
+}

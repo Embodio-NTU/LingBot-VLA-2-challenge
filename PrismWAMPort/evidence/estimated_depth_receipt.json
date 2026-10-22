@@ -1,0 +1,275 @@
+{
+  "status": "FINITE_DECODE_PASS_CALIBRATION_PENDING",
+  "gpu_uuid": "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+  "sample": "official click_bell clean episode0",
+  "table_plane_calibration": "UNVERIFIED: exact episode theoretical table height not established",
+  "training_depth_source": "MoGe2 -> LingBot-Depth; no GT depth read",
+  "frames": [
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48
+  ],
+  "rgb_history_frames": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "action_frames": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+  ],
+  "current_frame": 16,
+  "geometry_augmentations": false,
+  "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+  "lingbot_depth_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+  "mdm_load": {
+    "missing": [],
+    "explicit_unused_normal_head": [
+      "normal_head.input_blocks.0.bias",
+      "normal_head.input_blocks.0.weight",
+      "normal_head.input_blocks.1.bias",
+      "normal_head.input_blocks.1.weight",
+      "normal_head.input_blocks.2.bias",
+      "normal_head.input_blocks.2.weight",
+      "normal_head.input_blocks.3.bias",
+      "normal_head.input_blocks.3.weight",
+      "normal_head.input_blocks.4.bias",
+      "normal_head.input_blocks.4.weight",
+      "normal_head.output_blocks.4.bias",
+      "normal_head.output_blocks.4.weight",
+      "normal_head.res_blocks.1.0.layers.2.bias",
+      "normal_head.res_blocks.1.0.layers.2.weight",
+      "normal_head.res_blocks.1.0.layers.5.bias",
+      "normal_head.res_blocks.1.0.layers.5.weight",
+      "normal_head.res_blocks.2.0.layers.2.bias",
+      "normal_head.res_blocks.2.0.layers.2.weight",
+      "normal_head.res_blocks.2.0.layers.5.bias",
+      "normal_head.res_blocks.2.0.layers.5.weight",
+      "normal_head.res_blocks.3.0.layers.2.bias",
+      "normal_head.res_blocks.3.0.layers.2.weight",
+      "normal_head.res_blocks.3.0.layers.5.bias",
+      "normal_head.res_blocks.3.0.layers.5.weight",
+      "normal_head.resamplers.0.0.bias",
+      "normal_head.resamplers.0.0.weight",
+      "normal_head.resamplers.0.1.bias",
+      "normal_head.resamplers.0.1.weight",
+      "normal_head.resamplers.1.0.bias",
+      "normal_head.resamplers.1.0.weight",
+      "normal_head.resamplers.1.1.bias",
+      "normal_head.resamplers.1.1.weight",
+      "normal_head.resamplers.2.0.bias",
+      "normal_head.resamplers.2.0.weight",
+      "normal_head.resamplers.2.1.bias",
+      "normal_head.resamplers.2.1.weight",
+      "normal_head.resamplers.3.1.bias",
+      "normal_head.resamplers.3.1.weight"
+    ],
+    "loaded_tensors": 479,
+    "all_loaded_tensors_exact": true
+  },
+  "estimation_27_views_s": 19.92577740806155,
+  "calibration": {
+    "head_camera": {
+      "image_shape": [
+        240,
+        320,
+        3
+      ],
+      "intrinsics_first": [
+        [
+          358.6421813964844,
+          0.0,
+          160.0
+        ],
+        [
+          0.0,
+          358.6421813964844,
+          120.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsic_first": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.03200000524520874
+        ],
+        [
+          0.0,
+          -0.800000011920929,
+          -0.6000000238418579,
+          0.44999998807907104
+        ],
+        [
+          0.0,
+          0.6000000238418579,
+          -0.800000011920929,
+          1.350000023841858
+        ]
+      ],
+      "extrinsics_change": 0.0,
+      "depth_m_min": 0.5394595265388489,
+      "depth_m_max": 1.7075481414794922,
+      "fraction_above_1500mm": 0.02346209490740741
+    },
+    "left_camera": {
+      "image_shape": [
+        240,
+        320,
+        3
+      ],
+      "intrinsics_first": [
+        [
+          358.6421813964844,
+          0.0,
+          160.0
+        ],
+        [
+          0.0,
+          358.6421813964844,
+          120.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsic_first": [
+        [
+          0.9777252674102783,
+          -0.06819009780883789,
+          0.1985037922859192,
+          0.047138065099716187
+        ],
+        [
+          0.026529431343078613,
+          -0.8980180621147156,
+          -0.43915820121765137,
+          0.3694227635860443
+        ],
+        [
+          0.20820611715316772,
+          0.43464240431785583,
+          -0.8762057423591614,
+          1.0576000213623047
+        ]
+      ],
+      "extrinsics_change": 0.8283636569976807,
+      "depth_m_min": 0.3049827516078949,
+      "depth_m_max": 1.0177335739135742,
+      "fraction_above_1500mm": 0.0
+    },
+    "right_camera": {
+      "image_shape": [
+        240,
+        320,
+        3
+      ],
+      "intrinsics_first": [
+        [
+          358.6421813964844,
+          0.0,
+          160.0
+        ],
+        [
+          0.0,
+          358.6421813964844,
+          120.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "extrinsic_first": [
+        [
+          0.9999499917030334,
+          0.010004043579101562,
+          1.3843178749084473e-05,
+          -0.27130138874053955
+        ],
+        [
+          0.003908425569534302,
+          -0.3893894553184509,
+          -0.9210649132728577,
+          0.830854058265686
+        ],
+        [
+          -0.009208917617797852,
+          0.9210188984870911,
+          -0.38940906524658203,
+          0.6181901693344116
+        ]
+      ],
+      "extrinsics_change": 2.384185791015625e-06,
+      "depth_m_min": 0.8867731690406799,
+      "depth_m_max": 2.370927572250366,
+      "fraction_above_1500mm": 0.40767216435185183
+    }
+  },
+  "cold_observation_inference_s": 5.276333472924307,
+  "inference_peak_allocated": 52781992448,
+  "inference_peak_reserved": 54274293760,
+  "decoded_shape": [
+    1,
+    1,
+    9,
+    384,
+    320
+  ],
+  "decoded_min_max": [
+    -0.98828125,
+    1.0
+  ],
+  "action_finite": true,
+  "visual_review": {
+    "status": "CONDITIONAL_NOT_FULL_ACCEPTANCE",
+    "observations": "Coherent head-camera table/bell/arm geometry and future arm approach; right-camera depth clips above Star 1.5m range. No claim of calibrated depth quality.",
+    "required": "Exact episode theoretical table-plane reference and scale/offset calibration"
+  }
+}
