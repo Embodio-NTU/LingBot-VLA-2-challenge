@@ -1,0 +1,182 @@
+[
+  {
+    "task": "click_bell",
+    "camera": "head_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      100,
+      35,
+      290,
+      80
+    ],
+    "pixels": 8550,
+    "raw_signed_height_median_m": -0.22631124094992783,
+    "raw_abs_height_p90_m": 0.2443770646140693,
+    "depth_spread_m": 0.08984375,
+    "fitted_scale": 1.2920726312931474,
+    "fitted_offset_m": -0.6766228487227377,
+    "heldout_abs_height_p90_m": 0.010064190046140292,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "click_bell",
+    "camera": "left_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      30,
+      30,
+      220,
+      100
+    ],
+    "pixels": 13300,
+    "raw_signed_height_median_m": -0.4666002690682597,
+    "raw_abs_height_p90_m": 0.5038728309806618,
+    "depth_spread_m": 0.056640625,
+    "fitted_scale": 1.689229712169392,
+    "fitted_offset_m": -1.2328670981715841,
+    "heldout_abs_height_p90_m": 0.004525545498535749,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "click_bell",
+    "camera": "right_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      20,
+      150,
+      260,
+      185
+    ],
+    "pixels": 8400,
+    "raw_signed_height_median_m": -0.48299998991977916,
+    "raw_abs_height_p90_m": 0.5274889940101759,
+    "depth_spread_m": 0.052734375,
+    "fitted_scale": 2.2564994912023266,
+    "fitted_offset_m": -2.7896704514891386,
+    "heldout_abs_height_p90_m": 0.008097210692713826,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "place_dual_shoes",
+    "camera": "head_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      120,
+      65,
+      200,
+      90
+    ],
+    "pixels": 2000,
+    "raw_signed_height_median_m": -0.030160684622743236,
+    "raw_abs_height_p90_m": 0.032292897486957746,
+    "depth_spread_m": 0.06298828125,
+    "fitted_scale": 0.9726537566920858,
+    "fitted_offset_m": -0.013516572252199568,
+    "heldout_abs_height_p90_m": 0.002846651850076083,
+    "fit_accepted": true,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "place_dual_shoes",
+    "camera": "left_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      25,
+      40,
+      260,
+      90
+    ],
+    "pixels": 11750,
+    "raw_signed_height_median_m": -0.6202798861461674,
+    "raw_abs_height_p90_m": 0.642586454929838,
+    "depth_spread_m": 0.2685546875,
+    "fitted_scale": 0.40570663859020584,
+    "fitted_offset_m": -0.02298468894381583,
+    "heldout_abs_height_p90_m": 0.009905329653741314,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "place_dual_shoes",
+    "camera": "right_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      25,
+      40,
+      260,
+      85
+    ],
+    "pixels": 10575,
+    "raw_signed_height_median_m": -1.216799450211567,
+    "raw_abs_height_p90_m": 1.2632953721044111,
+    "depth_spread_m": 0.193359375,
+    "fitted_scale": 0.36234541006303045,
+    "fitted_offset_m": -0.21229899456447324,
+    "heldout_abs_height_p90_m": 0.013149551765565752,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "dump_bin_bigbin",
+    "camera": "head_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      75,
+      40,
+      290,
+      110
+    ],
+    "pixels": 15050,
+    "raw_signed_height_median_m": -0.007482600289855417,
+    "raw_abs_height_p90_m": 0.019107810259415194,
+    "depth_spread_m": 0.16455078125,
+    "fitted_scale": 0.9150474434175015,
+    "fitted_offset_m": 0.06095028401163666,
+    "heldout_abs_height_p90_m": 0.011597061099200605,
+    "fit_accepted": true,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "dump_bin_bigbin",
+    "camera": "left_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      115,
+      20,
+      285,
+      100
+    ],
+    "pixels": 13600,
+    "raw_signed_height_median_m": -0.27973772304108985,
+    "raw_abs_height_p90_m": 0.3059814325976074,
+    "depth_spread_m": 0.04150390625,
+    "fitted_scale": 1.3725912838659982,
+    "fitted_offset_m": -0.5328482761432854,
+    "heldout_abs_height_p90_m": 0.0030476426724246625,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  },
+  {
+    "task": "dump_bin_bigbin",
+    "camera": "right_camera",
+    "frame": 16,
+    "rgb_selected_rectangle": [
+      20,
+      150,
+      260,
+      185
+    ],
+    "pixels": 8400,
+    "raw_signed_height_median_m": -0.5121164075158131,
+    "raw_abs_height_p90_m": 0.5622082213487155,
+    "depth_spread_m": 0.029296875,
+    "fitted_scale": 4.507770498128891,
+    "fitted_offset_m": -6.350564617507089,
+    "heldout_abs_height_p90_m": 0.010258680039675349,
+    "fit_accepted": false,
+    "scope": "single visible RGB-selected patch; no temporal or whole-image acceptance"
+  }
+]

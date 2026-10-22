@@ -41,10 +41,13 @@ class GatedCrossAttention(ImageTextCrossAttention):
     def forward(self, x, ctx, ctx_mask=None):
         if len(ctx) == 2:
             return super().forward(x, ctx, ctx_mask)
-        image, text, vlm, vlm_mask = ctx
+        image, text, vlm, vlm_mask = ctx[:4]
         q = self.norm_q(self.q(x))
         out = flash_attention(q, self.norm_k(self.k(text)), self.v(text), self.num_heads, ctx_mask)
-        out = out + flash_attention(q, self.norm_k_img(self.k_img(image)), self.v_img(image), self.num_heads)
+        clip_out = flash_attention(q, self.norm_k_img(self.k_img(image)), self.v_img(image), self.num_heads)
+        if len(ctx) == 5:
+            clip_out = clip_out * ctx[4].to(clip_out).reshape(-1, 1, 1)
+        out = out + clip_out
         k = self.norm_k_img(self.k_img(vlm) + self.vlm_k(vlm))
         v = self.v_img(vlm) + self.vlm_v(vlm)
         extra = flash_attention(q, k, v, self.num_heads, vlm_mask)
@@ -105,13 +108,18 @@ class DepthAdapter(nn.Module):
 
 def predict_noise(model, *, rgb_pre, rgb_cache, depth, depth_condition, clip_fea,
                   action, timestep_depth, timestep_action, context, context_mask,
-                  vlm_payload=None):
+                  vlm_payload=None, depth_clip_keep=None, depth_context_mask=None,
+                  drop_depth_rgb_edge=None):
     """Differentiable release-equivalent core; all three depth positions denoise."""
     depth_pre = model.video_expert.pre_dit(x=depth, timestep=timestep_depth,
-        context=context, context_mask=context_mask, clip_fea=clip_fea,
+        context=context, context_mask=context_mask if depth_context_mask is None else depth_context_mask, clip_fea=clip_fea,
         condition_latents=depth_condition)
     if vlm_payload is not None:
         depth_pre['context'] = (*depth_pre['context'], *vlm_payload)
+        if depth_clip_keep is not None:
+            depth_pre['context'] = (*depth_pre['context'], depth_clip_keep)
+    elif depth_clip_keep is not None:
+        raise ValueError('Selective CLIP dropout requires the installed depth adapter payload')
     action_pre = model.action_expert.pre_dit(action_tokens=action,
         timestep=timestep_action, context=context, context_mask=context_mask)
     rgb_len = int(rgb_pre['tokens'].shape[1])
@@ -120,6 +128,9 @@ def predict_noise(model, *, rgb_pre, rgb_cache, depth, depth_condition, clip_fea
         rgb_self_mask=torch.ones((rgb_len, rgb_len), dtype=torch.bool, device=model.device),
         depth_self_mask=torch.ones((depth_len, depth_len), dtype=torch.bool, device=model.device),
         action_seq_len=int(action_pre['tokens'].shape[1]), rgb_condition_seq_len=rgb_len)
+    if drop_depth_rgb_edge is not None:
+        from s1_logic import depth_rgb_edge_mask
+        mask = depth_rgb_edge_mask(mask, depth.shape[0], rgb_len, depth_len, drop_depth_rgb_edge)
     outputs = model.mot.forward_with_prefix_expert_cache(prefix_expert_name='rgb',
         prefix_kv_cache=rgb_cache,
         embeds_all={'video': depth_pre['tokens'], 'action': action_pre['tokens']},
@@ -131,11 +142,15 @@ def predict_noise(model, *, rgb_pre, rgb_cache, depth, depth_condition, clip_fea
     return model.video_expert.post_dit(outputs['video'], depth_pre), model.action_expert.post_dit(outputs['action'], action_pre)
 
 
-def flow_loss(predictions, targets, timesteps, schedulers):
+def flow_loss(predictions, targets, timesteps, schedulers, valid_masks=None):
     """Reconstructed objective, not a claim about unpublished Star training."""
     losses = []
-    for pred, target, timestep, scheduler in zip(predictions, targets, timesteps, schedulers):
-        per_example = (pred.float() - target.float()).square().flatten(1).mean(1)
+    for i, (pred, target, timestep, scheduler) in enumerate(zip(predictions, targets, timesteps, schedulers)):
+        if valid_masks is None:
+            per_example = (pred.float() - target.float()).square().flatten(1).mean(1)
+        else:
+            from s1_logic import masked_mse
+            per_example = masked_mse(pred, target, valid_masks[i], 2 if i == 0 else 1)
         losses.append((per_example * scheduler.training_weight(timestep)).mean())
     return sum(losses), losses
 

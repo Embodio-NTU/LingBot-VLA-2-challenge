@@ -1,0 +1,197 @@
+{
+  "launch": {
+    "started_unix": 1792671888.7791648,
+    "pids": [
+      2195061,
+      2195062,
+      2195063,
+      2195064,
+      2195065,
+      2195066,
+      2195067,
+      2195068
+    ],
+    "supervisor_pid": 2194993,
+    "gpus": [
+      "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+      "GPU-69267ce8-0a02-31e0-5e91-01f4ef73f477",
+      "GPU-dcfce9cb-011d-937c-9df1-33e4933d53cb",
+      "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+      "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+      "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+      "GPU-c837f0dc-1909-27bf-fb57-1257b191226d",
+      "GPU-a7b4c08b-4add-9057-4e48-24f2fc1eef3d"
+    ],
+    "all_locks_held": true,
+    "inventory": [
+      [
+        "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-69267ce8-0a02-31e0-5e91-01f4ef73f477",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-dcfce9cb-011d-937c-9df1-33e4933d53cb",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-c837f0dc-1909-27bf-fb57-1257b191226d",
+        " 0",
+        " 0"
+      ],
+      [
+        "GPU-a7b4c08b-4add-9057-4e48-24f2fc1eef3d",
+        " 0",
+        " 0"
+      ]
+    ],
+    "limit_per_worker": 0,
+    "recipe": {
+      "version": "raw_moge2_mdm_metric_v1",
+      "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+      "num_tokens": 1200,
+      "batch_size": 16,
+      "resolution_level": 3,
+      "rgb_decoder": "official XPolicyLab legacy helper, no extra channel swap",
+      "input_hw": [
+        240,
+        320
+      ],
+      "intrinsics": "original per-frame normalized K; MDM output point construction only",
+      "fov": "MoGe estimated, unchanged original pipeline",
+      "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+      "mdm_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+      "worker_source_sha256": "54116123bedc8621f1481d3ff1775df2df279801a5032382f95b26b8139994f7",
+      "decoder_source_sha256": "e044e627eb2677907e9227eda8458c857208913bd484c5e922b53025010eef0b",
+      "precision": "FP32 parameters, source MoGe FP16 / MDM BF16 autocast, FP16 raw meters on disk",
+      "calibration": "none; raw versioned outputs retained for later optional correction",
+      "ground_truth_depth_used": false
+    }
+  },
+  "progress": {
+    "timestamp_unix": 1792672258.079221,
+    "elapsed_s": 369.30005383491516,
+    "completed_new": 321,
+    "reused": 32,
+    "views_new": 211578,
+    "views_per_s": 572.9162446712769,
+    "remaining_minutes": 41.4361614298806,
+    "statuses": [
+      "RUNNING",
+      "RUNNING",
+      "RUNNING",
+      "RUNNING",
+      "RUNNING",
+      "RUNNING",
+      "RUNNING",
+      "RUNNING"
+    ]
+  },
+  "pilot1200": {
+    "status": "COMPLETE",
+    "returncodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "elapsed_including_load_s": 92.23892164230347,
+    "views": 20916,
+    "completed_episodes": 32,
+    "skipped_verified": 0,
+    "streaming_views_per_s": 226.75893893372785,
+    "projected_full_hours": 2.029640678470344,
+    "bytes_written": 3212781472,
+    "gpus": [
+      "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+      "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+      "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+      "GPU-c837f0dc-1909-27bf-fb57-1257b191226d"
+    ],
+    "pids": [
+      2193010,
+      2193011,
+      2193012,
+      2193013
+    ]
+  },
+  "pilot256": {
+    "status": "COMPLETE",
+    "returncodes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "elapsed_including_load_s": 34.78139138221741,
+    "views": 20916,
+    "completed_episodes": 32,
+    "skipped_verified": 0,
+    "streaming_views_per_s": 601.3560461153279,
+    "projected_full_hours": 0.765335560588015,
+    "bytes_written": 3212781472,
+    "gpus": [
+      "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+      "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+      "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+      "GPU-c837f0dc-1909-27bf-fb57-1257b191226d"
+    ],
+    "pids": [
+      2193613,
+      2193614,
+      2193615,
+      2193616
+    ]
+  },
+  "transition": {
+    "time_unix": 1792671857.2183857,
+    "reason": "User superseded runtime threshold; move owned workers to 1200 tokens on eight GPUs; preserve all outputs",
+    "stopped_worker_pids": [
+      2194268,
+      2194269,
+      2194270,
+      2194271
+    ]
+  },
+  "recipe": {
+    "version": "raw_moge2_mdm_metric_v1",
+    "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+    "num_tokens": 1200,
+    "batch_size": 16,
+    "resolution_level": 3,
+    "rgb_decoder": "official XPolicyLab legacy helper, no extra channel swap",
+    "input_hw": [
+      240,
+      320
+    ],
+    "intrinsics": "original per-frame normalized K; MDM output point construction only",
+    "fov": "MoGe estimated, unchanged original pipeline",
+    "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+    "mdm_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+    "worker_source_sha256": "54116123bedc8621f1481d3ff1775df2df279801a5032382f95b26b8139994f7",
+    "decoder_source_sha256": "e044e627eb2677907e9227eda8458c857208913bd484c5e922b53025010eef0b",
+    "precision": "FP32 parameters, source MoGe FP16 / MDM BF16 autocast, FP16 raw meters on disk",
+    "calibration": "none; raw versioned outputs retained for later optional correction",
+    "ground_truth_depth_used": false
+  }
+}

@@ -1,0 +1,1505 @@
+{
+  "status": "DIAGNOSTIC_CANDIDATE_ONLY",
+  "candidate": "known horizontal FOV passed to MoGe; original true K passed to MDM output point construction",
+  "MDM_K_effect": "post-prediction point conversion only; not a model input",
+  "num_tokens": 3600,
+  "batch_size": 1,
+  "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+  "mdm_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+  "views": [
+    {
+      "task": "click_bell",
+      "camera": "head_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.448035717010498,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.1278763711452484,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 67520,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.9297368795531196,
+        "offset_m": -0.3354120498612322,
+        "candidate_pixels": 31587,
+        "heldout_inlier_fraction": 0.9484973109775388,
+        "heldout_world_height_p90_m": 0.014632947182864684,
+        "train_inliers": 12138,
+        "heldout_pixels": 15805,
+        "fitted_candidate_fraction": 0.7691040425801546,
+        "reason": "held-out/bounds/positive-depth rejection"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 67520,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "head_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.2987794876098633,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.0761541873216629,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 67520,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 1.8368489570360529,
+        "offset_m": -0.24624069822463204,
+        "candidate_pixels": 33299,
+        "heldout_inlier_fraction": 0.9988628202058893,
+        "heldout_world_height_p90_m": 0.008090864230855801,
+        "train_inliers": 16570,
+        "heldout_pixels": 16708,
+        "fitted_candidate_fraction": 0.9987342535109397,
+        "reason": "passed per-frame held-out test"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 67520,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "head_camera",
+      "frame": 80,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.260920524597168,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.08519855886697769,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 67520,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 175,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 67520,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 0.766335090297491,
+        "offset_m": -0.00373621701503438,
+        "candidate_pixels": 46825,
+        "heldout_inlier_fraction": 0.9925774251343742,
+        "heldout_world_height_p90_m": 0.007135710913772735,
+        "train_inliers": 23249,
+        "heldout_pixels": 23442,
+        "fitted_candidate_fraction": 0.994269340974212,
+        "reason": "passed per-frame held-out test"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "left_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.3383657932281494,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.2440241575241089,
+      "baseline_fit": {
+        "pose_error": 8.623266829418941e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 31908,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.623266829418941e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 31908,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 152,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "left_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.0747089385986328,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.03416533023118973,
+      "baseline_fit": {
+        "pose_error": 2.6255872875857733e-07,
+        "pixel_roundtrip_max": 2.0505819264826641e-13,
+        "roi_pixels": 76800,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 189,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 2.6255872875857733e-07,
+        "pixel_roundtrip_max": 2.0505819264826641e-13,
+        "roi_pixels": 76800,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "left_camera",
+      "frame": 80,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.7398476600646973,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.20966196060180664,
+      "baseline_fit": {
+        "pose_error": 1.8697032529521205e-07,
+        "pixel_roundtrip_max": 2.2737367544323206e-13,
+        "roi_pixels": 76800,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 114,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 1.8697032529521205e-07,
+        "pixel_roundtrip_max": 2.2737367544323206e-13,
+        "roi_pixels": 76800,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 0.889846819129757,
+        "offset_m": -0.136314790930291,
+        "candidate_pixels": 22770,
+        "heldout_inlier_fraction": 0.8503839703416012,
+        "heldout_world_height_p90_m": 0.061456057084634017,
+        "train_inliers": 9663,
+        "heldout_pixels": 11329,
+        "fitted_candidate_fraction": 0.8445940040206276,
+        "reason": "held-out/bounds/positive-depth rejection"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "right_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.3065446615219116,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.23646879196166992,
+      "baseline_fit": {
+        "pose_error": 1.947160562787431e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 32728,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 1.947160562787431e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 32728,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 124,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "right_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.1275230646133423,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.021845679730176926,
+      "baseline_fit": {
+        "pose_error": 3.913349503129049e-08,
+        "pixel_roundtrip_max": 2.8421709430404007e-13,
+        "roi_pixels": 32724,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 3.913349503129049e-08,
+        "pixel_roundtrip_max": 2.8421709430404007e-13,
+        "roi_pixels": 32724,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "click_bell",
+      "camera": "right_camera",
+      "frame": 80,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.2377135753631592,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.08364605903625488,
+      "baseline_fit": {
+        "pose_error": 2.719628100500415e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 32724,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 172,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 2.719628100500415e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 32724,
+        "task": "click_bell",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 302,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "head_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.2697209119796753,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.14112688601016998,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 58560,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 0.692428292201714,
+        "offset_m": 0.11574287009885938,
+        "candidate_pixels": 905,
+        "heldout_inlier_fraction": 1.0,
+        "heldout_world_height_p90_m": 0.011570657513517409,
+        "train_inliers": 463,
+        "heldout_pixels": 442,
+        "fitted_candidate_fraction": 1.0,
+        "reason": "passed per-frame held-out test"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 58560,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 0.9405992191641331,
+        "offset_m": -0.1394075849819093,
+        "candidate_pixels": 36082,
+        "heldout_inlier_fraction": 0.8302316537970112,
+        "heldout_world_height_p90_m": 0.04250565608894526,
+        "train_inliers": 14534,
+        "heldout_pixels": 18001,
+        "fitted_candidate_fraction": 0.8038272219456889,
+        "reason": "held-out/bounds/positive-depth rejection"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "head_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.0958657264709473,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.022855527698993683,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 58560,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 0.9365853550631487,
+        "offset_m": 0.0003318571708865546,
+        "candidate_pixels": 36518,
+        "heldout_inlier_fraction": 0.8565600882028666,
+        "heldout_world_height_p90_m": 0.029121557205072562,
+        "train_inliers": 15688,
+        "heldout_pixels": 18140,
+        "fitted_candidate_fraction": 0.8536293394275765,
+        "reason": "held-out/bounds/positive-depth rejection"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 58560,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 0.9321041174407966,
+        "offset_m": -0.013580859327446121,
+        "candidate_pixels": 36778,
+        "heldout_inlier_fraction": 0.8560398641988829,
+        "heldout_world_height_p90_m": 0.028305290348298266,
+        "train_inliers": 15781,
+        "heldout_pixels": 18262,
+        "fitted_candidate_fraction": 0.8522899114279542,
+        "reason": "held-out/bounds/positive-depth rejection"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "head_camera",
+      "frame": 223,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.4133179187774658,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.19517794251441956,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 58560,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 0.5806302979706528,
+        "offset_m": 0.2602518114595862,
+        "candidate_pixels": 2977,
+        "heldout_inlier_fraction": 0.7105075053609721,
+        "heldout_world_height_p90_m": 0.11819396619356572,
+        "train_inliers": 942,
+        "heldout_pixels": 1399,
+        "fitted_candidate_fraction": 0.596958174904943,
+        "reason": "held-out/bounds/positive-depth rejection"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 58560,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 0.8301991613630673,
+        "offset_m": 0.0822374161670977,
+        "candidate_pixels": 27817,
+        "heldout_inlier_fraction": 0.9508874474303229,
+        "heldout_world_height_p90_m": 0.007047121179841879,
+        "train_inliers": 13032,
+        "heldout_pixels": 14029,
+        "fitted_candidate_fraction": 0.9451697127937336,
+        "reason": "passed per-frame held-out test"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "left_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.2622230052947998,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.12079589813947678,
+      "baseline_fit": {
+        "pose_error": 8.623266829418941e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 15392,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 174,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.623266829418941e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 15392,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 0.5588827034987175,
+        "offset_m": 0.10609719859009721,
+        "candidate_pixels": 13696,
+        "heldout_inlier_fraction": 0.9887123124907173,
+        "heldout_world_height_p90_m": 0.0024094516156399743,
+        "train_inliers": 6844,
+        "heldout_pixels": 6733,
+        "fitted_candidate_fraction": 0.9829096653741204,
+        "reason": "passed per-frame held-out test"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "left_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.3599998950958252,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.1946209818124771,
+      "baseline_fit": {
+        "pose_error": 1.0884918277831446e-07,
+        "pixel_roundtrip_max": 1.5898393712632242e-13,
+        "roi_pixels": 73942,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 1.0884918277831446e-07,
+        "pixel_roundtrip_max": 1.5898393712632242e-13,
+        "roi_pixels": 73942,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "left_camera",
+      "frame": 223,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.2803770303726196,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.15753038227558136,
+      "baseline_fit": {
+        "pose_error": 2.8705981791610213e-07,
+        "pixel_roundtrip_max": 1.4210854715202004e-13,
+        "roi_pixels": 15003,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 136,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 2.8705981791610213e-07,
+        "pixel_roundtrip_max": 1.4210854715202004e-13,
+        "roi_pixels": 15003,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 191,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "right_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.3380284309387207,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.16472890973091125,
+      "baseline_fit": {
+        "pose_error": 1.947160562787431e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 16811,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 89,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 1.947160562787431e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 16811,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 102,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "right_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.5008779764175415,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.36549630761146545,
+      "baseline_fit": {
+        "pose_error": 2.0797813138351273e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 69088,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 2.0797813138351273e-07,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 69088,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 23,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "camera": "right_camera",
+      "frame": 223,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.6792227029800415,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.325337290763855,
+      "baseline_fit": {
+        "pose_error": 3.1192184846151605e-07,
+        "pixel_roundtrip_max": 2.2737367544323206e-13,
+        "roi_pixels": 76800,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 3.1192184846151605e-07,
+        "pixel_roundtrip_max": 2.2737367544323206e-13,
+        "roi_pixels": 76800,
+        "task": "place_dual_shoes",
+        "geometry": {
+          "height": 0.64,
+          "center_xy": [
+            0.0,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 23,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "camera": "head_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.5284616947174072,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.228704571723938,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 56944,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.208474090091322,
+        "offset_m": -0.2593923122377999,
+        "candidate_pixels": 39668,
+        "heldout_inlier_fraction": 0.979717768448738,
+        "heldout_world_height_p90_m": 0.014629217839122058,
+        "train_inliers": 18018,
+        "heldout_pixels": 19771,
+        "fitted_candidate_fraction": 0.9055636528119817,
+        "reason": "held-out/bounds/positive-depth rejection"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 56944,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 1.2159583666267153,
+        "offset_m": 0.0033590118916159337,
+        "candidate_pixels": 35183,
+        "heldout_inlier_fraction": 0.985469790948771,
+        "heldout_world_height_p90_m": 0.013890655853784335,
+        "train_inliers": 16809,
+        "heldout_pixels": 17412,
+        "fitted_candidate_fraction": 0.9458668617410387,
+        "reason": "passed per-frame held-out test"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "camera": "head_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.4166042804718018,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.1618364453315735,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 56944,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 1.2480553334599978,
+        "offset_m": -0.1996091796574659,
+        "candidate_pixels": 36527,
+        "heldout_inlier_fraction": 0.879997794077097,
+        "heldout_world_height_p90_m": 0.02143536872306038,
+        "train_inliers": 14647,
+        "heldout_pixels": 18133,
+        "fitted_candidate_fraction": 0.7962922692182234,
+        "reason": "passed per-frame held-out test"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 56944,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 1.2365000439674443,
+        "offset_m": 0.0024561951792012914,
+        "candidate_pixels": 33213,
+        "heldout_inlier_fraction": 0.8682269762906076,
+        "heldout_world_height_p90_m": 0.022441524402325122,
+        "train_inliers": 13115,
+        "heldout_pixels": 16407,
+        "fitted_candidate_fraction": 0.7803760561704153,
+        "reason": "passed per-frame held-out test"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "camera": "head_camera",
+      "frame": 170,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.5487921237945557,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.20243482291698456,
+      "baseline_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 56944,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.4978538377611632,
+        "offset_m": -0.302890995437601,
+        "candidate_pixels": 34687,
+        "heldout_inlier_fraction": 0.8891832738163806,
+        "heldout_world_height_p90_m": 0.021195878128730354,
+        "train_inliers": 13034,
+        "heldout_pixels": 17362,
+        "fitted_candidate_fraction": 0.7523232323232323,
+        "reason": "held-out/bounds/positive-depth rejection"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.821487451626808e-08,
+        "pixel_roundtrip_max": 1.1368683772161603e-13,
+        "roi_pixels": 56944,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": true,
+        "scale": 1.491602522503691,
+        "offset_m": -0.011631306653658916,
+        "candidate_pixels": 11892,
+        "heldout_inlier_fraction": 1.0,
+        "heldout_world_height_p90_m": 0.008786558208727969,
+        "train_inliers": 6070,
+        "heldout_pixels": 5822,
+        "fitted_candidate_fraction": 1.0,
+        "reason": "passed per-frame held-out test"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "camera": "left_camera",
+      "frame": 0,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.520294427871704,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.1355680525302887,
+      "baseline_fit": {
+        "pose_error": 8.623266829418941e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 10025,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.8710593278812686,
+        "offset_m": -0.32995442697309957,
+        "candidate_pixels": 4085,
+        "heldout_inlier_fraction": 1.0,
+        "heldout_world_height_p90_m": 0.009659500282430872,
+        "train_inliers": 1663,
+        "heldout_pixels": 2025,
+        "fitted_candidate_fraction": 0.8072815533980583,
+        "reason": "held-out/bounds/positive-depth rejection"
+      },
+      "known_fov_fit": {
+        "pose_error": 8.623266829418941e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 10025,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 2.1493794611531896,
+        "offset_m": -0.17084361590304492,
+        "candidate_pixels": 5163,
+        "heldout_inlier_fraction": 1.0,
+        "heldout_world_height_p90_m": 0.006391436506315074,
+        "train_inliers": 2507,
+        "heldout_pixels": 2581,
+        "fitted_candidate_fraction": 0.9709527498063517,
+        "reason": "held-out/bounds/positive-depth rejection"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "camera": "left_camera",
+      "frame": 16,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.4200303554534912,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.14929254353046417,
+      "baseline_fit": {
+        "pose_error": 5.6974024054134986e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 61238,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 1379,
+        "reason": "insufficient spatial support/depth spread"
+      },
+      "known_fov_fit": {
+        "pose_error": 5.6974024054134986e-08,
+        "pixel_roundtrip_max": 1.7053025658242404e-13,
+        "roi_pixels": 61238,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 1301,
+        "reason": "insufficient spatial support/depth spread"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "camera": "left_camera",
+      "frame": 170,
+      "actual_fov_x_deg": 48.08589172363281,
+      "actual_fx_normalized": 1.1207568645477295,
+      "estimated_fx_normalized": 1.6698839664459229,
+      "constrained_fx_normalized": 1.12075674533844,
+      "output_delta_p99_m": 0.228668212890625,
+      "baseline_fit": {
+        "pose_error": 7.851582728424233e-08,
+        "pixel_roundtrip_max": null,
+        "roi_pixels": 0,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      },
+      "known_fov_fit": {
+        "pose_error": 7.851582728424233e-08,
+        "pixel_roundtrip_max": null,
+        "roi_pixels": 0,
+        "task": "dump_bin_bigbin",
+        "geometry": {
+          "height": 0.74,
+          "center_xy": [
+            0.3,
+            0.0
+          ],
+          "size_xy": [
+            1.2,
+            0.7
+          ],
+          "source": "57b6fe48606be51fe58a8d3be33b040d8d63a78e",
+          "assumption": "official standard clean config"
+        },
+        "accepted": false,
+        "scale": 1.0,
+        "offset_m": 0.0,
+        "candidate_pixels": 0,
+        "reason": "insufficient near-horizontal table candidates"
+      }
+    }
+  ],
+  "summary": {
+    "views": 24,
+    "baseline_accepted": 3,
+    "known_fov_accepted": 6,
+    "median_estimated_fx_relative_error": 0.20381403571098078,
+    "cache_accepted": false
+  }
+}

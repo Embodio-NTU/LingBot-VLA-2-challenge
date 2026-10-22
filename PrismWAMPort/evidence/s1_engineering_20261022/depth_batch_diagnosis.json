@@ -1,0 +1,303 @@
+{
+  "status": "BENCHMARK_COMPLETE",
+  "gpu_uuid": "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "torch": "2.9.1+cu130",
+  "input_hw": [
+    240,
+    320
+  ],
+  "num_tokens": 256,
+  "resolution_level": 3,
+  "apply_mask": false,
+  "enable_depth_mask": false,
+  "precision": "FP32 parameters; source MoGe FP16 autocast, MDM BF16 autocast; FP32 output geometry",
+  "compile_requested": false,
+  "teacher_passes_per_view": "one MoGe infer then one MDM infer; no iterative refinement loop",
+  "source_timer": "old19.93s excluded loading but included first-call/decode/transfers/both teachers/HDF5/PNG/history reads",
+  "weights": {
+    "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+    "mdm_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b"
+  },
+  "batches": [
+    {
+      "batch_size": 1,
+      "unique_views": 24,
+      "repeats": 13,
+      "mean": {
+        "h2d_s": 0.0019475264618029962,
+        "moge_s": 0.1596969524040245,
+        "mdm_s": 0.22417675230938655,
+        "d2h_s": 0.0011881607262274395,
+        "total_s": 0.3870093919014415
+      },
+      "views_per_s": 62.013998890528235,
+      "model_only_views_per_s": 62.520562636395475,
+      "end_to_end_views_per_s": 57.75980196869812,
+      "write_fp16_hdf5_s": 0.01148061384446919,
+      "peak_allocated": 1803800576,
+      "peak_reserved": 1864368128,
+      "nvidia_smi_sampled_peak_mib": 2884,
+      "cpu_rss_peak_bytes": 2870685696,
+      "vs_batch1": {
+        "max_abs_m": 0.0,
+        "mean_abs_m": 0.0,
+        "p99_abs_m": 0.0,
+        "p99_relative": 0.0,
+        "accepted_for_cache": true
+      }
+    }
+  ],
+  "moge_load_s": 0.984930049162358,
+  "moge_resident_allocated": 419801600,
+  "mdm_load_s": 2.0819816580042243,
+  "both_resident_allocated": 1718258176,
+  "model_parameter_dtypes": [
+    "torch.float32",
+    "torch.float32"
+  ],
+  "token_ranges": [
+    [
+      1200,
+      3600
+    ],
+    [
+      1200,
+      3600
+    ]
+  ],
+  "resolved_tokens": [
+    256,
+    256
+  ],
+  "actual_patch_grids_hw": [
+    [
+      14,
+      18
+    ],
+    [
+      14,
+      18
+    ]
+  ],
+  "backbone_inputs_hw": [
+    [
+      196,
+      252
+    ],
+    [
+      196,
+      252
+    ]
+  ],
+  "decode_24_views_s": 0.01702388422563672,
+  "first_call": {
+    "h2d_s": 0.06535236211493611,
+    "moge_s": 3.6497981888242066,
+    "mdm_s": 3.6939179031178355,
+    "d2h_s": 6.88598956912756e-05,
+    "total_s": 7.4091373139526695
+  },
+  "first_call_peak_allocated": 1803800576,
+  "first_call_peak_reserved": 1864368128,
+  "first_call_process_peak_mib": 2878,
+  "batch_diagnostics": {
+    "source_mixed_precision": {
+      "moge_batch_vs_single": {
+        "max_abs_m": 0.001636505126953125,
+        "p99_abs_m": 5.960464477539062e-07,
+        "mean_abs_m": 2.4009165144889266e-07,
+        "max_relative": 0.0006592783029191196,
+        "p99_relative": 4.656495491417445e-07
+      },
+      "mdm_batch_vs_single": {
+        "max_abs_m": 0.016782045364379883,
+        "p99_abs_m": 0.006940364837646484,
+        "mean_abs_m": 0.0010812536347657442,
+        "max_relative": 0.009965541772544384,
+        "p99_relative": 0.003314805217087269
+      },
+      "moge_permutation": {
+        "max_abs_m": 0.0,
+        "p99_abs_m": 0.0,
+        "mean_abs_m": 0.0,
+        "max_relative": 0.0,
+        "p99_relative": 0.0
+      },
+      "mdm_permutation": {
+        "max_abs_m": 0.0,
+        "p99_abs_m": 0.0,
+        "mean_abs_m": 0.0,
+        "max_relative": 0.0,
+        "p99_relative": 0.0
+      }
+    },
+    "fp32": {
+      "moge_batch_vs_single": {
+        "max_abs_m": 0.0005049705505371094,
+        "p99_abs_m": 0.0001900196075439453,
+        "mean_abs_m": 7.535278564319015e-05,
+        "max_relative": 0.0002483790449332446,
+        "p99_relative": 0.00012457717093639076
+      },
+      "mdm_batch_vs_single": {
+        "max_abs_m": 0.0020864009857177734,
+        "p99_abs_m": 0.00037801265716552734,
+        "mean_abs_m": 9.839579433901235e-05,
+        "max_relative": 0.0017161233117803931,
+        "p99_relative": 0.000277383514912799
+      },
+      "moge_permutation": {
+        "max_abs_m": 0.0,
+        "p99_abs_m": 0.0,
+        "mean_abs_m": 0.0,
+        "max_relative": 0.0,
+        "p99_relative": 0.0
+      },
+      "mdm_permutation": {
+        "max_abs_m": 0.0,
+        "p99_abs_m": 0.0,
+        "mean_abs_m": 0.0,
+        "max_relative": 0.0,
+        "p99_relative": 0.0
+      }
+    }
+  },
+  "sequential_residency": {
+    "fp32_intermediate_roundtrip": true,
+    "batch1_output_exact": true,
+    "differences": {
+      "max_abs_m": 0.0,
+      "p99_abs_m": 0.0,
+      "mean_abs_m": 0.0,
+      "max_relative": 0.0,
+      "p99_relative": 0.0
+    },
+    "moge_stage_s_including_save_load": 0.1704614998307079,
+    "mdm_stage_s_including_model_transfer": 0.45436213817447424,
+    "moge_peak_allocated": 505512448,
+    "mdm_peak_allocated": 1383046144
+  },
+  "records": [
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      80
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      80
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "right_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "right_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/click_bell/aloha-agilex_clean_50/data/episode0.hdf5",
+      "right_camera",
+      80
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      223
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      223
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "right_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "right_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/place_dual_shoes/aloha-agilex_clean_50/data/episode0.hdf5",
+      "right_camera",
+      223
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/dump_bin_bigbin/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/dump_bin_bigbin/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/dump_bin_bigbin/aloha-agilex_clean_50/data/episode0.hdf5",
+      "head_camera",
+      170
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/dump_bin_bigbin/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      0
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/dump_bin_bigbin/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      16
+    ],
+    [
+      "<SIM_ROOT>/data/official_clean/extracted/dump_bin_bigbin/aloha-agilex_clean_50/data/episode0.hdf5",
+      "left_camera",
+      170
+    ]
+  ]
+}

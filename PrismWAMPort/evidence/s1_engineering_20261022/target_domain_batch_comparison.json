@@ -1,0 +1,38 @@
+[
+  {
+    "batch": 4,
+    "cache_precision": "FP16 same as proposed stored targets",
+    "raw_p99_m": 0.005859375,
+    "clipped_p99_m": 0.0029296875,
+    "clipped_max_m": 0.04052734375,
+    "clipped_mean_m": 0.0007319998694583774,
+    "clipped_p999_m": 0.00634765625,
+    "fraction_over_3mm": 0.007273220486111111,
+    "fraction_over_1cm": 0.0004025607638888889,
+    "normalized_target_rmse": 0.0015606458764523268
+  },
+  {
+    "batch": 8,
+    "cache_precision": "FP16 same as proposed stored targets",
+    "raw_p99_m": 0.005859375,
+    "clipped_p99_m": 0.0029296875,
+    "clipped_max_m": 0.04052734375,
+    "clipped_mean_m": 0.000746588280890137,
+    "clipped_p999_m": 0.00634765625,
+    "fraction_over_3mm": 0.008076714409722222,
+    "fraction_over_1cm": 0.00040310329861111113,
+    "normalized_target_rmse": 0.0015827915631234646
+  },
+  {
+    "batch": 16,
+    "cache_precision": "FP16 same as proposed stored targets",
+    "raw_p99_m": 0.005859375,
+    "clipped_p99_m": 0.0029296875,
+    "clipped_max_m": 0.04052734375,
+    "clipped_mean_m": 0.000746588280890137,
+    "clipped_p999_m": 0.00634765625,
+    "fraction_over_3mm": 0.008076714409722222,
+    "fraction_over_1cm": 0.00040310329861111113,
+    "normalized_target_rmse": 0.0015827915631234646
+  }
+]

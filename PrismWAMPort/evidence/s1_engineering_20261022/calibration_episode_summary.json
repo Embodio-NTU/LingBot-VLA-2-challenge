@@ -1,0 +1,455 @@
+{
+  "status": "DIAGNOSIS_ONLY_NO_TARGET_ACCEPTANCE",
+  "groups": [
+    {
+      "task": "click_bell",
+      "episode": 0,
+      "camera": "head_camera",
+      "frames": 58,
+      "observable": 16,
+      "group_fit": {
+        "train_observable_frames": 10,
+        "heldout_observable_frames": 6,
+        "accepted_hypothesis": false,
+        "reason": "no shared conservative consensus"
+      }
+    },
+    {
+      "task": "click_bell",
+      "episode": 0,
+      "camera": "left_camera",
+      "frames": 58,
+      "observable": 31,
+      "group_fit": {
+        "train_observable_frames": 20,
+        "heldout_observable_frames": 11,
+        "accepted_hypothesis": false,
+        "scale": 0.3812095459538573,
+        "offset_m": 0.06006665705615688,
+        "train_inlier_fraction": 0.7995705082319255,
+        "heldout": [
+          {
+            "frame": 15,
+            "p90_m": 0.11177999717841541,
+            "inlier_fraction_2cm": 0.0,
+            "positive_corrected": true
+          },
+          {
+            "frame": 27,
+            "p90_m": 0.026068394976278008,
+            "inlier_fraction_2cm": 0.5566012548391402,
+            "positive_corrected": true
+          },
+          {
+            "frame": 30,
+            "p90_m": 0.03954253620167137,
+            "inlier_fraction_2cm": 0.3211618511263467,
+            "positive_corrected": true
+          },
+          {
+            "frame": 33,
+            "p90_m": 0.014744226178959367,
+            "inlier_fraction_2cm": 1.0,
+            "positive_corrected": true
+          },
+          {
+            "frame": 36,
+            "p90_m": 0.02813630914554061,
+            "inlier_fraction_2cm": 0.6245506992478932,
+            "positive_corrected": true
+          },
+          {
+            "frame": 39,
+            "p90_m": 0.028517909975922875,
+            "inlier_fraction_2cm": 0.6052328297772932,
+            "positive_corrected": true
+          },
+          {
+            "frame": 42,
+            "p90_m": 0.030663370058210744,
+            "inlier_fraction_2cm": 0.5405773420479303,
+            "positive_corrected": true
+          },
+          {
+            "frame": 45,
+            "p90_m": 0.03401874603640118,
+            "inlier_fraction_2cm": 0.44743130227001193,
+            "positive_corrected": true
+          },
+          {
+            "frame": 48,
+            "p90_m": 0.02027352571620777,
+            "inlier_fraction_2cm": 0.8922695595947985,
+            "positive_corrected": true
+          },
+          {
+            "frame": 51,
+            "p90_m": 0.010467027543072554,
+            "inlier_fraction_2cm": 1.0,
+            "positive_corrected": true
+          },
+          {
+            "frame": 54,
+            "p90_m": 0.012235463271443254,
+            "inlier_fraction_2cm": 1.0,
+            "positive_corrected": true
+          }
+        ],
+        "hypothesis": "one affine axial-depth correction per episode/camera; unobservable views are NOT validated by this test",
+        "reason": "held-out frame consistency rejection"
+      }
+    },
+    {
+      "task": "click_bell",
+      "episode": 0,
+      "camera": "right_camera",
+      "frames": 58,
+      "observable": 0,
+      "group_fit": {
+        "train_observable_frames": 0,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "click_bell",
+      "episode": 1,
+      "camera": "head_camera",
+      "frames": 14,
+      "observable": 1,
+      "group_fit": {
+        "train_observable_frames": 1,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "click_bell",
+      "episode": 1,
+      "camera": "left_camera",
+      "frames": 14,
+      "observable": 0,
+      "group_fit": {
+        "train_observable_frames": 0,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "click_bell",
+      "episode": 1,
+      "camera": "right_camera",
+      "frames": 14,
+      "observable": 7,
+      "group_fit": {
+        "train_observable_frames": 4,
+        "heldout_observable_frames": 3,
+        "accepted_hypothesis": false,
+        "scale": 0.3136968703627326,
+        "offset_m": 0.08182270865958718,
+        "train_inlier_fraction": 0.926375,
+        "heldout": [
+          {
+            "frame": 24,
+            "p90_m": 0.010627713020656621,
+            "inlier_fraction_2cm": 1.0,
+            "positive_corrected": true
+          },
+          {
+            "frame": 36,
+            "p90_m": 0.014748889554226432,
+            "inlier_fraction_2cm": 0.9897644884613562,
+            "positive_corrected": true
+          },
+          {
+            "frame": 48,
+            "p90_m": 0.00988182483713078,
+            "inlier_fraction_2cm": 0.9989406779661016,
+            "positive_corrected": true
+          }
+        ],
+        "hypothesis": "one affine axial-depth correction per episode/camera; unobservable views are NOT validated by this test",
+        "reason": "held-out frame consistency rejection"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 0,
+      "camera": "head_camera",
+      "frames": 58,
+      "observable": 52,
+      "group_fit": {
+        "train_observable_frames": 35,
+        "heldout_observable_frames": 17,
+        "accepted_hypothesis": false,
+        "reason": "no shared conservative consensus"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 0,
+      "camera": "left_camera",
+      "frames": 58,
+      "observable": 0,
+      "group_fit": {
+        "train_observable_frames": 0,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 0,
+      "camera": "right_camera",
+      "frames": 58,
+      "observable": 0,
+      "group_fit": {
+        "train_observable_frames": 0,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 1,
+      "camera": "head_camera",
+      "frames": 14,
+      "observable": 14,
+      "group_fit": {
+        "train_observable_frames": 9,
+        "heldout_observable_frames": 5,
+        "accepted_hypothesis": false,
+        "reason": "no shared conservative consensus"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 1,
+      "camera": "left_camera",
+      "frames": 14,
+      "observable": 7,
+      "group_fit": {
+        "train_observable_frames": 4,
+        "heldout_observable_frames": 3,
+        "accepted_hypothesis": false,
+        "scale": 0.9482878556602413,
+        "offset_m": -0.17520018237722196,
+        "train_inlier_fraction": 0.6185175128970948,
+        "heldout": [
+          {
+            "frame": 24,
+            "p90_m": 0.0390776313459254,
+            "inlier_fraction_2cm": 0.2209695603156708,
+            "positive_corrected": true
+          },
+          {
+            "frame": 36,
+            "p90_m": 0.0243613505462455,
+            "inlier_fraction_2cm": 0.8241365621278285,
+            "positive_corrected": true
+          },
+          {
+            "frame": 48,
+            "p90_m": 0.013930707625802823,
+            "inlier_fraction_2cm": 0.9980169659579156,
+            "positive_corrected": true
+          }
+        ],
+        "hypothesis": "one affine axial-depth correction per episode/camera; unobservable views are NOT validated by this test",
+        "reason": "held-out frame consistency rejection"
+      }
+    },
+    {
+      "task": "place_dual_shoes",
+      "episode": 1,
+      "camera": "right_camera",
+      "frames": 14,
+      "observable": 5,
+      "group_fit": {
+        "train_observable_frames": 5,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "episode": 0,
+      "camera": "head_camera",
+      "frames": 58,
+      "observable": 58,
+      "group_fit": {
+        "train_observable_frames": 38,
+        "heldout_observable_frames": 20,
+        "accepted_hypothesis": false,
+        "reason": "no shared conservative consensus"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "episode": 0,
+      "camera": "left_camera",
+      "frames": 58,
+      "observable": 29,
+      "group_fit": {
+        "train_observable_frames": 17,
+        "heldout_observable_frames": 12,
+        "accepted_hypothesis": false,
+        "reason": "no shared conservative consensus"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "episode": 0,
+      "camera": "right_camera",
+      "frames": 58,
+      "observable": 0,
+      "group_fit": {
+        "train_observable_frames": 0,
+        "heldout_observable_frames": 0,
+        "accepted_hypothesis": false,
+        "reason": "not enough independently observable train/heldout frames"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "episode": 1,
+      "camera": "head_camera",
+      "frames": 14,
+      "observable": 14,
+      "group_fit": {
+        "train_observable_frames": 9,
+        "heldout_observable_frames": 5,
+        "accepted_hypothesis": false,
+        "scale": 1.1107081850738187,
+        "offset_m": -0.16404657468559677,
+        "train_inlier_fraction": 0.5278333333333334,
+        "heldout": [
+          {
+            "frame": 0,
+            "p90_m": 0.08643681331278538,
+            "inlier_fraction_2cm": 0.0114956486541186,
+            "positive_corrected": true
+          },
+          {
+            "frame": 12,
+            "p90_m": 0.09439346562521189,
+            "inlier_fraction_2cm": 0.007492903656703957,
+            "positive_corrected": true
+          },
+          {
+            "frame": 24,
+            "p90_m": 0.10069169916267631,
+            "inlier_fraction_2cm": 0.009542540792540792,
+            "positive_corrected": true
+          },
+          {
+            "frame": 36,
+            "p90_m": 0.04659918277315363,
+            "inlier_fraction_2cm": 0.0,
+            "positive_corrected": true
+          },
+          {
+            "frame": 48,
+            "p90_m": 0.04860520094733747,
+            "inlier_fraction_2cm": 0.16862128515091374,
+            "positive_corrected": true
+          }
+        ],
+        "hypothesis": "one affine axial-depth correction per episode/camera; unobservable views are NOT validated by this test",
+        "reason": "held-out frame consistency rejection"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "episode": 1,
+      "camera": "left_camera",
+      "frames": 14,
+      "observable": 13,
+      "group_fit": {
+        "train_observable_frames": 8,
+        "heldout_observable_frames": 5,
+        "accepted_hypothesis": false,
+        "scale": 1.1279368947798762,
+        "offset_m": -0.020935074512066738,
+        "train_inlier_fraction": 0.9273125,
+        "heldout": [
+          {
+            "frame": 0,
+            "p90_m": 0.014448224350911537,
+            "inlier_fraction_2cm": 1.0,
+            "positive_corrected": true
+          },
+          {
+            "frame": 12,
+            "p90_m": 0.018510379697082347,
+            "inlier_fraction_2cm": 0.9549344744584113,
+            "positive_corrected": true
+          },
+          {
+            "frame": 24,
+            "p90_m": 0.019904399487896244,
+            "inlier_fraction_2cm": 0.9034576271186441,
+            "positive_corrected": true
+          },
+          {
+            "frame": 36,
+            "p90_m": 0.02106957321814769,
+            "inlier_fraction_2cm": 0.7739323494841321,
+            "positive_corrected": true
+          },
+          {
+            "frame": 48,
+            "p90_m": 0.015069005188675112,
+            "inlier_fraction_2cm": 0.9971022128556375,
+            "positive_corrected": true
+          }
+        ],
+        "hypothesis": "one affine axial-depth correction per episode/camera; unobservable views are NOT validated by this test",
+        "reason": "held-out frame consistency rejection"
+      }
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "episode": 1,
+      "camera": "right_camera",
+      "frames": 14,
+      "observable": 7,
+      "group_fit": {
+        "train_observable_frames": 4,
+        "heldout_observable_frames": 3,
+        "accepted_hypothesis": false,
+        "scale": 1.2558104783574067,
+        "offset_m": -0.2862019251429335,
+        "train_inlier_fraction": 0.5649611572461827,
+        "heldout": [
+          {
+            "frame": 24,
+            "p90_m": 0.03124713262857283,
+            "inlier_fraction_2cm": 0.5565273605354223,
+            "positive_corrected": true
+          },
+          {
+            "frame": 36,
+            "p90_m": 0.049131846186488776,
+            "inlier_fraction_2cm": 0.20003893701937117,
+            "positive_corrected": true
+          },
+          {
+            "frame": 48,
+            "p90_m": 0.053327219637428716,
+            "inlier_fraction_2cm": 0.15095711170341652,
+            "positive_corrected": true
+          }
+        ],
+        "hypothesis": "one affine axial-depth correction per episode/camera; unobservable views are NOT validated by this test",
+        "reason": "held-out frame consistency rejection"
+      }
+    }
+  ]
+}

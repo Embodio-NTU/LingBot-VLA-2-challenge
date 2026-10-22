@@ -1,0 +1,190 @@
+"""Pure S1 contracts: causal windows, masks, deterministic sampling and schedules.
+
+The objective is reconstructed, not unpublished Star training reproduction.
+"""
+import hashlib
+import math
+import random
+from dataclasses import dataclass, asdict
+import numpy as np
+import torch
+
+STATS_SHA256 = '2a4ca0120519bea8d03d5c0495640e40daa40e7dac48e0c00abc8bc074cf0546'
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(8 * 1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def seed_for(seed, *parts):
+    key = repr((seed, *parts)).encode()
+    return int.from_bytes(hashlib.sha256(key).digest()[:8], 'little') % (2**63 - 1)
+
+
+def generator(seed, *parts):
+    return torch.Generator().manual_seed(seed_for(seed, *parts))
+
+
+def window_indices(length, anchor):
+    if length < 1 or not 0 <= anchor < length:
+        raise ValueError('Invalid episode length/anchor')
+    history = np.maximum(anchor + np.arange(-16, 1, 4), 0)
+    depth = anchor + np.arange(0, 33, 4)
+    action = anchor + np.arange(1, 33)
+    return dict(history=history, depth=np.minimum(depth, length-1),
+                action=np.minimum(action, length-1), depth_valid=depth < length,
+                action_valid=action < length, state=anchor)
+
+
+def latent_valid(frame_valid):
+    """Causal VAE factor4: first frame, then groups of four.
+
+Conservative policy: a tail latent is supervised only if ALL its input frames
+are real. Causal earlier context is also required. Unlike upstream any-valid
+policy, mixed real/padded latent groups never become targets.
+"""
+    if frame_valid.ndim != 2 or frame_valid.shape[1] != 9:
+        raise ValueError('Star requires nine frame masks')
+    if ((~frame_valid[:, :-1]) & frame_valid[:, 1:]).any():
+        raise ValueError('Only right padding is supported')
+    tail = frame_valid[:, 1:].reshape(-1, 2, 4).all(-1)
+    return torch.cat((frame_valid[:, :1], tail), 1).cumprod(1).bool()
+
+
+def masked_mse(pred, target, valid, temporal_dim):
+    if pred.shape != target.shape or valid.shape != (pred.shape[0], pred.shape[temporal_dim]):
+        raise ValueError('Loss/mask shape mismatch')
+    shape = [pred.shape[0]] + [1] * (pred.ndim-1)
+    shape[temporal_dim] = valid.shape[1]
+    mask = valid.to(pred.device).reshape(shape).expand_as(pred)
+    error = (pred.float()-target.float()).square()
+    # Empty-action terminal examples contribute zero, not NaN or fake targets.
+    return torch.where(mask, error, 0.).flatten(1).sum(1) / mask.flatten(1).sum(1).clamp_min(1)
+
+
+def depth_text_mask(context_mask, drop, proprio_tokens=1):
+    if proprio_tokens < 1 or context_mask.shape[-1] <= proprio_tokens:
+        raise ValueError('Text followed by proprio tokens required')
+    result = context_mask.clone()
+    result[:, :-proprio_tokens] &= ~drop[:, None].to(result.device)
+    return result
+
+
+def depth_rgb_edge_mask(base, batch, rgb_len, depth_len, drop):
+    mask = base[None].expand(batch, -1, -1).clone()
+    mask[:, rgb_len:rgb_len+depth_len, :rgb_len] &= ~drop.to(mask.device)[:, None, None]
+    return mask
+
+
+@dataclass(frozen=True)
+class S1Config:
+    seed: int = 20261022
+    total_updates: int = 3000
+    warmup_updates: int = 200
+    lr: float = 1e-4
+    min_lr: float = 2e-5
+    accumulation: int = 16
+    ramp_updates: int = 300
+    clip_drop: float = .5
+    text_drop: float = .2
+    edge_drop: float = .3
+    style_probability: float = .5
+    photo_probability: float = 1.
+    timestep_coupling: str = 'shared'
+    beta1: float = .9
+    beta2: float = .95
+    weight_decay: float = .01
+    max_grad_norm: float = 1.
+
+    def __post_init__(self):
+        if not 0 < self.warmup_updates < self.total_updates or self.accumulation < 1:
+            raise ValueError('Invalid schedule or accumulation')
+        if self.timestep_coupling not in ('shared', 'independent'):
+            raise ValueError('Unknown timestep coupling')
+
+    def lr_for_update(self, update):
+        """Zero-based next update; first LR=peak/warmup, last LR=floor."""
+        if not 0 <= update < self.total_updates:
+            raise ValueError('Update outside configured horizon')
+        if update < self.warmup_updates:
+            return self.lr * (update+1) / self.warmup_updates
+        fraction = (update-self.warmup_updates) / max(1, self.total_updates-self.warmup_updates-1)
+        return self.min_lr + .5*(self.lr-self.min_lr)*(1+math.cos(math.pi*fraction))
+
+    def ramp(self, update):
+        return min(max(update / self.ramp_updates, 0.), 1.)
+
+    def decisions(self, update, gen, batch=1):
+        ramp = self.ramp(update)
+        return {name: torch.rand(batch, generator=gen) < probability*(1. if name == 'photo' else ramp) for name, probability in
+                [('clip', self.clip_drop), ('text', self.text_drop), ('edge', self.edge_drop),
+                 ('style', self.style_probability), ('photo', self.photo_probability)]}
+
+    def as_dict(self):
+        return asdict(self)
+
+
+class SampleStream:
+    """Synchronous, no-prefetch rank-strided shuffled stream.
+
+Cursor counts consumed local samples. No worker state is hidden from resume.
+Each complete global epoch visits every index exactly once; ranks can straddle
+an epoch boundary, so a global batch can repeat an index across that boundary.
+"""
+    def __init__(self, size, seed, rank=0, world=1):
+        if size < 1 or not 0 <= rank < world:
+            raise ValueError('Invalid sample stream')
+        self.size, self.seed, self.rank, self.world = size, seed, rank, world
+        self.cursor = 0
+        self._epoch, self._order = None, None
+
+    def next(self):
+        ordinal = self.cursor*self.world+self.rank
+        epoch, position = divmod(ordinal, self.size)
+        if epoch != self._epoch:
+            self._order = torch.randperm(self.size, generator=generator(self.seed, 'epoch', epoch)).tolist()
+            self._epoch = epoch
+        self.cursor += 1
+        return self._order[position], ordinal
+
+    def state_dict(self):
+        return {k: getattr(self, k) for k in ('size', 'seed', 'rank', 'world', 'cursor')}
+
+    def load_state_dict(self, state):
+        for k in ('size', 'seed', 'rank', 'world'):
+            if state[k] != getattr(self, k):
+                raise ValueError('Sampler mismatch: '+k)
+        self.cursor = state['cursor']
+        self._epoch = self._order = None
+
+
+def sample_flow(schedulers, clean, gen, coupling='shared'):
+    # CPU FP32 RNG is explicit and portable; source shift/weight/target retained.
+    u = torch.rand((clean[0].shape[0],), generator=gen)
+    ts, noisy, targets = [], [], []
+    for i, (scheduler, x) in enumerate(zip(schedulers, clean)):
+        if i and coupling == 'independent':
+            u = torch.rand((x.shape[0],), generator=gen)
+        t = scheduler._phi(u, scheduler.shift)*scheduler.num_train_timesteps
+        t = t.to(x.device)
+        n = torch.randn(x.shape, generator=gen).to(x)
+        ts.append(t); noisy.append(scheduler.add_noise(x, n, t))
+        targets.append(scheduler.training_target(x, n, t))
+    return ts, noisy, targets
+
+
+def capture_rng():
+    return {'python': random.getstate(), 'numpy': np.random.get_state(),
+            'torch': torch.get_rng_state(),
+            'cuda': torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []}
+
+
+def restore_rng(state):
+    random.setstate(state['python']); np.random.set_state(state['numpy'])
+    torch.set_rng_state(state['torch'])
+    if state['cuda']:
+        torch.cuda.set_rng_state_all(state['cuda'])

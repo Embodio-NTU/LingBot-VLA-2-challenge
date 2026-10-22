@@ -1,0 +1,24 @@
+test_accumulation_matches_large_batch (test_s1.LogicTests) ... ok
+test_camera_geometry_and_rejection (test_s1.LogicTests) ... ok
+test_causal_first_terminal_short (test_s1.LogicTests) ... ok
+test_conservative_latent_padding (test_s1.LogicTests) ... ok
+test_exact_parameter_allowlist (test_s1.LogicTests) ... ok
+test_fp32_master_preserves_sub_bf16_updates (test_s1.LogicTests) ... ok
+test_heldout_episodes (test_s1.LogicTests) ... ok
+test_interrupted_resume_full_state (test_s1.LogicTests) ... ok
+test_loader_future_rgb_and_terminal_contract (test_s1.LogicTests) ... ok
+test_photo_stateless_and_condition_only (test_s1.LogicTests) ... ok
+test_rank_sampling_coverage_resume (test_s1.LogicTests) ... ok
+test_recover_published_sidecar_without_receipt (test_s1.LogicTests) ... ok
+test_schedule_ramp (test_s1.LogicTests) ... ok
+test_selective_masks (test_s1.LogicTests) ... ok
+test_valid_element_normalization (test_s1.LogicTests) ... ok
+test_clip_path_unchanged_after_adapter_changes (test_adapter.CrossAttentionTests) ... ok
+test_depth_clip_drop_excludes_image_attention_only (test_adapter.CrossAttentionTests) ... ok
+test_padding_excluded_from_vlm_softmax (test_adapter.CrossAttentionTests) ... ok
+test_zero_gate_exact_and_gradient (test_adapter.CrossAttentionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.597s
+
+OK

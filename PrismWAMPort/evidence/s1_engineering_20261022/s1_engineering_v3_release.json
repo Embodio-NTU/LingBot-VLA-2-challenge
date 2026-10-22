@@ -1,0 +1,11 @@
+{
+  "selected": [
+    "GPU-45134e56-dca2-0b45-deca-fdf05a161f44",
+    "GPU-d1308a3a-bd4c-d069-5a01-fd99534401b1",
+    "GPU-7819dc34-985a-59a8-30fc-daafe87073f6",
+    "GPU-c837f0dc-1909-27bf-fb57-1257b191226d"
+  ],
+  "returncode": 0,
+  "locks_released": true,
+  "selected_processes_absent": true
+}

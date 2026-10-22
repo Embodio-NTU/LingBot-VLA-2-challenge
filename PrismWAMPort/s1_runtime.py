@@ -1,0 +1,88 @@
+"""Adapter-only S1 forward pipeline using exact frozen LingBot preprocessing."""
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import torch
+import yaml
+from torchvision.transforms import Resize
+from s1_logic import STATS_SHA256,sha256,sample_flow,latent_valid,depth_text_mask
+from prefix import import_source,load_reference,FrozenPrefix
+from adapter import DepthAdapter,predict_noise,flow_loss
+
+
+class S1Runtime:
+    def __init__(self,root,prefix_export,device):
+        root=Path(root);package=root/'reference/formal-10500-utils'
+        _,Config,_=import_source(package)
+        from lingbotvla.data.vla_data.utils import FeatureTransform
+        from lingbotvla.models import build_processor
+        from prismwam.models.prismwam_star.model import create_prismwam_star
+        from prismwam.deployment.policy import ActionStatistics
+        cfg=Config.from_pretrained(str(package/'model_assets'))
+        data=SimpleNamespace(**yaml.safe_load((package/'run/lingbotvla_cli.original.yaml').read_text())['data'])
+        norm=package/'training-repo/Training/data/normalization.json'
+        if sha256(norm)!='bccf8d00c0bae955802c9d9522383b8f38761e568af6a49852b64184f095a4bc':
+            raise ValueError('LingBot preprocessing statistics changed')
+        self.transform=FeatureTransform(str(package/'run/robot_configs/robotwin.yaml'),data,cfg,
+            build_processor(str(package/'model_assets')),chunk_size=cfg.chunk_size,norm_stats_path=str(norm))
+        self.resize=Resize((data.img_size,data.img_size))
+        reference,_=load_reference(package,prefix_export,device)
+        self.prefix=FrozenPrefix(reference);del reference
+        release=root/'weights/THUSI-Lab/PrismWAM-Star/robotwin'
+        if sha256(release/'action_stats.pt')!=STATS_SHA256:raise ValueError('Released Star action stats changed')
+        self.stats=ActionStatistics.load(release/'action_stats.pt',14)
+        self.model=create_prismwam_star(checkpoint_path=str(release/'policy.pt'),rgb_vae_checkpoint_path=str(release/'rgb_vae.pth'),
+            depth_vae_checkpoint_path=str(release/'depth_vae.pt'),device=device,model_dtype=torch.bfloat16)
+        self.model.eval().requires_grad_(False)
+        self.adapter=DepthAdapter(self.model)
+        self.model.mot.mot_checkpoint_mixed_attn=True
+        self.model.mot.train()
+        self.text_cache={}
+
+    def prefix_inputs(self,sample):
+        observation={'task':sample['instruction'],'observation.state':sample['state']}
+        for image,key in zip(sample['current_rgb'],('cam_high','cam_left_wrist','cam_right_wrist')):
+            observation['observation.images.'+key]=self.resize(image.contiguous().float())
+        transformed=self.transform.apply(observation,policy_eval=True)
+        inputs={k:transformed[k].unsqueeze(0).to(self.model.device) for k in
+                ('images','img_masks','lang_tokens','lang_masks','image_grid_thw')}
+        inputs['images']=inputs['images'].bfloat16()
+        return inputs
+
+    @torch.no_grad()
+    def encode(self,sample,gen,decisions,config):
+        from prismwam.deployment.policy import PROMPT_TEMPLATE
+        m=self.model;dtype=m.torch_dtype;device=m.device
+        hidden,hidden_mask,_=self.prefix(**self.prefix_inputs(sample))
+        history=sample['history'][None]
+        rgb=m._encode_rgb_history(history);clip=m._encode_clip(history)
+        condition=m._encode_input_image_latents_tensor(sample['condition'][None].to(device=device,dtype=dtype)).to(dtype)
+        clean=m._encode_video_latents(sample['depth'][None].to(device=device,dtype=dtype))
+        if isinstance(clean,list):clean=torch.stack(clean)
+        clean=clean.to(dtype)
+        actions=((sample['actions']-self.stats.action_mean)/self.stats.action_std)[None].to(device=device,dtype=dtype)
+        state=self.stats.normalize_state(sample['state'])[None].to(device=device,dtype=dtype)
+        prompt=PROMPT_TEMPLATE.format(task=sample['instruction'])
+        # Cache only frozen text, keyed by exact formatted prompt. Never image features.
+        if prompt not in self.text_cache:
+            text,mask=m._resolve_inference_language_context(prompt=prompt,context=None,context_mask=None)
+            self.text_cache[prompt]=(text.cpu(),mask.cpu())
+        text,mask=(x.to(device) for x in self.text_cache[prompt])
+        context,context_mask=m._append_proprio_to_context(context=text,context_mask=mask,proprio=state)
+        noise=torch.randn(rgb.shape,generator=gen).to(rgb)
+        pre,cache=m._prefill_rgb(noise=noise,condition=rgb,clip_fea=clip,context=context,context_mask=context_mask)
+        schedulers=(m.train_video_scheduler,m.train_action_scheduler)
+        ts,noisy,targets=sample_flow(schedulers,(clean,actions),gen,config.timestep_coupling)
+        valid=(latent_valid(sample['depth_valid'][None]).to(device),sample['action_valid'][None].to(device))
+        if clean.shape[2]!=valid[0].shape[1]:raise ValueError('Star temporal VAE mask shape differs')
+        args=dict(rgb_pre=pre,rgb_cache=cache,depth=noisy[0],depth_condition=condition,clip_fea=clip,
+                  action=noisy[1],timestep_depth=ts[0],timestep_action=ts[1],context=context,context_mask=context_mask,
+                  depth_context_mask=depth_text_mask(context_mask,decisions['text']),
+                  depth_clip_keep=~decisions['clip'],drop_depth_rgb_edge=decisions['edge'])
+        return hidden,hidden_mask,args,targets,ts,schedulers,valid
+
+    def loss(self,encoded):
+        hidden,mask,args,targets,ts,schedulers,valid=encoded
+        predictions=predict_noise(self.model,**args,vlm_payload=self.adapter.payload(hidden,mask))
+        loss,parts=flow_loss(predictions,targets,ts,schedulers,valid)
+        return loss,parts

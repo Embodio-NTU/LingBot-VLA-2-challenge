@@ -1,0 +1,92 @@
+{
+  "status": "PASS_GENERATED_CACHE_READER",
+  "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
+  "manifest_sha256": "39e0d174dd23a074c98ac24113434baedb468013e982b79845e2a790632611e4",
+  "diagnostic_override": false,
+  "train_episodes": 3,
+  "val_episodes": 1,
+  "windows": [
+    {
+      "identity": [
+        "adjust_bottle",
+        49,
+        0
+      ],
+      "shapes": {
+        "history": [
+          3,
+          5,
+          384,
+          320
+        ],
+        "current_rgb": [
+          3,
+          3,
+          240,
+          320
+        ],
+        "depth": [
+          1,
+          9,
+          384,
+          320
+        ],
+        "condition": [
+          1,
+          384,
+          320
+        ],
+        "actions": [
+          32,
+          14
+        ],
+        "state": [
+          14
+        ]
+      },
+      "valid_actions": 32,
+      "valid_depth_frames": 9
+    },
+    {
+      "identity": [
+        "adjust_bottle",
+        49,
+        141
+      ],
+      "shapes": {
+        "history": [
+          3,
+          5,
+          384,
+          320
+        ],
+        "current_rgb": [
+          3,
+          3,
+          240,
+          320
+        ],
+        "depth": [
+          1,
+          9,
+          384,
+          320
+        ],
+        "condition": [
+          1,
+          384,
+          320
+        ],
+        "actions": [
+          32,
+          14
+        ],
+        "state": [
+          14
+        ]
+      },
+      "valid_actions": 0,
+      "valid_depth_frames": 1
+    }
+  ]
+}

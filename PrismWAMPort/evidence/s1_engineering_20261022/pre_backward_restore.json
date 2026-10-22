@@ -1,0 +1,105 @@
+{
+  "status": "PASS_EXACT_PRE_BACKWARD_RESTORE",
+  "ranks": [
+    {
+      "rank": 0,
+      "master_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "adam_restore": {
+        "tensor_count": 606,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "forward_weights_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "update_restore_exact": true,
+      "next_lr": 1e-06,
+      "next_samples_match_actual_uninterrupted_receipt": true,
+      "scope": "CPU exact serialized master/Adam/forward/cursor restoration before any backward; CUDA RNG and next noise checked in actual pilot"
+    },
+    {
+      "rank": 1,
+      "master_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "adam_restore": {
+        "tensor_count": 606,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "forward_weights_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "update_restore_exact": true,
+      "next_lr": 1e-06,
+      "next_samples_match_actual_uninterrupted_receipt": true,
+      "scope": "CPU exact serialized master/Adam/forward/cursor restoration before any backward; CUDA RNG and next noise checked in actual pilot"
+    },
+    {
+      "rank": 2,
+      "master_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "adam_restore": {
+        "tensor_count": 606,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "forward_weights_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "update_restore_exact": true,
+      "next_lr": 1e-06,
+      "next_samples_match_actual_uninterrupted_receipt": true,
+      "scope": "CPU exact serialized master/Adam/forward/cursor restoration before any backward; CUDA RNG and next noise checked in actual pilot"
+    },
+    {
+      "rank": 3,
+      "master_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "adam_restore": {
+        "tensor_count": 606,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "forward_weights_restore": {
+        "tensor_count": 202,
+        "different_elements": 0,
+        "max_abs_difference": 0.0,
+        "metadata_equal": true
+      },
+      "update_restore_exact": true,
+      "next_lr": 1e-06,
+      "next_samples_match_actual_uninterrupted_receipt": true,
+      "scope": "CPU exact serialized master/Adam/forward/cursor restoration before any backward; CUDA RNG and next noise checked in actual pilot"
+    }
+  ]
+}
