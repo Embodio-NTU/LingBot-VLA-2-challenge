@@ -51,6 +51,8 @@ class MasterOptimizer:
         self.microstep = 0
 
     def backward(self, loss):
+        if not torch.isfinite(loss):
+            raise RuntimeError('Nonfinite training loss')
         (loss/self.config.accumulation).backward()
         for name, parameter in self.named.items():
             if parameter.grad is None or not torch.isfinite(parameter.grad).all():

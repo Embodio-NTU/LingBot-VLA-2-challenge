@@ -8,6 +8,7 @@ from torchvision.transforms import Resize
 from s1_logic import STATS_SHA256,sha256,sample_flow,latent_valid,depth_text_mask
 from prefix import import_source,load_reference,FrozenPrefix
 from adapter import DepthAdapter,predict_noise,flow_loss
+from s1_cache import TextCache
 
 
 class S1Runtime:
@@ -37,7 +38,7 @@ class S1Runtime:
         self.adapter=DepthAdapter(self.model)
         self.model.mot.mot_checkpoint_mixed_attn=True
         self.model.mot.train()
-        self.text_cache={}
+        self.text_cache=TextCache(max_bytes=256*1024**2)
 
     def prefix_inputs(self,sample):
         observation={'task':sample['instruction'],'observation.state':sample['state']}
@@ -64,10 +65,11 @@ class S1Runtime:
         state=self.stats.normalize_state(sample['state'])[None].to(device=device,dtype=dtype)
         prompt=PROMPT_TEMPLATE.format(task=sample['instruction'])
         # Cache only frozen text, keyed by exact formatted prompt. Never image features.
-        if prompt not in self.text_cache:
+        cached = self.text_cache.get(prompt)
+        if cached is None:
             text,mask=m._resolve_inference_language_context(prompt=prompt,context=None,context_mask=None)
-            self.text_cache[prompt]=(text.cpu(),mask.cpu())
-        text,mask=(x.to(device) for x in self.text_cache[prompt])
+            cached = self.text_cache.put(prompt,(text,mask))
+        text,mask=(x.to(device) for x in cached)
         context,context_mask=m._append_proprio_to_context(context=text,context_mask=mask,proprio=state)
         noise=torch.randn(rgb.shape,generator=gen).to(rgb)
         pre,cache=m._prefill_rgb(noise=noise,condition=rgb,clip_fea=clip,context=context,context_mask=context_mask)

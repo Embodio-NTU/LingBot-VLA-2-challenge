@@ -17,8 +17,12 @@ test_clip_path_unchanged_after_adapter_changes (test_adapter.CrossAttentionTests
 test_depth_clip_drop_excludes_image_attention_only (test_adapter.CrossAttentionTests) ... ok
 test_padding_excluded_from_vlm_softmax (test_adapter.CrossAttentionTests) ... ok
 test_zero_gate_exact_and_gradient (test_adapter.CrossAttentionTests) ... ok
+test_cache_byte_limit_lru_detached (test_s1_monitor.MonitorTests) ... ok
+test_nonfinite_loss_rejected_before_accumulation (test_s1_monitor.MonitorTests) ... ok
+test_task_balanced_indices (test_s1_monitor.MonitorTests) ... ok
+test_validation_restores_rng_gates_and_pairs_noise (test_s1_monitor.MonitorTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.597s
+Ran 23 tests in 0.490s
 
 OK

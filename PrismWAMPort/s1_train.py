@@ -13,6 +13,7 @@ from s1_optim import MasterOptimizer,checked_trainables,frozen_digest,save_check
 from s1_data import CleanWindows
 from s1_runtime import S1Runtime
 from adapter import predict_noise
+from s1_monitor import evaluate,validation_indices
 
 
 def digest(values):
@@ -31,7 +32,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--root',required=True);p.add_argument('--manifest',required=True)
     p.add_argument('--prefix-export',required=True);p.add_argument('--out',required=True)
     p.add_argument('--config');p.add_argument('--resume');p.add_argument('--mode',choices=('pilot','train'),default='pilot')
-    p.add_argument('--updates',type=int,default=3);a=p.parse_args()
+    p.add_argument('--updates',type=int,default=3)
+    p.add_argument('--validate-every',type=int,default=100);a=p.parse_args()
     rank=int(os.environ.get('LOCAL_RANK','0'));world=int(os.environ.get('WORLD_SIZE','1'))
     root=Path(a.root);os.environ['PRISMWAM_WEIGHTS_ROOT']=str(root/'weights')
     torch.cuda.set_device(rank)
@@ -41,6 +43,8 @@ def main():
     torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True
     config=S1Config(**json.loads(Path(a.config).read_text())) if a.config else S1Config()
+    if not 1<=a.updates<=config.total_updates or a.validate_every<1:raise ValueError('Invalid stopping update/validation cadence')
+    if a.mode=='train' and (world!=4 or config.accumulation!=16):raise ValueError('Measured production configuration requires four ranks/global64')
     if a.mode=='pilot' and a.updates!=3:raise ValueError('Pilot has exactly three diagnostic updates including replay')
     if a.mode=='pilot' and (world!=4 or config.accumulation!=16):raise ValueError('Acceptance requires actual global64')
     torch.manual_seed(config.seed)
@@ -54,7 +58,9 @@ def main():
     optim=MasterOptimizer(named,config);stream=SampleStream(len(train),config.seed,rank,world)
     provenance={'data_manifest':sha256(a.manifest),'config':config.as_dict(),
                 'photo_config':sha256(Path(__file__).with_name('s1_photometric.json')),
-                'source':{f.name:sha256(f) for f in Path(__file__).parent.glob('s1_*.py')},
+                'source':{f.name:sha256(f) for f in [*Path(__file__).parent.glob('s1_*.py'),
+                    Path(__file__).with_name('adapter.py'),Path(__file__).with_name('prefix.py')]},
+                'augmentation_source':sha256(Path(__file__).parent.parent/'Augmentation/V6/augment.py'),
                 'star_stats':sha256(root/'weights/THUSI-Lab/PrismWAM-Star/robotwin/action_stats.pt'),
                 'prefix_manifest':sha256(Path(a.prefix_export)/'manifest.json')}
     report={'status':'RUNNING','rank':rank,'world':world,'microbatch':1,'accumulation':config.accumulation,
@@ -63,7 +69,8 @@ def main():
             'trainable_parameters':sum(p.numel() for p in named.values()),'precision':'BF16 forward; FP32 masters/accumulation/Adam moments',
             'calibration':'raw diagnostic override' if a.mode=='pilot' else ('explicit versioned raw recipe '+train.approved_raw_recipe if train.approved_raw_recipe else 'accepted calibrated sidecars'),
             'config':config.as_dict(),'updates':[]}
-    def save(): (out/f'rank{rank}.json').write_text(json.dumps(report,indent=2))
+    def save():
+        pending=out/f'rank{rank}.json.tmp';pending.write_text(json.dumps(report,indent=2));os.replace(pending,out/f'rank{rank}.json')
     def stamp():torch.cuda.synchronize();return time.perf_counter()
     save()
     if rank==0:
@@ -100,6 +107,7 @@ def main():
         del encoded,args,expected_args,expected,actual,video,changed,modified,original
     save()
     if a.resume:load_checkpoint(a.resume,optim,stream,provenance)
+    if a.mode=='train' and optim.update>=a.updates:raise ValueError('Stopping update must be beyond the restored update')
     def update(label):
         if dist.is_initialized():dist.barrier()
         torch.cuda.reset_peak_memory_stats();start=stamp();totals={k:0. for k in ('io_augmentation','encoders_prefill','forward','backward')};trace=[];losses=[];decisions_count={k:0 for k in ('photo','style','clip','text','edge')}
@@ -124,7 +132,11 @@ def main():
         row={'label':label,'update':optim.update-1,'warmup':optim.update==1,'total_s':done-start,'components_s':totals,
              'allreduce_optimizer_s':done-optstart,**stats,'loss_mean':np_mean(losses),'trace':trace,'dropouts':decisions_count,
              'changed_forward_elements':changed,'peak_allocated':torch.cuda.max_memory_allocated(),'peak_reserved':torch.cuda.max_memory_reserved()}
-        report['updates'].append(row);save();print(json.dumps({k:v for k,v in row.items() if k!='trace'}),flush=True)
+        with open(out/f'updates_rank{rank}.jsonl','a') as log:
+            log.write(json.dumps(row)+'\n');log.flush()
+        if a.mode=='pilot':report['updates'].append(row)
+        else:report['updates']=[row]
+        save();print(json.dumps({k:v for k,v in row.items() if k!='trace'}),flush=True)
         return row
     if a.mode=='pilot':
         update('warmup')
@@ -137,9 +149,31 @@ def main():
                           'adapter_master_optimizer_scheduler_exact':state_digest==digest(optim.state_dict())}
         save();assert all(report['resume'].values())
     else:
+        def validate():
+            if dist.is_initialized():dist.barrier()
+            start=time.perf_counter()
+            metrics=evaluate(runtime,val,config,validation_indices(val)[rank::world])
+            metrics.update(update=optim.update,rank=rank,elapsed_s=time.perf_counter()-start)
+            collected=[None]*world
+            if dist.is_initialized():dist.all_gather_object(collected,metrics)
+            else:collected=[metrics]
+            if rank==0:
+                metrics={'update':optim.update,'ranks':collected,
+                    'heldout_windows':sum(x['heldout_windows'] for x in collected),
+                    'gate_effective_min_max':collected[0]['gate_effective_min_max'],
+                    'scientific_auto_stop':False}
+                with open(out/f'validation_update{optim.update}.json','x') as f:json.dump(metrics,f,indent=2)
+                report['latest_validation']={'update':optim.update,'heldout_windows':metrics['heldout_windows'],
+                    'gate_effective_min_max':metrics['gate_effective_min_max']};save()
+            if dist.is_initialized():dist.barrier()
+        validate()
         while optim.update<min(a.updates,config.total_updates):
             update('train')
             if optim.update%100==0:save_checkpoint(out/f'checkpoint_update{optim.update}',optim,stream,provenance)
+            if optim.update%a.validate_every==0:validate()
+        if not (out/f'checkpoint_update{optim.update}').exists():
+            save_checkpoint(out/f'checkpoint_update{optim.update}',optim,stream,provenance)
+        if optim.update%a.validate_every:validate()
     # Fixed held-out observations/noise; no training-state RNG/sampler changes.
     if rank==0:
         rng=capture_rng();checks=[]

@@ -173,7 +173,7 @@
     }
   ],
   "deterministic_training_only": "does not change original inference entrypoint/backend",
-  "cpu_tests": 19,
+  "cpu_tests": 23,
   "safe_archive_tests": 3,
   "full_corpus_teacher_started": true,
   "S1_or_S2_started": false,

@@ -1,0 +1,46 @@
+{
+  "audited_commit": "ab1e13376a4e89f779c277bef2021fca33ec8760",
+  "full_S1_started": false,
+  "recommended_training_episodes": 2250,
+  "heldout_episodes": 250,
+  "world_size": 4,
+  "microbatch": 1,
+  "accumulation": 16,
+  "global_batch": 64,
+  "updates": 3000,
+  "base_update_seconds": 61.5,
+  "base_training_hours": 51.25,
+  "validation_checkpoint_overhead_measured": false,
+  "verified": [
+    "causal history and t+1 actions",
+    "released fixed action statistics",
+    "terminal action/depth masks",
+    "202-tensor trainable allowlist and frozen weights",
+    "shared-timestep flow objective and selective dropouts",
+    "FP32 gradient accumulation and Adam masters",
+    "all-rank optimizer/RNG/sampler restoration",
+    "real generated-cache CPU loader without diagnostic override"
+  ],
+  "pending": [
+    "full cache hashes/coverage and task-camera clipping audit",
+    "2250/250 full manifest",
+    "zero-update real-cache model and monitoring check"
+  ],
+  "fixed_after_audit": [
+    "periodic task-balanced held-out paired validation",
+    "terminal checkpoint for arbitrary requested stop",
+    "append-only training traces and atomic compact status",
+    "byte-bounded CPU text cache",
+    "adapter/prefix/augmentation source provenance",
+    "locked full-run launcher requiring 45/5 per-task split"
+  ],
+  "optional_not_implemented": [
+    "decoded visual artifact monitoring",
+    "attention contribution measurements",
+    "scientific underuse automatic stop threshold",
+    "simulator policy evaluation",
+    "all2500 refit protocol"
+  ],
+  "raw_depth_limitation": "Original reader clips to1.5m; raw versioned disk values remain preserved and are not labeled calibrated",
+  "launch_authorization": "required separately; no full S1 authorized or started"
+}

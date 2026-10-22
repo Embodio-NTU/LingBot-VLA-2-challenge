@@ -81,6 +81,9 @@ def main():
             for parameter in named.values(): parameter.grad = None
             del encoded, loss, parts
         report['optimizer_updates'] = 0
+        from s1_monitor import evaluate
+        report['monitoring_diagnostic'] = evaluate(runtime, validation, S1Config(), indices=[0])
+        report['text_cache'] = dict(device='cpu',bytes=runtime.text_cache.bytes,max_bytes=runtime.text_cache.max_bytes)
     report['status'] = 'PASS_GENERATED_CACHE_MODEL' if a.prefix_export else 'PASS_GENERATED_CACHE_READER'
     (out/'receipt.json').write_text(json.dumps(report, indent=2))
     print(json.dumps(report), flush=True)
