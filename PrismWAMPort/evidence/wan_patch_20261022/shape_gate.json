@@ -1,0 +1,39 @@
+{
+  "pid": 2245846,
+  "gpu": "GPU-072e0355-4950-c9a8-c479-cc0bbfb5ac45",
+  "synthetic_shape_gate": true,
+  "rows": [
+    {
+      "batch": 1,
+      "frames": 2,
+      "output_exact": true,
+      "max_abs": 0.0,
+      "ref_s": 0.016407425049692392,
+      "candidate_s": 4.909094423055649e-05,
+      "input_grad_exact": true,
+      "input_grad_max_abs": 0.0
+    },
+    {
+      "batch": 8,
+      "frames": 2,
+      "output_exact": true,
+      "max_abs": 0.0,
+      "ref_s": 0.1300508319400251,
+      "candidate_s": 0.00010970304720103741,
+      "input_grad_exact": false,
+      "input_grad_max_abs": 0.0625
+    },
+    {
+      "batch": 8,
+      "frames": 3,
+      "output_exact": true,
+      "max_abs": 0.0,
+      "ref_s": 0.1294578518718481,
+      "candidate_s": 0.00016529392451047897,
+      "input_grad_exact": true,
+      "input_grad_max_abs": 0.0
+    }
+  ],
+  "status": "CANDIDATE_NOT_EXACT",
+  "lock_released": true
+}

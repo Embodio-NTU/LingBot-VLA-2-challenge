@@ -9,10 +9,11 @@ from s1_logic import STATS_SHA256,sha256,sample_flow,latent_valid,depth_text_mas
 from prefix import import_source,load_reference,FrozenPrefix
 from adapter import DepthAdapter,predict_noise,flow_loss
 from s1_cache import TextCache
+from s1_wan_patch import install_frozen_wan_patch
 
 
 class S1Runtime:
-    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True):
+    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True,optimize_wan_patch=True):
         root=Path(root);package=root/'reference/formal-10500-utils'
         _,Config,_=import_source(package)
         from lingbotvla.data.vla_data.utils import FeatureTransform
@@ -35,6 +36,8 @@ class S1Runtime:
         self.model=create_prismwam_star(checkpoint_path=str(release/'policy.pt'),rgb_vae_checkpoint_path=str(release/'rgb_vae.pth'),
             depth_vae_checkpoint_path=str(release/'depth_vae.pt'),device=device,model_dtype=torch.bfloat16)
         self.model.eval().requires_grad_(False)
+        if optimize_wan_patch:
+            install_frozen_wan_patch(self.model)
         self.adapter=DepthAdapter(self.model)
         self.model.mot.mot_checkpoint_mixed_attn=True
         self.model.mot.train()
