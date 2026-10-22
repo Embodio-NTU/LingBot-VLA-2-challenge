@@ -1,0 +1,191 @@
+{
+  "capture_seconds": 14.03891403,
+  "main_thread": 319039165573656,
+  "gpu_idle_s": 6.194134015,
+  "overheads": {
+    "command_buffer_full": {
+      "event_count": 15889,
+      "union_s": 3.179465245,
+      "during_gpu_idle_s": 0.004563774,
+      "during_library_load_s": 0.0
+    },
+    "lazy_function_loading": {
+      "event_count": 12,
+      "union_s": 0.000309089,
+      "during_gpu_idle_s": 0.000300479,
+      "during_library_load_s": 0.0
+    },
+    "profiler_overhead": {
+      "event_count": 102,
+      "union_s": 0.011416736,
+      "during_gpu_idle_s": 0.00759383,
+      "during_library_load_s": 1.91e-06
+    }
+  },
+  "phase_kernels": {
+    "CPU_prefix_transform_H2D": {
+      "fill": {
+        "count": 96,
+        "sum_kernel_s": 0.00015116800000000008
+      },
+      "other": {
+        "count": 16,
+        "sum_kernel_s": 3.872e-05
+      }
+    },
+    "unattributed": {
+      "other": {
+        "count": 14827,
+        "sum_kernel_s": 2.7487377080000055
+      },
+      "fill": {
+        "count": 6363,
+        "sum_kernel_s": 0.1164349199999997
+      },
+      "BF16_direct_copy": {
+        "count": 620,
+        "sum_kernel_s": 0.050045259999999966
+      }
+    },
+    "LingBot_frozen_prefix": {
+      "other": {
+        "count": 11042,
+        "sum_kernel_s": 0.1953734140000004
+      },
+      "BF16_direct_copy": {
+        "count": 54,
+        "sum_kernel_s": 0.00019366400000000008
+      },
+      "fill": {
+        "count": 5532,
+        "sum_kernel_s": 0.01693529999999993
+      }
+    },
+    "RGB_VAE": {
+      "fill": {
+        "count": 2628,
+        "sum_kernel_s": 0.020034576000000002
+      },
+      "other": {
+        "count": 11876,
+        "sum_kernel_s": 0.3012150859999997
+      }
+    },
+    "CLIP_serial": {
+      "fill": {
+        "count": 10128,
+        "sum_kernel_s": 0.015176166000000013
+      },
+      "other": {
+        "count": 9680,
+        "sum_kernel_s": 0.041845629000000696
+      },
+      "BF16_direct_copy": {
+        "count": 16,
+        "sum_kernel_s": 5.7984000000000006e-05
+      }
+    },
+    "condition_depth_VAE": {
+      "fill": {
+        "count": 2384,
+        "sum_kernel_s": 0.02761618699999997
+      },
+      "BF16_direct_copy": {
+        "count": 94640,
+        "sum_kernel_s": 0.16776631599995195
+      },
+      "vol2col": {
+        "count": 352,
+        "sum_kernel_s": 0.06846379799999992
+      },
+      "other": {
+        "count": 3440,
+        "sum_kernel_s": 0.03842265500000005
+      }
+    },
+    "target_depth_VAE": {
+      "fill": {
+        "count": 7472,
+        "sum_kernel_s": 0.19129061800000235
+      },
+      "BF16_direct_copy": {
+        "count": 304720,
+        "sum_kernel_s": 0.6165310790008935
+      },
+      "vol2col": {
+        "count": 1120,
+        "sum_kernel_s": 0.5245777250000007
+      },
+      "other": {
+        "count": 10258,
+        "sum_kernel_s": 0.25035654199999824
+      }
+    },
+    "RGB_prefill": {
+      "fill": {
+        "count": 4134,
+        "sum_kernel_s": 0.04665620600000036
+      },
+      "BF16_direct_copy": {
+        "count": 82168,
+        "sum_kernel_s": 0.15997701699995054
+      },
+      "vol2col": {
+        "count": 16,
+        "sum_kernel_s": 6.339199999999999e-05
+      },
+      "other": {
+        "count": 7026,
+        "sum_kernel_s": 0.6266707799999993
+      }
+    },
+    "suffix_forward": {
+      "other": {
+        "count": 14710,
+        "sum_kernel_s": 1.3153029949999915
+      },
+      "fill": {
+        "count": 7974,
+        "sum_kernel_s": 0.0777569399999995
+      },
+      "BF16_direct_copy": {
+        "count": 82492,
+        "sum_kernel_s": 0.1700426699999547
+      },
+      "vol2col": {
+        "count": 16,
+        "sum_kernel_s": 6.5088e-05
+      }
+    },
+    "backward_finite_gradient_accumulation": {
+      "fill": {
+        "count": 1140,
+        "sum_kernel_s": 0.001669476999999994
+      },
+      "other": {
+        "count": 2678,
+        "sum_kernel_s": 0.00673195499999998
+      }
+    },
+    "allreduce_clip_AdamW": {
+      "other": {
+        "count": 209,
+        "sum_kernel_s": 0.00214394
+      },
+      "fill": {
+        "count": 1218,
+        "sum_kernel_s": 0.0017890599999999804
+      }
+    }
+  },
+  "phase_buffer_full_s": {
+    "target_depth_VAE": 0.433798881,
+    "condition_depth_VAE": 0.0,
+    "RGB_VAE": 0.0,
+    "LingBot_frozen_prefix": 0.0,
+    "RGB_prefill": 0.396374082,
+    "suffix_forward": 0.0,
+    "backward_finite_gradient_accumulation": 2.349292282,
+    "allreduce_clip_AdamW": 0.0
+  }
+}

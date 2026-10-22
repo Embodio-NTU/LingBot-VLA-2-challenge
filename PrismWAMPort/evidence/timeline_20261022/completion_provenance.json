@@ -1,0 +1,58 @@
+{
+  "completion": {
+    "returncode": 0,
+    "selected_gpu_processes_absent": true
+  },
+  "release": {
+    "lock_handles_released": 4,
+    "ended_unix": 1792683153.1344428
+  },
+  "rank0": {
+    "status": "PASS_BOUNDED_CUDA_TRACE",
+    "trace_scope": "rank0 last2 microsteps plus optimizer; first30 microsteps outside capture; optimizer first-step initialization included",
+    "source_hashes": {
+      "s1_batch_validation.py": "25a9555e970e22ccc4e6800e835dc587abd6b9ff216874ac69d880b7da3c9129",
+      "s1_train.py": "66bd1f137ee932b9540a0b49bda5a1c84492bef6ef07737df97bda5d737612e1",
+      "s1_runtime.py": "9aacc0112dcb642063d6324f409a5f1eda889d9d704e4b1703f83d6fde873765",
+      "s1_cache.py": "a8db7da632306385a80ad47b19cd15daf423eca371624c37ad438097fc9a9798",
+      "s1_optim.py": "904339a7abab1b6c3a5b9a986af12130806793374a120eca5c46f3cf595c139d",
+      "s1_microbatch.py": "912269c2a02ed4ced7e513032b2f56ab81100aa66243d51d6f2b9a1daf9a9138",
+      "s1_monitor.py": "fd1228053d65710ba2799f7e29d58d8a1fd2ed4447e7e4c1e7900b632e49d870",
+      "s1_data.py": "1d22da0939d99c2e8ba3cc497c79a27aae06fb77e5de4fb70bf6464fa7502f3c",
+      "s1_batched.py": "c01d001f11a52b99738401e4270776820ba26058f2db2e8bc88719308e8c9fb4",
+      "benchmark_s1_global1024.py": "74f4b0fd3a4c2277a8abdc90c9d6ee33021265a297c12aeb215492992eb75482",
+      "s1_calibration.py": "601ec9c7fa3b7296be8107a3b2e6278417dcd32de9c2276c6f028d0bca138623",
+      "adapter.py": "8a6e9bcb7ab66065026374cda416a521c146ef5b7f0d13a49e2868202da80781",
+      "s1_logic.py": "bed0885ddffbb1169ef024c938c937adfdae4143d388a52e46af5262eb88eded",
+      "prefix_patch.py": "bb6390b632e3169b277810dc7559131c1c1d6a0ca0305be2bb18397120ec80a8",
+      "prefix.py": "443bea8cb48a86c1a6c42ad4139fef53960e010dce3285bbd5f0d4d004786fb9"
+    },
+    "config": {
+      "seed": 20261022,
+      "total_updates": 3000,
+      "warmup_updates": 200,
+      "lr": 0.0001,
+      "min_lr": 2e-05,
+      "accumulation": 32,
+      "microbatch": 8,
+      "cpu_prefetch": true,
+      "ramp_updates": 300,
+      "clip_drop": 0.5,
+      "text_drop": 0.2,
+      "edge_drop": 0.3,
+      "style_probability": 0.5,
+      "photo_probability": 1.0,
+      "timestep_coupling": "shared",
+      "beta1": 0.9,
+      "beta2": 0.95,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0
+    },
+    "full_S1_started": false
+  },
+  "raw_trace": {
+    "path": "/data/jiarui/lingbot/results/s1_b8_prefetch_timeline_v1/rank0_trace.nsys-rep",
+    "bytes": 42112944,
+    "sha256": "bd04ef647d60bb4bc18f176139d5cae3417c75826ecc824c5d5259ef6bba16f8"
+  }
+}
