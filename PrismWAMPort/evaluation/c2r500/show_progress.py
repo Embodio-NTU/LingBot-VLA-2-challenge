@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import sys
 import time
+from retry_evidence import CATEGORIES, retry_category, needs_causal_review
 
 
 def read_json(path):
@@ -67,6 +68,8 @@ def scoreboard(run_dir, stale_after=180, now=None):
                               "completed": 0 if expected_pending else None, "target": 10,
                               "simulator_replacements": 0 if expected_pending else None,
                               "runtime_errors": 0 if expected_pending else None,
+                              "retry_breakdown": {k: 0 if expected_pending else None for k in CATEGORIES},
+                              "causal_review": 0 if expected_pending else None,
                               "status": "PENDING" if expected_pending else "NO DATA",
                               "worker": workers[batch_id], "batch": batch_id, "stale": False}
             continue
@@ -97,7 +100,11 @@ def scoreboard(run_dir, stale_after=180, now=None):
             status = "COMPLETE" if n == 10 else ("BLOCKED" if blocked and task == active_task else
                       "RUNNING" if summary["status"] == "RUNNING" and task == active_task else "PENDING")
             own = [a for a in attempts if a["task"] == task]
-            rows[task] = {"task": task, "successes": k, "completed": n, "target": 10,
+            breakdown = {name: sum(retry_category(a) == name for a in own) for name in CATEGORIES}
+            review = sum(needs_causal_review(a) for a in own)
+            if review:
+                warnings.append(f"{task}: {review} failed attempt(s) require causal review; do not assume an exogenous simulator failure.")
+            rows[task] = {"retry_breakdown": breakdown, "causal_review": review, "task": task, "successes": k, "completed": n, "target": 10,
                           "simulator_replacements": sum(a.get("classification") == "simulator_rejection" for a in own),
                           "runtime_errors": sum(a.get("classification") == "runtime_error" for a in own),
                           "status": status, "worker": workers[batch_id], "batch": batch_id, "stale": stale}
@@ -109,23 +116,28 @@ def scoreboard(run_dir, stale_after=180, now=None):
             "unknown_tasks": len(result) - len(known),
             "simulator_replacements": sum(r["simulator_replacements"] for r in known),
             "runtime_errors": sum(r["runtime_errors"] for r in known),
+            "retry_breakdown": {name: sum(r["retry_breakdown"][name] for r in known) for name in CATEGORIES},
+            "causal_review": sum(r["causal_review"] for r in known),
             "tasks": result, "sources": sources, "warnings": warnings}
 
 
 def render(data):
     lines = [f"Checkpoint 500 | randomized/unseen C2R | {data['generated_utc']}",
              "Success = successes/completed VALID episodes. Pending episodes are not failures.", "",
-             f"{'Task':29} {'Success':>9} {'Target':>6} {'Sim retry':>9} {'Run err':>7} {'Worker':>6}  Status",
-             "-" * 94]
+             f"{'Task':29} {'Success':>9} {'Target':>6} {'Unstable':>8} {'Expert':>6} {'Reset':>5} {'Run err':>7} {'Other':>5} {'Worker':>6}  Status",
+             "-" * 114]
     for r in data["tasks"]:
         fraction = "?/?" if r["completed"] is None else f"{r['successes']}/{r['completed']}"
-        sim = "?" if r["simulator_replacements"] is None else str(r["simulator_replacements"])
+        detail = ["?" if r["retry_breakdown"][name] is None else str(r["retry_breakdown"][name]) for name in ("unstable_scene", "expert_rejection", "second_reset", "other_rejection")]
         err = "?" if r["runtime_errors"] is None else str(r["runtime_errors"])
-        lines.append(f"{r['task']:29} {fraction:>9} {r['target']:>6} {sim:>9} {err:>7} {r['worker']:>6}  {r['status']}{' [STALE]' if r['stale'] else ''}")
+        lines.append(f"{r['task']:29} {fraction:>9} {r['target']:>6} {detail[0]:>8} {detail[1]:>6} {detail[2]:>5} {err:>7} {detail[3]:>5} {r['worker']:>6}  {r['status']}{' [STALE]' if r['stale'] else ''}")
     label = "KNOWN SUBTOTAL" if data["unknown_tasks"] else "OVERALL"
     rate = f" ({100 * data['successes'] / data['completed']:.1f}%)" if data["completed"] else " (no valid outcomes yet)"
     lines += ["", f"{label}: {data['successes']}/{data['completed']} successes{rate}; completed {data['completed']}/500.",
               f"Simulator rejections/replacements: {data['simulator_replacements']} | Runtime errors: {data['runtime_errors']} | Unknown tasks: {data['unknown_tasks']}",
+              f"Retry breakdown: unstable scene={data['retry_breakdown']['unstable_scene']}, expert precheck={data['retry_breakdown']['expert_rejection']}, second reset={data['retry_breakdown']['second_reset']}, other={data['retry_breakdown']['other_rejection']}; causal review={data['causal_review']}.",
+              "Unstable/Expert/Reset occur before policy actions; Run err includes actual exceptions, crashes, timeouts or ambiguous failures.",
+              "Other is an unclassified recorded rejection requiring inspection; it is not assumed to be an infrastructure bug.",
               "The partial task mix is not the final 50-task success rate.", "", "Sources (existing local backup snapshots; this command does not contact Colab):"]
     for s in data["sources"]:
         if s["fetched_unix"] is None:

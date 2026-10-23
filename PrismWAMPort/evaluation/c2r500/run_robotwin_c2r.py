@@ -3,6 +3,11 @@
 Uses official expert feasibility check and instruction generation. The bounded
 precheck is reported; these engineering episodes are not an official benchmark.
 """
+# The parent guard catches Python exceptions and native crashes after policy startup.
+import os as _guard_os, sys as _guard_sys
+from rollout_review_guard import CHILD_FLAG, guarded_main
+if __name__ == '__main__' and not _guard_os.environ.get(CHILD_FLAG):
+ raise SystemExit(guarded_main(__file__, _guard_sys.argv[1:]))
 import argparse,importlib,json,os,random,sys,time,traceback
 from pathlib import Path
 import numpy as np,yaml

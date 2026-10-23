@@ -12,7 +12,8 @@ def classify(e,code,stage,timed_out=False):
  if timed_out:return 'runtime_error' # A timeout alone does not prove a simulator failure.
  if code==0 and e.get('status')=='EPISODE_COMPLETE':return 'valid'
  if 'Bounded expert precheck found no feasible episode' in e.get('error','') and e.get('actions_executed',0)==0:return 'simulator_rejection'
- simstages={'simulator_setup','expert_precheck','simulator_observation','simulator_action'}
+ if e.get('actions_executed',0)>0 or e.get('causal_review_required'):return 'runtime_error'
+ simstages={'simulator_setup','expert_precheck'}
  if e.get('status')=='FAILED' and e.get('failure_stage') in simstages:return 'simulator_rejection'
  if code in (-11,-6) and stage in simstages:return 'simulator_rejection'
  return 'runtime_error'

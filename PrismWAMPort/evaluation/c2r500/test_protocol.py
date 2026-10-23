@@ -4,9 +4,9 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('runner',Path(__file__).with_name('run_c2r50.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 assert m.classify({'status':'EPISODE_COMPLETE','success':False},0,'simulator_action')=='valid'
 assert m.classify({'status':'EPISODE_COMPLETE','success':True},0,'simulator_action')=='valid'
-for stage in ('policy_rpc','action_validation','observation_processing','video_write','instruction_generation'):
+for stage in ('policy_rpc','action_validation','observation_processing','video_write','instruction_generation','simulator_observation','simulator_action','causal_review'):
  assert m.classify({'status':'FAILED','failure_stage':stage},1,stage)=='runtime_error'
-for stage in ('simulator_setup','expert_precheck','simulator_observation','simulator_action'):
+for stage in ('simulator_setup','expert_precheck'):
  assert m.classify({'status':'FAILED','failure_stage':stage},1,stage)=='simulator_rejection'
  assert m.classify({},-11,stage)=='simulator_rejection'
 assert m.classify({},-11,'policy_rpc')=='runtime_error'
