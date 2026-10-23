@@ -9,6 +9,8 @@
 
 | 路径 | 内容与状态 |
 | --- | --- |
+| [smoke/trex-rgb-20261024/](smoke/trex-rgb-20261024/README.md) | 试管RGB/state/action：B6连续4步与严格恢复，模型/优化器全量tensor及四种RNG精确一致；单demo烟测 |
+| [smoke/trex-branch-package-20261024/](smoke/trex-branch-package-20261024/README.md) | 本分支原生入口：7项CPU回归、8卡2步保存及2→4恢复，与连续对照输入/数值/最终状态精确一致 |
 | [smoke/input-perturbation-20261021/](smoke/input-perturbation-20261021/README.md) | 状态噪声/丢弃、视觉 token 掩码、相对特征噪声；16 项新增 CPU 测试与 5 项 V6 回归通过，含单进程 DCP 迁移；尚未进行 8 卡训练验证 |
 | [rtc/](rtc/README.md) | RTC/组合推理结项：六任务 A 960回合、k37复核480回合、用户指定RTC240回合；默认组合k35，后续阶段跳过 |
 | [history/](history/README.md) | clean-only 目标轨迹记忆：A验收、B训练进度、旧baseline10k及评测回合复用证据；C/D状态以该索引为准 |

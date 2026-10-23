@@ -1,0 +1,76 @@
+{
+  "continuous_steps": 4,
+  "resumed_steps": [
+    3,
+    4
+  ],
+  "all_8_ranks_batch_and_cuda_rng_exact": true,
+  "comparisons": [
+    {
+      "step": 3,
+      "continuous": {
+        "step": 3,
+        "loss": 1.9404296875,
+        "vla_loss": 1.91064453125,
+        "depth_loss": 3.200531005859375,
+        "future_depth_loss": 3.1681060791015625,
+        "future_video_loss": 0.6818771362304688,
+        "grad_norm": 7.626877307891846,
+        "lr": 5e-05,
+        "expert_lr": 0.0001414213562373095,
+        "step_seconds": 4.660459280014038
+      },
+      "resumed": {
+        "step": 3,
+        "loss": 1.9404296875,
+        "vla_loss": 1.91064453125,
+        "depth_loss": 3.200531005859375,
+        "future_depth_loss": 3.1681060791015625,
+        "future_video_loss": 0.6818771362304688,
+        "grad_norm": 7.626877307891846,
+        "lr": 5e-05,
+        "expert_lr": 0.0001414213562373095,
+        "step_seconds": 10.449602603912354
+      },
+      "absolute_differences": {
+        "loss": 0.0,
+        "vla_loss": 0.0,
+        "grad_norm": 0.0,
+        "lr": 0.0
+      }
+    },
+    {
+      "step": 4,
+      "continuous": {
+        "step": 4,
+        "loss": 1.2626953125,
+        "vla_loss": 1.2333984375,
+        "depth_loss": 3.1280517578125,
+        "future_depth_loss": 3.1032562255859375,
+        "future_video_loss": 0.6585121154785156,
+        "grad_norm": 7.1669087409973145,
+        "lr": 5e-05,
+        "expert_lr": 0.0001414213562373095,
+        "step_seconds": 3.7376928329467773
+      },
+      "resumed": {
+        "step": 4,
+        "loss": 1.2626953125,
+        "vla_loss": 1.2333984375,
+        "depth_loss": 3.1280517578125,
+        "future_depth_loss": 3.1032562255859375,
+        "future_video_loss": 0.6585121154785156,
+        "grad_norm": 7.1669087409973145,
+        "lr": 5e-05,
+        "expert_lr": 0.0001414213562373095,
+        "step_seconds": 3.8547780513763428
+      },
+      "absolute_differences": {
+        "loss": 0.0,
+        "vla_loss": 0.0,
+        "grad_norm": 0.0,
+        "lr": 0.0
+      }
+    }
+  ]
+}

@@ -81,3 +81,10 @@ V2b服务为 `lingbot-aug-v2b-8000-16000-20261019.service`，日志 `/mnt/cyh/li
 - 不删除或覆盖checkpoint、训练数据、输出、录像、TensorBoard及失败试跑产物；需要操作时先取得精确路径授权。不停止未知/他人任务，不按旧PID直接杀进程。
 - 不读取或打印私钥、token、cookie等秘密。SG-RELAY仅提供连接，不暂存代码/数据/权重；RBS-PC不作为大资产中转盘。`fht-al` 没有本次明确授权不得连接。`pubuser`默认代码目录 `/media/pubuser/cyh`，未经授权不修改其 `/home`。
 - 不向外部服务上传内部代码/数据/训练资产。向保护分支（main/master/yuhong等）提交或推送须获明确批准；不执行未经授权的破坏性Git操作，不把大训练资产上传Git。
+
+
+## Deployment-pick-and-plug 分支范围
+
+本分支承接用户明确授权的UR5e + Sharpa试管真机demo，使用T-Rex RGB/state/action数据；不纳入仿真赛道clean-only结果。
+代码主副本在RBS-PC的本worktree。训练入口为Training/trex_lingbot/，资产位置见其中ASSETS.md；正式训练要求源demo级隔离与统计哈希验证，pilot仅用于短测。
+保留官方checkpoint完整alignment架构和严格DCP恢复，禁止把模型子目录当完整训练checkpoint。共享环境不修改，大资产不入Git；真机执行桥接尚未完成。

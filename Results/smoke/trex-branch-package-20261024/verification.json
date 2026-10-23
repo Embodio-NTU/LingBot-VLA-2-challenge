@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "resumed_steps": [
+    3,
+    4
+  ],
+  "ranks": 8,
+  "first_batch_and_cuda_rng_exact": true,
+  "metrics_atol": 0.0,
+  "final_extra_state_exact": true,
+  "note": "Does not compare every model/optimizer tensor; strict load evidence and state/metric comparison."
+}

@@ -1,0 +1,31 @@
+states:
+  - observation.state.arm.position:
+      origin_keys:
+        - observation.state:
+            start: 0
+            end: 9
+  - observation.state.hand.position:
+      origin_keys:
+        - observation.state:
+            start: 9
+            end: 31
+
+actions:
+  - action.arm.position:
+      origin_keys:
+        - action:
+            start: 0
+            end: 9
+      subtract_state: false
+  - action.hand.position:
+      origin_keys:
+        - action:
+            start: 9
+            end: 31
+      subtract_state: false
+
+images:
+  - observation.images.camera_top
+  - observation.images.camera_wrist_right
+
+norm_stats: /path/to/norm_stats.json

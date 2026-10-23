@@ -1,0 +1,19 @@
+{
+  "model": {
+    "tensor_chunks": 13412,
+    "different_chunks": 0,
+    "max_abs_difference": 0.0,
+    "tensor_bytes": 25503630044,
+    "non_tensor_state_items": 0,
+    "metadata_items": 1708
+  },
+  "optimizer": {
+    "tensor_chunks": 19973,
+    "different_chunks": 0,
+    "max_abs_difference": 0.0,
+    "tensor_bytes": 27079422252,
+    "non_tensor_state_items": 33,
+    "metadata_items": 3171
+  },
+  "seconds": 180.15945029258728
+}

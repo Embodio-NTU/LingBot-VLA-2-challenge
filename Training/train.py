@@ -452,7 +452,8 @@ def main():
         if args.data.datasets_type == 'vla':
             args.data.chunk_size = args.train.chunk_size
             train_dataset = build_vla_dataset(dataset_config=args.data, model_config=args.model, config=model.config, processor=processor, use_depth_align=use_depth_align)
-            train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
+            if args.train.history_sidecars or args.train.task_weights:
+                train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
             args.train.compute_train_steps(args.data.max_seq_len, args.data.train_size, len(train_dataset))
         
         dataloader_builder = build_dataloader
@@ -688,8 +689,11 @@ def main():
                     raise ValueError("RESUME_SCHEDULER_HORIZON_MISMATCH")
                 global_step = state["extra_state"]["global_step"]
                 assert global_step == args.train.expected_resume_step, f"STRICT_RESUME_STEP_MISMATCH: {global_step}"
-                start_epoch = global_step // args.train.train_steps
-                start_step = global_step % args.train.train_steps
+                start_epoch = state["extra_state"].get("data_epoch", global_step // args.train.train_steps)
+                start_step = state["extra_state"].get("data_epoch_step", global_step % args.train.train_steps)
+                if start_step >= args.train.train_steps:
+                    start_epoch += start_step // args.train.train_steps
+                    start_step %= args.train.train_steps
                 lr_scheduler.load_state_dict(state["extra_state"]["lr_scheduler"])
                 assert lr_scheduler.last_epoch == global_step
                 for group, expected_lr in zip(optimizer.param_groups, lr_scheduler.get_last_lr()):
@@ -772,7 +776,15 @@ def main():
                 initial=start_step,
                 disable=args.train.local_rank != 0,
             )
-        data_iterator = iter(train_dataloader)
+        # Rebuilding a mid-epoch iterator must not consume the restored CPU RNG.
+        resume_mid_epoch = bool(
+            load_checkpoint_path and args.train.resume_dataloader_state
+            and epoch == start_epoch and start_step > 0
+        )
+        with torch.random.fork_rng(devices=[], enabled=resume_mid_epoch):
+            data_iterator = iter(train_dataloader)
+        if resume_mid_epoch:
+            logger.info_rank0("STRICT_RESUME_ITERATOR_CPU_RNG_PRESERVED")
         for epoch_step in range(start_step, args.train.train_steps):
             current_epoch_step_for_eval = epoch_step + 1
             global_step += 1
@@ -1182,6 +1194,8 @@ def main():
                     "optimizer": optimizer,
                     "extra_state": {
                         "global_step": global_step,
+                        "data_epoch": epoch,
+                        "data_epoch_step": epoch_step + 1,
                         "lr_scheduler": lr_scheduler.state_dict(),
                         "train_dataloader": train_dataloader.state_dict(),
                         "environ_meter": environ_meter.state_dict(),
@@ -1231,6 +1245,8 @@ def main():
                     "optimizer": optimizer,
                     "extra_state": {
                         "global_step": global_step,
+                        "data_epoch": epoch,
+                        "data_epoch_step": epoch_step + 1,
                         "lr_scheduler": lr_scheduler.state_dict(),
                         "train_dataloader": train_dataloader.state_dict(),
                         "environ_meter": environ_meter.state_dict(),
@@ -1265,6 +1281,8 @@ def main():
                 "optimizer": optimizer,
                 "extra_state": {
                     "global_step": global_step,
+                    "data_epoch": epoch,
+                    "data_epoch_step": epoch_step + 1,
                     "lr_scheduler": lr_scheduler.state_dict(),
                     "train_dataloader": train_dataloader.state_dict(),
                     "environ_meter": environ_meter.state_dict(),

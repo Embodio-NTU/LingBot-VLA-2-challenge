@@ -1,0 +1,15 @@
+{
+  "name": "tube1009_trex_all1234_converted.tar",
+  "remote": "jiarui-gdrive:dexupload/tube1009/tube1009_trex_all1234_converted_20261023/tube1009_trex_all1234_converted.tar",
+  "size": 43254159360,
+  "sha256": "b07c7c5486541f322f40c25780924d57ab11f1d2441e8fd3ab53470c0198b130",
+  "md5": "c65c70e72a25cf38b8bdb856e57ad337",
+  "chunk_bytes": 536870912,
+  "chunk_count": 81,
+  "source": "Drive ARCHIVE.json, inspected 2026-10-24",
+  "expected_rows": {
+    "total": 84290,
+    "train": 77373,
+    "val": 6917
+  }
+}
