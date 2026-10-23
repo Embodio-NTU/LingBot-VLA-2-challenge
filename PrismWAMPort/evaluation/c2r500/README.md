@@ -1,0 +1,26 @@
+# Step 500 randomized/unseen evaluation controller
+
+This is an internal exploratory C2R evaluation of the PrismWAM-ported LingBot S1 adapter: all 50 RoboTwin tasks, 10 valid policy episodes per task. It is not an official competition submission or an eligibility determination. No results are claimed by committing this controller.
+
+The immutable adapter is step 500 of run `d8d441a417b242a4bb0680fcd5505d37`, SHA256 `7304d9a5763502ced33698b2307cc5e18f4a48611d4fd4649a1e2d66d8a469a3`. It contains 202 FP32 adapter tensors; frozen model assets are the separately verified files in `../frozen_assets.json`. The custom 10500 prefix must not be replaced with the released base. Source/load requirements remain those of the existing strict evaluator and the snapshot's `base.json`.
+
+`selection.json` preserves the complete 500-slot seed plan. Every task/slot has 100 disjoint replacement seeds. A successful simulator/expert feasibility check selects a randomized scene, followed by the unseen instruction split. Setup/precheck failures and exceptions specifically inside simulator calls are logged as simulator rejections and get a new seed. A normal policy failure at the native action limit is a valid unsuccessful episode. Policy/transport/action-validation errors and ambiguous timeouts halt for diagnosis; they are not silently excluded. Each rollout has a 30-minute infrastructure bound, whose expiration is not treated as a simulator failure.
+
+Two G4 workers were available; a third request returned a generic precondition/capacity/session-limit refusal. `shard_manifest.json` assigns each worker 250 episodes in successive batches: worker 0 runs batches 0 then 2 (170 + 80), and worker 1 runs 1 then 3 (170 + 80). The two 80-episode batches split only the unstarted third batch. The global 500 slot/seed plan is unchanged, and task sets are disjoint. Each runtime must have exactly one active controller and must preserve a completed batch before starting another.
+
+Stage the immutable snapshot as `snapshot500` under an already verified evaluation runtime root. Install the current files here alongside the existing `s1_eval_policy.py`, `eval_rpc.py`, `strict_text_encoder.py`, and strict snapshot verifier. Choose exactly one shard selection per controller:
+
+```bash
+"$EVAL_ROOT/env/bin/python" "$EVAL_ROOT/run_c2r50.py" \
+  --root "$EVAL_ROOT" \
+  --out "$EVAL_OUTPUT" \
+  --selection "$EVAL_SELECTION" \
+  --expected-step 500 \
+  --durable-dir "$EVAL_EXPORTS"
+```
+
+The runtime root and output/export locations are deployment configuration, not repository paths. The compiled Colab environment used for this experiment expects its original restoration root. Allocation, consent, provisioning, artifact export, and release are separate from the policy controller. `--durable-dir` can be a local export directory: its completion receipt is not proof of remote durability. The external owner must copy the atomic task archive, verify SHA256, and verify private-storage server checksums before releasing the runtime.
+
+The wrapper keeps the validated architecture and precision: three RGB cameras, causal five-frame history at stride 4, RGB-estimated depth only, 32 × 14 absolute actions with offset 1 and 24 executed actions, fixed released Star normalization, and 10 joint denoising calls. Every denoising call is routed through the adapter with current LingBot context. Each episode resets history and caches. Source `s1_eval_policy.py` remains byte-identical to the step 15-tested wrapper (SHA256 `546d59ac4eae66af7ee7180e9191305ca278c42f88df539d0a0acb697932f299`).
+
+Validation before launch: CPU failure-classification/seed-partition tests, exact adapter snapshot checks, public/private asset hashes, renderer preflight, strict frozen-model/adapter loading, and observed adapter-aware inference. Full completion requires independently checking all 500slot outcomes, videos/frame counts, finite action arrays, and per-task denominators. Preserve raw simulator rejections and infrastructure errors separately. No production training or B300 GPU operations are part of this controller.
