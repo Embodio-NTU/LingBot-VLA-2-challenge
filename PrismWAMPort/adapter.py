@@ -22,9 +22,25 @@ class BranchLoRA(nn.Module):
         return self.b(self.a(x))  # alpha=rank, hence scale=1
 
 
+def bounded(base, delta, ratio):
+    """base+delta with each token's delta capped at ratio*||base|| (None: unbounded legacy).
+
+    The upstream ImageTextCrossAttention RMS-normalizes k but not v, so an
+    unbounded v LoRA is free to grow (step900: ||vlm_v||/||v_img|| median 108).
+    The cap is a detached per-token factor: at or under the bound it is exactly
+    1, and it never introduces norm-at-zero gradients.
+    """
+    if ratio is None:
+        return base + delta
+    with torch.no_grad():
+        cap = ratio * base.float().norm(dim=-1, keepdim=True)
+        scale = (cap / delta.float().norm(dim=-1, keepdim=True).clamp_min(1e-12)).clamp(max=1.)
+    return base + delta * scale.to(delta.dtype)
+
+
 class GatedCrossAttention(ImageTextCrossAttention):
     @classmethod
-    def from_original(cls, original, rank=32):
+    def from_original(cls, original, rank=32, lora_bound=None):
         # Preserve original parameter objects, arithmetic, and dtype.
         new = cls.__new__(cls)
         nn.Module.__init__(new)
@@ -36,6 +52,7 @@ class GatedCrossAttention(ImageTextCrossAttention):
         new.theta = nn.Parameter(torch.zeros((), device=weight.device, dtype=torch.float32))
         new.vlm_k = BranchLoRA(weight.shape[1], weight.shape[0], rank).to(weight)
         new.vlm_v = BranchLoRA(weight.shape[1], weight.shape[0], rank).to(weight)
+        new.lora_bound = lora_bound
         return new
 
     def forward(self, x, ctx, ctx_mask=None):
@@ -48,8 +65,8 @@ class GatedCrossAttention(ImageTextCrossAttention):
         if len(ctx) == 5:
             clip_out = clip_out * ctx[4].to(clip_out).reshape(-1, 1, 1)
         out = out + clip_out
-        k = self.norm_k_img(self.k_img(vlm) + self.vlm_k(vlm))
-        v = self.v_img(vlm) + self.vlm_v(vlm)
+        k = self.norm_k_img(bounded(self.k_img(vlm), self.vlm_k(vlm), self.lora_bound))
+        v = bounded(self.v_img(vlm), self.vlm_v(vlm), self.lora_bound)
         extra = flash_attention(q, k, v, self.num_heads, vlm_mask)
         # Always compute at theta=0: gate derivatives must survive.
         out = out + (0.5 * self.theta.tanh()).to(out.dtype) * extra
@@ -57,8 +74,11 @@ class GatedCrossAttention(ImageTextCrossAttention):
 
 
 class DepthAdapter(nn.Module):
-    def __init__(self, model, rank=32):
+    def __init__(self, model, rank=32, lora_bound=None):
         super().__init__()
+        if lora_bound is not None and not lora_bound > 0:
+            raise ValueError('LoRA bound must be positive or None')
+        self.lora_bound = lora_bound
         model.requires_grad_(False)
         if model.rgb_expert.blocks is not model.video_expert.blocks:
             raise ValueError('RGB/depth shared block identity lost')
@@ -69,7 +89,7 @@ class DepthAdapter(nn.Module):
         for block in model.video_expert.blocks:
             if isinstance(block.cross_attn, GatedCrossAttention):
                 raise ValueError('Adapter already installed')
-            block.cross_attn = GatedCrossAttention.from_original(block.cross_attn, rank)
+            block.cross_attn = GatedCrossAttention.from_original(block.cross_attn, rank, lora_bound)
         # Reference without registering the frozen model as adapter state.
         object.__setattr__(self, '_model', model)
         self.layers = nn.ModuleList([b.cross_attn for b in model.video_expert.blocks])
@@ -89,12 +109,16 @@ class DepthAdapter(nn.Module):
 
     def save(self, path, provenance):
         state = {n: p.detach().cpu() for n, p in self.named_parameters() if p.requires_grad}
-        torch.save({'format': 'lingbot_star_depth_adapter_v1', 'state': state, 'provenance': provenance}, path)
+        torch.save({'format': 'lingbot_star_depth_adapter_v1', 'state': state, 'provenance': provenance,
+                    'lora_bound': self.lora_bound}, path)
 
     def load(self, path):
         saved = torch.load(Path(path), map_location='cpu', weights_only=True)
         if saved['format'] != 'lingbot_star_depth_adapter_v1':
             raise ValueError('Unexpected adapter format')
+        # Weights trained under one injection bound are not valid under another.
+        if saved.get('lora_bound') != self.lora_bound:
+            raise ValueError('Adapter LoRA bound differs')
         expected = {n: p for n, p in self.named_parameters() if p.requires_grad}
         if expected.keys() != saved['state'].keys():
             raise ValueError('Adapter keys differ')
@@ -142,8 +166,14 @@ def predict_noise(model, *, rgb_pre, rgb_cache, depth, depth_condition, clip_fea
     return model.video_expert.post_dit(outputs['video'], depth_pre), model.action_expert.post_dit(outputs['action'], action_pre)
 
 
-def flow_loss(predictions, targets, timesteps, schedulers, valid_masks=None):
-    """Reconstructed objective, not a claim about unpublished Star training."""
+def flow_loss(predictions, targets, timesteps, schedulers, valid_masks=None, weights=(1., 1.)):
+    """Reconstructed objective, not a claim about unpublished Star training.
+
+    `weights` scale the depth (index 0) and action (index 1) terms in the total;
+    the returned per-term losses stay unweighted for logging.
+    """
+    if len(weights) != len(predictions) or any(w < 0 for w in weights):
+        raise ValueError('One nonnegative weight per flow term')
     losses = []
     for i, (pred, target, timestep, scheduler) in enumerate(zip(predictions, targets, timesteps, schedulers)):
         if valid_masks is None:
@@ -152,7 +182,7 @@ def flow_loss(predictions, targets, timesteps, schedulers, valid_masks=None):
             from s1_logic import masked_mse
             per_example = masked_mse(pred, target, valid_masks[i], 2 if i == 0 else 1)
         losses.append((per_example * scheduler.training_weight(timestep)).mean())
-    return sum(losses), losses
+    return sum(w * x for w, x in zip(weights, losses)), losses
 
 
 @torch.no_grad()

@@ -695,3 +695,9 @@ GT仅作离线评分。10任务开发集mosaic VAE RMS 0.566→0.0978（oracle�
 release零真值核对：24个clean episode上同一视角墙/桌尺度比head中位1.090，与已知几何的渲染对照1.078一致，确认release桌面高度与0.74m一致，解决了table_plane_provenance记录的未验证项；右腕墙面比值偏差登记待查。同一样本>1.5m像素比例mosaic加权15.9%→0.25%。
 
 接入方式不改动原始teacher sidecar：calibrate_depth_sidecars.py为每episode写哈希绑定HDF5与depth sidecar的scale[3,F]，原子发布、拒绝覆盖；build_s1_manifest.py新增--depth-scale-root；CleanWindows校验后对target与condition一并缩放。test_s1共17项通过（新增最小峰规则与sidecar写出/加载/错绑拒绝两项）。全量缓存不在本组节点，尚未对全release运行；诊断6.3的三项（v路加界、flow_loss模态权重、原版Star锚点）仍未做。详见docs/prismwam_depth_scale_calibration.md，证据PrismWAMPort/evidence/depth_scale_20261024。
+
+## 2026-10-24：实现step900退化诊断6.3三项修正并完成GPU验证
+
+用户要求完成诊断6.3的三项。均由S1Config显式开启，默认值与原S1目标一致且不进入as_dict，旧run的provenance、严格续训与评测snapshot校验不变；全开配置为PrismWAMPort/s1_config_fix_b8.json。一、注入加界：k/v两路LoRA增量逐token限制为不超过lora_bound倍冻结投影输出，缩放因子no_grad计算，未超界时与原算术逐位一致；界写入adapter存档并由评测从训练config读取。二、flow_loss新增depth/action权重，修正配置lambda_depth=0，teacher depth只作条件输入。三、原版Star锚点：同一带噪输入与timestep下以predict_noise(vlm_payload=None)的no_grad预测为目标，参考不含训练专用dropout；monitor始终汇报相对Star的偏离，新增star_action_deviation_mean用于选checkpoint。
+
+CPU测试37项通过。a7上未改共享bundle、用真实模型验证：step900 adapter施加lora_bound=1后注入项/原输出中位由29.5–33.1降到0.71–0.79，开门后动作变化由原版Star seed噪声的1.66–3.02倍降到0.23–0.49倍（这是对未加界权重施加界，不等于加界训练结果）。真实S1Runtime冒烟：新adapter无dropout时锚点恰为0；一次反向总损失等于action项加锚点项、depth项不计入，四类参数梯度有限非零，mb1峰值71.4GiB；step900在同一窗口相对Star的action偏离由0.090–0.441降到0.0004–0.0016。尚未按fix配置重训与评测，anchor_action=1、lora_bound=1为工程初值。详见docs/prismwam_s1_regression_fixes.md，证据PrismWAMPort/evidence/s1_fixes_20261024。

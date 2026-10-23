@@ -105,7 +105,8 @@ class S1EvalPolicy:
         self.model.eval().requires_grad_(False)
         install_frozen_wan_patch(self.model)
         self.receipt['vae_layout']=install_vae_channels_last(self.model.vae,enabled=True)
-        self.adapter=DepthAdapter(self.model)
+        # The injection bound is part of the trained function; legacy configs have none.
+        self.adapter=DepthAdapter(self.model,lora_bound=payload['config'].get('lora_bound'))
         self.receipt['adapter_load']=load_into_adapter(self.adapter,payload)
         self.adapter.eval().requires_grad_(False); self.model.eval().requires_grad_(False)
         self.model.mot.mot_checkpoint_mixed_attn=False

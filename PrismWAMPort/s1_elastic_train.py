@@ -113,7 +113,7 @@ def main():
         train = CleanWindows(a.manifest, 'train', str(root / 'reference/robotwin'))
         val = CleanWindows(a.manifest, 'val', str(root / 'reference/robotwin'))
         runtime = S1Runtime(root, Path(a.prefix_export), f'cuda:{rank}',
-                            optimize_vae_channels_last=config.vae_channels_last)
+                            optimize_vae_channels_last=config.vae_channels_last, config=config)
         named = checked_trainables(runtime.adapter, runtime.model, runtime.prefix)
         size = len(train)
         # Digest the actual loaded immutable tensors once per process generation,

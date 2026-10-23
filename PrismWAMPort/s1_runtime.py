@@ -14,7 +14,9 @@ from s1_vae_layout import install_vae_channels_last
 
 
 class S1Runtime:
-    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True,optimize_wan_patch=True,optimize_vae_channels_last=False):
+    def __init__(self,root,prefix_export,device,*,optimize_prefix_patch=True,optimize_wan_patch=True,optimize_vae_channels_last=False,config=None):
+        # Objective and injection bound come from S1Config; None keeps the original S1 objective.
+        self.config=config
         root=Path(root);package=root/'reference/formal-10500-utils'
         _,Config,_=import_source(package)
         from lingbotvla.data.vla_data.utils import FeatureTransform
@@ -41,7 +43,7 @@ class S1Runtime:
             install_frozen_wan_patch(self.model)
         self.vae_layout_receipt=install_vae_channels_last(self.model.vae,enabled=optimize_vae_channels_last)
         self.vae_layout_receipt['helper_sha256']=sha256(Path(__file__).with_name('s1_vae_layout.py'))
-        self.adapter=DepthAdapter(self.model)
+        self.adapter=DepthAdapter(self.model,lora_bound=None if config is None else config.lora_bound)
         self.model.mot.mot_checkpoint_mixed_attn=True
         self.model.mot.train()
         self.text_cache=TextCache(max_bytes=256*1024**2)
@@ -89,8 +91,29 @@ class S1Runtime:
                   depth_clip_keep=~decisions['clip'],drop_depth_rgb_edge=decisions['edge'])
         return hidden,hidden_mask,args,targets,ts,schedulers,valid
 
-    def loss(self,encoded):
+    def loss(self,encoded,report_anchor=False):
+        """Weighted flow terms, plus the original-Star anchor when configured.
+
+        parts: [depth_flow, action_flow] unweighted, then [depth_anchor, action_anchor]
+        when the anchor is on or `report_anchor` asks for it (validation).
+        """
         hidden,mask,args,targets,ts,schedulers,valid=encoded
         predictions=predict_noise(self.model,**args,vlm_payload=self.adapter.payload(hidden,mask))
-        loss,parts=flow_loss(predictions,targets,ts,schedulers,valid)
+        c=self.config
+        loss,parts=flow_loss(predictions,targets,ts,schedulers,valid,
+                             (1.,1.) if c is None else (c.lambda_depth,c.lambda_action))
+        if report_anchor or (c is not None and c.uses_star_anchor):
+            anchor,anchor_parts=flow_loss(predictions,self.star_reference(encoded),ts,schedulers,valid,
+                                          (0.,0.) if c is None else (c.anchor_depth,c.anchor_action))
+            loss,parts=loss+anchor,[*parts,*anchor_parts]
         return loss,parts
+
+    @torch.no_grad()
+    def star_reference(self,encoded):
+        """Original Star's velocity predictions on the same noisy inputs and timesteps.
+
+        No VLM payload runs the upstream cross-attention arithmetic, and the
+        train-only depth dropouts are omitted: the reference is Star as deployed.
+        """
+        args={k:v for k,v in encoded[2].items() if k not in ('depth_context_mask','depth_clip_keep','drop_depth_rgb_edge')}
+        return tuple(x.detach() for x in predict_noise(self.model,**args))

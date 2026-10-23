@@ -54,7 +54,7 @@ def main():
     if dist.is_initialized():dist.barrier()
     train=CleanWindows(a.manifest,'train',str(root/'reference/robotwin'),allow_uncalibrated=a.mode=='pilot')
     val=CleanWindows(a.manifest,'val',str(root/'reference/robotwin'),allow_uncalibrated=a.mode=='pilot')
-    runtime=S1Runtime(root,Path(a.prefix_export),f'cuda:{rank}')
+    runtime=S1Runtime(root,Path(a.prefix_export),f'cuda:{rank}',config=config)
     named=checked_trainables(runtime.adapter,runtime.model,runtime.prefix)
     optim=MasterOptimizer(named,config);stream=SampleStream(len(train),config.seed,rank,world)
     provenance={'data_manifest':sha256(a.manifest),'config':config.as_dict(),

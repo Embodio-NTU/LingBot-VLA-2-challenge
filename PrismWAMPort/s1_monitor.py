@@ -31,10 +31,11 @@ def evaluate(runtime, dataset, config, indices=None):
                     for layer, gate in zip(runtime.adapter.layers, gates):
                         layer.theta.copy_(gate if vlm_on else torch.zeros_like(gate))
                     encoded = runtime.encode(sample, gen, decisions, config)
-                    loss, parts = runtime.loss(encoded)
+                    loss, parts = runtime.loss(encoded, report_anchor=True)
                     if not torch.isfinite(loss): raise RuntimeError('Nonfinite held-out loss')
                     rows.append(dict(identity=sample['identity'], clip_dropped=clip_drop, vlm_on=vlm_on,
-                        losses=[float(x.detach()) for x in parts]))
+                        losses=[float(x.detach()) for x in parts[:2]],
+                        star_deviation=[float(x.detach()) for x in parts[2:]]))
                     del sample, encoded, loss, parts
     finally:
         for layer, gate in zip(runtime.adapter.layers, gates): layer.theta.copy_(gate)
@@ -47,6 +48,10 @@ def evaluate(runtime, dataset, config, indices=None):
             action_loss_off_minus_on=off['losses'][1]-on['losses'][1]))
     effective = [float(.5*torch.tanh(gate.float())) for gate in gates]
     assert all(math.isfinite(x) for x in effective)
+    # Deployment-like case (VLM on, CLIP kept): how far the adapter has moved the
+    # action velocity from original Star. Use it to select checkpoints.
+    deployed = [r['star_deviation'][1] for r in rows if r['vlm_on'] and not r['clip_dropped']]
     return dict(cases=rows, paired_vlm_loss_deltas=deltas, heldout_windows=len(indices),
         gate_effective_min_max=[min(effective),max(effective)],
+        star_action_deviation_mean=sum(deployed)/max(len(deployed),1),
         scientific_auto_stop=False, note='Fixed one-window-per-task diagnostic, not rollout success or geometric calibration')

@@ -1,0 +1,77 @@
+{
+  "status": "OK",
+  "deployed_source_check": "skipped: sources under test differ by design",
+  "load_seconds": 307.0138557869941,
+  "step": 900,
+  "observations": {
+    "place_object_basket": {
+      "star_seed_to_seed_rms": 0.007583373891215303,
+      "bounds": {
+        "none": {
+          "injected_over_out_median": 29.484587719027235,
+          "injected_over_out_max": 61.657465281367635,
+          "gated_vs_star_same_seed_rms": 0.022910085124693516,
+          "gated_vs_star_ratio_to_star_noise": 3.021093968640121
+        },
+        "1.0": {
+          "injected_over_out_median": 0.7100706503109933,
+          "injected_over_out_max": 1.5732933954996424,
+          "gated_vs_star_same_seed_rms": 0.0037127839995558273,
+          "gated_vs_star_ratio_to_star_noise": 0.4895952715527812
+        },
+        "0.5": {
+          "injected_over_out_median": 0.6669784005608655,
+          "injected_over_out_max": 1.4377503468803652,
+          "gated_vs_star_same_seed_rms": 0.002944079227492104,
+          "gated_vs_star_ratio_to_star_noise": 0.3882281514435904
+        }
+      }
+    },
+    "handover_block": {
+      "star_seed_to_seed_rms": 0.011087595632919578,
+      "bounds": {
+        "none": {
+          "injected_over_out_median": 33.05852433601159,
+          "injected_over_out_max": 82.20807354429246,
+          "gated_vs_star_same_seed_rms": 0.019270169971051788,
+          "gated_vs_star_ratio_to_star_noise": 1.7379935748953337
+        },
+        "1.0": {
+          "injected_over_out_median": 0.7242924283444664,
+          "injected_over_out_max": 1.5158388605344688,
+          "gated_vs_star_same_seed_rms": 0.003092668075283221,
+          "gated_vs_star_ratio_to_star_noise": 0.2789304532446104
+        },
+        "0.5": {
+          "injected_over_out_median": 0.6641692909574584,
+          "injected_over_out_max": 1.2711355778313242,
+          "gated_vs_star_same_seed_rms": 0.002809970879173487,
+          "gated_vs_star_ratio_to_star_noise": 0.2534337445379551
+        }
+      }
+    },
+    "blocks_ranking_rgb": {
+      "star_seed_to_seed_rms": 0.00949516643519902,
+      "bounds": {
+        "none": {
+          "injected_over_out_median": 32.636942511735626,
+          "injected_over_out_max": 81.34018013809586,
+          "gated_vs_star_same_seed_rms": 0.01579677650002203,
+          "gated_vs_star_ratio_to_star_noise": 1.6636650455607234
+        },
+        "1.0": {
+          "injected_over_out_median": 0.793658321779064,
+          "injected_over_out_max": 1.6565991087864376,
+          "gated_vs_star_same_seed_rms": 0.0021735930242872538,
+          "gated_vs_star_ratio_to_star_noise": 0.2289157371933623
+        },
+        "0.5": {
+          "injected_over_out_median": 0.7140243722779327,
+          "injected_over_out_max": 1.43277496886935,
+          "gated_vs_star_same_seed_rms": 0.0019914531500674583,
+          "gated_vs_star_ratio_to_star_noise": 0.2097333589314506
+        }
+      }
+    }
+  }
+}

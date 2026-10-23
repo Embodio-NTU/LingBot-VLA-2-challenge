@@ -142,6 +142,8 @@ Star 的 depth MoT 原生就在 1.5 m / [-1,1] 约定里训过。把 teacher dep
 
 > 2026-10-24 进展：实测尺度逐帧漂移，6.1 的每相机单尺度不够；改为逐视角桌面/墙面平面标定，已通过 GT 离线验证与 release 零真值核对并接入 S1 数据层，见 [prismwam_depth_scale_calibration.md](prismwam_depth_scale_calibration.md)。
 
+> 2026-10-24 进展：6.3 三项已实现并通过 GPU 验证（`s1_config_fix_b8.json` 全开），见 [prismwam_s1_regression_fixes.md](prismwam_s1_regression_fixes.md)；尚未重训。
+
 ### 6.4 建议顺序
 
 1. 先做 6.3 三项，重训确认能回到"至少不比原版 Star 差"。

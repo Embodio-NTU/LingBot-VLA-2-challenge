@@ -102,8 +102,22 @@ class S1Config:
     beta2: float = .95
     weight_decay: float = .01
     max_grad_norm: float = 1.
+    # Objective (step900 regression fixes). Defaults reproduce the original S1
+    # objective and are left out of as_dict, so legacy provenance is unchanged.
+    lambda_depth: float = 1.    # teacher-depth flow term; the teacher is not ground truth
+    lambda_action: float = 1.   # action flow term
+    anchor_depth: float = 0.    # match original Star's depth prediction on the same inputs
+    anchor_action: float = 0.   # match original Star's action prediction on the same inputs
+    lora_bound: float | None = None  # per-token VLM LoRA delta cap relative to the frozen projection
 
     def __post_init__(self):
+        weights = (self.lambda_depth, self.lambda_action, self.anchor_depth, self.anchor_action)
+        if any(not isinstance(w, (int, float)) or not math.isfinite(w) or w < 0 for w in weights):
+            raise ValueError('Objective weights must be finite and nonnegative')
+        if self.lambda_action == 0 and self.anchor_action == 0:
+            raise ValueError('The action path needs a supervised or anchored term')
+        if self.lora_bound is not None and not (math.isfinite(self.lora_bound) and self.lora_bound > 0):
+            raise ValueError('LoRA bound must be positive or None')
         if not isinstance(self.vae_channels_last, bool):
             raise TypeError('VAE execution mode must be an explicit bool')
         if self.microbatch not in (1, 4, 8, 16):
@@ -132,7 +146,19 @@ class S1Config:
                  ('style', self.style_probability), ('photo', self.photo_probability)]}
 
     def as_dict(self):
-        return asdict(self)
+        values = asdict(self)
+        for name, default in OBJECTIVE_DEFAULTS.items():
+            if values[name] == default:
+                del values[name]
+        return values
+
+    @property
+    def uses_star_anchor(self):
+        return self.anchor_depth > 0 or self.anchor_action > 0
+
+
+OBJECTIVE_DEFAULTS = {'lambda_depth': 1., 'lambda_action': 1., 'anchor_depth': 0., 'anchor_action': 0.,
+                      'lora_bound': None}
 
 
 class SampleStream:

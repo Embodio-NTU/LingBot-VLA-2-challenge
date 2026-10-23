@@ -1,0 +1,121 @@
+{
+  "status": "OK",
+  "ground_truth_depth_read": false,
+  "config": {
+    "seed": 20261022,
+    "total_updates": 3000,
+    "warmup_updates": 200,
+    "lr": 0.0001,
+    "min_lr": 2e-05,
+    "accumulation": 32,
+    "microbatch": 8,
+    "cpu_prefetch": true,
+    "vae_channels_last": true,
+    "ramp_updates": 300,
+    "clip_drop": 0.5,
+    "text_drop": 0.2,
+    "edge_drop": 0.3,
+    "style_probability": 0.5,
+    "photo_probability": 1.0,
+    "timestep_coupling": "shared",
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "lambda_depth": 0.0,
+    "anchor_action": 1.0,
+    "lora_bound": 1.0
+  },
+  "fresh_no_dropout": {
+    "parts": [
+      0.5871692895889282,
+      10.72429370880127,
+      0.0,
+      0.0
+    ],
+    "anchor_exact_zero": true
+  },
+  "fresh_all_dropouts": {
+    "parts": [
+      3.0346641540527344,
+      13.881820678710938,
+      2.7695071697235107,
+      3.6499204635620117
+    ]
+  },
+  "backward": {
+    "loss": 6.373838424682617,
+    "parts": [
+      0.7997828125953674,
+      6.369548320770264,
+      0.0010441011982038617,
+      0.00428994232788682
+    ],
+    "expected_total": 6.3738382630981505,
+    "all_finite": true,
+    "nonzero_families": {
+      "projection": true,
+      "theta": true,
+      "vlm_k": true,
+      "vlm_v": true
+    },
+    "peak_memory_gib": 71.41045999526978
+  },
+  "step900_load": {
+    "strict_adapter_load": true,
+    "parameters_loaded": 202
+  },
+  "step900": {
+    "None": {
+      "action_deviation_from_star": [
+        0.29302528500556946,
+        0.08953632414340973,
+        0.44147172570228577
+      ],
+      "depth_deviation_from_star": [
+        0.5559421181678772,
+        0.11323792487382889,
+        0.6113535165786743
+      ],
+      "action_flow": [
+        2.8692734241485596,
+        5.158018112182617,
+        3.49180006980896
+      ]
+    },
+    "1.0": {
+      "action_deviation_from_star": [
+        0.001481379964388907,
+        0.00042756894254125655,
+        0.0016123002860695124
+      ],
+      "depth_deviation_from_star": [
+        0.012040775269269943,
+        0.001042822957970202,
+        0.00546383997425437
+      ],
+      "action_flow": [
+        2.9688720703125,
+        5.845775604248047,
+        3.972564458847046
+      ]
+    },
+    "0.5": {
+      "action_deviation_from_star": [
+        0.0018679248169064522,
+        0.0005297139869071543,
+        0.0017763656796887517
+      ],
+      "depth_deviation_from_star": [
+        0.014461014419794083,
+        0.0014218679862096906,
+        0.006793189328163862
+      ],
+      "action_flow": [
+        2.9566049575805664,
+        5.7989044189453125,
+        3.9678375720977783
+      ]
+    }
+  }
+}

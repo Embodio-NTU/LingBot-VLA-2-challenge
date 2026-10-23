@@ -61,6 +61,45 @@ class LogicTests(unittest.TestCase):
         self.assertTrue(d['photo']);self.assertTrue(all(not d[k] for k in ('style','clip','text','edge')))
         self.assertEqual(c.ramp(150),.5)
 
+    def test_objective_config_keeps_legacy_provenance(self):
+        legacy=json.loads(Path(__file__).with_name('s1_config_elastic_b8.json').read_text())
+        self.assertEqual(S1Config(**legacy).as_dict(),{**S1Config().as_dict(),**legacy})
+        self.assertFalse(any(k in S1Config().as_dict() for k in ('lambda_depth','anchor_action','lora_bound')))
+        self.assertFalse(S1Config().uses_star_anchor)
+        fix=S1Config(**json.loads(Path(__file__).with_name('s1_config_fix_b8.json').read_text()))
+        self.assertEqual((fix.lambda_depth,fix.lambda_action,fix.anchor_action,fix.lora_bound),(0.,1.,1.,1.))
+        self.assertTrue(fix.uses_star_anchor);self.assertEqual(S1Config(**fix.as_dict()),fix)
+        for bad in ({'lambda_depth':-1.},{'lambda_action':0.},{'lora_bound':0.},{'anchor_action':float('nan')}):
+            with self.assertRaises(ValueError):S1Config(**bad)
+
+    def test_runtime_loss_weights_and_star_anchor(self):
+        import s1_runtime
+        class Unit:
+            def training_weight(self,t):return torch.ones_like(t)
+        calls=[]
+        def fake_predict(model,*,vlm_payload=None,**args):
+            calls.append((vlm_payload is not None,sorted(args)))
+            # Adapted model: depth 1, action 3; original Star: depth 0, action 1.
+            return (torch.full((1,2),1. if vlm_payload is not None else 0.),
+                    torch.full((1,2),3. if vlm_payload is not None else 1.))
+        runtime=object.__new__(s1_runtime.S1Runtime);runtime.model=None
+        runtime.adapter=type('Adapter',(),{'payload':lambda self,h,m:('vlm',)})()
+        args={'depth':0,'depth_context_mask':0,'depth_clip_keep':0,'drop_depth_rgb_edge':0}
+        encoded=(None,None,args,(torch.zeros(1,2),torch.zeros(1,2)),(torch.zeros(1),torch.zeros(1)),(Unit(),Unit()),None)
+        original=s1_runtime.predict_noise;s1_runtime.predict_noise=fake_predict
+        try:
+            runtime.config=None
+            loss,parts=runtime.loss(encoded)
+            self.assertEqual(float(loss),10.);self.assertEqual(len(parts),2);self.assertEqual(len(calls),1)
+            loss,parts=runtime.loss(encoded,report_anchor=True)  # reported, not trained on
+            self.assertEqual(float(loss),10.);self.assertEqual([float(x) for x in parts],[1.,9.,1.,4.])
+            self.assertEqual(calls[-1],(False,['depth']))  # Star reference drops train-only dropouts
+            runtime.config=S1Config(lambda_depth=0.,anchor_action=2.,lora_bound=1.)
+            loss,parts=runtime.loss(encoded)
+            self.assertEqual(float(loss),9.+2*4.);self.assertEqual(len(parts),4)
+        finally:
+            s1_runtime.predict_noise=original
+
     def test_rank_sampling_coverage_resume(self):
         streams=[SampleStream(128,17,r,4) for r in range(4)]
         records=[s.next() for _ in range(32) for s in streams]

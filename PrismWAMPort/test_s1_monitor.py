@@ -43,10 +43,12 @@ class MonitorTests(unittest.TestCase):
             adapter=SimpleNamespace(layers=[SimpleNamespace(theta=torch.nn.Parameter(torch.tensor(.2)))])
             def encode(self,sample,gen,decisions,config):
                 return torch.rand((),generator=gen)+torch.rand(()),decisions
-            def loss(self,encoded):
+            def loss(self,encoded,report_anchor=False):
                 x,decisions=encoded
                 depth=x-self.adapter.layers[0].theta+decisions['clip'].float().sum()
-                return depth+x,[depth,x]
+                # Deviation from original Star grows with the live gate.
+                anchor=[self.adapter.layers[0].theta*0,self.adapter.layers[0].theta*3] if report_anchor else []
+                return depth+x,[depth,x,*anchor]
         runtime=Runtime();rng=torch.get_rng_state().clone();gate=runtime.adapter.layers[0].theta.clone()
         result=evaluate(runtime,Data(),S1Config())
         self.assertTrue(torch.equal(rng,torch.get_rng_state()))
@@ -56,6 +58,9 @@ class MonitorTests(unittest.TestCase):
         for row in result['paired_vlm_loss_deltas']:
             self.assertAlmostEqual(row['depth_loss_off_minus_on'],.2,places=6)
             self.assertEqual(row['action_loss_off_minus_on'],0.)
+        self.assertTrue(all(len(c['losses'])==2 and len(c['star_deviation'])==2 for c in result['cases']))
+        # Selection metric uses the deployed case only: gate on, CLIP kept.
+        self.assertAlmostEqual(result['star_action_deviation_mean'],.6,places=6)
         self.assertFalse(result['scientific_auto_stop'])
 
 
