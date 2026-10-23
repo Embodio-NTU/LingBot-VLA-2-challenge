@@ -673,3 +673,15 @@ ROG端HTTP接口再次核验history/control各1000点、8001–9000，已在交�
 核对发现旧history_8k/control_8k默认值是前轮配置，本轮1000步实际依赖CLI覆盖。新增history_v2_8k/control_v2_8k专用配置：8k→9k、每500步保存、相同2.5倍歧义采样、20%历史旁路、20倍独立LR/50步预热。HISTORY_SIDECARS按本机路径解析，并拒绝旧统计/旧任务加权。通过只读B6核对两组已完成的实际配置，应用8050续训与路径解析后完整字典均无差异，SHA归档Results/history/main_integration_20261021。
 
 本地History94项中93通过、1项因缺torchdata跳过，RTC40项与V6五项全部通过；新四项prepare测试含真实源码补丁应用及V6回归。不把CPU验证冒充GPU重新验收。只提交代码、配置、文档及既有审阅证据；不上传checkpoint/原始数据/TB事件/录像，不调整后台训练评测和任何其他路线资源。
+
+## 2026-10-24：step900退化双根因定位与teacher尺度标定路线
+
+用户要求查明融合模型在eval中相对原版PrismWAM-Star退化的原因，并把结论与修改方向落盘。两个互相独立的根因都有实测而非推断的证据，写入docs/prismwam_s1_regression_diagnosis.md，原始度量归档PrismWAMPort/evidence/s1_regression_20261024。
+
+根因一是teacher depth的公制尺度未转换。按生产配方（MoGe-2→MDM，num_tokens=1200、resolution_level=3、apply_mask=False、enable_depth_mask=False，权重SHA256与训练recipe逐字节一致）在9任务27视角上与RoboTwin对齐GT逐像素对照：单位和归一化公式等价无误，形状也好（Pearson r 0.846–0.993，单尺度对齐后absrel中位0.0175），但绝对尺度错且每相机不同——head拟合尺度中位0.904、wrist中位0.333，腕部被估远2–4倍，原始absrel中位1.221。后果是1.5m截断：teacher按mosaic权重平均24.3%的像素被压成常数远平面，GT在全部27视角是0.00%；VAE输入空间RMS差均值0.669，而值域只有2.0。adapter.py:155的flow_loss是硬编码sum(losses)，depth项权重恒为1且无配置开关，于是唯一可训模块被一个错误目标推着改写Star在GT depth上学到的深度特征。
+
+根因二是VLM注入通路无界。上游ImageTextCrossAttention的norm_k_img只归一化k不归一化v，rank-32 LoRA因此全长在无约束的v路上：‖vlm_v‖/‖v_img‖中位108.6（22.2–225.7），而k路只有1.46。门本身确实很小（|0.5·tanh θ|中位0.0221），但乘的是无界量，加门后注入项仍是原out的19.2倍中位（4.2–60.1）。同seed下gated与zero-gate的action chunk差RMS 0.168 rad，是原版Star自身seed间抖动0.014 rad的约12倍。
+
+此前桌面标定失败是估计器病态而非teacher不可修：2参数scale+offset相对1参数纯尺度几乎无精度收益（0.0161 vs 0.0175）却让参数完全不可辨识（尺度0.255–1.845、偏移−0.835~+0.239m）。比赛规则只允许clean release，而clean release确认无depth无点云，所以深度必须估计；但标定既不需要真值也不需要环境交互——release自带4相机逐帧内外参，实测基线0.377–0.605m、head高1.350m、某episode腕部相机已知位移0.466m，公制尺度在release内部是超定的，另可用冻结Star自身的depth flow loss给候选尺度打分做交叉验证。登记零真值验收门槛：标定后远端饱和率须从24.3%降到GT的0.00%，与跨视角、桌面平面残差同时过关才接受，不再以calibration_accepted=false直接进训练。
+
+本次没有改动任何训练代码、checkpoint或共享盘内容；两个诊断脚本只读，GT配对帧仅作离线误差度量，不进入训练。修改顺序登记为：先做不依赖标定的三项（给v路加界、给flow_loss引入模态权重并把depth权重降到0、加对原版Star的action蒸馏/KL锚点与基于GT depth的checkpoint判据），重训确认不差于原版后再并行推进每相机单尺度标定。
