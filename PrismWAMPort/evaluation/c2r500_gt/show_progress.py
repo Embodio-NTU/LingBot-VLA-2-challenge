@@ -123,7 +123,7 @@ def scoreboard(run_dir, stale_after=180, now=None):
 
 
 def render(data):
-    lines = [f"Checkpoint 500 | randomized/unseen C2R | {data['generated_utc']}",
+    lines = [f"Checkpoint 500 | SIMULATOR GT DEPTH | randomized/unseen C2R | {data['generated_utc']}",
              "Success = successes/completed VALID episodes. Pending episodes are not failures.", "",
              f"{'Task':29} {'Success':>9} {'Target':>6} {'Unstable':>8} {'Expert':>6} {'Reset':>5} {'Run err':>7} {'Other':>5} {'Worker':>6}  Status",
              "-" * 114]
