@@ -58,7 +58,7 @@ try:
    set_stage('simulator_setup');env.setup_demo(now_ep_num=0,seed=seed,is_test=True,**args)
    set_stage('expert_precheck');info=env.play_once();ok=bool(env.plan_success and env.check_success())
    report['expert_attempts'].append({'seed':seed,'success':ok})
-   if ok:accepted=(seed,info);break
+   if ok:accepted=(seed,info,env);break
   except UnStableError as error:
    report['expert_attempts'].append({'seed':seed,'success':False,'invalid_env':True,'error':str(error)})
   except AssertionError as error:
@@ -66,8 +66,9 @@ try:
    report['expert_attempts'].append({'seed':seed,'success':False,'invalid_env':True,'stage':'expert_precheck','error':str(error)})
   finally:env.close_env();env=None
  if accepted is None:raise RuntimeError('Bounded expert precheck found no feasible episode')
- seed,info=accepted;random.seed(seed)
- set_stage('simulator_setup');env=Task();env.setup_demo(now_ep_num=0,seed=seed,is_test=True,**args)
+ seed,info,env=accepted;random.seed(seed)
+ report['task_object_lifecycle']='reuse_expert_instance_v2'
+ set_stage('simulator_setup');env.setup_demo(now_ep_num=0,seed=seed,is_test=True,**args)
  set_stage('instruction_generation');descriptions=generate_episode_descriptions(a.task,[info['info']],1)
  instruction=str(np.random.choice(descriptions[0][report['instruction_split']]))
  report.update(seed=seed,instruction=instruction)

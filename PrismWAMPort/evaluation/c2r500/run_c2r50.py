@@ -5,6 +5,7 @@ lock prevents duplicate controllers; completed policy outcomes are immutable.
 """
 import argparse,datetime,fcntl,hashlib,json,os,signal,subprocess,time,traceback,tarfile
 from pathlib import Path
+from reviewed_resume import attempt_sha256, reviewed
 
 def atomic(path,obj):
  tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(obj,indent=2));tmp.replace(path)
@@ -40,7 +41,11 @@ def main():
  if statepath.exists():
   state=json.loads(statepath.read_text());assert state['selection_sha256']==planhash and state['adapter_sha256']==snapshotsha
   assert not state.get('active'), 'Interrupted active trial needs receipt reconciliation before resume'
-  assert not any(e['classification']=='runtime_error' for e in state['attempts']), 'Resolve recorded policy/ambiguous errors before resume'
+  reviewpath=out/'causal_review_resolutions.json'
+  reviews=json.loads(reviewpath.read_text()) if reviewpath.exists() else {}
+  assert all(e['classification']!='runtime_error' or reviewed(e,reviews) for e in state['attempts']), 'Resolve recorded policy/ambiguous errors before resume'
+  for review in reviews.values():assert review['fixed_runner_sha256']==hashlib.sha256((r/'run_robotwin_c2r.py').read_bytes()).hexdigest()
+  state['runtime_error_reviews']=reviews
  else:state={'status':'PREPARED','selection_sha256':planhash,'adapter_sha256':snapshotsha,'checkpoint_step':a.expected_step,'requested_episodes':len(plan['episodes']),'shard_id':plan.get('shard_id'),'global_selection_sha256':plan.get('global_selection_sha256'),'attempts':[],'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()};(out/'selection.json').write_bytes(a.selection.read_bytes())
  def save():
   valid=[e for e in state['attempts'] if e['classification']=='valid'];assert len({(e['task'],e['task_episode']) for e in valid})==len(valid)
@@ -90,6 +95,9 @@ def main():
      stage=json.loads((trial/'stage.json').read_text()).get('stage') if (trial/'stage.json').exists() else None
      classification=classify(e,code,stage,timeout)
      row={k:v for k,v in e.items() if k!='chunks'};row.update(task=task,task_episode=spec['task_episode'],replacement_index=replacement,seed=seed,classification=classification,exit_code=code,timed_out=timeout,receipt=str(trial/'rollout.json'),policy_session=str(session))
+     for previous in prior:
+      if previous['classification']=='runtime_error' and previous['seed']==seed and reviewed(previous,state.get('runtime_error_reviews',{})):
+       row['same_seed_recovery_of_sha256']=attempt_sha256(previous)
      state['attempts'].append(row);state.pop('active',None);save();preserve(taskdir)
      print(json.dumps({'task':task,'slot':spec['task_episode'],'seed':seed,'classification':classification,'success':e.get('success'),'completed':state['completed_valid'],'per_task':state['per_task'][task]}),flush=True)
      if classification=='valid':consecutive=0;break

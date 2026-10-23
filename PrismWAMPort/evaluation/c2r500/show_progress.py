@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 import time
 from retry_evidence import CATEGORIES, retry_category, needs_causal_review
+from reviewed_resume import reviewed
 
 
 def read_json(path):
@@ -101,7 +102,7 @@ def scoreboard(run_dir, stale_after=180, now=None):
                       "RUNNING" if summary["status"] == "RUNNING" and task == active_task else "PENDING")
             own = [a for a in attempts if a["task"] == task]
             breakdown = {name: sum(retry_category(a) == name for a in own) for name in CATEGORIES}
-            review = sum(needs_causal_review(a) for a in own)
+            review = sum(needs_causal_review(a) and not reviewed(a, summary.get("runtime_error_reviews", {})) for a in own)
             if review:
                 warnings.append(f"{task}: {review} failed attempt(s) require causal review; do not assume an exogenous simulator failure.")
             rows[task] = {"retry_breakdown": breakdown, "causal_review": review, "task": task, "successes": k, "completed": n, "target": 10,
