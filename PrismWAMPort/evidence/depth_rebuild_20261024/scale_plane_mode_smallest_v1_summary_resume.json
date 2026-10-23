@@ -1,0 +1,4586 @@
+{
+ "method": "plane_mode_smallest_v1",
+ "settings": {
+  "stride": 2,
+  "bandwidth": 0.03,
+  "inlier_log": 0.06,
+  "peak_tau": 0.5,
+  "margin_m": 0.03,
+  "min_support": 0.04,
+  "scale_bounds": [
+   0.05,
+   5.0
+  ]
+ },
+ "ground_truth_used": false,
+ "episodes": 207,
+ "errors": [],
+ "fallback_views": 74,
+ "views": 164658,
+ "over_1p5m_raw_mean": {
+  "head_camera": 0.1602976434028986,
+  "left_camera": 0.41538893945496763,
+  "right_camera": 0.32103737963480866
+ },
+ "over_1p5m_scaled_mean": {
+  "head_camera": 1.3402753514294424e-05,
+  "left_camera": 0.0021735982291227777,
+  "right_camera": 0.0015883331433397489
+ },
+ "per_episode": [
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode10.scale.pt",
+   "views": 1464,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.015463333576917648,
+    0.25842005014419556,
+    0.3634791970252991
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8637539443237026,
+    0.24277014484730014,
+    0.28311297454234985
+   ],
+   "output_sha256": "335200606790ae0dd5388521aea3d5af220027086e390d5717012363a65f5abb"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode20.scale.pt",
+   "views": 1428,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.015126269310712814,
+    0.6143236756324768,
+    0.3003915846347809
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7969614656591055,
+    0.2368890445192202,
+    0.2066085224701945
+   ],
+   "output_sha256": "2308190d048b189c23ab151fc4ddca30767ced7ab60978e61ac56409390da173"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode25.scale.pt",
+   "views": 1440,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.021757513284683228,
+    0.17585310339927673,
+    0.6042699813842773
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.873324881839981,
+    0.25223324479656173,
+    0.23756995333306696
+   ],
+   "output_sha256": "f7663933448b4f139ecafc764a14906a9c328f0b47ddcd07d407d09d8c07d16b"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode26.scale.pt",
+   "views": 1398,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.02757449261844158,
+    0.35704484581947327,
+    0.30792176723480225
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7852732234735356,
+    0.2265431483299591,
+    0.31307561795402794
+   ],
+   "output_sha256": "18f7576eb561eea35fa11ef0e90c33c098130d3d09e530d566b7bee0f9f55a50"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode30.scale.pt",
+   "views": 1449,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.014330950565636158,
+    0.5139179229736328,
+    0.34443458914756775
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8467029843650778,
+    0.25253861300482366,
+    0.2606003543992998
+   ],
+   "output_sha256": "70f34402b258a7612ce1dd8473955de81104ec37d497d4156ba11e967aea3b35"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode46.scale.pt",
+   "views": 1437,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.016001489013433456,
+    0.22109834849834442,
+    0.6127848625183105
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8373371452721089,
+    0.24017411006099879,
+    0.23776148236886624
+   ],
+   "output_sha256": "99a1226e2b41bff9cb1a54129cdd8809571b7966ec3d8dcf7a57cfbb7ed551ae"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode47.scale.pt",
+   "views": 1416,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.01701461523771286,
+    0.548160970211029,
+    0.12143262475728989
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8788705128516088,
+    0.2961194664874972,
+    0.2583137911629463
+   ],
+   "output_sha256": "782e098d753d6b3015134872b4545966db07f61c15d21927e1583c6e9861d89d"
+  },
+  {
+   "task": "stack_blocks_three",
+   "episode": "episode7.scale.pt",
+   "views": 1476,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.01471753790974617,
+    0.5678936839103699,
+    0.035500772297382355
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8658680905886045,
+    0.24869347775820494,
+    0.25324424592051686
+   ],
+   "output_sha256": "88c8d9bc5b692526249007f5002305dbda9e96187116da0d5e04bb58a4421bbe"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode0.scale.pt",
+   "views": 1326,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.006186309736222029,
+    0.8743464946746826,
+    7.028893014648929e-05
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8575682068308591,
+    0.2489244684976935,
+    0.36963519402571654
+   ],
+   "output_sha256": "8957d64d88b133353d0d980e78fa0e81e077adf6844d3569002b09e983bac0df"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode10.scale.pt",
+   "views": 1437,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00015948481450323015,
+    0.015180361457169056,
+    0.2702161371707916
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9161083781285217,
+    0.822640167428973,
+    0.30402209328964824
+   ],
+   "output_sha256": "6c62288d1de71d78c17e08f313ceea8d6d1778b089dfeaa2e84acffa140cc7d0"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode11.scale.pt",
+   "views": 1449,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.027324825525283813,
+    0.2782851755619049
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9565915061003952,
+    0.25322248208727666,
+    0.4685467022075432
+   ],
+   "output_sha256": "fb02f74c3e5805916f383d769da774a8a1bf5aaa9061a864c43b64bce3e1ea35"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode12.scale.pt",
+   "views": 1350,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    2.8935184914757883e-08,
+    0.47951623797416687,
+    0.00021950231166556478
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8480355765525796,
+    0.29635009942228097,
+    0.5226535729475713
+   ],
+   "output_sha256": "bf1c355d2c1d7e81a42a9904e05c4c83d5cd6026d4ddddc17e859e936c777d32"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode13.scale.pt",
+   "views": 1461,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.1927700936794281,
+    0.009554510936141014
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9393133077758762,
+    0.2519005867275575,
+    0.88515936555652
+   ],
+   "output_sha256": "f8f1c26a8246fe2fecdce0573afca47efe5a652c6524975de73657c5a4433fc2"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode14.scale.pt",
+   "views": 1425,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.5581839084625244,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9456814667576879,
+    0.2608785368524283,
+    0.4771640275748946
+   ],
+   "output_sha256": "4025443804f46408d09f96dec8a5956c8b92f8922e0e4b0597cec6b64c9731c6"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode15.scale.pt",
+   "views": 1479,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    1.846158738771919e-05,
+    2.1657369870808907e-06,
+    0.2665248513221741
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9125432431982741,
+    0.8807891844575988,
+    0.2972317774499564
+   ],
+   "output_sha256": "323ece9bc2dac3dbba95be94572377ee867670e1ade5f2d7d307840c5ec834b3"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode16.scale.pt",
+   "views": 1317,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.004540741443634033,
+    0.858116626739502,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9156085461954278,
+    0.26759348468757926,
+    0.4050235083492215
+   ],
+   "output_sha256": "8a88b77c972edb71bb6432979c811fe28b4a0838cfeb9299732181adfcedc9df"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode17.scale.pt",
+   "views": 1338,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    2.3355754308340693e-07,
+    0.0,
+    0.27079492807388306
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9139627383957909,
+    0.8894768395108876,
+    0.31154949379486085
+   ],
+   "output_sha256": "93b10ddd76d6443c1a80378753c8bd1392fef5de8e10abe18712ba52323ca658"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode18.scale.pt",
+   "views": 1476,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.02257568947970867,
+    0.21828363835811615
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9384201065501825,
+    0.2677095480943703,
+    0.45574747583173225
+   ],
+   "output_sha256": "dbc3e2897249175c606c890e324ce45743473c4c3e2a35d9cd2f36eab0a27e09"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode19.scale.pt",
+   "views": 1362,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    1.6835307178553194e-05,
+    0.48353663086891174,
+    0.001093606580980122
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8446393921242373,
+    0.2993694681470429,
+    0.4992007444155816
+   ],
+   "output_sha256": "e276ea867488e5a38defb0eb057bd9b848d04cc9d2f68325c70e721f31506cb9"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode2.scale.pt",
+   "views": 1458,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.029770446941256523,
+    0.5316030383110046
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9232089183325154,
+    0.25368135120588026,
+    0.26348334445012034
+   ],
+   "output_sha256": "61c2ddd09ef17305881b9fa6de8f49bb541470219e5e7b9ab3606d11879358c7"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode20.scale.pt",
+   "views": 1458,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.18630774319171906,
+    0.010809756815433502
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.932182478698989,
+    0.36582715599901305,
+    0.465170765553553
+   ],
+   "output_sha256": "ad77df4ce4833c04f0b3149fc7eeaf32516b1926b16afd96277cc38f0ec6f1d3"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode21.scale.pt",
+   "views": 1431,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.2061309516429901,
+    0.0010963432723656297
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9282735054996586,
+    0.36229401657207083,
+    0.5018983114579616
+   ],
+   "output_sha256": "5c2571377794ce55e55ea90a73a51cb3a8571fd03622f59721016f2e2c6d857f"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode22.scale.pt",
+   "views": 1389,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    8.43682528284262e-08,
+    0.0,
+    0.27629008889198303
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9028272331064218,
+    0.938017667932052,
+    0.2992750459442733
+   ],
+   "output_sha256": "553dd15a3661f34d412908fc4f653ddef5d0346908648b66f639fd311f532140"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode23.scale.pt",
+   "views": 1374,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    6.095342178014107e-05,
+    0.031077517196536064,
+    0.8900545239448547
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.950433579998145,
+    0.2025318531084199,
+    0.23131116630290843
+   ],
+   "output_sha256": "0364e56ba8bb9b24d2c02d10e3d9f069ebe1acd05a07510078f0f91e303f9f01"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode24.scale.pt",
+   "views": 1392,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.46729278564453125,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8801886367208656,
+    0.2948660668470184,
+    0.4933136735978181
+   ],
+   "output_sha256": "eafd22a9f218eddd63fc48291292eacc39778251e0934b877e7fda38ee53f1c7"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode25.scale.pt",
+   "views": 1383,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.231898695230484,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8951575842814886,
+    0.34469252358432784,
+    0.4892119181368506
+   ],
+   "output_sha256": "1e676e9b0ce7c8f0b52606797f6988d046a8bd327d97439e0576e3aa6a38c936"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode26.scale.pt",
+   "views": 1362,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    8.196815178962424e-05,
+    0.00029127660673111677,
+    0.286895751953125
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8911336436930968,
+    0.9463068774242003,
+    0.2886563049152049
+   ],
+   "output_sha256": "cd9a53143eb46e2f3cd4a80b77b80ee5900d27fb2c8dfbb58f22b615382dfd65"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode27.scale.pt",
+   "views": 1359,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.49888941645622253,
+    0.00014834552712272853
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8664528922206146,
+    0.2836959600782305,
+    0.48516555487048413
+   ],
+   "output_sha256": "f81266f4b3053a51c61f9648b6f8b94e2d976931cf59cd5e1caa9c15cfc2593f"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode28.scale.pt",
+   "views": 1470,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.49983784556388855,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9284025033053829,
+    0.2727813486284141,
+    0.4675175111906281
+   ],
+   "output_sha256": "f6b73675caff280a385850a35d79ebdcee54ce5f0d3542bb95287a656f8165fe"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode29.scale.pt",
+   "views": 1404,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.24163353443145752,
+    0.008702507242560387
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9752151623510434,
+    0.23129361535887527,
+    0.8286447343296781
+   ],
+   "output_sha256": "91261708606479b0c09319d3f7d61fc57069c15662a2468c2e25f75fa2309a6f"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode3.scale.pt",
+   "views": 1359,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    3.052566171390936e-05,
+    0.0003842439327854663,
+    0.26933449506759644
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8735778429828309,
+    0.8486426603981783,
+    0.30151324893697407
+   ],
+   "output_sha256": "909891b4e23f48a79cfc1708c94f9854bb3d49c3df87a967f01536bdd9f7339c"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode30.scale.pt",
+   "views": 1476,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.5232821106910706,
+    0.0026591611094772816
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9237815185084801,
+    0.25704077626363175,
+    0.46225202614542
+   ],
+   "output_sha256": "99be97439ad92217186e268fda8de9afab52479684e9ee3754c415b7c4d55761"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode31.scale.pt",
+   "views": 1383,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00019356132543180138,
+    0.00320092192851007,
+    0.517142653465271
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9026338407489745,
+    0.27766849501387525,
+    0.3020851750452791
+   ],
+   "output_sha256": "e81176e29056f63d16224c1a3294dfd2032d545ace9db045535713c8c9231d01"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode32.scale.pt",
+   "views": 1491,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.4816552400588989,
+    0.001140384003520012
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8831334011520001,
+    0.28311919515770523,
+    0.5123826765609992
+   ],
+   "output_sha256": "3645d6a06fc743ba82cf64408cb653f009300f80b607bf19bab4fb7d13e8f6e4"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode33.scale.pt",
+   "views": 1365,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.4629665017127991,
+    0.0003829555935226381
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9049237821565654,
+    0.30488083218542544,
+    0.5134497995070649
+   ],
+   "output_sha256": "54d1e8d644e18fc53ff365a57483e920c753609a122677495270d29e8bc1cf9b"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode34.scale.pt",
+   "views": 1503,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.01972476951777935,
+    0.17251020669937134
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9412999454958204,
+    0.2691752628613794,
+    0.49151250147722775
+   ],
+   "output_sha256": "069dd78c48498e2e3443327c0dd7c33281b39b52fef63ffaee38d8fb7a90dda4"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode35.scale.pt",
+   "views": 1392,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.0036642702762037516,
+    0.5345249772071838
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8931974957852896,
+    0.2682863883328398,
+    0.28399031043242545
+   ],
+   "output_sha256": "439c970f55d55a873e22a5b141949703ff8701c41aae122de693881f264b8876"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode36.scale.pt",
+   "views": 1440,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.4907633364200592,
+    0.009130533784627914
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9373008345124543,
+    0.27726241488574915,
+    0.5081965104471913
+   ],
+   "output_sha256": "1c3c029ff51d70173bc24f62225507b2c18b95ad4495305d60bd58d32c50aceb"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode37.scale.pt",
+   "views": 1443,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.42804470658302307,
+    7.173639914981322e-06
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8617307078713184,
+    0.3152094109790548,
+    0.4969608283291296
+   ],
+   "output_sha256": "04074038778ee6c42116fdd680f62b84590505ca3be7203d9b885b311802efd4"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode38.scale.pt",
+   "views": 1449,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.20048430562019348,
+    0.002021005842834711
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9475371581792514,
+    0.3620295448216038,
+    0.46307692363598585
+   ],
+   "output_sha256": "ea8639fcb8739304d3c8a488cffae02e1f1925fc3d2470933d06e1d7e3337f19"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode39.scale.pt",
+   "views": 1464,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    2.668203649136558e-07,
+    0.01656559482216835,
+    0.2740922272205353
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9075209359239604,
+    0.26841718506079804,
+    0.4788602167541422
+   ],
+   "output_sha256": "534ba1888f927346fc03682ce15ceeb972999bc68fbc65756f709534ac37fd7d"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode4.scale.pt",
+   "views": 1380,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00010300611756974831,
+    5.245131251285784e-05,
+    0.24900610744953156
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9135479198075656,
+    0.9181265789819223,
+    0.325926725340421
+   ],
+   "output_sha256": "eeb35f558ea7031541e46d69667bab909e84b43aefb3c108139e902bdee9e126"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode40.scale.pt",
+   "views": 1377,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.27172550559043884,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9255539168699829,
+    0.22825783357503504,
+    0.8864928006414282
+   ],
+   "output_sha256": "2b70c3c597390be0f32ceb1e3f793a67f152042a7cb66c0a3cdb4e54d6e2fef5"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode41.scale.pt",
+   "views": 1380,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.5034189224243164,
+    9.946784120984375e-05
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8608783211592103,
+    0.2805909122830146,
+    0.47593103972149164
+   ],
+   "output_sha256": "d0fb69d8ff6de7130306904529e0b8be971a5d52b92a5a8d57da00076d314548"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode42.scale.pt",
+   "views": 1434,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0001305352197960019,
+    0.01755739562213421,
+    0.604036271572113
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9464660114097996,
+    0.25840297449866745,
+    0.26308537291346745
+   ],
+   "output_sha256": "c517829fe331a95d47dcd4c50154270e3119cfe08b31bba16d70f424abd51b8f"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode43.scale.pt",
+   "views": 1455,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.02622438780963421,
+    0.24037529528141022
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9025468933702719,
+    0.27459683322104217,
+    0.4882508913823475
+   ],
+   "output_sha256": "1dfdb772296c8d713ebeb0fbe49ab8ffbc4d3d5ae5fa5b63e6d797d854ce80c1"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode44.scale.pt",
+   "views": 1386,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0005835701012983918,
+    0.270863801240921,
+    0.5698224306106567
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9311155326695455,
+    0.2518466028187137,
+    0.2655696354642632
+   ],
+   "output_sha256": "3c7cf9e2aa90d7da2dc300126daa2e5600b5e361ef4abb5d41f6267dc16641f9"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode45.scale.pt",
+   "views": 1398,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    8.474718197248876e-05,
+    0.43679434061050415,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8684419202454501,
+    0.311675085765563,
+    0.5055182881344226
+   ],
+   "output_sha256": "5f43dfe09c10d806e8d0db6cd7173fd647f86cdffdb6d563f0ee1f893e8b8a2c"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode46.scale.pt",
+   "views": 1437,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.0018791862530633807,
+    0.23561084270477295
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9438385789481083,
+    0.8025593078923484,
+    0.331651096389834
+   ],
+   "output_sha256": "6fcf3a17acadea868174660104e99c9fb3e22c6f7ae73a3347199e2cb7d94c94"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode47.scale.pt",
+   "views": 1425,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0004054550372529775,
+    0.029098492115736008,
+    0.24043385684490204
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9503863363062593,
+    0.2557386622804635,
+    0.5161856195928066
+   ],
+   "output_sha256": "a975dec209cd20f113bba55ff9d0cbdab5315b7eb5a1a5af39c53a3eedc9d55e"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode48.scale.pt",
+   "views": 1518,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.010560101829469204,
+    0.2291942983865738
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9705580238122227,
+    0.28716270352406276,
+    0.4581290045069613
+   ],
+   "output_sha256": "404b7413f798400e8f76a2a36af43fff623522bd71ae14943239254659914d72"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode49.scale.pt",
+   "views": 1464,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.012015614658594131,
+    0.21627561748027802
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.913011731131129,
+    0.26752105856221803,
+    0.517780865257204
+   ],
+   "output_sha256": "05b843bd655c2acc3d12402977dec652e50b7c6a984577d30a2a7fcf303a0f57"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode5.scale.pt",
+   "views": 1557,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.00791995320469141,
+    0.16321778297424316
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9488313494405421,
+    0.2862694338062425,
+    0.5009073114433334
+   ],
+   "output_sha256": "30476ce8db55f2f0136041dd83d56e6a574319f8b489ca77e26c96443f9091d9"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode6.scale.pt",
+   "views": 1389,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0012110219104215503,
+    0.001728227362036705,
+    0.5983341336250305
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9021374844485518,
+    0.27512587665292443,
+    0.2715119178141845
+   ],
+   "output_sha256": "e3d355982e43d718620442ef8dedd6b70356b30ad6ffcbf1e82f4e404ea58375"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode7.scale.pt",
+   "views": 1356,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.0022999343927949667,
+    0.6326383948326111
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8927015723457149,
+    0.310746485525781,
+    0.27572785471757055
+   ],
+   "output_sha256": "750f33d8864a92f45c0bad5fe1a441c18ce3e49ad0423e141923ade6685881fb"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode8.scale.pt",
+   "views": 1353,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.34741488099098206,
+    0.5832508206367493
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8884095300080072,
+    0.23016555024050414,
+    0.2738085655732455
+   ],
+   "output_sha256": "d37ee9115780bf6695320c3bcbba3d62d9158eb358541d599dc6a19af0611f6c"
+  },
+  {
+   "task": "stack_bowls_three",
+   "episode": "episode9.scale.pt",
+   "views": 1389,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.000395799579564482,
+    0.0,
+    0.28049489855766296
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9008826503814482,
+    0.8608450346574731,
+    0.3082949535662335
+   ],
+   "output_sha256": "17761e30c4994045861e7612ea595342daf28a73fe8434b819b3d10d8c9aea05"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode0.scale.pt",
+   "views": 936,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0006842614966444671,
+    0.8322831392288208,
+    0.0001948951685335487
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8283623084651637,
+    0.25932751029988416,
+    0.364599422853524
+   ],
+   "output_sha256": "2a55e994b81bb8b1df088b9aa67a0128b959a9bf595a3299493dfad8f87da72d"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode1.scale.pt",
+   "views": 924,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.36306434869766235,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8427545756466742,
+    0.2667662775029763,
+    0.8499622132800622
+   ],
+   "output_sha256": "a27c18458a0435f83653ee3fc39918ea22e35c6f21c109ffc79c8f05c41cb5a5"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode10.scale.pt",
+   "views": 978,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    4.393532890389906e-06,
+    0.3838512897491455
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8668839138538267,
+    0.7938615257502847,
+    0.28954500563209473
+   ],
+   "output_sha256": "850365c218117595254587a773bb33647bff4d3ba59e805e5f1491c4524aabdc"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode11.scale.pt",
+   "views": 933,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    8.373526583227431e-08,
+    0.001651091850362718,
+    0.4566912353038788
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8852788669082198,
+    0.744228376067973,
+    0.27975371601732085
+   ],
+   "output_sha256": "6d22357e4a9bee315ee9cb46d3224fa51624f0ed38fffc645d7d24add8d18ef0"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode12.scale.pt",
+   "views": 879,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    1.510949914518278e-06,
+    0.023508602753281593,
+    0.9815487265586853
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9159772786552599,
+    0.19940153017506437,
+    0.24248874657889663
+   ],
+   "output_sha256": "922ca6aebdde4a0a70266304e760623b55d71891fec57b8e51ae698416d65ca3"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode13.scale.pt",
+   "views": 885,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.015743423253297806,
+    0.8487492799758911,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7813174524677731,
+    0.2864414671378598,
+    0.3557899679227359
+   ],
+   "output_sha256": "2b872c58ad8b4703656d4d470679115f42dbd58e5f9eb28d02c007d02620469b"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode14.scale.pt",
+   "views": 1047,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.026204893365502357,
+    0.3951174020767212
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8745793927833735,
+    0.7546283878305123,
+    0.2891039621025598
+   ],
+   "output_sha256": "0af306b7c7893a39a2442716279c07e1a959dcfda965626195b74664d359bb56"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode15.scale.pt",
+   "views": 927,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    1.7024001863319427e-05,
+    0.3414938151836395,
+    0.0013773428509011865
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9262435233384295,
+    0.26951912856720617,
+    0.5962958707980565
+   ],
+   "output_sha256": "d7a4aa8d2cbb96082c6cdfc879469018cbc09f116f84f1079fc3669694c67be4"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode16.scale.pt",
+   "views": 945,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.3294984698295593,
+    0.004450975451618433
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8548592510213396,
+    0.26384955994217424,
+    0.8712582506186981
+   ],
+   "output_sha256": "278df0c4eafd52f976606e2aad0319e82b12c50382438909495ff0f6ff7d1c4b"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode17.scale.pt",
+   "views": 903,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.021549738943576813,
+    0.9012701511383057,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7966310469056374,
+    0.2544246089812245,
+    0.3620628050177253
+   ],
+   "output_sha256": "cdc771d42d85c2a4d1183e790fab53c64417d74cb82e63f08f5b54e53041e818"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode18.scale.pt",
+   "views": 942,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0008387655834667385,
+    0.8491024971008301,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7864012554735419,
+    0.2588692720534333,
+    0.37307585127743115
+   ],
+   "output_sha256": "fe0b5cd0561b1d775c3caa219e6e45b6597c6517136ee43b2e269cb204cd2c26"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode19.scale.pt",
+   "views": 867,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.009416946209967136,
+    0.8531370759010315,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8358701376167825,
+    0.2810120207519566,
+    0.360589592820669
+   ],
+   "output_sha256": "3c86a989c303509bdf6655625e86f49df861920d22328ece943a8367d7f165f0"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode2.scale.pt",
+   "views": 918,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00031888275407254696,
+    0.3324430584907532,
+    5.684912684955634e-05
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8817693696277435,
+    0.2692866785624478,
+    0.7468048723071873
+   ],
+   "output_sha256": "627d19c5483ac2e62d0d4460161fac206920fd3b1ea7dee62ce019a5eede843d"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode20.scale.pt",
+   "views": 957,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.36529433727264404,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.857543031645162,
+    0.2708556320505623,
+    0.8761654476826759
+   ],
+   "output_sha256": "529b170012a4661d6d459a1b66912bebd80ea83708113ba5a3b1d182a7fa7a3c"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode21.scale.pt",
+   "views": 942,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00030744096147827804,
+    0.4156462252140045,
+    0.4460022449493408
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9124332457571972,
+    0.2540111635386272,
+    0.2754482900717054
+   ],
+   "output_sha256": "ea3a9b2a19ba706e1b3c49c162c8788455fc1c16c335de12ddbf2afe14573715"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode22.scale.pt",
+   "views": 945,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    1.1119378541479819e-05,
+    0.32924899458885193,
+    0.512780487537384
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8372873442170723,
+    0.26253024285214965,
+    0.25179395322412185
+   ],
+   "output_sha256": "786598913b27e77733412c235651e97d17f82e90891cdd0c3527fbfb6f12847f"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode23.scale.pt",
+   "views": 927,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00035817825119011104,
+    0.0005711046978831291,
+    0.4466265141963959
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8928921209839559,
+    0.7868433934193034,
+    0.2794157053675085
+   ],
+   "output_sha256": "4082b566079d3295c534f25c04a37ad7133d1367e5f3b968fd3187d2dda52ba4"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode24.scale.pt",
+   "views": 897,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.8901933431625366,
+    0.0006693318136967719
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7970882810998999,
+    0.2573404622700001,
+    0.34682382091396574
+   ],
+   "output_sha256": "b482d9c753e51daa543928aca01f3c5530e7eb475361d2a2fcf02046f284e419"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode25.scale.pt",
+   "views": 954,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.0,
+    0.44837677478790283
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8476044915290368,
+    0.9093486612435704,
+    0.2799294542682893
+   ],
+   "output_sha256": "71a13c7925f7fc281d41a35662ffd1a810ffc52e493e230f7a2f59e59a6629ea"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode26.scale.pt",
+   "views": 915,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.36518558859825134,
+    0.5062293410301208
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8420762329442006,
+    0.27442225376030294,
+    0.24080240135599315
+   ],
+   "output_sha256": "383c230ed1f3497f1fda9badb0d76f3a1112e3d89daa83f245f3dcb2768b7573"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode27.scale.pt",
+   "views": 1014,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.2883705794811249,
+    0.0003038707945961505
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8799675631617294,
+    0.28347141740782833,
+    0.7776109134264773
+   ],
+   "output_sha256": "38e448c26e5912a43b94b4571bfb8fb5a415a4677421941bded094b4fb0a7209"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode28.scale.pt",
+   "views": 891,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.012179652228951454,
+    0.8827149868011475,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7579690605616437,
+    0.2632440787367643,
+    0.3552384239886795
+   ],
+   "output_sha256": "aac75b11cfa532550b47f7ac4ea802a063f9b5f5c9d88b6d5d55e2d585713286"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode29.scale.pt",
+   "views": 930,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.003744665766134858,
+    0.8916057348251343,
+    0.0002526881580706686
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.800365361593822,
+    0.24770403584291864,
+    0.3557064602947977
+   ],
+   "output_sha256": "6366c6003e7adf5b3b531d18bca5c10421387457936036ca211821d4acb1aca3"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode3.scale.pt",
+   "views": 906,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    6.911389209562913e-05,
+    0.018247146159410477,
+    0.9231106638908386
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8669991978380387,
+    0.16869048179187002,
+    0.23923399714750054
+   ],
+   "output_sha256": "c94c643b04a90c4546ce1757bee037f9a2dd7aa98d7643c69361b0a4c338e1c5"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode30.scale.pt",
+   "views": 951,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.0019067921675741673,
+    0.41388633847236633
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8490301668073438,
+    0.8988697068864975,
+    0.2776511678591642
+   ],
+   "output_sha256": "67796f1de2535b0559db5139690b1b56d2b0e64d91c477f84583f24b08ae49dd"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode31.scale.pt",
+   "views": 909,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    2.5783828050407465e-07,
+    0.34284093976020813,
+    0.00019290600903332233
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8608834314717558,
+    0.2716993939770717,
+    0.8436679864987797
+   ],
+   "output_sha256": "37490048fcac832c8a8c8d08446b25aa2a39aaf99792cbaa06823572e11d4045"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode32.scale.pt",
+   "views": 996,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.3376161754131317,
+    0.010922125540673733
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8494803586749565,
+    0.2863987977585296,
+    0.7841178871787374
+   ],
+   "output_sha256": "8c65b0f2f783ecf1cbe8430ba573b36fdced6766e12e3c5fbdc9fdb45547dea9"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode33.scale.pt",
+   "views": 909,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00019587115093600005,
+    0.29372265934944153,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8719672073275354,
+    0.2803830537648806,
+    0.7840579881074231
+   ],
+   "output_sha256": "600b6fe349febc34416dbea0294b9c2473b58a3cb96eb24077482d44df12577a"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode34.scale.pt",
+   "views": 987,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.35421010851860046,
+    0.012243739329278469
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9068956746465069,
+    0.2627682671734761,
+    0.7628184486425467
+   ],
+   "output_sha256": "a9bed79636d32e3fe5aae85e95f7b827abd9b5ab7662e7b1eef409fadbdb7ff3"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode35.scale.pt",
+   "views": 918,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0003115213185083121,
+    0.4745863080024719,
+    0.4350946843624115
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.83921282367148,
+    0.23159090441829858,
+    0.2859970248470929
+   ],
+   "output_sha256": "066afac1530d3b351f8a828de3d0b9b1263daf2fed626fe2a64cfbb622419885"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode36.scale.pt",
+   "views": 930,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0004063340020366013,
+    0.42299994826316833,
+    0.45273616909980774
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.891296977751127,
+    0.2700081479882102,
+    0.2757926094506279
+   ],
+   "output_sha256": "6ee7b3a2eb40fbe22c07b6239b65b08294829e6f8448efccb0c099274dec1834"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode37.scale.pt",
+   "views": 948,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.3351018726825714,
+    0.5085112452507019
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8616956726171225,
+    0.28284001272200104,
+    0.246152972618217
+   ],
+   "output_sha256": "d6ebd092922ae10173111586f1c16a5eca45bfcf9df1250c3ebdd8b1ab319e1b"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode38.scale.pt",
+   "views": 948,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.002138877985998988,
+    0.023575536906719208,
+    0.8283826112747192
+   ],
+   "over_1p5m_scaled": [
+    6.510416824312415e-06,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8557665312895286,
+    0.20098203174913032,
+    0.2510250438489879
+   ],
+   "output_sha256": "beb0e91c0f69ba08e6cbbfa2b2269b4b40234711ee95a4026146e3133cc65227"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode39.scale.pt",
+   "views": 948,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0024061347357928753,
+    0.8194093108177185,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.796918218525415,
+    0.2761712370349749,
+    0.34055553435431163
+   ],
+   "output_sha256": "b2bade2cb513f72c21ea17951ed41ecd83b42fa3ca404c0e7307e8de38370c8e"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode4.scale.pt",
+   "views": 942,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00013253052020445466,
+    0.38539397716522217,
+    0.5073900818824768
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8853378955902882,
+    0.2852934490374611,
+    0.2539504772043899
+   ],
+   "output_sha256": "a648fec8368f6f0572f3a70d445c6e371fbf7ea1873572065fc91977e9ea70d2"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode40.scale.pt",
+   "views": 930,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    7.0564515226578806e-06,
+    0.31153184175491333,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.9301146524128613,
+    0.27931374140319165,
+    0.6778421221592845
+   ],
+   "output_sha256": "2776c5926ad831892cd487b7ffb3bf6d50394274107664c9019d8b6bcada7db0"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode41.scale.pt",
+   "views": 981,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    4.778287348017329e-07,
+    0.24983076751232147,
+    0.01357125211507082
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8932092670498453,
+    0.2972746167267146,
+    0.7938331601737982
+   ],
+   "output_sha256": "c79ee7f7444098c7c73aa253be10fe346a7e74618a410808146302715599cce8"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode42.scale.pt",
+   "views": 933,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00022461984190158546,
+    0.02496591955423355,
+    0.9122843146324158
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8563565765159482,
+    0.1798857370886505,
+    0.23428966118370267
+   ],
+   "output_sha256": "248de9c5ec13d526e3d547b238eeff1eb8553dd6fa6eb02c4f408749c0a2eed5"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode43.scale.pt",
+   "views": 936,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.005083049647510052,
+    0.8183939456939697,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8154553225753818,
+    0.27974522928854695,
+    0.368213496510494
+   ],
+   "output_sha256": "5995145c2fac531b73f4a5a1601343a78f108bb256b10b87357d7bd2f0346129"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode44.scale.pt",
+   "views": 966,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0017743109492585063,
+    0.8112612962722778,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.765336045888424,
+    0.26042839595317124,
+    0.357461526092198
+   ],
+   "output_sha256": "602d4a10b252c76ddfc2f0ba6b18a0474fd8f3b3c85a5bc379dcee489c288e0f"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode45.scale.pt",
+   "views": 936,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00030381945543922484,
+    0.0024218333419412374,
+    0.3943747580051422
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8727467307388707,
+    0.6141338913642048,
+    0.28809440620477006
+   ],
+   "output_sha256": "47e2e963a23faffae1ae97b5fc65bc89594048b137a19e8082e9bcd239f28ac2"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode46.scale.pt",
+   "views": 990,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.3529755473136902,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8889547043925465,
+    0.2680965611313082,
+    0.8458781723071171
+   ],
+   "output_sha256": "fe721deb8e08123a491855b7b17be2fd234031642ba9978ee2e3e3a43caf6946"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode47.scale.pt",
+   "views": 924,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.35133907198905945,
+    0.4972996711730957
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8628102203605058,
+    0.25333679905594675,
+    0.2634209054589998
+   ],
+   "output_sha256": "de0f2b57a7f7aee0327f8b93df3e9cb4bad6456884d4de55e3184b9f01cb15ba"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode48.scale.pt",
+   "views": 951,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0002195468550780788,
+    0.35878118872642517,
+    0.5191673636436462
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8786519952664376,
+    0.27953925045734657,
+    0.24734968145414107
+   ],
+   "output_sha256": "be8020548951a91c07ebbf89058e401ae36eea24b85fe3e8c9e34bb97c7c2cac"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode49.scale.pt",
+   "views": 1008,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00026157923275604844,
+    0.0,
+    0.4243260622024536
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8705989449115343,
+    0.7736957636133648,
+    0.28826407163595713
+   ],
+   "output_sha256": "b6156f0144b05fb787e327f151ebe2ad6ddf815a35fc49c5b38a65289572907d"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode5.scale.pt",
+   "views": 954,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.008689522743225098,
+    0.8866261839866638,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7723882215980442,
+    0.25610281812350155,
+    0.3537698356396496
+   ],
+   "output_sha256": "c84ef3ef5589d545617b97c9cf77b6d2f522c9b03a94e213613cc10e2c75f208"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode6.scale.pt",
+   "views": 882,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.005521630402654409,
+    0.8831638097763062,
+    0.003632723819464445
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.773303063147341,
+    0.27149613516903903,
+    0.36850594358947764
+   ],
+   "output_sha256": "d778b9bd1713b3d310b9a73fd1d4e10971355d24778153f7c8412b56f48ffe05"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode7.scale.pt",
+   "views": 951,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.00039247339009307325,
+    0.46869957447052,
+    0.44159337878227234
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.913968205370959,
+    0.24471647010880598,
+    0.2840026880458917
+   ],
+   "output_sha256": "ffb41c07e19658c49b9dd4478c993787776096342ff447a1ea2c9bed1689de15"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode8.scale.pt",
+   "views": 957,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.00933752954006195,
+    0.4112848937511444
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8699092133803015,
+    0.815884654840844,
+    0.2754044123985004
+   ],
+   "output_sha256": "8e4eb3c7d3dd87b98a99f956a529b20bdd45f1c0e1aecc661b40ad6224f5f5aa"
+  },
+  {
+   "task": "stack_bowls_two",
+   "episode": "episode9.scale.pt",
+   "views": 1014,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.3161196708679199,
+    0.0018954942934215069
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8893570415289128,
+    0.29251300338671404,
+    0.6319308222274256
+   ],
+   "output_sha256": "433dd3c2c0c00cf42a82d596476d025bfe348f42f2411362983203241df9b194"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode0.scale.pt",
+   "views": 483,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.29742616415023804,
+    0.06632804125547409,
+    0.41174745559692383
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5629261318482328,
+    0.2534179404309362,
+    0.44926711117056684
+   ],
+   "output_sha256": "81ba51c0abd7e3e6bd3f6aefa091f1df9cf5620108b4b0e5fd051de869a0397e"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode1.scale.pt",
+   "views": 453,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5215867161750793,
+    0.7912968993186951,
+    0.237575963139534
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.4722804669443405,
+    0.2841800969566181,
+    0.12354513392935945
+   ],
+   "output_sha256": "72bfd8c62c0743aac3c8cbccefc60ee8f917b05f440621d4f23756481ceba19e"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode10.scale.pt",
+   "views": 435,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3353408873081207,
+    0.08329489827156067,
+    0.5532312393188477
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5498679755593899,
+    0.1454765267956465,
+    0.3581668101826478
+   ],
+   "output_sha256": "ead642cef239088da40f896a28920638cc296374a952327c1710620f372f3e4f"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode11.scale.pt",
+   "views": 417,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.28233373165130615,
+    0.06576242297887802,
+    0.6709257960319519
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5742381282159014,
+    0.16615871063517026,
+    0.25859584917035905
+   ],
+   "output_sha256": "a19a00a312070ed4fc674df28a0e7c94e1506ed0e88841f4944a44326db1c0d2"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode12.scale.pt",
+   "views": 423,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.42381444573402405,
+    0.7355189919471741,
+    0.27098652720451355
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5439621176790117,
+    0.27966224977959975,
+    0.1371614568544327
+   ],
+   "output_sha256": "c55217ea714f7dd00d0636c50e3cf143c418188880d64b747017e86ca7ccce3c"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode13.scale.pt",
+   "views": 429,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.43792659044265747,
+    0.8167217373847961,
+    0.25017163157463074
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.513289692448999,
+    0.2793392979042645,
+    0.11927499229370593
+   ],
+   "output_sha256": "5d88e8dbc04ced75e1358a56a2c52958fbf93f5835e30595af8d7847f2d785d2"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode14.scale.pt",
+   "views": 438,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.47286173701286316,
+    0.6625076532363892,
+    0.19851134717464447
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.512977788622658,
+    0.32880612199658,
+    0.12276683752569244
+   ],
+   "output_sha256": "f9e1437c8c163ee585814cbdc712ed9a4f88cfebfa289f3f5c104eeeedeefe2e"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode15.scale.pt",
+   "views": 468,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4214458167552948,
+    0.10272010415792465,
+    0.33814871311187744
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5102841207682778,
+    0.17278681120101463,
+    0.4694281998120414
+   ],
+   "output_sha256": "a7e838cb85fdddde1bb3dac1fd92feb1430bf4111ab41867ec05438a9f0eb0b8"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode16.scale.pt",
+   "views": 459,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.30630141496658325,
+    0.6152035593986511,
+    0.06400684267282486
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5705636957792966,
+    0.3293485514641822,
+    0.18076229341338576
+   ],
+   "output_sha256": "afb7e1f95d14ea2a6008ed9a992f6c870fe15650e707c378add8a9834d1abdf2"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode17.scale.pt",
+   "views": 435,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.22177334129810333,
+    0.6127790212631226,
+    0.04401032626628876
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5978417259558624,
+    0.32255489118552344,
+    0.22281826172462393
+   ],
+   "output_sha256": "636ee0a9e31303bb024ecc051fdd6b97ca4e8fd2c1a8f89c2d91f07d92ae32eb"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode18.scale.pt",
+   "views": 450,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2860097289085388,
+    0.6841478943824768,
+    0.008377604186534882
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6312635193920453,
+    0.31336473691987676,
+    0.3256248216420883
+   ],
+   "output_sha256": "82f0aa02c845c9675b55973b7a4e1d71720989100f29f48e6f6bb408ef3f9df5"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode19.scale.pt",
+   "views": 477,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5073649883270264,
+    0.6812422871589661,
+    0.2435193955898285
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5017554563079508,
+    0.270738027637062,
+    0.11786912312326338
+   ],
+   "output_sha256": "a5db144b4a9900dd1dcfcae49db63055d4560c400f635a468cadacf25683b3a4"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode2.scale.pt",
+   "views": 438,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.33785995841026306,
+    0.675042450428009,
+    0.20561563968658447
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5452730703101476,
+    0.30518502830683253,
+    0.13122678455055903
+   ],
+   "output_sha256": "848a85dddab7db34592bbd72f5cc1ba2fce700dd44ecd6ddb35d40d6d1634c13"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode20.scale.pt",
+   "views": 468,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.42202889919281006,
+    0.610598623752594,
+    0.14203783869743347
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5176996932845976,
+    0.3242838731486555,
+    0.1765388905935546
+   ],
+   "output_sha256": "aae4889c516304a0e99a6aef9f6c0d5d138c157a5d98a7d40afe6810fc8ccf9c"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode21.scale.pt",
+   "views": 435,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.43112221360206604,
+    0.5598674416542053,
+    0.04207426309585571
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5117731666680897,
+    0.3573634398649364,
+    0.19525221464798556
+   ],
+   "output_sha256": "f80b49e51d720da3c96f76964da57341b709048e65ea713789e8cbf57c595052"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode22.scale.pt",
+   "views": 432,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2721787393093109,
+    0.0009741210960783064,
+    0.5140968561172485
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5639156918183363,
+    0.17788009675701355,
+    0.3989334421711613
+   ],
+   "output_sha256": "6ff37a43e9c65655d4a7318c5a86be5065a30cbcef6764dc08eaf5450dd69717"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode23.scale.pt",
+   "views": 453,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.47580868005752563,
+    0.7083591818809509,
+    0.03613453730940819
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5142136184974345,
+    0.305173171733498,
+    0.1863868187974829
+   ],
+   "output_sha256": "4295623495b7f660be3a167b9f3e60e5d875c5847856e7d2d104ac3ffc457f70"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode24.scale.pt",
+   "views": 432,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.27111607789993286,
+    0.6691815257072449,
+    0.07556333392858505
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5647244183032298,
+    0.29397992997450517,
+    0.1934423248006672
+   ],
+   "output_sha256": "65aae2f96524b978baf3b91373c72f5c9545b66199d77ef6ae532d8886f6dede"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode25.scale.pt",
+   "views": 420,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.33601823449134827,
+    0.8739277124404907,
+    0.022150205448269844
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5333448677485004,
+    0.2588183425654106,
+    0.2237490972609238
+   ],
+   "output_sha256": "0285cffc753ce2e904a0468f4141a10633c314dc9ce08a3fc446d327a42a6bef"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode26.scale.pt",
+   "views": 465,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3262379765510559,
+    0.4488034248352051,
+    0.0766797736287117
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5496312558699293,
+    0.4355997793146952,
+    0.19523772116715826
+   ],
+   "output_sha256": "b332d87d5895b07c6dfb26e2469ac40cd418da4a5db6f74fd2959d0ad362ed2b"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode27.scale.pt",
+   "views": 405,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.15447106957435608,
+    0.07976938784122467,
+    0.7389638423919678
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6395405256179811,
+    0.18655840523798178,
+    0.2882799690626972
+   ],
+   "output_sha256": "fdababbf63018bd5268e3829eff6d91e832e9720667fb37731322b3465c24b15"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode28.scale.pt",
+   "views": 456,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.22505953907966614,
+    0.6213529109954834,
+    0.10797474533319473
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6166786877478254,
+    0.3303671302419297,
+    0.1253616325026624
+   ],
+   "output_sha256": "fc4514d7a3603d0ce5cc6ada3eeb9b8201560795443c1d3522a75096f82249ff"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode29.scale.pt",
+   "views": 432,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5099520087242126,
+    0.6989879012107849,
+    0.104828380048275
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5011713513514381,
+    0.32605386877542175,
+    0.15032458135767135
+   ],
+   "output_sha256": "d7840544c0dd17cf522191b9bfa30f36c82c52b1b6f50f948fc118381eb5c0fb"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode3.scale.pt",
+   "views": 420,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.6721765995025635,
+    0.1949634552001953,
+    0.7086348533630371
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.4389206369579327,
+    0.12831503323024696,
+    0.31385528208965924
+   ],
+   "output_sha256": "bb5ab56b4cef489b98ed8521bae3edf4e58bb2cd3c54694b4ef2a6886b8e8e27"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode30.scale.pt",
+   "views": 480,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5562183260917664,
+    0.6619819402694702,
+    0.1274777054786682
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.49227654128600656,
+    0.3145600623375879,
+    0.1447962867278118
+   ],
+   "output_sha256": "c629f6cda6bf0b1a1c67aa48719a29fb6ff2398bae15398531dab64a8c5aac30"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode31.scale.pt",
+   "views": 405,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.20164602994918823,
+    0.0879887118935585,
+    0.7061518430709839
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6087438424990589,
+    0.17646045175894262,
+    0.3203394801648796
+   ],
+   "output_sha256": "6bd292b3eee791ed0913b986f4a050dc7511c6ab5ce71b4989087d5726e6090f"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode32.scale.pt",
+   "views": 429,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.23535756766796112,
+    0.601782500743866,
+    0.023304469883441925
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5856476464409412,
+    0.31824305110182627,
+    0.20685508304361538
+   ],
+   "output_sha256": "5397c22a48b40b4320bfc4dd3fa2bbe9f1512b6a8e43959bcc7e721951680038"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode33.scale.pt",
+   "views": 423,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.17052406072616577,
+    0.5581601858139038,
+    0.5482829213142395
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6177739841207124,
+    0.10072047440746412,
+    0.390910352151601
+   ],
+   "output_sha256": "81c2070025288fe5da5c6ae0c416dcf0fe51609476b85d028d5bf2a1f4d73703"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode34.scale.pt",
+   "views": 474,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.39685580134391785,
+    0.5330052375793457,
+    0.07014652341604233
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5362927308786676,
+    0.3892507881861147,
+    0.2076633038446682
+   ],
+   "output_sha256": "7a84436b778e4afe65069baf99163e44cfb43bcafc94fed3f1ec240c5cacffe9"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode35.scale.pt",
+   "views": 441,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.34436604380607605,
+    0.7562132477760315,
+    0.06377728283405304
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5441091625777736,
+    0.2797832628664405,
+    0.17453111294296636
+   ],
+   "output_sha256": "c9513698133ef4823cf94675476230e0b816b5fe2896706d15099a931a17bd61"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode36.scale.pt",
+   "views": 414,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.17957833409309387,
+    0.171955868601799,
+    0.6228477954864502
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6577789837796324,
+    0.12902872761646544,
+    0.35096179163843055
+   ],
+   "output_sha256": "47f67866ec3fcde76e0e8a7256fed1f5764b6aca443435a6b4d013f046346189"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode37.scale.pt",
+   "views": 441,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2797141671180725,
+    0.12193478643894196,
+    0.4412843585014343
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5734953860283835,
+    0.24331191143511377,
+    0.4578926400685787
+   ],
+   "output_sha256": "69145bb150a94c7bdc9c8065bc07c768b08f6165fbf379d516fc7f61b2eebdb5"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode38.scale.pt",
+   "views": 420,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.32760491967201233,
+    0.5994638204574585,
+    0.14812937378883362
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5668252977665993,
+    0.333503637123268,
+    0.1201751143435821
+   ],
+   "output_sha256": "f7c98055548cc0193566ade6ff6244294b2ef43d1b3a48559c70bfe611a1215d"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode39.scale.pt",
+   "views": 417,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.47022321820259094,
+    0.9010624885559082,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5040437917769437,
+    0.25365027322583206,
+    0.2399282065113895
+   ],
+   "output_sha256": "fcb72f99a063c43307ab1a9a103c791370bb3ca3b7251f0127c3aa0c2db89f7b"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode4.scale.pt",
+   "views": 471,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2942087948322296,
+    0.436444491147995,
+    0.08696465194225311
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5605757110842451,
+    0.42042692012662874,
+    0.1361533929542157
+   ],
+   "output_sha256": "6582e4b813cfcac441dfe17b9e85a7c27766a2cb647bc637576ecc54651d9670"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode40.scale.pt",
+   "views": 402,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.22664178907871246,
+    0.1632418930530548,
+    0.8427454233169556
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5782639366060665,
+    0.1407824417567554,
+    0.2798548200229697
+   ],
+   "output_sha256": "453af96501af8273728dfc877edf15d1c1547ca6aeaaea09839e1110b76e79ec"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode41.scale.pt",
+   "views": 408,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.7441379427909851,
+    0.9377146363258362,
+    0.14918926358222961
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.42620099641522213,
+    0.25433953518960284,
+    0.1574055078504269
+   ],
+   "output_sha256": "646cf7662bc96c561c7185bbf02a51923e319d0c0cb0ca33bfef850af1b3949e"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode42.scale.pt",
+   "views": 411,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.15017078816890717,
+    0.3481886684894562,
+    0.6380782127380371
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6841152152944963,
+    0.11900553852227277,
+    0.36771420690783446
+   ],
+   "output_sha256": "17512dc5c9f69fe9639805ae9e44eb50b17fe87bcdd3ee32d549e963901ffc86"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode43.scale.pt",
+   "views": 444,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.25682079792022705,
+    0.09113219380378723,
+    0.5693709254264832
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6056272478851068,
+    0.17040633945521155,
+    0.3644708338816409
+   ],
+   "output_sha256": "492543c093e628c9f40e68bdf1801d11fb3f6ec261c46899815b4f6984b35a52"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode44.scale.pt",
+   "views": 414,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.1103058010339737,
+    0.2768251895904541,
+    0.7045132517814636
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6992935388346138,
+    0.11794528428877323,
+    0.2996171459352488
+   ],
+   "output_sha256": "2684469458650160b14a503974ee0e0d535eaaea74acd498cbbd4a99d391cecd"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode45.scale.pt",
+   "views": 480,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.25345346331596375,
+    0.652662992477417,
+    0.2008688896894455
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.573270174308453,
+    0.3223867712785674,
+    0.11965390294152382
+   ],
+   "output_sha256": "0c3b5643401b9e3e936f9ffe6a048c72d27e09976676dcef2eac5b8795006e90"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode46.scale.pt",
+   "views": 480,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.28163784742355347,
+    0.5086747407913208,
+    0.12023388594388962
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.580877693371817,
+    0.38150868861755927,
+    0.3056349128652435
+   ],
+   "output_sha256": "0498c385d70f6f7dadba7069e1ac456747c98bb260c372de3084b41bd2133c1b"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode47.scale.pt",
+   "views": 420,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3099871575832367,
+    0.2420627772808075,
+    0.49028152227401733
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5540275168429575,
+    0.11581651791273065,
+    0.42237196519646636
+   ],
+   "output_sha256": "ff3a022b590c2fda2a2384abc43ff2763b79551b6954716a17b6a3661bc25013"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode48.scale.pt",
+   "views": 444,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4993102550506592,
+    0.020095720887184143,
+    0.3875442445278168
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.4997347011056959,
+    0.20755596066955503,
+    0.454994988807919
+   ],
+   "output_sha256": "81721f62ea9f3ac178d7c50974948e32ed554ade4abcd9ba5ba926f6e74e99dd"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode49.scale.pt",
+   "views": 471,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4722331166267395,
+    0.14496275782585144,
+    0.5102688670158386
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.4771234909597488,
+    0.1414306777734892,
+    0.39837280502815353
+   ],
+   "output_sha256": "7d1b7ea57d6a48ad44b120eb695daadfcffc20b7cedb3f6875068ae07c8be5c1"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode5.scale.pt",
+   "views": 456,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4010462164878845,
+    0.6038939952850342,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5531992952361466,
+    0.3507056385737771,
+    0.29175016584105634
+   ],
+   "output_sha256": "14fc0cd3e205e1981d22a14e1b07f9392cb0cfd7c22e77b4fd298bc4d8dbed0f"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode6.scale.pt",
+   "views": 414,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2934388220310211,
+    0.062407154589891434,
+    0.5981921553611755
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5700993302513042,
+    0.1753881001644583,
+    0.3279362954373875
+   ],
+   "output_sha256": "8865799f86ed3e8da62221218d43bb25ca0dbdbe433dcaf99f235511f4dddcbc"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode7.scale.pt",
+   "views": 426,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3557812571525574,
+    0.6834501624107361,
+    0.026593035086989403
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5485169091622009,
+    0.28669421275289453,
+    0.32217518509391285
+   ],
+   "output_sha256": "f20897b0bf06ca5f27995c0434fd755f90aa09b067a78083959467b3ff629bbd"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode8.scale.pt",
+   "views": 444,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.30514049530029297,
+    0.07451928406953812,
+    0.4165731370449066
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5873391517884672,
+    0.2932034923881739,
+    0.4551042495150651
+   ],
+   "output_sha256": "55c3ab5c01be006577a1c53cc5f62322e21c81fa63277057ce6411350e8f86fe"
+  },
+  {
+   "task": "stamp_seal",
+   "episode": "episode9.scale.pt",
+   "views": 435,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2542153298854828,
+    0.0582289882004261,
+    0.5000535249710083
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5823974706361963,
+    0.21751791287413524,
+    0.39469815733287594
+   ],
+   "output_sha256": "eaac2b4267dbf3510d0e62ef68f37185a7d8c4c44adb3a57b97e43e73d9a0daf"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode0.scale.pt",
+   "views": 279,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.15690524876117706,
+    0.3442741930484772,
+    0.9441919922828674
+   ],
+   "over_1p5m_scaled": [
+    1.960125518962741e-05,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6796469341259225,
+    0.5143917267327384,
+    0.31690122271324744
+   ],
+   "output_sha256": "4268df82b072407457b994c5148524a8ad1e450451e4b597e0aa987451480422"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode1.scale.pt",
+   "views": 294,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4790818989276886,
+    0.15446242690086365,
+    0.401843786239624
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0012537202564999461
+   ],
+   "scale_median": [
+    0.5380762431759928,
+    0.515079365241271,
+    0.4973597070937499
+   ],
+   "output_sha256": "2d7b89511adce1bebc3441e438777bac6e60ffd632b3f6a87d1e8fcf99bae679"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode10.scale.pt",
+   "views": 276,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3029230237007141,
+    0.40094202756881714,
+    0.05432942882180214
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.05318840593099594,
+    0.0
+   ],
+   "scale_median": [
+    0.546556078099818,
+    0.4546305067275672,
+    0.48540704672851875
+   ],
+   "output_sha256": "b88068cd582b733d1d7f0924fa9fd8cda404d0dc34b46bc6adf0ace47f3451c2"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode11.scale.pt",
+   "views": 300,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.07720169425010681,
+    0.5029414296150208,
+    0.9897568821907043
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.027463151142001152,
+    0.0
+   ],
+   "scale_median": [
+    0.7639831853589538,
+    0.2587713639969663,
+    0.23683260522789723
+   ],
+   "output_sha256": "d52fccca4db9ac234dc3b1509acb3b00435ad1d2240f166640c5210194633454"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode12.scale.pt",
+   "views": 306,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3428816795349121,
+    0.2980515956878662,
+    0.9887410402297974
+   ],
+   "over_1p5m_scaled": [
+    0.0003552644921001047,
+    0.037905432283878326,
+    0.0
+   ],
+   "scale_median": [
+    0.5432082391130846,
+    0.7435436564447901,
+    0.2430916386803424
+   ],
+   "output_sha256": "394f6ba711b51d3d7b4379099ec016ede83916e327f2cd94d67c7185f61595c1"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode13.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.06726039201021194,
+    0.42362892627716064,
+    0.0
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.00018537907453719527,
+    0.0
+   ],
+   "scale_median": [
+    0.7362722238975442,
+    0.3080792645898284,
+    0.5910850674931111
+   ],
+   "output_sha256": "e25acb4811b0b0a76928dabc2683885638dd6dc7385932eb57c363b4bb9736af"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode14.scale.pt",
+   "views": 303,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.468232125043869,
+    0.8965873718261719,
+    0.44367626309394836
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.00732660386711359
+   ],
+   "scale_median": [
+    0.48924499363415486,
+    0.2691809714635225,
+    0.41964385458322523
+   ],
+   "output_sha256": "45924c8ec30dc888fb2091184471f1389666380ba2689028cdb61d2294284067"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode15.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.7557374835014343,
+    0.880482017993927,
+    0.19081923365592957
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.020598959177732468
+   ],
+   "scale_median": [
+    0.42543613960060117,
+    0.2664022893255023,
+    0.6034325040149674
+   ],
+   "output_sha256": "91101f411995ad765f3df61c6b2c9de075235621a0cb9fba8889a3308e3eb78e"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode16.scale.pt",
+   "views": 282,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0,
+    0.8336420655250549,
+    0.3143784701824188
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0010049589909613132
+   ],
+   "scale_median": [
+    0.893543255858077,
+    0.2974294350094957,
+    0.60518059428742
+   ],
+   "output_sha256": "fa50af225c826f142b443f30086720c8639e0e9e4f236fb0e8743eaa4628b7aa"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode17.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.374448299407959,
+    0.5479872822761536,
+    0.1800229549407959
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6243748817215335,
+    0.25716102924815787,
+    0.46167973747340896
+   ],
+   "output_sha256": "a1824bae88517d8e4077870b9bd1275b8733d0f7b1b09e41ad878ae9abe546b0"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode18.scale.pt",
+   "views": 282,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5042384266853333,
+    0.9279451966285706,
+    0.14546985924243927
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.007056876085698605
+   ],
+   "scale_median": [
+    0.5569445737076113,
+    0.25177985758426624,
+    0.610037330810989
+   ],
+   "output_sha256": "a950ca729f16a0729477b75984ff08481ffa9d2d5278f8aa6f98b0bac38fceeb"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode19.scale.pt",
+   "views": 285,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.07971080392599106,
+    0.40435361862182617,
+    0.9140592217445374
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    7.12719265720807e-05,
+    0.0
+   ],
+   "scale_median": [
+    0.6524328602498953,
+    0.2978239289964131,
+    0.19017412141826137
+   ],
+   "output_sha256": "a636570729b2e1556797acd9dad853a912786a22eca7f4e07b967159803b2bd1"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode2.scale.pt",
+   "views": 276,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5233682990074158,
+    0.9374403953552246,
+    0.041074078530073166
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.4938817522213835,
+    0.24580945845606045,
+    0.6115718309597489
+   ],
+   "output_sha256": "5dad0015cbc607531b9cf7159b3c8ee44646a2b35b2af2ded2cebe3dd9503d31"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode20.scale.pt",
+   "views": 282,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.1436711847782135,
+    0.15736909210681915,
+    0.9909604787826538
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6134410466533613,
+    0.37348324094873536,
+    0.22663321196539898
+   ],
+   "output_sha256": "f93f666c7b620ee2f6e22b40032e8f1763c2833812ba7b6b392090ef4353ae53"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode21.scale.pt",
+   "views": 288,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.5344448685646057,
+    0.7101296782493591,
+    0.5369329452514648
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.011653374880552292
+   ],
+   "scale_median": [
+    0.4661047981691629,
+    0.34272024043197913,
+    0.4339810699775118
+   ],
+   "output_sha256": "cb9826137bc37e2a6ccc49410c1ad68010aa5913c65ddc35a3a28ad1de6a274f"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode22.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.10914317518472672,
+    0.4233613908290863,
+    0.019333118572831154
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6478877212947814,
+    0.2404120799511462,
+    0.5613429181362322
+   ],
+   "output_sha256": "198c2787a95d63d531329940b822e625c4544e464c38be0108b0f43d19d1f482"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode23.scale.pt",
+   "views": 288,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.9761325120925903,
+    0.9160568714141846,
+    0.24924099445343018
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.014325222000479698
+   ],
+   "scale_median": [
+    0.34055214882835294,
+    0.24728761761739787,
+    0.5021232354431593
+   ],
+   "output_sha256": "2f59ad6a54ee645dc7c1e4c4f34e25d6249e6078a6d0260bb41b9fc3f2542aa5"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode24.scale.pt",
+   "views": 369,
+   "fallback": 26,
+   "over_1p5m_raw": [
+    0.7834929823875427,
+    0.9508574604988098,
+    0.32334285974502563
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.10853108018636703
+   ],
+   "scale_median": [
+    0.3901550872317607,
+    0.24241776584065594,
+    0.4898832452305779
+   ],
+   "output_sha256": "2ca05263f6fb8e19e75371f24ec5aeac7fb7e3fe25139509aba8f60fb62bc77a"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode25.scale.pt",
+   "views": 285,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.06658922880887985,
+    0.25180426239967346,
+    0.5221362113952637
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.005857182200998068
+   ],
+   "scale_median": [
+    0.6793030149586601,
+    0.45669092199662586,
+    0.40236726293972697
+   ],
+   "output_sha256": "6f8b4cbc5d99cd834ecdc3c60eb8c5de3b24d1f445ee34396c674ee4b95dd983"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode26.scale.pt",
+   "views": 285,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3514115810394287,
+    0.4321821630001068,
+    0.9316009879112244
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.5861450434243641,
+    0.24664675389310045,
+    0.34432487200930234
+   ],
+   "output_sha256": "22aeb3786dbf606dce973956891da473e8527d3d28cb9edb9571547fcfde32df"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode27.scale.pt",
+   "views": 300,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.1271074265241623,
+    0.5533899664878845,
+    0.5498208403587341
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.016557030379772186,
+    0.0
+   ],
+   "scale_median": [
+    0.6665439107446481,
+    0.368138052815021,
+    0.3824270785355366
+   ],
+   "output_sha256": "2d22dfec0ce9bfa36c7ccfef8528d548e0096f284ca27bddff11d6cfac700274"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode28.scale.pt",
+   "views": 312,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.9544302225112915,
+    0.8898828029632568,
+    0.21739621460437775
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.003688276279717684
+   ],
+   "scale_median": [
+    0.3764631172005036,
+    0.27635100409375996,
+    0.6390322834201738
+   ],
+   "output_sha256": "9ba42ac2a4ac94c7ba5991ace286924386d8b1def0b83428f841ef4a46c89bd8"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode29.scale.pt",
+   "views": 279,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.32039874792099,
+    0.44200071692466736,
+    0.5084854960441589
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.7639667006193129,
+    0.27947952150982547,
+    0.39236034468319597
+   ],
+   "output_sha256": "a7d47770258192ed732a362b37def53371c84456bd0d459930aeb05e1de70939"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode3.scale.pt",
+   "views": 300,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.1635621041059494,
+    0.5206131339073181,
+    0.17369231581687927
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.02831549569964409,
+    0.0
+   ],
+   "scale_median": [
+    0.6163057184188554,
+    0.3948793399985926,
+    0.47910771584586126
+   ],
+   "output_sha256": "c4c26c037399e6be784ba99e28d4d8284b8a61e42ad421187db1b1c0cb4c0fc7"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode30.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4395735263824463,
+    0.37533625960350037,
+    0.9883641004562378
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.002563493326306343,
+    0.0
+   ],
+   "scale_median": [
+    0.6200971587419496,
+    0.2191705686624099,
+    0.2383101913759931
+   ],
+   "output_sha256": "83eb0043b63fe93172953e344579aaa7169eb6ef6e33e9ee9bb42939a2779849"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode31.scale.pt",
+   "views": 294,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2285209447145462,
+    0.6687666177749634,
+    0.46542927622795105
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0011033163173124194
+   ],
+   "scale_median": [
+    0.6022262277588613,
+    0.33805040573049816,
+    0.44153475680692245
+   ],
+   "output_sha256": "1ce2d089b3628d6dc0bdb6c7629979e40bd6d141b9471aa53d9b0e146b91ab94"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode32.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.10408049076795578,
+    0.716474711894989,
+    0.37653714418411255
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.008450521156191826
+   ],
+   "scale_median": [
+    0.6311070414956019,
+    0.33255989694264504,
+    0.5563972719245402
+   ],
+   "output_sha256": "6377c7c5de3d5d6273378d284c895caa7ad23ddb731c539f9658acb53e1deb23"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode33.scale.pt",
+   "views": 273,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4496590197086334,
+    0.953891932964325,
+    0.498417466878891
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.044358689337968826
+   ],
+   "scale_median": [
+    0.5081920712332897,
+    0.23690570816147732,
+    0.3766385185724007
+   ],
+   "output_sha256": "28ea69b3892983addc62f7a05c0361d77f16a64d58accbf0743fb3df90b85e5a"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode34.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.17924492061138153,
+    0.43611884117126465,
+    0.9878404140472412
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.02616221085190773,
+    0.0
+   ],
+   "scale_median": [
+    0.5877268033085126,
+    0.4168212778621057,
+    0.21796361585248575
+   ],
+   "output_sha256": "2300878ada6baa948adfdc02cb28397272c93547c8c9ca53afe624ff679aa413"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode35.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.32068607211112976,
+    0.403746634721756,
+    0.9907851219177246
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.014020887203514576,
+    0.0
+   ],
+   "scale_median": [
+    0.5403774522998015,
+    0.42937415128375866,
+    0.24002144165938152
+   ],
+   "output_sha256": "4e1b21df6ddcb88b8082ec6d059c741e4768b0f924528916cc86fd471f013a83"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode36.scale.pt",
+   "views": 279,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0839502140879631,
+    0.911754310131073,
+    0.061696067452430725
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.710744856628331,
+    0.2518352843249008,
+    0.6609275977037212
+   ],
+   "output_sha256": "bf5476b68da297efe67cd28aad4945d98a46901419883d9264393f445ad79e94"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode37.scale.pt",
+   "views": 288,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3838260769844055,
+    0.37333089113235474,
+    0.9877091646194458
+   ],
+   "over_1p5m_scaled": [
+    0.0011014811461791396,
+    0.008031683973968029,
+    0.0
+   ],
+   "scale_median": [
+    0.47856923357454084,
+    0.48853910986445864,
+    0.2678553235905302
+   ],
+   "output_sha256": "d00d9e6c8bbbd0b32ba82782cd530b87877bd210b4c8ce643c5b14a1233cefdf"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode38.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.19087521731853485,
+    0.4123324751853943,
+    0.9880442023277283
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0007302405429072678,
+    0.0
+   ],
+   "scale_median": [
+    0.5649900722872399,
+    0.4559235407794839,
+    0.2750043824537807
+   ],
+   "output_sha256": "d309235945e222031fe63351718cf927e522e9c2f796ad81b47ccd9ef264f688"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode39.scale.pt",
+   "views": 318,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.35606956481933594,
+    0.9527133703231812,
+    0.19763267040252686
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.018643254414200783
+   ],
+   "scale_median": [
+    0.5372463593774219,
+    0.235663108519754,
+    0.6611929501134521
+   ],
+   "output_sha256": "d7287b77d184ac092ab51c8134fc2c55a3c28e3d58cd391b18f131b3da1516d8"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode4.scale.pt",
+   "views": 282,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3479653000831604,
+    0.8388404250144958,
+    0.5330626368522644
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.000907579786144197
+   ],
+   "scale_median": [
+    0.5216646246905666,
+    0.28640103221281465,
+    0.33914922029621075
+   ],
+   "output_sha256": "209720ba9bcd29bb851dfc89b0fd0b861a0a7a7685795978b2e7ba11e75f41d2"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode40.scale.pt",
+   "views": 294,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.0031074618455022573,
+    0.7849403619766235,
+    0.3108060956001282
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0028571428265422583
+   ],
+   "scale_median": [
+    0.7214258788569358,
+    0.28902796271276876,
+    0.5923566027373691
+   ],
+   "output_sha256": "0bf8e17c7c71f07f656304b87bd7bfd1add0b0924155895ce336c304d08f80c7"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode41.scale.pt",
+   "views": 282,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.37444648146629333,
+    0.8903105854988098,
+    0.27738460898399353
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0074218749068677425
+   ],
+   "scale_median": [
+    0.5625924258739214,
+    0.2769224186010776,
+    0.5109071899003498
+   ],
+   "output_sha256": "41a9d0c436fd24bad0ca511a077c220ce41f890f6549d13cd77fe25b2be87d9c"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode42.scale.pt",
+   "views": 342,
+   "fallback": 21,
+   "over_1p5m_raw": [
+    0.22558468580245972,
+    0.3267935514450073,
+    0.9239900708198547
+   ],
+   "over_1p5m_scaled": [
+    0.0012912326492369175,
+    0.09237892925739288,
+    0.0
+   ],
+   "scale_median": [
+    0.6018107138783273,
+    0.5762236815675518,
+    0.3590521510054643
+   ],
+   "output_sha256": "5bfba3f5333b87e0aa96a3c214b483b2049ef53b5865b899451977c3fa4404f3"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode43.scale.pt",
+   "views": 306,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.4548816680908203,
+    0.7728796601295471,
+    0.5123246312141418
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.027701949700713158
+   ],
+   "scale_median": [
+    0.48477743295670844,
+    0.27312444148640314,
+    0.3033165175315006
+   ],
+   "output_sha256": "abdb376b7d2b6b29b975312eea4ecb8619bd9fb133ee8a3360cd1cf48fb754d2"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode44.scale.pt",
+   "views": 294,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.45884791016578674,
+    0.8738049864768982,
+    0.44816553592681885
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.00023743091151118279
+   ],
+   "scale_median": [
+    0.5308940957664551,
+    0.26484877446656563,
+    0.45161565743853
+   ],
+   "output_sha256": "22c1eee01519d886fe0d201f057d0339b5c62f93d1a1b344b44ec587645686bb"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode45.scale.pt",
+   "views": 282,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.33825549483299255,
+    0.9035055041313171,
+    0.10017065703868866
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6345929667668557,
+    0.28459795032073143,
+    0.6164202842639485
+   ],
+   "output_sha256": "8c6fbdce1f26a09e2e8be491ca25db693fdb3baa7840cbfadec3bae832aebc8e"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode46.scale.pt",
+   "views": 285,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.11837869882583618,
+    0.36982840299606323,
+    0.6973752975463867
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.003086622804403305,
+    0.0
+   ],
+   "scale_median": [
+    0.6725724738610621,
+    0.5270426689641207,
+    0.3330485689789649
+   ],
+   "output_sha256": "29e37006ec2ab70cb246d51312740ffe5c9cf01b9c85dd123644511200295379"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode47.scale.pt",
+   "views": 279,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.18260276317596436,
+    0.36671245098114014,
+    0.9928557872772217
+   ],
+   "over_1p5m_scaled": [
+    2.8001792884424503e-07,
+    0.0095929941162467,
+    0.0
+   ],
+   "scale_median": [
+    0.6031594682297744,
+    0.4161425005460802,
+    0.20899334689498822
+   ],
+   "output_sha256": "4264a9ab75124f4a64e99dc8b3b1c8cb3c31206e048083528046954a74bc78f3"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode48.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.2843889594078064,
+    0.5073226690292358,
+    0.13136973977088928
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.007971568964421749,
+    0.0
+   ],
+   "scale_median": [
+    0.615574620825901,
+    0.3051312831631481,
+    0.4719789919078959
+   ],
+   "output_sha256": "8fe3b0d553053e712442548fda17409aaf8c2aa11765af43977725b17cf42339"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode49.scale.pt",
+   "views": 285,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.6064431071281433,
+    0.9409409165382385,
+    0.48535963892936707
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.026037966832518578
+   ],
+   "scale_median": [
+    0.4593741623888711,
+    0.2179515440124879,
+    0.34703394298824713
+   ],
+   "output_sha256": "cc7ee730432afbb0c90d2498d6f1186cbe75af762d0192b44b1107c59ad3e78f"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode5.scale.pt",
+   "views": 297,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.16220973432064056,
+    0.5064098238945007,
+    0.7541072368621826
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.6462965138456254,
+    0.29926605680241064,
+    0.270694093384806
+   ],
+   "output_sha256": "9d7f90bd5a6e69c2ae2237663ea12aa07e3ce08c9dc07cbcc62e2b96a4254c64"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode6.scale.pt",
+   "views": 324,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.017010875046253204,
+    0.541989266872406,
+    0.9395304322242737
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "scale_median": [
+    0.8796098754285082,
+    0.24148672655181894,
+    0.29608834393429645
+   ],
+   "output_sha256": "8d0a2ed77e49a70c65576ee27b36d331f28df6990b503234bb784ca1848c1fe5"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode7.scale.pt",
+   "views": 369,
+   "fallback": 27,
+   "over_1p5m_raw": [
+    0.04556688293814659,
+    0.3749689757823944,
+    0.9882683157920837
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.09797478467226028,
+    0.0
+   ],
+   "scale_median": [
+    0.7746190085446923,
+    0.3951580084652832,
+    0.23896216636737194
+   ],
+   "output_sha256": "f5fd9dce057d827a54f1114f1ddc28d5b2defae6b1b3a2823407d9ce58dfd14b"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode8.scale.pt",
+   "views": 294,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.3403780162334442,
+    0.21946972608566284,
+    0.9856478571891785
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.023735251277685165,
+    0.0
+   ],
+   "scale_median": [
+    0.5262845601921409,
+    0.5351329204170224,
+    0.27637056600785453
+   ],
+   "output_sha256": "97274ccabba4de699ec5631869f997ca4cb7962ff6c721edd15dbc1e9354a41c"
+  },
+  {
+   "task": "turn_switch",
+   "episode": "episode9.scale.pt",
+   "views": 291,
+   "fallback": 0,
+   "over_1p5m_raw": [
+    0.25435057282447815,
+    0.8865492343902588,
+    0.2086925506591797
+   ],
+   "over_1p5m_scaled": [
+    0.0,
+    0.0,
+    0.00976898055523634
+   ],
+   "scale_median": [
+    0.6196823149019404,
+    0.26388283533343365,
+    0.6756254120054374
+   ],
+   "output_sha256": "41e28478d02bfc6e2b0039c5730e68b0796c277df2a5d66bd483db03c7a629ad"
+  }
+ ]
+}

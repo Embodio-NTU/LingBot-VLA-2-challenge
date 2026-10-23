@@ -20,6 +20,8 @@ from s1_optim import MasterOptimizer
 
 GLOBAL_BATCH = 1024
 FORMAT = 's1_elastic_v1'
+# Multi-node data parallel: every rank still owns >= 8 of the 1024 windows.
+MAX_WORLD = 128
 
 
 def local_rng():
@@ -109,8 +111,8 @@ class GlobalSampler:
 
 
 def partition_update(positions, rank, world, microbatch=8):
-    if len(positions) != GLOBAL_BATCH or not 1 <= world <= 8 or not 0 <= rank < world:
-        raise ValueError('Require 1024 samples and 1..8 ranks')
+    if len(positions) != GLOBAL_BATCH or not 1 <= world <= MAX_WORLD or not 0 <= rank < world:
+        raise ValueError(f'Require 1024 samples and 1..{MAX_WORLD} ranks')
     if microbatch not in (1, 4, 8):
         raise ValueError('Only validated microbatch sizes 1/4/8')
     local = positions[rank::world]
@@ -175,7 +177,7 @@ class CheckpointStore:
         return sha256(path)
 
     def begin(self, step, world):
-        if step < 0 or (step and step % 5) or not 1 <= world <= 8:
+        if step < 0 or (step and step % 5) or not 1 <= world <= MAX_WORLD:
             raise ValueError('Only update0 or five-update checkpoints')
         pending = self.root / f'.pending_{step:08d}_{uuid.uuid4().hex}'
         pending.mkdir()
@@ -282,8 +284,16 @@ def save_distributed(store, optim, sampler):
             raise ValueError('Sampler/update disagreement')
         store.write(path, 'state.pt', {'optim': optim.state_dict(), 'sampler': sampler.state_dict(),
                                       'augmentation': 'per-global-ordinal-v1'})
-    rng = local_rng()
-    store.write(path, f'rng_{rank}.pt', rng)
+    # Rank0 writes every rank's RNG file: across nodes, ranks can run under
+    # different UIDs on the shared run root, so only one writer owns checkpoints.
+    rngs = [None] * world
+    if dist.is_initialized():
+        dist.gather_object(local_rng(), rngs if rank == 0 else None, dst=0)
+    else:
+        rngs[0] = local_rng()
+    if rank == 0:
+        for r, rng in enumerate(rngs):
+            store.write(path, f'rng_{r}.pt', rng)
     if dist.is_initialized():
         dist.barrier()
     committed = None

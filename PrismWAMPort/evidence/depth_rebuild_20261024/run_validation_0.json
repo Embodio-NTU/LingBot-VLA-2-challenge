@@ -1,0 +1,4741 @@
+{
+  "ranks": [
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "adjust_bottle",
+            18,
+            72
+          ],
+          "losses": [
+            0.15375298261642456,
+            0.00100081623531878
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "adjust_bottle",
+            18,
+            72
+          ],
+          "losses": [
+            0.15375298261642456,
+            0.00100081623531878
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "adjust_bottle",
+            18,
+            72
+          ],
+          "losses": [
+            0.15471678972244263,
+            0.001066837809048593
+          ],
+          "star_deviation": [
+            0.000978964613750577,
+            5.6298449635505676e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "adjust_bottle",
+            18,
+            72
+          ],
+          "losses": [
+            0.15471678972244263,
+            0.001066837809048593
+          ],
+          "star_deviation": [
+            0.000978964613750577,
+            5.6298449635505676e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_burger_fries",
+            12,
+            122
+          ],
+          "losses": [
+            0.028032919391989708,
+            0.00012559590686578304
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_burger_fries",
+            12,
+            122
+          ],
+          "losses": [
+            0.028032919391989708,
+            0.00012559590686578304
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_burger_fries",
+            12,
+            122
+          ],
+          "losses": [
+            0.027878686785697937,
+            0.00013815217243973166
+          ],
+          "star_deviation": [
+            9.343824058305472e-05,
+            1.3211210898589343e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_burger_fries",
+            12,
+            122
+          ],
+          "losses": [
+            0.027878686785697937,
+            0.00013815217243973166
+          ],
+          "star_deviation": [
+            9.343824058305472e-05,
+            1.3211210898589343e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stamp_seal",
+            33,
+            70
+          ],
+          "losses": [
+            0.32260411977767944,
+            0.003523913910612464
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stamp_seal",
+            33,
+            70
+          ],
+          "losses": [
+            0.32260411977767944,
+            0.003523913910612464
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stamp_seal",
+            33,
+            70
+          ],
+          "losses": [
+            0.3198186755180359,
+            0.0037533575668931007
+          ],
+          "star_deviation": [
+            0.0005281526828184724,
+            0.00010312229278497398
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stamp_seal",
+            33,
+            70
+          ],
+          "losses": [
+            0.3198186755180359,
+            0.0037533575668931007
+          ],
+          "star_deviation": [
+            0.0005281526828184724,
+            0.00010312229278497398
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 3,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "adjust_bottle",
+            18,
+            72
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "adjust_bottle",
+            18,
+            72
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_burger_fries",
+            12,
+            122
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_burger_fries",
+            12,
+            122
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stamp_seal",
+            33,
+            70
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stamp_seal",
+            33,
+            70
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "beat_block_hammer",
+            33,
+            56
+          ],
+          "losses": [
+            0.09994148463010788,
+            0.00020294896967243403
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "beat_block_hammer",
+            33,
+            56
+          ],
+          "losses": [
+            0.09994148463010788,
+            0.00020294896967243403
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "beat_block_hammer",
+            33,
+            56
+          ],
+          "losses": [
+            0.09921324998140335,
+            0.0002015082718571648
+          ],
+          "star_deviation": [
+            0.00022138142958283424,
+            1.1283529602224007e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "beat_block_hammer",
+            33,
+            56
+          ],
+          "losses": [
+            0.09921324998140335,
+            0.0002015082718571648
+          ],
+          "star_deviation": [
+            0.00022138142958283424,
+            1.1283529602224007e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_can_basket",
+            1,
+            133
+          ],
+          "losses": [
+            0.11313794553279877,
+            0.0013811977114528418
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_can_basket",
+            1,
+            133
+          ],
+          "losses": [
+            0.11313794553279877,
+            0.0013811977114528418
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_can_basket",
+            1,
+            133
+          ],
+          "losses": [
+            0.1126253753900528,
+            0.0013791084056720138
+          ],
+          "star_deviation": [
+            0.00014938475214876235,
+            1.4196144547895528e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_can_basket",
+            1,
+            133
+          ],
+          "losses": [
+            0.1126253753900528,
+            0.0013791084056720138
+          ],
+          "star_deviation": [
+            0.00014938475214876235,
+            1.4196144547895528e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "turn_switch",
+            11,
+            50
+          ],
+          "losses": [
+            0.7075253129005432,
+            0.001306920195929706
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "turn_switch",
+            11,
+            50
+          ],
+          "losses": [
+            0.7075253129005432,
+            0.001306920195929706
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "turn_switch",
+            11,
+            50
+          ],
+          "losses": [
+            0.6928345561027527,
+            0.0013361229794099927
+          ],
+          "star_deviation": [
+            0.0007284338935278356,
+            7.828797242837027e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "turn_switch",
+            11,
+            50
+          ],
+          "losses": [
+            0.6928345561027527,
+            0.0013361229794099927
+          ],
+          "star_deviation": [
+            0.0007284338935278356,
+            7.828797242837027e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 3,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "beat_block_hammer",
+            33,
+            56
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "beat_block_hammer",
+            33,
+            56
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_can_basket",
+            1,
+            133
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_can_basket",
+            1,
+            133
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "turn_switch",
+            11,
+            50
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "turn_switch",
+            11,
+            50
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "blocks_ranking_rgb",
+            39,
+            236
+          ],
+          "losses": [
+            0.015643317252397537,
+            0.00010061058128485456
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "blocks_ranking_rgb",
+            39,
+            236
+          ],
+          "losses": [
+            0.015643317252397537,
+            0.00010061058128485456
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "blocks_ranking_rgb",
+            39,
+            236
+          ],
+          "losses": [
+            0.015346125699579716,
+            0.0001036119501804933
+          ],
+          "star_deviation": [
+            3.546235529938713e-05,
+            3.1152990231930744e-06
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "blocks_ranking_rgb",
+            39,
+            236
+          ],
+          "losses": [
+            0.015346125699579716,
+            0.0001036119501804933
+          ],
+          "star_deviation": [
+            3.546235529938713e-05,
+            3.1152990231930744e-06
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_cans_plasticbox",
+            29,
+            146
+          ],
+          "losses": [
+            0.12394019216299057,
+            0.0004616325022652745
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_cans_plasticbox",
+            29,
+            146
+          ],
+          "losses": [
+            0.12394019216299057,
+            0.0004616325022652745
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_cans_plasticbox",
+            29,
+            146
+          ],
+          "losses": [
+            0.12162068486213684,
+            0.0007097315392456949
+          ],
+          "star_deviation": [
+            0.0010424250504001975,
+            0.00017181223665829748
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_cans_plasticbox",
+            29,
+            146
+          ],
+          "losses": [
+            0.12162068486213684,
+            0.0007097315392456949
+          ],
+          "star_deviation": [
+            0.0010424250504001975,
+            0.00017181223665829748
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "blocks_ranking_rgb",
+            39,
+            236
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "blocks_ranking_rgb",
+            39,
+            236
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_cans_plasticbox",
+            29,
+            146
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_cans_plasticbox",
+            29,
+            146
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "blocks_ranking_size",
+            36,
+            234
+          ],
+          "losses": [
+            0.08882483839988708,
+            0.0005910134059377015
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "blocks_ranking_size",
+            36,
+            234
+          ],
+          "losses": [
+            0.08882483839988708,
+            0.0005910134059377015
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "blocks_ranking_size",
+            36,
+            234
+          ],
+          "losses": [
+            0.08836691081523895,
+            0.0006106775254011154
+          ],
+          "star_deviation": [
+            0.0003849752538371831,
+            3.01487380056642e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "blocks_ranking_size",
+            36,
+            234
+          ],
+          "losses": [
+            0.08836691081523895,
+            0.0006106775254011154
+          ],
+          "star_deviation": [
+            0.0003849752538371831,
+            3.01487380056642e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_container_plate",
+            12,
+            77
+          ],
+          "losses": [
+            0.3729671537876129,
+            0.006101422477513552
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_container_plate",
+            12,
+            77
+          ],
+          "losses": [
+            0.3729671537876129,
+            0.006101422477513552
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_container_plate",
+            12,
+            77
+          ],
+          "losses": [
+            0.36140090227127075,
+            0.010194678790867329
+          ],
+          "star_deviation": [
+            0.0023241322487592697,
+            0.0009426805190742016
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_container_plate",
+            12,
+            77
+          ],
+          "losses": [
+            0.36140090227127075,
+            0.010194678790867329
+          ],
+          "star_deviation": [
+            0.0023241322487592697,
+            0.0009426805190742016
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "blocks_ranking_size",
+            36,
+            234
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "blocks_ranking_size",
+            36,
+            234
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_container_plate",
+            12,
+            77
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_container_plate",
+            12,
+            77
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "click_alarmclock",
+            18,
+            44
+          ],
+          "losses": [
+            0.08891092240810394,
+            0.0003295321948826313
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "click_alarmclock",
+            18,
+            44
+          ],
+          "losses": [
+            0.08891092240810394,
+            0.0003295321948826313
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "click_alarmclock",
+            18,
+            44
+          ],
+          "losses": [
+            0.08771302551031113,
+            0.00046393353841267526
+          ],
+          "star_deviation": [
+            0.00036119529977440834,
+            4.044405432068743e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "click_alarmclock",
+            18,
+            44
+          ],
+          "losses": [
+            0.08771302551031113,
+            0.00046393353841267526
+          ],
+          "star_deviation": [
+            0.00036119529977440834,
+            4.044405432068743e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_dual_shoes",
+            1,
+            109
+          ],
+          "losses": [
+            0.05592193454504013,
+            0.002810730831697583
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_dual_shoes",
+            1,
+            109
+          ],
+          "losses": [
+            0.05592193454504013,
+            0.002810730831697583
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_dual_shoes",
+            1,
+            109
+          ],
+          "losses": [
+            0.058786217123270035,
+            0.004936817567795515
+          ],
+          "star_deviation": [
+            0.002959712641313672,
+            0.0005774892633780837
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_dual_shoes",
+            1,
+            109
+          ],
+          "losses": [
+            0.058786217123270035,
+            0.004936817567795515
+          ],
+          "star_deviation": [
+            0.002959712641313672,
+            0.0005774892633780837
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "click_alarmclock",
+            18,
+            44
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "click_alarmclock",
+            18,
+            44
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_dual_shoes",
+            1,
+            109
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_dual_shoes",
+            1,
+            109
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "click_bell",
+            40,
+            42
+          ],
+          "losses": [
+            0.033643268048763275,
+            0.00010694888624129817
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "click_bell",
+            40,
+            42
+          ],
+          "losses": [
+            0.033643268048763275,
+            0.00010694888624129817
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "click_bell",
+            40,
+            42
+          ],
+          "losses": [
+            0.033011432737112045,
+            0.00011264533532084897
+          ],
+          "star_deviation": [
+            0.00018929214274976403,
+            1.2738866644212976e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "click_bell",
+            40,
+            42
+          ],
+          "losses": [
+            0.033011432737112045,
+            0.00011264533532084897
+          ],
+          "star_deviation": [
+            0.00018929214274976403,
+            1.2738866644212976e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_empty_cup",
+            18,
+            90
+          ],
+          "losses": [
+            0.22693593800067902,
+            0.00022649952734354883
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_empty_cup",
+            18,
+            90
+          ],
+          "losses": [
+            0.22693593800067902,
+            0.00022649952734354883
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_empty_cup",
+            18,
+            90
+          ],
+          "losses": [
+            0.2250198870897293,
+            0.00025363906752318144
+          ],
+          "star_deviation": [
+            0.00021590296819340438,
+            3.023810677404981e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_empty_cup",
+            18,
+            90
+          ],
+          "losses": [
+            0.2250198870897293,
+            0.00025363906752318144
+          ],
+          "star_deviation": [
+            0.00021590296819340438,
+            3.023810677404981e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "click_bell",
+            40,
+            42
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "click_bell",
+            40,
+            42
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_empty_cup",
+            18,
+            90
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_empty_cup",
+            18,
+            90
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "dump_bin_bigbin",
+            17,
+            158
+          ],
+          "losses": [
+            0.04715171083807945,
+            0.0003494650300126523
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "dump_bin_bigbin",
+            17,
+            158
+          ],
+          "losses": [
+            0.04715171083807945,
+            0.0003494650300126523
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "dump_bin_bigbin",
+            17,
+            158
+          ],
+          "losses": [
+            0.04742792993783951,
+            0.00034702729317359626
+          ],
+          "star_deviation": [
+            0.00016735339886508882,
+            8.526925739715807e-06
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "dump_bin_bigbin",
+            17,
+            158
+          ],
+          "losses": [
+            0.04742792993783951,
+            0.00034702729317359626
+          ],
+          "star_deviation": [
+            0.00016735339886508882,
+            8.526925739715807e-06
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_fan",
+            44,
+            65
+          ],
+          "losses": [
+            0.21918357908725739,
+            0.007112479768693447
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_fan",
+            44,
+            65
+          ],
+          "losses": [
+            0.21918357908725739,
+            0.007112479768693447
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_fan",
+            44,
+            65
+          ],
+          "losses": [
+            0.22012163698673248,
+            0.0069631552323699
+          ],
+          "star_deviation": [
+            0.0005308130057528615,
+            0.00016135539044626057
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_fan",
+            44,
+            65
+          ],
+          "losses": [
+            0.22012163698673248,
+            0.0069631552323699
+          ],
+          "star_deviation": [
+            0.0005308130057528615,
+            0.00016135539044626057
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "dump_bin_bigbin",
+            17,
+            158
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "dump_bin_bigbin",
+            17,
+            158
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_fan",
+            44,
+            65
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_fan",
+            44,
+            65
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "grab_roller",
+            9,
+            50
+          ],
+          "losses": [
+            0.07826970517635345,
+            0.0035224261227995157
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "grab_roller",
+            9,
+            50
+          ],
+          "losses": [
+            0.07826970517635345,
+            0.0035224261227995157
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "grab_roller",
+            9,
+            50
+          ],
+          "losses": [
+            0.07848596572875977,
+            0.0037267839070409536
+          ],
+          "star_deviation": [
+            0.00020892368047498167,
+            3.485205888864584e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "grab_roller",
+            9,
+            50
+          ],
+          "losses": [
+            0.07848596572875977,
+            0.0037267839070409536
+          ],
+          "star_deviation": [
+            0.00020892368047498167,
+            3.485205888864584e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_mouse_pad",
+            0,
+            77
+          ],
+          "losses": [
+            0.0264133270829916,
+            0.03583718091249466
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_mouse_pad",
+            0,
+            77
+          ],
+          "losses": [
+            0.0264133270829916,
+            0.03583718091249466
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_mouse_pad",
+            0,
+            77
+          ],
+          "losses": [
+            0.025670550763607025,
+            0.03800855949521065
+          ],
+          "star_deviation": [
+            0.0006512703839689493,
+            5.7648459915071726e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_mouse_pad",
+            0,
+            77
+          ],
+          "losses": [
+            0.025670550763607025,
+            0.03800855949521065
+          ],
+          "star_deviation": [
+            0.0006512703839689493,
+            5.7648459915071726e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "grab_roller",
+            9,
+            50
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "grab_roller",
+            9,
+            50
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_mouse_pad",
+            0,
+            77
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_mouse_pad",
+            0,
+            77
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "handover_block",
+            32,
+            143
+          ],
+          "losses": [
+            0.2884170711040497,
+            0.014362168498337269
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "handover_block",
+            32,
+            143
+          ],
+          "losses": [
+            0.2884170711040497,
+            0.014362168498337269
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "handover_block",
+            32,
+            143
+          ],
+          "losses": [
+            0.282123327255249,
+            0.015450267121195793
+          ],
+          "star_deviation": [
+            0.0008225262863561511,
+            0.00011035477655241266
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "handover_block",
+            32,
+            143
+          ],
+          "losses": [
+            0.282123327255249,
+            0.015450267121195793
+          ],
+          "star_deviation": [
+            0.0008225262863561511,
+            0.00011035477655241266
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_object_basket",
+            41,
+            124
+          ],
+          "losses": [
+            0.1432376205921173,
+            0.005159410648047924
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_object_basket",
+            41,
+            124
+          ],
+          "losses": [
+            0.1432376205921173,
+            0.005159410648047924
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_object_basket",
+            41,
+            124
+          ],
+          "losses": [
+            0.13183356821537018,
+            0.004627849441021681
+          ],
+          "star_deviation": [
+            0.001827362459152937,
+            8.042965055210516e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_object_basket",
+            41,
+            124
+          ],
+          "losses": [
+            0.13183356821537018,
+            0.004627849441021681
+          ],
+          "star_deviation": [
+            0.001827362459152937,
+            8.042965055210516e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "handover_block",
+            32,
+            143
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "handover_block",
+            32,
+            143
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_object_basket",
+            41,
+            124
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_object_basket",
+            41,
+            124
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "handover_mic",
+            47,
+            112
+          ],
+          "losses": [
+            0.012621855363249779,
+            0.0008091859635896981
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "handover_mic",
+            47,
+            112
+          ],
+          "losses": [
+            0.012621855363249779,
+            0.0008091859635896981
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "handover_mic",
+            47,
+            112
+          ],
+          "losses": [
+            0.011966408230364323,
+            0.00025124094099737704
+          ],
+          "star_deviation": [
+            0.00027401160332374275,
+            0.0001847555977292359
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "handover_mic",
+            47,
+            112
+          ],
+          "losses": [
+            0.011966408230364323,
+            0.00025124094099737704
+          ],
+          "star_deviation": [
+            0.00027401160332374275,
+            0.0001847555977292359
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_object_scale",
+            22,
+            70
+          ],
+          "losses": [
+            0.16269126534461975,
+            0.014582901261746883
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_object_scale",
+            22,
+            70
+          ],
+          "losses": [
+            0.16269126534461975,
+            0.014582901261746883
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_object_scale",
+            22,
+            70
+          ],
+          "losses": [
+            0.16305606067180634,
+            0.016011880710721016
+          ],
+          "star_deviation": [
+            0.0005683092749677598,
+            0.0002347015542909503
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_object_scale",
+            22,
+            70
+          ],
+          "losses": [
+            0.16305606067180634,
+            0.016011880710721016
+          ],
+          "star_deviation": [
+            0.0005683092749677598,
+            0.0002347015542909503
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "handover_mic",
+            47,
+            112
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "handover_mic",
+            47,
+            112
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_object_scale",
+            22,
+            70
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_object_scale",
+            22,
+            70
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "hanging_mug",
+            7,
+            187
+          ],
+          "losses": [
+            0.4326803982257843,
+            0.003435278544202447
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "hanging_mug",
+            7,
+            187
+          ],
+          "losses": [
+            0.4326803982257843,
+            0.003435278544202447
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "hanging_mug",
+            7,
+            187
+          ],
+          "losses": [
+            0.43461793661117554,
+            0.003443624824285507
+          ],
+          "star_deviation": [
+            0.00042896447121165693,
+            5.7096836826531217e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "hanging_mug",
+            7,
+            187
+          ],
+          "losses": [
+            0.43461793661117554,
+            0.003443624824285507
+          ],
+          "star_deviation": [
+            0.00042896447121165693,
+            5.7096836826531217e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_object_stand",
+            34,
+            70
+          ],
+          "losses": [
+            0.22377853095531464,
+            0.0006905090995132923
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_object_stand",
+            34,
+            70
+          ],
+          "losses": [
+            0.22377853095531464,
+            0.0006905090995132923
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_object_stand",
+            34,
+            70
+          ],
+          "losses": [
+            0.22243696451187134,
+            0.0008058870444074273
+          ],
+          "star_deviation": [
+            0.0004080426588188857,
+            4.7198958782246336e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_object_stand",
+            34,
+            70
+          ],
+          "losses": [
+            0.22243696451187134,
+            0.0008058870444074273
+          ],
+          "star_deviation": [
+            0.0004080426588188857,
+            4.7198958782246336e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "hanging_mug",
+            7,
+            187
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "hanging_mug",
+            7,
+            187
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_object_stand",
+            34,
+            70
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_object_stand",
+            34,
+            70
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "lift_pot",
+            13,
+            56
+          ],
+          "losses": [
+            0.1705906093120575,
+            0.0031957500614225864
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "lift_pot",
+            13,
+            56
+          ],
+          "losses": [
+            0.1705906093120575,
+            0.0031957500614225864
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "lift_pot",
+            13,
+            56
+          ],
+          "losses": [
+            0.16951175034046173,
+            0.0033592619001865387
+          ],
+          "star_deviation": [
+            0.0005375692853704095,
+            8.86900452314876e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "lift_pot",
+            13,
+            56
+          ],
+          "losses": [
+            0.16951175034046173,
+            0.0033592619001865387
+          ],
+          "star_deviation": [
+            0.0005375692853704095,
+            8.86900452314876e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_phone_stand",
+            9,
+            63
+          ],
+          "losses": [
+            0.12332184612751007,
+            0.00019296249956823885
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_phone_stand",
+            9,
+            63
+          ],
+          "losses": [
+            0.12332184612751007,
+            0.00019296249956823885
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_phone_stand",
+            9,
+            63
+          ],
+          "losses": [
+            0.12284044176340103,
+            0.00026485088164918125
+          ],
+          "star_deviation": [
+            0.00013418542221188545,
+            2.873061748687178e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_phone_stand",
+            9,
+            63
+          ],
+          "losses": [
+            0.12284044176340103,
+            0.00026485088164918125
+          ],
+          "star_deviation": [
+            0.00013418542221188545,
+            2.873061748687178e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "lift_pot",
+            13,
+            56
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "lift_pot",
+            13,
+            56
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_phone_stand",
+            9,
+            63
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_phone_stand",
+            9,
+            63
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_can_pot",
+            28,
+            73
+          ],
+          "losses": [
+            0.059443067759275436,
+            0.0004525154363363981
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_can_pot",
+            28,
+            73
+          ],
+          "losses": [
+            0.059443067759275436,
+            0.0004525154363363981
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_can_pot",
+            28,
+            73
+          ],
+          "losses": [
+            0.0584583543241024,
+            0.00041150645120069385
+          ],
+          "star_deviation": [
+            0.00024873577058315277,
+            3.348673999425955e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_can_pot",
+            28,
+            73
+          ],
+          "losses": [
+            0.0584583543241024,
+            0.00041150645120069385
+          ],
+          "star_deviation": [
+            0.00024873577058315277,
+            3.348673999425955e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_shoe",
+            28,
+            91
+          ],
+          "losses": [
+            0.21293532848358154,
+            0.005214049480855465
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_shoe",
+            28,
+            91
+          ],
+          "losses": [
+            0.21293532848358154,
+            0.005214049480855465
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_shoe",
+            28,
+            91
+          ],
+          "losses": [
+            0.2109818160533905,
+            0.005336306057870388
+          ],
+          "star_deviation": [
+            0.0009259598446078598,
+            6.853867671452463e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_shoe",
+            28,
+            91
+          ],
+          "losses": [
+            0.2109818160533905,
+            0.005336306057870388
+          ],
+          "star_deviation": [
+            0.0009259598446078598,
+            6.853867671452463e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_can_pot",
+            28,
+            73
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_can_pot",
+            28,
+            73
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_shoe",
+            28,
+            91
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_shoe",
+            28,
+            91
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_pillbottle_pad",
+            38,
+            72
+          ],
+          "losses": [
+            0.00041639836854301393,
+            4.375368916953448e-06
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_pillbottle_pad",
+            38,
+            72
+          ],
+          "losses": [
+            0.00041639836854301393,
+            4.375368916953448e-06
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_pillbottle_pad",
+            38,
+            72
+          ],
+          "losses": [
+            0.00040854388498701155,
+            4.1400071495445445e-06
+          ],
+          "star_deviation": [
+            4.204142896924168e-05,
+            1.8623578625920345e-06
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_pillbottle_pad",
+            38,
+            72
+          ],
+          "losses": [
+            0.00040854388498701155,
+            4.1400071495445445e-06
+          ],
+          "star_deviation": [
+            4.204142896924168e-05,
+            1.8623578625920345e-06
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "press_stapler",
+            45,
+            60
+          ],
+          "losses": [
+            0.24269729852676392,
+            0.001716187922284007
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "press_stapler",
+            45,
+            60
+          ],
+          "losses": [
+            0.24269729852676392,
+            0.001716187922284007
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "press_stapler",
+            45,
+            60
+          ],
+          "losses": [
+            0.24189837276935577,
+            0.0016317262779921293
+          ],
+          "star_deviation": [
+            0.0003444584726821631,
+            5.5648932175245136e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "press_stapler",
+            45,
+            60
+          ],
+          "losses": [
+            0.24189837276935577,
+            0.0016317262779921293
+          ],
+          "star_deviation": [
+            0.0003444584726821631,
+            5.5648932175245136e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_pillbottle_pad",
+            38,
+            72
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_pillbottle_pad",
+            38,
+            72
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "press_stapler",
+            45,
+            60
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "press_stapler",
+            45,
+            60
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_playingcard_away",
+            43,
+            58
+          ],
+          "losses": [
+            0.2610955536365509,
+            0.006103824358433485
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_playingcard_away",
+            43,
+            58
+          ],
+          "losses": [
+            0.2610955536365509,
+            0.006103824358433485
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_playingcard_away",
+            43,
+            58
+          ],
+          "losses": [
+            0.26094359159469604,
+            0.007185212802141905
+          ],
+          "star_deviation": [
+            0.0004523424431681633,
+            0.00014896639913786203
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_playingcard_away",
+            43,
+            58
+          ],
+          "losses": [
+            0.26094359159469604,
+            0.007185212802141905
+          ],
+          "star_deviation": [
+            0.0004523424431681633,
+            0.00014896639913786203
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "put_bottles_dustbin",
+            10,
+            333
+          ],
+          "losses": [
+            0.32311639189720154,
+            0.003702363232150674
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "put_bottles_dustbin",
+            10,
+            333
+          ],
+          "losses": [
+            0.32311639189720154,
+            0.003702363232150674
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "put_bottles_dustbin",
+            10,
+            333
+          ],
+          "losses": [
+            0.3162648379802704,
+            0.004009638447314501
+          ],
+          "star_deviation": [
+            0.0009592557908035815,
+            0.0001429514668416232
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "put_bottles_dustbin",
+            10,
+            333
+          ],
+          "losses": [
+            0.3162648379802704,
+            0.004009638447314501
+          ],
+          "star_deviation": [
+            0.0009592557908035815,
+            0.0001429514668416232
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_playingcard_away",
+            43,
+            58
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_playingcard_away",
+            43,
+            58
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "put_bottles_dustbin",
+            10,
+            333
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "put_bottles_dustbin",
+            10,
+            333
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_stapler_pad",
+            45,
+            82
+          ],
+          "losses": [
+            0.03485788777470589,
+            0.01620999537408352
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "move_stapler_pad",
+            45,
+            82
+          ],
+          "losses": [
+            0.03485788777470589,
+            0.01620999537408352
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_stapler_pad",
+            45,
+            82
+          ],
+          "losses": [
+            0.035033948719501495,
+            0.015245314687490463
+          ],
+          "star_deviation": [
+            0.00011379258648958057,
+            0.0004153992049396038
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "move_stapler_pad",
+            45,
+            82
+          ],
+          "losses": [
+            0.035033948719501495,
+            0.015245314687490463
+          ],
+          "star_deviation": [
+            0.00011379258648958057,
+            0.0004153992049396038
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "put_object_cabinet",
+            19,
+            142
+          ],
+          "losses": [
+            0.3024998605251312,
+            0.022697774693369865
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "put_object_cabinet",
+            19,
+            142
+          ],
+          "losses": [
+            0.3024998605251312,
+            0.022697774693369865
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "put_object_cabinet",
+            19,
+            142
+          ],
+          "losses": [
+            0.2969353199005127,
+            0.023706570267677307
+          ],
+          "star_deviation": [
+            0.0008190262597054243,
+            0.00019396166317164898
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "put_object_cabinet",
+            19,
+            142
+          ],
+          "losses": [
+            0.2969353199005127,
+            0.023706570267677307
+          ],
+          "star_deviation": [
+            0.0008190262597054243,
+            0.00019396166317164898
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_stapler_pad",
+            45,
+            82
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "move_stapler_pad",
+            45,
+            82
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "put_object_cabinet",
+            19,
+            142
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "put_object_cabinet",
+            19,
+            142
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "open_laptop",
+            33,
+            73
+          ],
+          "losses": [
+            0.5687707662582397,
+            0.001968422206118703
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "open_laptop",
+            33,
+            73
+          ],
+          "losses": [
+            0.5687707662582397,
+            0.001968422206118703
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "open_laptop",
+            33,
+            73
+          ],
+          "losses": [
+            0.565317690372467,
+            0.002010967116802931
+          ],
+          "star_deviation": [
+            0.00011216717393836007,
+            1.7825810573413037e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "open_laptop",
+            33,
+            73
+          ],
+          "losses": [
+            0.565317690372467,
+            0.002010967116802931
+          ],
+          "star_deviation": [
+            0.00011216717393836007,
+            1.7825810573413037e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "rotate_qrcode",
+            47,
+            76
+          ],
+          "losses": [
+            0.02409798838198185,
+            0.0019004885107278824
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "rotate_qrcode",
+            47,
+            76
+          ],
+          "losses": [
+            0.02409798838198185,
+            0.0019004885107278824
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "rotate_qrcode",
+            47,
+            76
+          ],
+          "losses": [
+            0.023754773661494255,
+            0.001748236478306353
+          ],
+          "star_deviation": [
+            0.00011367637489456683,
+            1.5439240087289363e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "rotate_qrcode",
+            47,
+            76
+          ],
+          "losses": [
+            0.023754773661494255,
+            0.001748236478306353
+          ],
+          "star_deviation": [
+            0.00011367637489456683,
+            1.5439240087289363e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "open_laptop",
+            33,
+            73
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "open_laptop",
+            33,
+            73
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "rotate_qrcode",
+            47,
+            76
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "rotate_qrcode",
+            47,
+            76
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "open_microwave",
+            30,
+            216
+          ],
+          "losses": [
+            0.057450514286756516,
+            0.0002110274654114619
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "open_microwave",
+            30,
+            216
+          ],
+          "losses": [
+            0.057450514286756516,
+            0.0002110274654114619
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "open_microwave",
+            30,
+            216
+          ],
+          "losses": [
+            0.05692676454782486,
+            0.000210565107408911
+          ],
+          "star_deviation": [
+            6.393312651198357e-05,
+            8.141078069456853e-06
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "open_microwave",
+            30,
+            216
+          ],
+          "losses": [
+            0.05692676454782486,
+            0.000210565107408911
+          ],
+          "star_deviation": [
+            6.393312651198357e-05,
+            8.141078069456853e-06
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "scan_object",
+            17,
+            88
+          ],
+          "losses": [
+            0.29531624913215637,
+            0.017593566328287125
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "scan_object",
+            17,
+            88
+          ],
+          "losses": [
+            0.29531624913215637,
+            0.017593566328287125
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "scan_object",
+            17,
+            88
+          ],
+          "losses": [
+            0.2947373688220978,
+            0.019920142367482185
+          ],
+          "star_deviation": [
+            0.0010469099506735802,
+            0.00015153393906075507
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "scan_object",
+            17,
+            88
+          ],
+          "losses": [
+            0.2947373688220978,
+            0.019920142367482185
+          ],
+          "star_deviation": [
+            0.0010469099506735802,
+            0.00015153393906075507
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "open_microwave",
+            30,
+            216
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "open_microwave",
+            30,
+            216
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "scan_object",
+            17,
+            88
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "scan_object",
+            17,
+            88
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "pick_diverse_bottles",
+            40,
+            62
+          ],
+          "losses": [
+            0.08133137226104736,
+            0.0004257223044987768
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "pick_diverse_bottles",
+            40,
+            62
+          ],
+          "losses": [
+            0.08133137226104736,
+            0.0004257223044987768
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "pick_diverse_bottles",
+            40,
+            62
+          ],
+          "losses": [
+            0.07006185501813889,
+            0.000460055802250281
+          ],
+          "star_deviation": [
+            0.0010055280290544033,
+            1.601080657565035e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "pick_diverse_bottles",
+            40,
+            62
+          ],
+          "losses": [
+            0.07006185501813889,
+            0.000460055802250281
+          ],
+          "star_deviation": [
+            0.0010055280290544033,
+            1.601080657565035e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "shake_bottle",
+            13,
+            129
+          ],
+          "losses": [
+            0.00413654325529933,
+            1.122877438319847e-05
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "shake_bottle",
+            13,
+            129
+          ],
+          "losses": [
+            0.00413654325529933,
+            1.122877438319847e-05
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "shake_bottle",
+            13,
+            129
+          ],
+          "losses": [
+            0.004130630288273096,
+            1.1588469533307943e-05
+          ],
+          "star_deviation": [
+            3.986241608799901e-06,
+            5.039954658059287e-07
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "shake_bottle",
+            13,
+            129
+          ],
+          "losses": [
+            0.004130630288273096,
+            1.1588469533307943e-05
+          ],
+          "star_deviation": [
+            3.986241608799901e-06,
+            5.039954658059287e-07
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "pick_diverse_bottles",
+            40,
+            62
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "pick_diverse_bottles",
+            40,
+            62
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "shake_bottle",
+            13,
+            129
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "shake_bottle",
+            13,
+            129
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "pick_dual_bottles",
+            4,
+            60
+          ],
+          "losses": [
+            0.31144917011260986,
+            0.01999283768236637
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "pick_dual_bottles",
+            4,
+            60
+          ],
+          "losses": [
+            0.31144917011260986,
+            0.01999283768236637
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "pick_dual_bottles",
+            4,
+            60
+          ],
+          "losses": [
+            0.29410287737846375,
+            0.01881723292171955
+          ],
+          "star_deviation": [
+            0.0019245842704549432,
+            0.0002341455256100744
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "pick_dual_bottles",
+            4,
+            60
+          ],
+          "losses": [
+            0.29410287737846375,
+            0.01881723292171955
+          ],
+          "star_deviation": [
+            0.0019245842704549432,
+            0.0002341455256100744
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "shake_bottle_horizontally",
+            19,
+            143
+          ],
+          "losses": [
+            0.22657647728919983,
+            0.001937217777594924
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "shake_bottle_horizontally",
+            19,
+            143
+          ],
+          "losses": [
+            0.22657647728919983,
+            0.001937217777594924
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "shake_bottle_horizontally",
+            19,
+            143
+          ],
+          "losses": [
+            0.22414670884609222,
+            0.0021669904235750437
+          ],
+          "star_deviation": [
+            0.0002977470285259187,
+            6.151220441097394e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "shake_bottle_horizontally",
+            19,
+            143
+          ],
+          "losses": [
+            0.22414670884609222,
+            0.0021669904235750437
+          ],
+          "star_deviation": [
+            0.0002977470285259187,
+            6.151220441097394e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "pick_dual_bottles",
+            4,
+            60
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "pick_dual_bottles",
+            4,
+            60
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "shake_bottle_horizontally",
+            19,
+            143
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "shake_bottle_horizontally",
+            19,
+            143
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_a2b_left",
+            1,
+            75
+          ],
+          "losses": [
+            0.44011276960372925,
+            0.001282117678783834
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_a2b_left",
+            1,
+            75
+          ],
+          "losses": [
+            0.44011276960372925,
+            0.001282117678783834
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_a2b_left",
+            1,
+            75
+          ],
+          "losses": [
+            0.42376208305358887,
+            0.00140372512396425
+          ],
+          "star_deviation": [
+            0.0016120097134262323,
+            6.356346420943737e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_a2b_left",
+            1,
+            75
+          ],
+          "losses": [
+            0.42376208305358887,
+            0.00140372512396425
+          ],
+          "star_deviation": [
+            0.0016120097134262323,
+            6.356346420943737e-05
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_blocks_three",
+            13,
+            229
+          ],
+          "losses": [
+            0.25301986932754517,
+            0.0019058616599068046
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_blocks_three",
+            13,
+            229
+          ],
+          "losses": [
+            0.25301986932754517,
+            0.0019058616599068046
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_blocks_three",
+            13,
+            229
+          ],
+          "losses": [
+            0.25090622901916504,
+            0.00195197609718889
+          ],
+          "star_deviation": [
+            0.00031630272860638797,
+            4.323549001128413e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_blocks_three",
+            13,
+            229
+          ],
+          "losses": [
+            0.25090622901916504,
+            0.00195197609718889
+          ],
+          "star_deviation": [
+            0.00031630272860638797,
+            4.323549001128413e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_a2b_left",
+            1,
+            75
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_a2b_left",
+            1,
+            75
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_blocks_three",
+            13,
+            229
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_blocks_three",
+            13,
+            229
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_a2b_right",
+            35,
+            72
+          ],
+          "losses": [
+            0.00012832882930524647,
+            2.7479161417431897e-06
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_a2b_right",
+            35,
+            72
+          ],
+          "losses": [
+            0.00012832882930524647,
+            2.7479161417431897e-06
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_a2b_right",
+            35,
+            72
+          ],
+          "losses": [
+            0.0001278556155739352,
+            2.6594402697810438e-06
+          ],
+          "star_deviation": [
+            1.436720680203507e-07,
+            1.6254983137287127e-08
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_a2b_right",
+            35,
+            72
+          ],
+          "losses": [
+            0.0001278556155739352,
+            2.6594402697810438e-06
+          ],
+          "star_deviation": [
+            1.436720680203507e-07,
+            1.6254983137287127e-08
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_blocks_two",
+            30,
+            161
+          ],
+          "losses": [
+            0.19499462842941284,
+            0.0011560025159269571
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_blocks_two",
+            30,
+            161
+          ],
+          "losses": [
+            0.19499462842941284,
+            0.0011560025159269571
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_blocks_two",
+            30,
+            161
+          ],
+          "losses": [
+            0.19533154368400574,
+            0.001307984464801848
+          ],
+          "star_deviation": [
+            0.0006795366061851382,
+            5.527509347302839e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_blocks_two",
+            30,
+            161
+          ],
+          "losses": [
+            0.19533154368400574,
+            0.001307984464801848
+          ],
+          "star_deviation": [
+            0.0006795366061851382,
+            5.527509347302839e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_a2b_right",
+            35,
+            72
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_a2b_right",
+            35,
+            72
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_blocks_two",
+            30,
+            161
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_blocks_two",
+            30,
+            161
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_bread_basket",
+            17,
+            117
+          ],
+          "losses": [
+            0.34081903100013733,
+            0.005071825347840786
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_bread_basket",
+            17,
+            117
+          ],
+          "losses": [
+            0.34081903100013733,
+            0.005071825347840786
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_bread_basket",
+            17,
+            117
+          ],
+          "losses": [
+            0.3271811902523041,
+            0.00541404215618968
+          ],
+          "star_deviation": [
+            0.0022988298442214727,
+            0.0001243936421815306
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_bread_basket",
+            17,
+            117
+          ],
+          "losses": [
+            0.3271811902523041,
+            0.00541404215618968
+          ],
+          "star_deviation": [
+            0.0022988298442214727,
+            0.0001243936421815306
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_bowls_three",
+            26,
+            227
+          ],
+          "losses": [
+            0.20088066160678864,
+            0.0008074737852439284
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_bowls_three",
+            26,
+            227
+          ],
+          "losses": [
+            0.20088066160678864,
+            0.0008074737852439284
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_bowls_three",
+            26,
+            227
+          ],
+          "losses": [
+            0.19848927855491638,
+            0.0007944304961711168
+          ],
+          "star_deviation": [
+            0.00035619837581180036,
+            0.00011141565482830629
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_bowls_three",
+            26,
+            227
+          ],
+          "losses": [
+            0.19848927855491638,
+            0.0007944304961711168
+          ],
+          "star_deviation": [
+            0.00035619837581180036,
+            0.00011141565482830629
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_bread_basket",
+            17,
+            117
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_bread_basket",
+            17,
+            117
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_bowls_three",
+            26,
+            227
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_bowls_three",
+            26,
+            227
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    },
+    {
+      "cases": [
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_bread_skillet",
+            23,
+            81
+          ],
+          "losses": [
+            0.3294801115989685,
+            0.009500855579972267
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "place_bread_skillet",
+            23,
+            81
+          ],
+          "losses": [
+            0.3294801115989685,
+            0.009500855579972267
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_bread_skillet",
+            23,
+            81
+          ],
+          "losses": [
+            0.32575082778930664,
+            0.008518276736140251
+          ],
+          "star_deviation": [
+            0.0006242457311600447,
+            0.0001338740112259984
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "place_bread_skillet",
+            23,
+            81
+          ],
+          "losses": [
+            0.32575082778930664,
+            0.008518276736140251
+          ],
+          "star_deviation": [
+            0.0006242457311600447,
+            0.0001338740112259984
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_bowls_two",
+            39,
+            158
+          ],
+          "losses": [
+            0.27749189734458923,
+            0.005355498753488064
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": false,
+          "identity": [
+            "stack_bowls_two",
+            39,
+            158
+          ],
+          "losses": [
+            0.27749189734458923,
+            0.005355498753488064
+          ],
+          "star_deviation": [
+            0.0,
+            0.0
+          ],
+          "vlm_on": false
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_bowls_two",
+            39,
+            158
+          ],
+          "losses": [
+            0.27749061584472656,
+            0.0051389471627771854
+          ],
+          "star_deviation": [
+            0.00043423427268862724,
+            7.309595093829557e-05
+          ],
+          "vlm_on": true
+        },
+        {
+          "clip_dropped": true,
+          "identity": [
+            "stack_bowls_two",
+            39,
+            158
+          ],
+          "losses": [
+            0.27749061584472656,
+            0.0051389471627771854
+          ],
+          "star_deviation": [
+            0.00043423427268862724,
+            7.309595093829557e-05
+          ],
+          "vlm_on": false
+        }
+      ],
+      "gate_effective_min_max": [
+        0.0,
+        0.0
+      ],
+      "heldout_windows": 2,
+      "note": "Fixed one-window-per-task diagnostic, not rollout success or geometric calibration",
+      "paired_vlm_loss_deltas": [
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_bread_skillet",
+            23,
+            81
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "place_bread_skillet",
+            23,
+            81
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": false,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_bowls_two",
+            39,
+            158
+          ]
+        },
+        {
+          "action_loss_off_minus_on": 0.0,
+          "clip_dropped": true,
+          "depth_loss_off_minus_on": 0.0,
+          "identity": [
+            "stack_bowls_two",
+            39,
+            158
+          ]
+        }
+      ],
+      "scientific_auto_stop": false,
+      "star_action_deviation_mean": 0.0
+    }
+  ],
+  "step": 0
+}

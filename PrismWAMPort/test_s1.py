@@ -297,6 +297,9 @@ class LogicTests(unittest.TestCase):
             self.assertTrue(torch.allclose(scaled,torch.from_numpy(depth).float(),rtol=.02))
             item=dataset.get(0,generator(0))
             self.assertEqual(item['depth'].shape,(1,9,384,320))
+            # Without full-file hashing (non-verifying ranks) the scales still load identically.
+            self.assertTrue(torch.equal(CleanWindows(manifest,'train','unused',decode=lambda x,_:x,verify_hashes=False).scale[0],
+                                        dataset.scale[0]))
             # A scale bound to a different depth sidecar is refused.
             payload=torch.load(out,weights_only=True);payload['depth_sha256']='0'*64
             torch.save(payload,out);record['depth_scale_path_sha256']=sha256(out)

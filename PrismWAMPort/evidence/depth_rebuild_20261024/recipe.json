@@ -1,0 +1,21 @@
+{
+  "version": "raw_moge2_mdm_metric_v1",
+  "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
+  "num_tokens": 1200,
+  "batch_size": 16,
+  "resolution_level": 3,
+  "rgb_decoder": "official XPolicyLab legacy helper, no extra channel swap",
+  "input_hw": [
+    240,
+    320
+  ],
+  "intrinsics": "original per-frame normalized K; MDM output point construction only",
+  "fov": "MoGe estimated, unchanged original pipeline",
+  "moge_sha256": "16b8110e86d5dc5a849db120ca96ef3a223fd30b0c9146d1d81db504073da5f6",
+  "mdm_sha256": "d70c5191eab853d436763b35d40ff99d13534b4bcd43e4d02823656968159e5b",
+  "worker_source_sha256": "54116123bedc8621f1481d3ff1775df2df279801a5032382f95b26b8139994f7",
+  "decoder_source_sha256": "e044e627eb2677907e9227eda8458c857208913bd484c5e922b53025010eef0b",
+  "precision": "FP32 parameters, source MoGe FP16 / MDM BF16 autocast, FP16 raw meters on disk",
+  "calibration": "none; raw versioned outputs retained for later optional correction",
+  "ground_truth_depth_used": false
+}

@@ -17,7 +17,7 @@ import torch
 import torch.distributed as dist
 
 from s1_elastic import (CheckpointStore, ElasticOptimizer, GlobalSampler, atomic_json,
-                        load_distributed, partition_update, save_distributed)
+                        load_distributed, partition_update, save_distributed, MAX_WORLD)
 from s1_logic import S1Config, generator, sha256
 from s1_supervisor import WorkerControl
 
@@ -79,12 +79,15 @@ def main():
     a = p.parse_args()
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
         raise RuntimeError('Use the ownership-aware supervisor')
-    rank, world = int(os.environ['LOCAL_RANK']), int(os.environ['WORLD_SIZE'])
-    if not 1 <= world <= 8:
-        raise ValueError('GPU cap is eight')
-    torch.cuda.set_device(rank)
+    # Global rank partitions the batch; the local rank only picks this node's GPU.
+    local, world = int(os.environ['LOCAL_RANK']), int(os.environ['WORLD_SIZE'])
+    rank = int(os.environ.get('RANK', local))
+    if not 1 <= world <= MAX_WORLD:
+        raise ValueError(f'World size cap is {MAX_WORLD}')
+    torch.cuda.set_device(local)
     if world > 1:
-        dist.init_process_group('nccl', timeout=timedelta(minutes=10))
+        # Nodes load the frozen model at different speeds before the first collective.
+        dist.init_process_group('nccl', timeout=timedelta(minutes=10 if world <= 8 else 60))
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
@@ -100,7 +103,7 @@ def main():
     if a.smoke:
         if a.updates > 20:
             raise ValueError('Synthetic GPU smoke is bounded to 20 optimizer updates')
-        model = torch.nn.Linear(4, 2, device=f'cuda:{rank}')
+        model = torch.nn.Linear(4, 2, device=f'cuda:{local}')
         named = dict(model.named_parameters())
         size = 2053
         provenance = {'mode': 'synthetic-GPU-infrastructure-smoke', 'config': config.as_dict(), 'size': size}
@@ -110,9 +113,11 @@ def main():
         from s1_runtime import S1Runtime
         from s1_optim import checked_trainables, frozen_digest
         verify_full_manifest(a.manifest)
-        train = CleanWindows(a.manifest, 'train', str(root / 'reference/robotwin'))
-        val = CleanWindows(a.manifest, 'val', str(root / 'reference/robotwin'))
-        runtime = S1Runtime(root, Path(a.prefix_export), f'cuda:{rank}',
+        # Full-file hashing on every rank would re-read the shared cache once per
+        # rank; rank0 verifies it, all ranks keep the embedded provenance checks.
+        train = CleanWindows(a.manifest, 'train', str(root / 'reference/robotwin'), verify_hashes=rank == 0)
+        val = CleanWindows(a.manifest, 'val', str(root / 'reference/robotwin'), verify_hashes=rank == 0)
+        runtime = S1Runtime(root, Path(a.prefix_export), f'cuda:{local}',
                             optimize_vae_channels_last=config.vae_channels_last, config=config)
         named = checked_trainables(runtime.adapter, runtime.model, runtime.prefix)
         size = len(train)

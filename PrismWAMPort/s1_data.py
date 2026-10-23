@@ -76,7 +76,10 @@ def style_condition(depth, gen):
 
 
 class CleanWindows:
-    def __init__(self, manifest, split, decoder_root, *, allow_uncalibrated=False, decode=None):
+    def __init__(self, manifest, split, decoder_root, *, allow_uncalibrated=False, decode=None, verify_hashes=True):
+        # verify_hashes=False skips only the full-file SHA256 pass (hundreds of GB
+        # on shared storage); one designated rank must keep it on. The embedded
+        # provenance checks below still run everywhere.
         manifest = Path(manifest)
         self.manifest_hash = sha256(manifest)
         metadata = json.loads(manifest.read_text())
@@ -98,14 +101,21 @@ class CleanWindows:
             from prismwam.datasets.xpolicylab_images import decode_rgb_frame
             decode = decode_rgb_frame
         self.decode = decode
+        keys = ('path','instruction_path','depth_path','depth_scale_path')
+        for r in self.records:
+            for key in keys:
+                if key in r: r[key] = str((manifest.parent/r[key]).resolve())
+        if verify_hashes:
+            # Concurrent full-file hashing (hashlib releases the GIL); I/O bound on shared storage.
+            from concurrent.futures import ThreadPoolExecutor
+            files = [(r[key], r[key+'_sha256']) for r in self.records for key in keys if key in r]
+            with ThreadPoolExecutor(16) as pool:
+                for (path, expected), actual in zip(files, pool.map(lambda f: sha256(f[0]), files)):
+                    if actual != expected:
+                        raise ValueError('Input hash mismatch: '+path)
         for i,r in enumerate(self.records):
             if r['phase'] != 'aloha-agilex_clean_50':
                 raise ValueError('Only prescribed clean episodes allowed')
-            for key in ('path','instruction_path','depth_path','depth_scale_path'):
-                if key not in r: continue
-                r[key] = str((manifest.parent/r[key]).resolve())
-                if sha256(r[key]) != r[key+'_sha256']:
-                    raise ValueError('Input hash mismatch: '+r[key])
             sidecar = torch.load(r['depth_path'],weights_only=True,map_location='cpu',mmap=True)
             if sidecar['source_sha256'] != r['path_sha256'] or sidecar['units'] != 'meters':
                 raise ValueError('Depth provenance mismatch')

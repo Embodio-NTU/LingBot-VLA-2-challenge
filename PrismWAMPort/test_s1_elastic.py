@@ -31,9 +31,11 @@ class SamplingTests(unittest.TestCase):
                 self.assertEqual(len(set(i for i, _ in batch)), 1024)
                 self.assertEqual([o for _, o in batch], list(range(step * 1024, (step + 1) * 1024)))
                 consumed.extend(i for i, _ in batch)
-                for world in range(1, 9):
+                for world in (*range(1, 9), 11, 88, 120, 128):  # single node and multi-node
                     flattened = [v for rank in range(world) for mb in partition_update(batch, rank, world) for v in mb]
                     self.assertEqual(sorted(flattened), sorted(batch))
+        with self.assertRaises(ValueError):
+            list(partition_update(batch, 0, 129))
             for offset in range(0, len(consumed) - size + 1, size):
                 self.assertEqual(set(consumed[offset:offset + size]), set(range(size)))
 
@@ -67,7 +69,7 @@ class SamplingTests(unittest.TestCase):
         ((x @ full - y) ** 2).mean().backward()
         expected = full.grad.clone()
         config = S1Config(accumulation=32, microbatch=8, max_grad_norm=100.)
-        for world in range(1, 9):
+        for world in (*range(1, 9), 11, 88):
             grads = []
             for rank in range(world):
                 parameter = torch.nn.Parameter(initial.clone())

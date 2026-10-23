@@ -701,3 +701,9 @@ release零真值核对：24个clean episode上同一视角墙/桌尺度比head�
 用户要求完成诊断6.3的三项。均由S1Config显式开启，默认值与原S1目标一致且不进入as_dict，旧run的provenance、严格续训与评测snapshot校验不变；全开配置为PrismWAMPort/s1_config_fix_b8.json。一、注入加界：k/v两路LoRA增量逐token限制为不超过lora_bound倍冻结投影输出，缩放因子no_grad计算，未超界时与原算术逐位一致；界写入adapter存档并由评测从训练config读取。二、flow_loss新增depth/action权重，修正配置lambda_depth=0，teacher depth只作条件输入。三、原版Star锚点：同一带噪输入与timestep下以predict_noise(vlm_payload=None)的no_grad预测为目标，参考不含训练专用dropout；monitor始终汇报相对Star的偏离，新增star_action_deviation_mean用于选checkpoint。
 
 CPU测试37项通过。a7上未改共享bundle、用真实模型验证：step900 adapter施加lora_bound=1后注入项/原输出中位由29.5–33.1降到0.71–0.79，开门后动作变化由原版Star seed噪声的1.66–3.02倍降到0.23–0.49倍（这是对未加界权重施加界，不等于加界训练结果）。真实S1Runtime冒烟：新adapter无dropout时锚点恰为0；一次反向总损失等于action项加锚点项、depth项不计入，四类参数梯度有限非零，mb1峰值71.4GiB；step900在同一窗口相对Star的action偏离由0.090–0.441降到0.0004–0.0016。尚未按fix配置重训与评测，anchor_action=1、lora_bound=1为工程初值。详见docs/prismwam_s1_regression_fixes.md，证据PrismWAMPort/evidence/s1_fixes_20261024。
+
+## 2026-10-24：本地重建全量深度缓存并以fix配置启动多节点重训
+
+用户授权使用A/B/C/pubuser空闲节点与/mnt*/cyh共享存储，并要求重建缓存后以不把teacher depth当目标的主配置重训。按原preprocess_depth.py在16节点128GPU重建1200-token raw teacher缓存，recipe.json与原run逐字节相同（1837555c…），全量审计PASS：2500/552,287帧/1,656,861视角、全部哈希核对、深度最小最大值与原审计逐位相同；全量per-view尺度sidecar 2500/2500。共享release的instruction为历史处理版（仅seen），原始release版本地不可得，manifest以--processed-instructions显式接受并在instruction_source中标注，未下载外部数据。
+
+elastic worker扩展为多节点：RANK切分/LOCAL_RANK选卡、MAX_WORLD=128、rank0统一写各rank RNG以避免跨UID写checkpoint目录、仅rank0做全文件哈希、s1_multinode_control应答checkpoint握手；新增s1_config_fix_b1.json（mb1，全局batch仍1024）。40GB卡装不下模型，首次11节点启动OOM后改为B4/B6/lyg2087三节点24张A100 80GB；a7重建期间发生一次未查明原因的硬重启，已排除。NCCL跨子网RoCE挂起，改用bond0.45 socket。实测约112秒/update，step0/5 checkpoint已提交，step0验证Star偏离0.0；watchdog负责失败后resume。尚未评测。详见docs/prismwam_s1_regression_fixes.md第5节。

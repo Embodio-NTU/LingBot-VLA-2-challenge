@@ -1,0 +1,273 @@
+{
+ "status": "PASS_FULL_RAW_DEPTH_CACHE",
+ "episodes": 2500,
+ "frames": 552287,
+ "views": 1656861,
+ "bytes": 254500460580,
+ "tasks": 50,
+ "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
+ "release_manifest_sha256": "4a3d8889720dbfff26743243831752c8cab7101efd96f5513bfb9ca3126ec2d4",
+ "depth_min_max_m": [
+  0.07769775390625,
+  56.34375
+ ],
+ "fraction_above_1_5m_by_camera": {
+  "head_camera": 0.08864552575812032,
+  "left_camera": 0.31845296085300756,
+  "right_camera": 0.30535794757375545
+ },
+ "clipping_by_task_camera": {
+  "adjust_bottle": {
+   "head_camera": 0.07205058696290412,
+   "left_camera": 0.39679442122593717,
+   "right_camera": 0.6550057836390117
+  },
+  "beat_block_hammer": {
+   "head_camera": 0.1512875677846592,
+   "left_camera": 0.5207124226746046,
+   "right_camera": 0.4695981396473017
+  },
+  "blocks_ranking_rgb": {
+   "head_camera": 0.046378624924212894,
+   "left_camera": 0.3890170463465203,
+   "right_camera": 0.38835717130952896
+  },
+  "blocks_ranking_size": {
+   "head_camera": 0.08343368851833907,
+   "left_camera": 0.38514444040697676,
+   "right_camera": 0.40122266634366927
+  },
+  "click_alarmclock": {
+   "head_camera": 0.10795728791356733,
+   "left_camera": 0.4812905758465055,
+   "right_camera": 0.44745135498992716
+  },
+  "click_bell": {
+   "head_camera": 0.02380411398314127,
+   "left_camera": 0.5613103726525822,
+   "right_camera": 0.44777923602219377
+  },
+  "dump_bin_bigbin": {
+   "head_camera": 0.0018606216709798444,
+   "left_camera": 0.1388544694021114,
+   "right_camera": 0.615700811159834
+  },
+  "grab_roller": {
+   "head_camera": 0.1370827365224292,
+   "left_camera": 0.19598521762069207,
+   "right_camera": 0.23483695344111902
+  },
+  "handover_block": {
+   "head_camera": 0.19764326233137589,
+   "left_camera": 0.25464687967990896,
+   "right_camera": 0.22224654976475167
+  },
+  "handover_mic": {
+   "head_camera": 0.17115927604073178,
+   "left_camera": 0.30366541366563454,
+   "right_camera": 0.27755459003657335
+  },
+  "hanging_mug": {
+   "head_camera": 0.027961893288663244,
+   "left_camera": 0.3092531503975048,
+   "right_camera": 0.03121749672845701
+  },
+  "lift_pot": {
+   "head_camera": 0.06197785157179396,
+   "left_camera": 0.19714624877319772,
+   "right_camera": 0.19175180860397334
+  },
+  "move_can_pot": {
+   "head_camera": 0.0018032589344316094,
+   "left_camera": 0.47165812056970335,
+   "right_camera": 0.32672598170725037
+  },
+  "move_pillbottle_pad": {
+   "head_camera": 0.013093362632409285,
+   "left_camera": 0.403071310851927,
+   "right_camera": 0.3526352229828713
+  },
+  "move_playingcard_away": {
+   "head_camera": 0.41343780500435345,
+   "left_camera": 0.533024050141838,
+   "right_camera": 0.40908794701789125
+  },
+  "move_stapler_pad": {
+   "head_camera": 0.23681949742488353,
+   "left_camera": 0.5031016062422533,
+   "right_camera": 0.48450286261326236
+  },
+  "open_laptop": {
+   "head_camera": 0.059418434722089464,
+   "left_camera": 0.4705316612104123,
+   "right_camera": 0.640001428781941
+  },
+  "open_microwave": {
+   "head_camera": 0.1299074785497751,
+   "left_camera": 0.11996287169424735,
+   "right_camera": 0.41587729166239457
+  },
+  "pick_diverse_bottles": {
+   "head_camera": 0.0008952046678941625,
+   "left_camera": 0.015502169428532461,
+   "right_camera": 0.006790756700081833
+  },
+  "pick_dual_bottles": {
+   "head_camera": 0.008398294205507903,
+   "left_camera": 0.007155855097237956,
+   "right_camera": 0.00463687700612289
+  },
+  "place_a2b_left": {
+   "head_camera": 0.14955837659145446,
+   "left_camera": 0.4643778867678754,
+   "right_camera": 0.49132792710971873
+  },
+  "place_a2b_right": {
+   "head_camera": 0.1430050249611434,
+   "left_camera": 0.5713021695640177,
+   "right_camera": 0.37960037885187187
+  },
+  "place_bread_basket": {
+   "head_camera": 0.0047701257878005445,
+   "left_camera": 0.37854730837706146,
+   "right_camera": 0.20111340380157144
+  },
+  "place_bread_skillet": {
+   "head_camera": 0.003877418713222049,
+   "left_camera": 0.06996660117939633,
+   "right_camera": 0.04733642411983107
+  },
+  "place_burger_fries": {
+   "head_camera": 0.0003168725715112434,
+   "left_camera": 0.2765572447331074,
+   "right_camera": 0.04044043162512401
+  },
+  "place_can_basket": {
+   "head_camera": 0.07524668867092937,
+   "left_camera": 0.3511078356883486,
+   "right_camera": 0.31815407897030573
+  },
+  "place_cans_plasticbox": {
+   "head_camera": 0.04953773198295783,
+   "left_camera": 0.34428117507943384,
+   "right_camera": 0.13087119078567302
+  },
+  "place_container_plate": {
+   "head_camera": 0.0,
+   "left_camera": 0.4832144839809828,
+   "right_camera": 0.4506241177015489
+  },
+  "place_dual_shoes": {
+   "head_camera": 0.02639058219795271,
+   "left_camera": 0.06024415639417532,
+   "right_camera": 0.04547421289287774
+  },
+  "place_empty_cup": {
+   "head_camera": 0.13953825393734856,
+   "left_camera": 0.4552550653099881,
+   "right_camera": 0.4287346775724972
+  },
+  "place_fan": {
+   "head_camera": 0.12744175602670538,
+   "left_camera": 0.5192728493829869,
+   "right_camera": 0.5263164224205813
+  },
+  "place_mouse_pad": {
+   "head_camera": 0.14837033819471926,
+   "left_camera": 0.5612471093440838,
+   "right_camera": 0.4254810460224025
+  },
+  "place_object_basket": {
+   "head_camera": 0.13440062936136757,
+   "left_camera": 0.39816519502146097,
+   "right_camera": 0.32439334811305476
+  },
+  "place_object_scale": {
+   "head_camera": 0.018886067352378348,
+   "left_camera": 0.41052545006948243,
+   "right_camera": 0.48703631701920447
+  },
+  "place_object_stand": {
+   "head_camera": 0.09617047287084643,
+   "left_camera": 0.5315033781270827,
+   "right_camera": 0.43942141902908693
+  },
+  "place_phone_stand": {
+   "head_camera": 0.08756898989061443,
+   "left_camera": 0.34025645168370533,
+   "right_camera": 0.5019466257608866
+  },
+  "place_shoe": {
+   "head_camera": 0.17883365078101934,
+   "left_camera": 0.579073839888729,
+   "right_camera": 0.3164446421404451
+  },
+  "press_stapler": {
+   "head_camera": 0.28348795220445333,
+   "left_camera": 0.3960986498938031,
+   "right_camera": 0.3620603890762952
+  },
+  "put_bottles_dustbin": {
+   "head_camera": 0.0004649895636861567,
+   "left_camera": 0.04629322961622071,
+   "right_camera": 0.06528698697558688
+  },
+  "put_object_cabinet": {
+   "head_camera": 0.17110218992875648,
+   "left_camera": 0.06269998689242537,
+   "right_camera": 0.1598737316493955
+  },
+  "rotate_qrcode": {
+   "head_camera": 0.3330459420691836,
+   "left_camera": 0.6587972696113112,
+   "right_camera": 0.4208710810206029
+  },
+  "scan_object": {
+   "head_camera": 0.1037362557020635,
+   "left_camera": 0.14011185252212302,
+   "right_camera": 0.14298707980931125
+  },
+  "shake_bottle": {
+   "head_camera": 0.16249551268253778,
+   "left_camera": 0.21869183694070693,
+   "right_camera": 0.27980037850726147
+  },
+  "shake_bottle_horizontally": {
+   "head_camera": 0.18704932397243512,
+   "left_camera": 0.19783716879461835,
+   "right_camera": 0.24530422452874676
+  },
+  "stack_blocks_three": {
+   "head_camera": 0.021406280256700043,
+   "left_camera": 0.3378089269587857,
+   "right_camera": 0.4040333176878688
+  },
+  "stack_blocks_two": {
+   "head_camera": 0.03852210928707184,
+   "left_camera": 0.4608926981137585,
+   "right_camera": 0.4101645683357754
+  },
+  "stack_bowls_three": {
+   "head_camera": 0.000268846552789548,
+   "left_camera": 0.20705521771274718,
+   "right_camera": 0.20264228681144067
+  },
+  "stack_bowls_two": {
+   "head_camera": 0.001797255988238669,
+   "left_camera": 0.39124646569080557,
+   "right_camera": 0.24535476479330018
+  },
+  "stamp_seal": {
+   "head_camera": 0.3478271109064447,
+   "left_camera": 0.44897259957588576,
+   "right_camera": 0.29523191616068584
+  },
+  "turn_switch": {
+   "head_camera": 0.3133484425885406,
+   "left_camera": 0.6020218361998779,
+   "right_camera": 0.533162615446265
+  }
+ },
+ "failures": [],
+ "elapsed_s": 722.4688120838255
+}

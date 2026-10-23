@@ -38,9 +38,19 @@ GPU（a7，A100 80GB；真实 Star、LingBot prefix 和 step900 adapter，未修
 - 一次真实反向：总损失 6.37384 = action 6.36955 + 1×action 锚点 0.00429，depth 项 0.800 未计入；projection/theta/vlm_k/vlm_v 梯度全部有限且非零；microbatch 1 峰值显存 71.4 GiB。
 - step900 adapter 在同一窗口上相对原版 Star 的 action 偏离：不加界 0.090 – 0.441，加界 1.0 时 0.0004 – 0.0016。
 
-未做：按 fix 配置的完整重训与 RoboTwin 评测。验收标准沿用诊断文档：重训后 GT-depth 评测至少不差于原版 Star（clean 92.8% / randomized 76.2%），并用 `star_action_deviation_mean` 选 checkpoint。`anchor_action=1`、`lora_bound=1` 是工程初值，需要由评测确定。train-only dropout 的下调（诊断 6.4 第 4 项）不在本次范围。
+未做：RoboTwin 评测。验收标准沿用诊断文档：重训后 GT-depth 评测至少不差于原版 Star（clean 92.8% / randomized 76.2%），并用 `star_action_deviation_mean` 选 checkpoint。`anchor_action=1`、`lora_bound=1` 是工程初值，需要由评测确定。train-only dropout 的下调（诊断 6.4 第 4 项）不在本次范围。
 
-## 5. 证据
+## 5. 深度缓存重建与重训（2026-10-24）
+
+**深度缓存重建**：队友机器不可达，在本组节点按原 `preprocess_depth.py` 重建全量 1200-token raw teacher 缓存。重建出的 `recipe.json` 与原 run 逐字节相同（SHA256 `1837555c…`；worker 源码、XPolicyLab 解码器、教师权重均一致），release manifest 即仓库内 `Training/data/clean_episodes.manifest.json`（`4a3d8889…`）。16 节点 128 GPU、约 22 分钟完成（1 个 rank 遇一次 CUDA misaligned address，换 GPU 重跑通过）。全量审计 `PASS_FULL_RAW_DEPTH_CACHE`：2500 episode / 552,287 帧 / 1,656,861 视角，全部 output/source 哈希核对、数值有限为正，深度最小/最大值与原审计逐位相同。缓存位于共享 `/mnt/cyh/prismwam_depth1200_rebuild_20261024/out`。随后对全量缓存写出 per-view 尺度 sidecar（`scale_plane_mode_smallest_v1/`，2500/2500）。
+
+**manifest 的一处偏离**：共享 clean release 中的 instruction 文件是历史处理版（只含 `seen` 100 条，哈希对应 release manifest 的 `instructions_sha256`），原始 release 版（`release_instructions_sha256`）本地不可得。`build_s1_manifest.py --processed-instructions` 显式接受处理版并在 manifest 写入 `instruction_source: historical_processed_seen_only`。S1 只用 `seen[0]` 作 prompt；处理版看起来只是去掉了 `unseen`，但这一点未与原文件逐条核对，与队友 step900 run 的可比性需注明。
+
+**多节点训练**：elastic worker 原为单节点（≤8 rank、以 LOCAL_RANK 作全局 rank）。改动：`RANK` 做数据切分、`LOCAL_RANK` 只选本机 GPU，世界上限改为 `MAX_WORLD=128`；checkpoint 的各 rank RNG 由 rank0 gather 后统一写出（跨节点 rank 可能是不同 UID）；`CleanWindows(verify_hashes=...)` 只让全局 rank0 做全文件哈希（并发），其余 rank 保留内嵌 provenance 校验；`s1_multinode_control.py` 代替单节点 supervisor 应答 checkpoint 握手。80 GB 卡上 microbatch 8 放不下（mb1 峰值 71.4 GiB），新增 `s1_config_fix_b1.json`（仅 microbatch=1，全局 batch 仍为 1024）。
+
+**当前 run**：`/mnt/cyh/prismwam_s1_fix_b1_run_20261024`，3 节点 × 8 张 A100 80GB（B4/B6/lyg2087，world 24），NCCL 走 bond0.45 socket（跨子网 RoCE 会挂起；10.10.x 与 10.20.x 子网互不可达）。实测约 112 秒/update，3000 步约 3.9 天、900 步约 28 小时。step0/5 checkpoint 已提交（state + 24 个 RNG 文件，342 MB），step0 验证的 Star 偏离为 0.0（初始化即原版 Star）。40 GB 卡（多数 pub 节点、a6）装不下模型，首次 11 节点启动因此 OOM；a7 在重建期间发生一次未查明原因的硬重启，已排除在训练外。RBS-PC 上的 watchdog 在组失败时用 `--resume` 于剩余空闲节点重启（最多 6 次）。
+
+## 6. 证据
 
 | 路径 | 内容 |
 | --- | --- |
