@@ -24,3 +24,11 @@ The runtime root and output/export locations are deployment configuration, not r
 The wrapper keeps the validated architecture and precision: three RGB cameras, causal five-frame history at stride 4, RGB-estimated depth only, 32 × 14 absolute actions with offset 1 and 24 executed actions, fixed released Star normalization, and 10 joint denoising calls. Every denoising call is routed through the adapter with current LingBot context. Each episode resets history and caches. Source `s1_eval_policy.py` remains byte-identical to the step 15-tested wrapper (SHA256 `546d59ac4eae66af7ee7180e9191305ca278c42f88df539d0a0acb697932f299`).
 
 Validation before launch: CPU failure-classification/seed-partition tests, exact adapter snapshot checks, public/private asset hashes, renderer preflight, strict frozen-model/adapter loading, and observed adapter-aware inference. Full completion requires independently checking all 500slot outcomes, videos/frame counts, finite action arrays, and per-task denominators. Preserve raw simulator rejections and infrastructure errors separately. No production training or B300 GPU operations are part of this controller.
+
+## Read-only progress display
+
+`show_progress.py --run-dir "$EVAL_STATE"` reads the existing local task manifest and backup snapshots. It lists all 50 tasks as **successes/completed valid episodes**, target 10, worker, task status, simulator replacements, and runtime errors. `--watch` refreshes the local display every 60 seconds; `--watch 30` changes that interval, and `--json` provides structured output. It makes no network calls and performs no writes or runtime operations.
+
+The display recomputes counts from raw classified outcomes and checks them against summary totals and checkpoint/plan identity. Pending `0/0`, completed `0/10`, and unavailable `?/?` are distinct. Missing active-worker evidence is unknown, not zero. Each batch shows its fetch timestamp and controller update; stale snapshots retain their last known counts with warnings. Planned batches that have not started are explicitly pending. Partial task-mix percentages are not the final all-task success rate.
+
+Run `python3 test_show_progress.py` for denominator, stale-data, missing-data, and identity checks.
