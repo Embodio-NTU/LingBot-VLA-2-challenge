@@ -1,0 +1,6 @@
+# Install into a separate CPU staging/tools environment, not the policy/simulator env.
+huggingface_hub==0.35.3
+hf_xet==1.1.10
+numpy==1.26.4
+imageio==2.37.0
+imageio-ffmpeg==0.6.0

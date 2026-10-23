@@ -1,5 +1,9 @@
 # S1 RoboTwin engineering evaluation
 
+For the current checkpoint-500 **GT-depth** teammate setup, use
+[utilities/eval](../../utilities/eval/README.md). The instructions below describe
+the separate historical step-15 **estimated-depth** experiment.
+
 This wrapper evaluates the PrismWAM-port adapter with the frozen custom10500
 LingBot prefix and the released PrismWAM-Star policy. The initial step-15 run is
 a plumbing smoke test, not a policy-quality benchmark or competition submission.

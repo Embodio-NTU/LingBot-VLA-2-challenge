@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+cache/
+runs/
+*.tar
+*.tar.gz
+*.pt
+*.safetensors
+*.mp4
+*.npy
+colab_sessions.json

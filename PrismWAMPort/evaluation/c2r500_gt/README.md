@@ -13,3 +13,7 @@ Copy these files into the existing verified evaluation root, using a disjoint se
 Validation: four CPU GT unit/shape tests, native task-lifecycle test, protocol seed/classification checks and six post-action exception guard tests passed. Actual RoboTwin GT preflight and the first end-to-end episode passed; this is not a final success-rate result.
 
 GT depth sanitation follows the pinned upstream `RobotWinDepthVideoDataset._normalize_depth`: NaN/+Inf map to 1.5m, −Inf to 0m, followed by clipping to [0,1.5]m. Per-episode receipts count affected pixels. Unexpected shapes still halt. The original stricter wrapper stopped blocks_ranking_size seed1300000 after229 actions; that exception is preserved with unknown terminal outcome and a hash-bound same-seed recovery review. No policy outcome is silently replaced. Five CPU depth tests include exact output comparison against the upstream normalizer.
+
+For portable CPU staging, fresh-container setup, launch and verified backups, see
+[the team utilities](../../../utilities/eval/README.md). Machine-specific runtime
+allocation and shutdown supervisors are intentionally not required.

@@ -1,5 +1,7 @@
 # Embodio · LingBot VLA 2 Challenge
 
+Team PrismWAM checkpoint-500 GT-depth evaluation: [setup, staging, launch, progress and audits](utilities/eval/README.md).
+
 本仓库是 **Embodio 团队参加 LingBot VLA 2 Challenge 的训练仓库**，集中维护比赛资源、baseline 微调、数据增强与实验结果。
 
 ```text
