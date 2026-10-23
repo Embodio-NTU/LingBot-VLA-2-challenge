@@ -685,3 +685,13 @@ ROG端HTTP接口再次核验history/control各1000点、8001–9000，已在交�
 此前桌面标定失败是估计器病态而非teacher不可修：2参数scale+offset相对1参数纯尺度几乎无精度收益（0.0161 vs 0.0175）却让参数完全不可辨识（尺度0.255–1.845、偏移−0.835~+0.239m）。比赛规则只允许clean release，而clean release确认无depth无点云，所以深度必须估计；但标定既不需要真值也不需要环境交互——release自带4相机逐帧内外参，实测基线0.377–0.605m、head高1.350m、某episode腕部相机已知位移0.466m，公制尺度在release内部是超定的，另可用冻结Star自身的depth flow loss给候选尺度打分做交叉验证。登记零真值验收门槛：标定后远端饱和率须从24.3%降到GT的0.00%，与跨视角、桌面平面残差同时过关才接受，不再以calibration_accepted=false直接进训练。
 
 本次没有改动任何训练代码、checkpoint或共享盘内容；两个诊断脚本只读，GT配对帧仅作离线误差度量，不进入训练。修改顺序登记为：先做不依赖标定的三项（给v路加界、给flow_loss引入模态权重并把depth权重降到0、加对原版Star的action蒸馏/KL锚点与基于GT depth的checkpoint判据），重训确认不差于原版后再并行推进每相机单尺度标定。
+
+## 2026-10-24：teacher depth 逐视角尺度标定通过GT离线验证并接入S1数据层
+
+承接step900诊断的teacher尺度修正。实测发现尺度是逐帧漂移而非逐相机常数：GT oracle尺度在静止head相机同一episode内也在0.35–1.28间跳变，此前多视角三角化/稠密一致性求出的每相机常数只能把abs-rel从0.94降到0.29。改为逐视角标定：用release每帧外参把teacher未缩放点投到世界系，对官方源码固定的桌面（0.74m，place_dual_shoes 0.64m，dustbin类x偏移0.3）和墙面（y=0.40m）求让像素落平面的尺度，取足迹内log尺度的最小显著峰。只拟合尺度不拟合偏移；伪平面（物体顶面、墙前物体）必然解出更大尺度，故取最小峰。
+
+GT仅作离线评分。10任务开发集mosaic VAE RMS 0.566→0.0978（oracle上限0.0718），饱和率17.4%→0.27%；8个未参与选规则的留出任务0.465→0.0818（上限0.0725），饱和率12.6%→0.13%，低于GT自身0.32%。跨视角一致性融合与模糊视角回退相机中位数两种变体均无收益，未进生产代码。剩余误差来自teacher形状本身坏掉的视角（open_microwave左腕oracle后abs-rel仍0.11–0.30），单尺度无法修。
+
+release零真值核对：24个clean episode上同一视角墙/桌尺度比head中位1.090，与已知几何的渲染对照1.078一致，确认release桌面高度与0.74m一致，解决了table_plane_provenance记录的未验证项；右腕墙面比值偏差登记待查。同一样本>1.5m像素比例mosaic加权15.9%→0.25%。
+
+接入方式不改动原始teacher sidecar：calibrate_depth_sidecars.py为每episode写哈希绑定HDF5与depth sidecar的scale[3,F]，原子发布、拒绝覆盖；build_s1_manifest.py新增--depth-scale-root；CleanWindows校验后对target与condition一并缩放。test_s1共17项通过（新增最小峰规则与sidecar写出/加载/错绑拒绝两项）。全量缓存不在本组节点，尚未对全release运行；诊断6.3的三项（v路加界、flow_loss模态权重、原版Star锚点）仍未做。详见docs/prismwam_depth_scale_calibration.md，证据PrismWAMPort/evidence/depth_scale_20261024。

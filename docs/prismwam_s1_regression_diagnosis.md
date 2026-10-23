@@ -140,6 +140,8 @@ Star 的 depth MoT 原生就在 1.5 m / [-1,1] 约定里训过。把 teacher dep
 2. **给 `flow_loss` 加模态权重，depth 权重降到 0**（或极低）：现在 `adapter.py:155` 是硬编码的 `sum(losses)`，需要先引入 `lambda_depth / lambda_action` 开关。teacher depth 不是真值就不该当监督目标，退化为纯条件输入。残余尺度误差的影响从"驱动唯一可训模块改写 Star 的深度特征"降级为"条件输入有噪声"。
 3. **加锚点**：对原版 Star 的 action 输出做蒸馏/KL 正则；用 GT depth 下的 action 偏差做 early-stop 与 checkpoint 选择（原版 Star 自噪声 0.014 rad 是天然的尺度尺）。
 
+> 2026-10-24 进展：实测尺度逐帧漂移，6.1 的每相机单尺度不够；改为逐视角桌面/墙面平面标定，已通过 GT 离线验证与 release 零真值核对并接入 S1 数据层，见 [prismwam_depth_scale_calibration.md](prismwam_depth_scale_calibration.md)。
+
 ### 6.4 建议顺序
 
 1. 先做 6.3 三项，重训确认能回到"至少不比原版 Star 差"。

@@ -1,0 +1,10 @@
+wall/table scale agreement (views with both planes):
+  front_camera  n=142 median ratio 1.013  IQR [0.939, 1.139]
+  head_camera   n=142 median ratio 1.090  IQR [0.986, 1.231]
+  left_camera   n= 91 median ratio 1.023  IQR [0.982, 1.067]
+  right_camera  n=111 median ratio 1.373  IQR [1.128, 1.464]
+share of teacher pixels > 1.5 m (raw -> per-view scaled):
+  front_camera  n=144 0.1536 -> 0.00000
+  head_camera   n=144 0.0761 -> 0.00159
+  left_camera   n=144 0.2452 -> 0.00670
+  right_camera  n=144 0.4027 -> 0.00207

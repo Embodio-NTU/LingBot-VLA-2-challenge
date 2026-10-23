@@ -81,3 +81,69 @@ def fit_table(depth_m,k,e,gl,task,seed=0):
     report['accepted']=bool(accepted);report['reason']='passed per-frame held-out test' if accepted else 'held-out/bounds/positive-depth rejection'
     # Per-frame success still needs temporal/cross-camera acceptance externally.
     return (corrected if accepted else d),report
+
+
+# Per-view metric scale (scale only, no offset). The teacher's scale drifts from
+# frame to frame, so every view is fitted on its own against planes fixed by the
+# official source: the table top and the wall front face (box centre y=1, half
+# depth .6 in _base_task.create_table_and_wall). Validation against simulator GT
+# on separate renders: docs/prismwam_depth_scale_calibration.md.
+VIEW_SCALE_METHOD = 'plane_mode_smallest_v1'
+VIEW_SCALE_SETTINGS = {'stride':2,'bandwidth':.03,'inlier_log':.06,'peak_tau':.5,'margin_m':.03,
+                       'min_support':.04,'scale_bounds':(.05,5.)}
+
+
+def wall_geometry():
+    return {'y':.4,'half_x':3.,'z':(0.,3.),'source':SOURCE,'assumption':'official standard clean config'}
+
+
+def plane_mode(direction, origin, axis, value, box, s=VIEW_SCALE_SETTINGS):
+    """Scale putting the most unscaled teacher points on one plane, or None.
+
+    For world offset D (unscaled), s=(value-origin[axis])/D[axis] puts a point on
+    the plane; keep only points that then land inside the plane's footprint.
+    Plane pixels agree, everything else scatters. Every other horizontal surface
+    inside the table footprint lies above the table (and everything visible
+    through the wall footprint lies in front of the wall), so spurious modes
+    always sit at LARGER scales: take the smallest substantial mode.
+    """
+    lo,hi=s['scale_bounds']
+    with np.errstate(divide='ignore',invalid='ignore'):scale=(value-origin[axis])/direction[:,axis]
+    ok=np.isfinite(scale)&(scale>lo)&(scale<hi)
+    points=origin+scale[:,None]*direction
+    for i,rng in enumerate(box):
+        if rng is not None:ok&=(points[:,i]>rng[0])&(points[:,i]<rng[1])
+    if ok.sum()<20:return None
+    ls=np.log(scale[ok]);step=s['bandwidth']/4
+    grid=np.arange(np.log(lo),np.log(hi),step)
+    hist,_=np.histogram(ls,bins=np.append(grid,grid[-1]+step))
+    density=np.convolve(hist,np.exp(-.5*(np.arange(-12,13)*step/s['bandwidth'])**2),mode='same')
+    top=int(np.argmax(density))
+    peaks=[i for i in range(1,len(density)-1) if density[i]>=density[i-1] and density[i]>density[i+1]
+           and density[i]>=s['peak_tau']*density[top]]
+    pick=min(peaks) if peaks else top
+    mode=grid[pick]+step/2;inliers=np.abs(ls-mode)<s['inlier_log']
+    far=np.abs(grid-mode)>3*s['inlier_log']
+    second=float(density[far].max()) if far.any() else 0.
+    return {'scale':float(np.exp(np.median(ls[inliers]))),'support':float(inliers.sum()/len(direction)),
+            'peak_ratio':second/max(float(density[pick]),1e-9),'candidates':int(ok.sum())}
+
+
+def fit_view_scale(depth_m,k,extrinsic,cam2world_gl,task,s=VIEW_SCALE_SETTINGS):
+    """Metric scale for one teacher view from release camera matrices only, else None."""
+    d=np.asarray(depth_m,dtype=np.float64)
+    table=table_geometry(task);wall=wall_geometry()
+    # table_projection also enforces the CV/GL convention and orthonormal rotation.
+    _,_,direction,origin,report=table_projection(k,extrinsic,cam2world_gl,*d.shape,table)
+    sub=d[::s['stride'],::s['stride']];rays=direction[::s['stride'],::s['stride']]
+    good=np.isfinite(sub)&(sub>1e-3)
+    offsets=rays[good]*sub[good][:,None]
+    m=s['margin_m'];(cx,cy),(sx,sy)=table['center_xy'],table['size_xy']
+    fits={'table':plane_mode(offsets,origin,2,table['height'],
+                             ((cx-sx/2+m,cx+sx/2-m),(cy-sy/2+m,cy+sy/2-m),None),s),
+          'wall':plane_mode(offsets,origin,1,wall['y'],
+                            ((-wall['half_x']+m,wall['half_x']-m),None,(wall['z'][0]+m,wall['z'][1]-m)),s)}
+    usable={n:f for n,f in fits.items() if f and f['support']>=s['min_support']}
+    best=max(usable,key=lambda n:usable[n]['support']) if usable else None
+    report.update(task=task,method=VIEW_SCALE_METHOD,fits=fits,plane=best)
+    return (usable[best]['scale'] if best else None),report

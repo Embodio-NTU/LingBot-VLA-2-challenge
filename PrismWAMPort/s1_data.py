@@ -1,7 +1,9 @@
 """Pinned clean episode windows. Original RGB/action files are read-only.
 
 Depth sidecars store unique original frames in meters, with source hashes and
-an explicit calibration acceptance flag. No rendered depth is ever read.
+an explicit calibration acceptance flag. An optional per-view scale sidecar,
+hash-bound to both the episode and the depth sidecar, rescales raw teacher depth
+to metres. No rendered depth is ever read.
 """
 import io
 import json
@@ -90,6 +92,7 @@ class CleanWindows:
             identities[key] = r['split']
         self.index = []
         self.depth = {}
+        self.scale = {}
         self.decoder_root = decoder_root
         if decode is None:
             from prismwam.datasets.xpolicylab_images import decode_rgb_frame
@@ -98,7 +101,8 @@ class CleanWindows:
         for i,r in enumerate(self.records):
             if r['phase'] != 'aloha-agilex_clean_50':
                 raise ValueError('Only prescribed clean episodes allowed')
-            for key in ('path','instruction_path','depth_path'):
+            for key in ('path','instruction_path','depth_path','depth_scale_path'):
+                if key not in r: continue
                 r[key] = str((manifest.parent/r[key]).resolve())
                 if sha256(r[key]) != r[key+'_sha256']:
                     raise ValueError('Input hash mismatch: '+r[key])
@@ -113,6 +117,16 @@ class CleanWindows:
             frames = sidecar['frames']
             if frames != sorted(set(frames)) or sidecar['depth_m'].ndim != 4 or sidecar['depth_m'].shape[:2] != (3,len(frames)):
                 raise ValueError('Depth frame index/shape mismatch')
+            if 'depth_scale_path' in r:
+                # Per-view metric scale for raw teacher depth (calibrate_depth_sidecars.py).
+                scale = torch.load(r['depth_scale_path'],weights_only=True,map_location='cpu')
+                if (scale.get('kind') != 'per_view_metric_scale' or scale.get('ground_truth_used') is not False or
+                        scale['source_sha256'] != r['path_sha256'] or scale['depth_sha256'] != r['depth_path_sha256'] or
+                        list(scale['frames']) != list(frames) or tuple(scale['cameras']) != CAMERAS):
+                    raise ValueError('Depth scale provenance mismatch')
+                if scale['scale'].shape != (3,len(frames)) or not torch.isfinite(scale['scale']).all() or (scale['scale']<=0).any():
+                    raise ValueError('Invalid depth scale')
+                self.scale[i] = scale['scale'].float()
             self.depth[i] = sidecar
             with h5py.File(r['path'],'r') as h:
                 length = len(h['joint_action/vector'])
@@ -144,7 +158,9 @@ class CleanWindows:
         if photo: history = photometric(history, gen)
         sidecar = self.depth[ri]
         lookup = {int(frame):i for i,frame in enumerate(sidecar['frames'])}
-        depth = sidecar['depth_m'][:,[lookup[int(f)] for f in indices['depth']]].float()
+        positions = [lookup[int(f)] for f in indices['depth']]
+        depth = sidecar['depth_m'][:,positions].float()
+        if ri in self.scale: depth = depth*self.scale[ri][:,positions,None,None]
         if not torch.isfinite(depth).all() or (depth<=0).any():
             raise ValueError('Invalid estimated depth')
         condition = depth[:,0,None]

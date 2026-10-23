@@ -1,0 +1,1153 @@
+{
+ "pool4_per_camera": {
+  "views": 348,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.2905727851148011
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.21876291032805156
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.23288721025191153
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.004583662281489464
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 0.7585776355576659,
+    "min": 0.48252790293175024,
+    "max": 2.3790232926023456
+   },
+   "head_camera": {
+    "median": 0.9261465601603492,
+    "min": 0.4999694567728852,
+    "max": 1.8127811719100513
+   },
+   "left_camera": {
+    "median": 1.1044612482891814,
+    "min": 0.565803092164828,
+    "max": 4.860453021137478
+   },
+   "right_camera": {
+    "median": 1.0424443843847744,
+    "min": 0.30933638909158057,
+    "max": 3.163461605505556
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "research_plane_argmax_v1": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05618686703747504
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10867806720123839
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0046088596144636005
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552341248688,
+    "min": 0.9585228303705304,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.0156049898351944,
+    "min": 0.8809704787237858,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0114635453860121,
+    "min": 0.7019033430349851,
+    "max": 8.223769664739681
+   },
+   "right_camera": {
+    "median": 1.0351724898033787,
+    "min": 0.9750456644970807,
+    "max": 2.4761932079278757
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "research_plane_plus_crossview_v2": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.03095652139796877
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05686360416842874
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10818698279351559
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0047861228074113984
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0026964266848295,
+    "min": 0.8189867359002462,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.014488416368924,
+    "min": 0.7647371511847452,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0128343691350707,
+    "min": 0.7508014485804527,
+    "max": 8.223769664739681
+   },
+   "right_camera": {
+    "median": 1.0613107522767784,
+    "min": 0.9750456644970807,
+    "max": 3.0694562457002412
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "research_plane_plus_crossview_v3": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.03095652139796877
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05686360416842874
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10866368765343534
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0053967620180795026
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0023899908470857,
+    "min": 0.8083701650150027,
+    "max": 1.1202696993896364
+   },
+   "head_camera": {
+    "median": 1.017355095676395,
+    "min": 0.9243517032276573,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0128343691350707,
+    "min": 0.7019033430349851,
+    "max": 8.223769664739681
+   },
+   "right_camera": {
+    "median": 1.0613107522767784,
+    "min": 0.9750456644970807,
+    "max": 3.0111203479784274
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "production_dev10": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.028269529957306805
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05398899428235403
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.09782993914236342
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.002686433541367337
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552920237742,
+    "min": 0.9585228850328591,
+    "max": 1.0864660467711817
+   },
+   "head_camera": {
+    "median": 1.009268517109962,
+    "min": 0.8809704277633293,
+    "max": 1.3973740724717163
+   },
+   "left_camera": {
+    "median": 1.0105234745681695,
+    "min": 0.7019033012655626,
+    "max": 5.662845490065612
+   },
+   "right_camera": {
+    "median": 1.0351725992143075,
+    "min": 0.975044033396432,
+    "max": 2.0287669611359314
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "ORACLE_GT_ceiling_dev10": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.03837887162801211
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.04567058807317431
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.0718160384223148
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0006183088182471263
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "head_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "left_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "right_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "production_heldout8": {
+  "views": 304,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.5408866947400981,
+   "calibrated": 0.025503266211122005
+  },
+  "abs_rel_median_oracle_ceiling": 0.03760752051761351,
+  "vae_rms_median": {
+   "raw": 0.42436399101385475,
+   "calibrated": 0.059443379568672
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.46498961829580826,
+   "calibrated": 0.08178909388295198
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.1262031248458059,
+   "calibrated": 0.0013330172697368422
+  },
+  "gt_saturation_mean": 0.003231955874794408,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 0.9871355671797051,
+    "min": 0.8651658211894913,
+    "max": 1.0392333056341676
+   },
+   "head_camera": {
+    "median": 0.9934039101223239,
+    "min": 0.879968080023158,
+    "max": 1.1357923673140786
+   },
+   "left_camera": {
+    "median": 1.0272662337744372,
+    "min": 0.898505616516166,
+    "max": 1.7432837104038288
+   },
+   "right_camera": {
+    "median": 1.0083953029481068,
+    "min": 0.8686139638472664,
+    "max": 2.1383923057185044
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6698228864105962,
+    "min": 0.23989458399794825,
+    "max": 1.2627559693606203
+   },
+   "head_camera": {
+    "median": 0.8777545419784255,
+    "min": 0.3627855138030842,
+    "max": 1.630922762189265
+   },
+   "left_camera": {
+    "median": 0.4121123106362406,
+    "min": 0.09852172082935148,
+    "max": 1.7170969740382307
+   },
+   "right_camera": {
+    "median": 0.30936163748455897,
+    "min": 0.10836627023956812,
+    "max": 1.473202526826878
+   }
+  }
+ },
+ "ORACLE_GT_ceiling_heldout8": {
+  "views": 304,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.5408866947400981,
+   "calibrated": 0.03760752051761351
+  },
+  "abs_rel_median_oracle_ceiling": 0.03760752051761351,
+  "vae_rms_median": {
+   "raw": 0.42436399101385475,
+   "calibrated": 0.055098719509158414
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.46498961829580826,
+   "calibrated": 0.07250579971845608
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.1262031248458059,
+   "calibrated": 0.0013908913702713815
+  },
+  "gt_saturation_mean": 0.003231955874794408,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "head_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "left_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "right_camera": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6698228864105962,
+    "min": 0.23989458399794825,
+    "max": 1.2627559693606203
+   },
+   "head_camera": {
+    "median": 0.8777545419784255,
+    "min": 0.3627855138030842,
+    "max": 1.630922762189265
+   },
+   "left_camera": {
+    "median": 0.4121123106362406,
+    "min": 0.09852172082935148,
+    "max": 1.7170969740382307
+   },
+   "right_camera": {
+    "median": 0.30936163748455897,
+    "min": 0.10836627023956812,
+    "max": 1.473202526826878
+   }
+  }
+ },
+ "sweep_argmax_0.5_none": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05618686703747504
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10867806720123839
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0046088596144636005
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552341248688,
+    "min": 0.9585228303705304,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.0156049898351944,
+    "min": 0.8809704787237858,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0114635453860121,
+    "min": 0.7019033430349851,
+    "max": 8.223769664739681
+   },
+   "right_camera": {
+    "median": 1.0351724898033787,
+    "min": 0.9750456644970807,
+    "max": 2.4761932079278757
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_smallest_0.4_none": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05398896689642866
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.09735358946048904
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.002686433541367337
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552341248688,
+    "min": 0.9585228303705304,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.004330725381564,
+    "min": 0.8809704787237858,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0105267020780204,
+    "min": 0.7019033430349851,
+    "max": 5.6628461003631525
+   },
+   "right_camera": {
+    "median": 1.0351724898033787,
+    "min": 0.9750456644970807,
+    "max": 2.0287684086920734
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_smallest_0.5_none": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05398896689642866
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.09782994696500805
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.002686433541367337
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552341248688,
+    "min": 0.9585228303705304,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.0092685604908507,
+    "min": 0.8809704787237858,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0105267020780204,
+    "min": 0.7019033430349851,
+    "max": 5.6628461003631525
+   },
+   "right_camera": {
+    "median": 1.0351724898033787,
+    "min": 0.9750456644970807,
+    "max": 2.0287684086920734
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_smallest_0.6_none": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.054458474112744626
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.101338610711078
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.003347336872904693
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552341248688,
+    "min": 0.9585228303705304,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.014488416368924,
+    "min": 0.8809704787237858,
+    "max": 1.3973741533039645
+   },
+   "left_camera": {
+    "median": 1.0112688107365084,
+    "min": 0.7019033430349851,
+    "max": 8.223769664739681
+   },
+   "right_camera": {
+    "median": 1.0351724898033787,
+    "min": 0.9750456644970807,
+    "max": 2.0287684086920734
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_smallest_0.5_0.5": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.028561885190140815
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.057166897585617424
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10898224544601895
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0031003271596623566
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0023899908470857,
+    "min": 0.7603701291404906,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.014488416368924,
+    "min": 0.9232986435706972,
+    "max": 1.4361000120773944
+   },
+   "left_camera": {
+    "median": 1.0128343691350707,
+    "min": 0.9235928628769607,
+    "max": 5.6628461003631525
+   },
+   "right_camera": {
+    "median": 1.0244303689949372,
+    "min": 0.47227859639941366,
+    "max": 2.2292426128518223
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_smallest_0.5_0.7": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05683955021828989
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10661660933325764
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.003289313300706417
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.004553736731451,
+    "min": 0.8330978535310255,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.0156049898351944,
+    "min": 0.8809704787237858,
+    "max": 1.4368869974206853
+   },
+   "left_camera": {
+    "median": 1.0120142862864048,
+    "min": 0.8264143929179105,
+    "max": 5.6628461003631525
+   },
+   "right_camera": {
+    "median": 1.0238257080801916,
+    "min": 0.47113133729401097,
+    "max": 2.223827336984476
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_smallest_0.5_0.85": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.02826959470189862
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.05660461780657056
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10409610540968356
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.003289313300706417
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0096552341248688,
+    "min": 0.9585228303705304,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.0156049898351944,
+    "min": 0.8809704787237858,
+    "max": 1.4368869974206853
+   },
+   "left_camera": {
+    "median": 1.011548309257376,
+    "min": 0.7019033430349851,
+    "max": 5.6628461003631525
+   },
+   "right_camera": {
+    "median": 1.0280845476730993,
+    "min": 0.7124395797549058,
+    "max": 2.1345742187419994
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ },
+ "sweep_argmax_0.5_0.5": {
+  "views": 348,
+  "per_view_fraction": 1.0,
+  "cameras": [
+   "front_camera",
+   "head_camera",
+   "left_camera",
+   "right_camera"
+  ],
+  "abs_rel_median": {
+   "raw": 0.9403190146426494,
+   "calibrated": 0.028561885190140815
+  },
+  "abs_rel_median_oracle_ceiling": 0.03837887162801211,
+  "vae_rms_median": {
+   "raw": 0.6522508040239816,
+   "calibrated": 0.057166897585617424
+  },
+  "mosaic_vae_rms_mean": {
+   "raw": 0.5664388443218391,
+   "calibrated": 0.10784044538258329
+  },
+  "mosaic_saturation_mean": {
+   "raw": 0.17408044636763648,
+   "calibrated": 0.0028340103642840037
+  },
+  "gt_saturation_mean": 0.0017336927532327583,
+  "calibrated_over_oracle_scale": {
+   "front_camera": {
+    "median": 1.0023899908470857,
+    "min": 0.7603701291404906,
+    "max": 1.0864659839714468
+   },
+   "head_camera": {
+    "median": 1.014488416368924,
+    "min": 0.9179532827652183,
+    "max": 1.4159483935192214
+   },
+   "left_camera": {
+    "median": 1.0128343691350707,
+    "min": 0.9235928628769607,
+    "max": 5.6628461003631525
+   },
+   "right_camera": {
+    "median": 1.0244303689949372,
+    "min": 0.47227859639941366,
+    "max": 2.2292426128518223
+   }
+  },
+  "oracle_scale_spread": {
+   "front_camera": {
+    "median": 0.6756618871940204,
+    "min": 0.21544219361695083,
+    "max": 1.062201778819339
+   },
+   "head_camera": {
+    "median": 0.6884473989942678,
+    "min": 0.35172650748466505,
+    "max": 1.2752842834547722
+   },
+   "left_camera": {
+    "median": 0.35613059238444267,
+    "min": 0.08092505717231203,
+    "max": 0.6951754843084221
+   },
+   "right_camera": {
+    "median": 0.27346928637185564,
+    "min": 0.09011537278780857,
+    "max": 0.9215744798639073
+   }
+  }
+ }
+}

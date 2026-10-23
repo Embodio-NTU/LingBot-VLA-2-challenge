@@ -10,7 +10,7 @@ import torch
 from s1_logic import *
 from s1_optim import MasterOptimizer,save_checkpoint,load_checkpoint,checked_trainables
 from s1_data import split_episodes,photometric,style_condition,CleanWindows
-from s1_calibration import table_geometry,table_projection,fit_table
+from s1_calibration import table_geometry,table_projection,fit_table,fit_view_scale,VIEW_SCALE_SETTINGS
 
 
 class LogicTests(unittest.TestCase):
@@ -214,6 +214,76 @@ class LogicTests(unittest.TestCase):
         _,fit=fit_table(z,k,e,gl,'click_bell')
         self.assertFalse(fit['accepted']) # Frontoparallel: scale+offset underdetermined.
         with self.assertRaises(ValueError):table_projection(k,e,gl+1,240,320,table_geometry('click_bell'))
+
+    def test_view_scale_prefers_table_over_higher_surface(self):
+        k,e,gl,depth,box_share=synthetic_head_view()
+        self.assertGreater(box_share,.3) # The box top is a real competing plane.
+        scale,report=fit_view_scale(depth*2.5,k,e,gl,'click_bell')
+        self.assertEqual(report['plane'],'table')
+        self.assertAlmostEqual(scale,.4,delta=.008)
+        # Spurious horizontal surfaces solve to larger scales; argmax can land there.
+        self.assertGreater(plane_mode_scale_argmax(depth*2.5,k,e,gl),scale)
+        none,_=fit_view_scale(np.full_like(depth,np.nan),k,e,gl,'click_bell')
+        self.assertIsNone(none)
+
+    def test_scale_sidecar_writer_and_loader(self):
+        import h5py
+        from s1_data import RELEASE,CAMERAS
+        from calibrate_depth_sidecars import calibrate_episode
+        k,e,gl,depth,_=synthetic_head_view()
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp);file=base/'episode0.hdf5';inst=base/'instruction.json';raw=base/'episode0.pt'
+            with h5py.File(file,'w') as h:
+                h.create_dataset('joint_action/vector',data=np.zeros((3,14),np.float32))
+                for cam in CAMERAS:
+                    h.create_dataset('observation/'+cam+'/rgb',data=np.zeros((3,8,8,3),np.uint8))
+                    for name,value in (('intrinsic_cv',k),('extrinsic_cv',e[:3]),('cam2world_gl',gl)):
+                        h.create_dataset('observation/'+cam+'/'+name,data=np.repeat(value[None],3,0).astype(np.float32))
+            inst.write_text(json.dumps({'seen':['same instruction']}))
+            torch.save({'source_sha256':sha256(file),'units':'meters','frames':[0,1,2],'calibration_accepted':False,
+                        'target_kind':'raw_rgb_teacher_metric_depth','recipe_sha256':'f'*64,
+                        'depth_m':torch.from_numpy(depth*2.5).float()[None,None].repeat(3,3,1,1)},raw)
+            out=base/'scales/click_bell/episode0.scale.pt'
+            summary=calibrate_episode('click_bell',file,raw,out)
+            self.assertEqual(summary['fallback'],0)
+            self.assertLess(max(summary['over_1p5m_scaled']),max(summary['over_1p5m_raw']))
+            with self.assertRaises(FileExistsError):calibrate_episode('click_bell',file,raw,out)
+            record={'task':'click_bell','episode':0,'phase':'aloha-agilex_clean_50','split':'train',
+                    'path':str(file),'instruction_path':str(inst),'depth_path':str(raw),'depth_scale_path':str(out)}
+            record.update({k+'_sha256':sha256(record[k]) for k in ('path','instruction_path','depth_path','depth_scale_path')})
+            manifest=base/'manifest.json'
+            manifest.write_text(json.dumps({'revision':RELEASE,'approved_raw_recipe_sha256':'f'*64,'episodes':[record]}))
+            dataset=CleanWindows(manifest,'train','unused',decode=lambda x,_:x)
+            scaled=torch.from_numpy(depth*2.5).float()*dataset.scale[0][0,0]
+            self.assertTrue(torch.allclose(scaled,torch.from_numpy(depth).float(),rtol=.02))
+            item=dataset.get(0,generator(0))
+            self.assertEqual(item['depth'].shape,(1,9,384,320))
+            # A scale bound to a different depth sidecar is refused.
+            payload=torch.load(out,weights_only=True);payload['depth_sha256']='0'*64
+            torch.save(payload,out);record['depth_scale_path_sha256']=sha256(out)
+            manifest.write_text(json.dumps({'revision':RELEASE,'approved_raw_recipe_sha256':'f'*64,'episodes':[record]}))
+            with self.assertRaises(ValueError):CleanWindows(manifest,'train','unused',decode=lambda x,_:x)
+
+
+def synthetic_head_view(height=90,width=120):
+    """Head-like camera over the official table with a large box top at .86 m."""
+    k=np.array([[100.,0,width/2],[0,100.,height/2],[0,0,1]])
+    forward=np.array([0.,np.cos(.9),-np.sin(.9)]);right=np.array([1.,0,0]);down=np.cross(forward,right)
+    pose=np.eye(4);pose[:3,:3]=np.stack((right,down,forward),1);pose[:3,3]=[0,-.45,1.35]
+    e=np.linalg.inv(pose);gl=pose@np.diag([1.,-1.,-1.,1.])
+    yy,xx=np.mgrid[:height,:width]
+    rays=np.stack((xx,yy,np.ones_like(xx)),-1)@np.linalg.inv(k).T;direction=rays@pose[:3,:3].T;origin=pose[:3,3]
+    depth=np.full((height,width),4.);box=np.zeros((height,width),bool)
+    for z,(xs,ys),flag in ((0.,((-9,9),(-9,.4)),False),(.74,((-.6,.6),(-.35,.35)),False),(.86,((-.3,.3),(-.25,.15)),True)):
+        t=(z-origin[2])/direction[...,2];p=origin+direction*t[...,None]
+        hit=(t>0)&(p[...,0]>xs[0])&(p[...,0]<xs[1])&(p[...,1]>ys[0])&(p[...,1]<ys[1])&(t<depth)
+        depth=np.where(hit,t,depth);box=np.where(hit,flag,box)
+    return k,e,gl,depth,float(box.mean())
+
+
+def plane_mode_scale_argmax(depth,k,e,gl):
+    settings=dict(VIEW_SCALE_SETTINGS,peak_tau=1.)
+    return fit_view_scale(depth,k,e,gl,'click_bell',settings)[0]
 
 
 if __name__=='__main__':unittest.main()

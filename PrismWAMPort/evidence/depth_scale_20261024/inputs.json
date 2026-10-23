@@ -1,0 +1,582 @@
+{
+ "renders_gt_scoring_only": {
+  "adjust_bottle": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100001,
+   "frames": 7,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 6.143906154658885e-08,
+    "right_camera": 0.08940100437679555
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "09480d3dd7f70bbdd3c61952808280217afe80289d9919586b21409c6b9987fb"
+  },
+  "beat_block_hammer": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100002,
+   "frames": 7,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.38826673514054,
+    "right_camera": 6.540506509930009e-06
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "20b8b64b2bebbd30c547c9e811d20ba11ee80d7cd67805348749bb89e83ffd76"
+  },
+  "blocks_ranking_rgb": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100001,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.3742957210951407,
+    "right_camera": 1.2425960292643324e-05
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "f8db88fdfb0323f58858a6f102f7504ab8d2cf6b47b691f0611dbc72694a21bf"
+  },
+  "click_bell": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100001,
+   "frames": 5,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 6.517737926646193e-06,
+    "right_camera": 0.3928846480096358
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "4a2ea801b6fcd2cc8b1d51537cfff3c70d6732f814c00fb62a5bf826b4df3e4a"
+  },
+  "dump_bin_bigbin": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200002,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.29269064293215874,
+    "right_camera": 6.559761282061388e-06
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "b66ced3c4b3459d857ee7cb53a015da190bbe90ca4642085350608d2a54b84ce"
+  },
+  "handover_block": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100002,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.2994598165645878,
+    "right_camera": 0.33322611791467355
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "ff9d4cb86c360d8a564255451e364119ff06c2c589245bf9dc8b9a18d0b17177"
+  },
+  "hanging_mug": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200001,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 2.5869587469870712e-05,
+    "right_camera": 0.3367981400963163
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "d345f47bd6321233924c3bd1b16ecb4f5d30607a54891d02ce7e8f35c6107b3d"
+  },
+  "lift_pot": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100002,
+   "frames": 3,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.38997424753205506,
+    "right_camera": 0.39669499724080654
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "43e49414d3c8c48633f05d8a03ca94bd6d6ededaa1abb6cbfacf5e8074e89f30"
+  },
+  "move_can_pot": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100001,
+   "frames": 8,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 6.512608713438861e-06,
+    "right_camera": 0.3406068142829935
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "fb5fb11c322617c483d959b4cf9a1a3a2cf26c6bfa8da6d9827ae5e0e6e0e522"
+  },
+  "open_microwave": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100002,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.40532278587658926,
+    "right_camera": 6.559761282061388e-06
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "10ba699b99718d546ba3fb74aefc9cae6bc7d0ce16c69dfcf945977d3fd54492"
+  },
+  "place_dual_shoes": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100001,
+   "frames": 9,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 4.1432270730969536e-05,
+    "right_camera": 0.40699343008020494
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "eee2c4d6c23181908e444cf678777b2c2c68ab63b63b7d8af45bce116400b1b8"
+  },
+  "place_object_basket": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200001,
+   "frames": 10,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.39217251082409005,
+    "right_camera": 2.7570647745702303e-05
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "3840f756e0caba50b25df4d8bce58458073a5f304dca37ae2e01252f6399854e"
+  },
+  "place_phone_stand": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200003,
+   "frames": 7,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.2885020480973343,
+    "right_camera": 6.540506509930009e-06
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "6a4853720569404cca5f87f2e23bd4b1d3ebdc1e839c33fc328f7abb1c58bd2d"
+  },
+  "put_bottles_dustbin": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200001,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 2.4719104194868433e-05,
+    "right_camera": 0.34961849664934636
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "98d04d6b29a7679a7232d89d406295a70c5c497e2d31009fd9fb814ae56fc791"
+  },
+  "scan_object": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200001,
+   "frames": 6,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.3662249138741549,
+    "right_camera": 0.2861852137553913
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "f75837a794ca92e4d4ee2bd7cd15d756eccb52f28d47146f8faea62ff12c8d10"
+  },
+  "stack_blocks_two": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 100001,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 2.420037120722552e-05,
+    "right_camera": 0.30799344855675853
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "2ec3aa232fbdd4b766a58fe660f321bdc1708ab557097310a8f01aa9f73aa61c"
+  },
+  "stack_bowls_three": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200001,
+   "frames": 12,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.3191968577200332,
+    "right_camera": 2.960373232881039e-05
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "f2ee0dd6dfbfb93f256234145585cb59dfc389cee991ace7c172081171f6aea6"
+  },
+  "turn_switch": {
+   "status": "CALIB_FRAMES_READY",
+   "configuration": "demo_clean",
+   "seed": 200001,
+   "frames": 5,
+   "expert_replay_success": true,
+   "task_config_sha256": "3ab3bd5a6013e50918f9b3b16603243fd2477d54ed499ee8244d0ef34640ba3a",
+   "motion_m": {
+    "front_camera": 0.0,
+    "head_camera": 0.0,
+    "left_camera": 0.31824265904276433,
+    "right_camera": 6.545342475290385e-06
+   },
+   "teacher_recipe_match": true,
+   "frames_sha256": "da4fe5cfc6c0e0677b6752f21358e93289fa7159821a3581ae81cb6be9096b10"
+  }
+ },
+ "release_sample_no_gt": {
+  "adjust_bottle@ep0": {
+   "source_sha256": "6e5a49e2a1fefc405680cea04b338701dbf203724375336bce8e375260756181",
+   "frames": [
+    0,
+    28,
+    56,
+    83,
+    111,
+    139
+   ],
+   "teacher_recipe_match": true
+  },
+  "adjust_bottle@ep1": {
+   "source_sha256": "2a3df78ff054f169329526aaaf78285101436b144c0eb0fd38d7b96a2bd7b95a",
+   "frames": [
+    0,
+    29,
+    57,
+    86,
+    114,
+    143
+   ],
+   "teacher_recipe_match": true
+  },
+  "beat_block_hammer@ep0": {
+   "source_sha256": "f1e25d3b29b3fb06ad86f3d16b3ca1ce30d488db4011de89a6b673bff2c96a6c",
+   "frames": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    125
+   ],
+   "teacher_recipe_match": true
+  },
+  "beat_block_hammer@ep1": {
+   "source_sha256": "09bd3ecf863bd9a5d69b3f53e6673a0e6a65b911920df2e91e54768b969847ef",
+   "frames": [
+    0,
+    23,
+    46,
+    68,
+    91,
+    114
+   ],
+   "teacher_recipe_match": true
+  },
+  "click_bell@ep0": {
+   "source_sha256": "b684ede1ef311df6adcd6f6c82fe9d4615c471a0ae8ad11a8c3aaca8e2d82a9d",
+   "frames": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80
+   ],
+   "teacher_recipe_match": true
+  },
+  "click_bell@ep1": {
+   "source_sha256": "8f198bb1aad03432a25c67016b891babdc7bb036ee234f80db10aa63a18af9ed",
+   "frames": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "teacher_recipe_match": true
+  },
+  "handover_block@ep0": {
+   "source_sha256": "419abe95f2ad2910b19aef1de61c2374e76cbfe5e7a9eb5c26f137ee4f144ee2",
+   "frames": [
+    0,
+    59,
+    118,
+    176,
+    235,
+    294
+   ],
+   "teacher_recipe_match": true
+  },
+  "handover_block@ep1": {
+   "source_sha256": "0b46329e6cef1f36627f23fdfdaf56c1b53bfcdd6807e23a2267e3c968396202",
+   "frames": [
+    0,
+    55,
+    110,
+    166,
+    221,
+    276
+   ],
+   "teacher_recipe_match": true
+  },
+  "hanging_mug@ep0": {
+   "source_sha256": "7d99db05a649810045a3cab0e14d4535aea645e49729d7a7db0d7aeaab18ca61",
+   "frames": [
+    0,
+    67,
+    135,
+    202,
+    270,
+    337
+   ],
+   "teacher_recipe_match": true
+  },
+  "hanging_mug@ep1": {
+   "source_sha256": "19e168f9cf09e6a0d0eef6b8b0d5ae89278322ba77103539549541297df7e2c7",
+   "frames": [
+    0,
+    67,
+    134,
+    202,
+    269,
+    336
+   ],
+   "teacher_recipe_match": true
+  },
+  "lift_pot@ep0": {
+   "source_sha256": "29d45d37b27ef04febc7ce0fe6117b9c491c9ea8e1d2c1ac912bf08fed8f71ce",
+   "frames": [
+    0,
+    23,
+    45,
+    68,
+    90,
+    113
+   ],
+   "teacher_recipe_match": true
+  },
+  "lift_pot@ep1": {
+   "source_sha256": "f50aae8121dfc8ed13713e0b88ebd6cfff143db825a6cbe6c6dafdac3fdc048b",
+   "frames": [
+    0,
+    23,
+    45,
+    68,
+    90,
+    113
+   ],
+   "teacher_recipe_match": true
+  },
+  "open_microwave@ep0": {
+   "source_sha256": "f665aed3cfc5dbf2d78766e87b35367143f12e848bf448440c2d132feb640741",
+   "frames": [
+    0,
+    85,
+    170,
+    256,
+    341,
+    426
+   ],
+   "teacher_recipe_match": true
+  },
+  "open_microwave@ep1": {
+   "source_sha256": "34cc4de981913107d5eaebc227f4db5c37c1bc39617e7510edc265997d465df6",
+   "frames": [
+    0,
+    90,
+    180,
+    270,
+    360,
+    450
+   ],
+   "teacher_recipe_match": true
+  },
+  "place_dual_shoes@ep0": {
+   "source_sha256": "78def242b61dfb7145b4933085991ed3237e688603a8a26f7abf1f7d92d951ea",
+   "frames": [
+    0,
+    45,
+    89,
+    134,
+    178,
+    223
+   ],
+   "teacher_recipe_match": true
+  },
+  "place_dual_shoes@ep1": {
+   "source_sha256": "9f743d45cf4dc9dce608f4c434a440d99416a4f8cbba89c30a6d708bd4d8d7eb",
+   "frames": [
+    0,
+    44,
+    87,
+    131,
+    174,
+    218
+   ],
+   "teacher_recipe_match": true
+  },
+  "place_phone_stand@ep0": {
+   "source_sha256": "36c421f91fa12a466769311513526219fadd5cd7e09369fb3e95c3cc6e117eaa",
+   "frames": [
+    0,
+    26,
+    52,
+    78,
+    104,
+    130
+   ],
+   "teacher_recipe_match": true
+  },
+  "place_phone_stand@ep1": {
+   "source_sha256": "2711486f15b30b8e8fad011050839a53a7f1aa0df4e6f03b47ffd156f7056a16",
+   "frames": [
+    0,
+    26,
+    52,
+    77,
+    103,
+    129
+   ],
+   "teacher_recipe_match": true
+  },
+  "put_bottles_dustbin@ep0": {
+   "source_sha256": "6f90799438c7d303110b3df115bd91b9e657855f80b1f2b2115b1aeef6faf70a",
+   "frames": [
+    0,
+    133,
+    266,
+    400,
+    533,
+    666
+   ],
+   "teacher_recipe_match": true
+  },
+  "put_bottles_dustbin@ep1": {
+   "source_sha256": "2602c4c0b0e3ea558fabd34a4a4440befcf194a02abf47ad133ac3eb156d5f85",
+   "frames": [
+    0,
+    131,
+    261,
+    392,
+    522,
+    653
+   ],
+   "teacher_recipe_match": true
+  },
+  "stack_blocks_two@ep0": {
+   "source_sha256": "17815b9779a040ad8ea8eaf26ed54514001ae959df909d4419c19395061eb1ea",
+   "frames": [
+    0,
+    62,
+    124,
+    187,
+    249,
+    311
+   ],
+   "teacher_recipe_match": true
+  },
+  "stack_blocks_two@ep1": {
+   "source_sha256": "9e4960316c9aaf2c5d7ba7f575dd3f486cef1ebaadd399adc8337f65c408b7ba",
+   "frames": [
+    0,
+    65,
+    130,
+    194,
+    259,
+    324
+   ],
+   "teacher_recipe_match": true
+  },
+  "turn_switch@ep0": {
+   "source_sha256": "289f893333bf59e968894cfafcad58b580ef95de15842d728e668fe266dca21f",
+   "frames": [
+    0,
+    18,
+    37,
+    55,
+    74,
+    92
+   ],
+   "teacher_recipe_match": true
+  },
+  "turn_switch@ep1": {
+   "source_sha256": "f8ee673235b3808e2c67e5894104cf96e6af5ab99554ebf3cb7cc2d6bc58ac96",
+   "frames": [
+    0,
+    19,
+    39,
+    58,
+    78,
+    97
+   ],
+   "teacher_recipe_match": true
+  }
+ }
+}
