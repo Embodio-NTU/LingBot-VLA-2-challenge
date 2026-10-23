@@ -40,11 +40,22 @@ def set_stage(value):
 
 def save():
  tmp=out/'rollout.tmp';tmp.write_text(json.dumps(report,indent=2));tmp.replace(out/'rollout.json')
-def gt_depth_m(views,names):
+def gt_depth_m(views,names,audit=None):
  depth=np.stack([views[name]['depth'] for name in names]).astype(np.float32)/1000.0
- if depth.shape!=(3,240,320) or not np.isfinite(depth).all() or (depth<0).any():
-  raise ValueError('Invalid aligned RoboTwin GT depth in millimetres')
- return depth
+ if depth.shape!=(3,240,320):
+  raise ValueError(f'Wrong aligned RoboTwin GT depth shape: {depth.shape}')
+ if audit is not None:
+  counts={'nan':int(np.isnan(depth).sum()),'positive_infinity':int(np.isposinf(depth).sum()),
+          'negative_infinity':int(np.isneginf(depth).sum()),'below_range':int((depth<0).sum()),
+          'above_range':int((depth>1.5).sum())}
+  audit['frames_observed']=audit.get('frames_observed',0)+1
+  audit['normalization']='upstream_nan_to_num_then_clip_0_1.5m'
+  for key,value in counts.items():audit[key]=audit.get(key,0)+value
+  if any(counts.values()) and 'first_sanitized_frame' not in audit:
+   audit['first_sanitized_frame']={'observation_index':audit['frames_observed']-1,**counts}
+ # Match RobotWinDepthVideoDataset._normalize_depth before the unchanged
+ # mosaic/[-1,1] normalization. Invalid pixels are not episode rejections.
+ return np.clip(np.nan_to_num(depth,nan=1.5,posinf=1.5,neginf=0.0),0.0,1.5)
 
 def validate_action(env,action):
  if action.shape!=(14,) or not np.isfinite(action).all():raise ValueError('Invalid action shape/value')
@@ -82,7 +93,7 @@ try:
  report['native_step_limit']=int(env.step_lim)
  if a.prepare_only:
   obs=env.get_obs();g=obs['observation'];names=('head_camera','left_camera','right_camera')
-  depth_m=gt_depth_m(g,names)
+  depth_m=gt_depth_m(g,names,report.setdefault('gt_depth_input_audit',{}))
   rgb=np.stack([g[c]['rgb'] for c in names]);ks=np.stack([g[c]['intrinsic_cv'] for c in names]);state=np.asarray(obs['joint_action']['vector'],dtype=np.float32)
   assert rgb.shape==(3,240,320,3) and rgb.dtype==np.uint8
   assert ks.shape==(3,3,3) and state.shape==(14,) and np.isfinite(ks).all() and np.isfinite(state).all()
@@ -95,7 +106,7 @@ try:
   step=0;pending=None;idx=0;started=time.perf_counter()
   while step<min(a.max_actions if a.max_actions is not None else env.step_lim,env.step_lim) and not env.eval_success:
    set_stage('simulator_observation');obs=env.get_obs();set_stage('observation_processing');g=obs['observation'];names=('head_camera','left_camera','right_camera')
-   depth_m=gt_depth_m(g,names)
+   depth_m=gt_depth_m(g,names,report.setdefault('gt_depth_input_audit',{}))
    rgb=np.stack([g[c]['rgb'] for c in names]);ks=np.stack([g[c]['intrinsic_cv'] for c in names]);state=np.asarray(obs['joint_action']['vector'],dtype=np.float32)
    set_stage('video_write');writer.append_data(rgb[0]);set_stage('policy_rpc');client.call('observe',rgb=rgb,intrinsics=ks,state=state,instruction=np.array(instruction),step=np.array(step),depth_m=depth_m)
    if pending is None or idx==24:

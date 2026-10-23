@@ -1,0 +1,12 @@
+{
+  "before_sha256": "48bcf4fd1474a56cd3815afc3181f2d6947293f2b59aa534869903aca1ac06b7",
+  "after_sha256": "73000291327c361d2b4be299e9fc1e264fc897d1da1dfda10edf8f0882c4ca2e",
+  "change": "Match upstream GT depth nan_to_num and clipping; retain unit/shape checks and log sanitation counts",
+  "upstream_source": "PrismWAM/src/prismwam/datasets/robotwin_depth_dataset.py:_normalize_depth",
+  "upstream_source_sha256": "b17ea9513a9b8fe9a7d231f1a1d0eabe5fd9e281de2616cc477d513a6edef2d3",
+  "failed_task": "blocks_ranking_size",
+  "failed_seed": 1300000,
+  "completed_actions": 229,
+  "terminal_policy_outcome": "unknown; original wrapper exception preserved",
+  "limitation": "Original bad observation was not saved; exact NaN/Inf/negative/shape cause is not recoverable from the old combined error. Shape remains fail-closed."
+}
