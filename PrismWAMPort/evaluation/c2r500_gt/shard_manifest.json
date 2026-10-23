@@ -1,0 +1,103 @@
+{
+  "checkpoint_step": 500,
+  "adapter_sha256": "7304d9a5763502ced33698b2307cc5e18f4a48611d4fd4649a1e2d66d8a469a3",
+  "global_selection_sha256": "45a1445c859c8e05f5529bd5862d7702a429c8da86729b4cdd42b286e6aafd93",
+  "total_tasks": 50,
+  "total_valid_episodes": 500,
+  "shards": [
+    {
+      "shard_id": 0,
+      "tasks": [
+        "adjust_bottle",
+        "blocks_ranking_size",
+        "dump_bin_bigbin",
+        "handover_mic",
+        "move_can_pot",
+        "move_stapler_pad",
+        "pick_diverse_bottles",
+        "place_a2b_right",
+        "place_burger_fries",
+        "place_container_plate",
+        "place_fan",
+        "place_object_scale",
+        "place_shoe",
+        "put_object_cabinet",
+        "shake_bottle",
+        "stack_blocks_two",
+        "stamp_seal"
+      ],
+      "requested_valid": 170,
+      "selection_sha256": "43a33e53284d82f57550f3e8cf6bfd57b950acd909e58ae5c8e9b865027949b2",
+      "status": "PLANNED"
+    },
+    {
+      "shard_id": 1,
+      "tasks": [
+        "beat_block_hammer",
+        "click_alarmclock",
+        "grab_roller",
+        "hanging_mug",
+        "move_pillbottle_pad",
+        "open_laptop",
+        "pick_dual_bottles",
+        "place_bread_basket",
+        "place_can_basket",
+        "place_dual_shoes",
+        "place_mouse_pad",
+        "place_object_stand",
+        "press_stapler",
+        "rotate_qrcode",
+        "shake_bottle_horizontally",
+        "stack_bowls_three",
+        "turn_switch"
+      ],
+      "requested_valid": 170,
+      "selection_sha256": "1e3edd4623bbaecbecf7845a1ca16f5842270cc8658e0c7ed99c86638cd75755",
+      "status": "PLANNED"
+    },
+    {
+      "shard_id": 2,
+      "tasks": [
+        "blocks_ranking_rgb",
+        "handover_block",
+        "move_playingcard_away",
+        "place_a2b_left",
+        "place_cans_plasticbox",
+        "place_object_basket",
+        "put_bottles_dustbin",
+        "stack_blocks_three"
+      ],
+      "requested_valid": 80,
+      "selection_sha256": "52e00bad2a399d49940f4141d9babc9a0f727b9e6d64030f8adc85fbc14af002",
+      "status": "PENDING_ON_EXISTING_WORKER"
+    },
+    {
+      "shard_id": 3,
+      "tasks": [
+        "click_bell",
+        "lift_pot",
+        "open_microwave",
+        "place_bread_skillet",
+        "place_empty_cup",
+        "place_phone_stand",
+        "scan_object",
+        "stack_bowls_two"
+      ],
+      "requested_valid": 80,
+      "selection_sha256": "2e7df4e38addaf466b06fbf763265d28339e2947c6e20474ac3a80b09807444b",
+      "status": "PENDING_ON_EXISTING_WORKER"
+    }
+  ],
+  "actual_gpu_workers": 2,
+  "worker_batches": {
+    "0": [
+      0,
+      2
+    ],
+    "1": [
+      1,
+      3
+    ]
+  },
+  "amendment": "Third G4 allocation refused generically. Only unstarted third batch divided into two80-episode batches; original500 task/slot/seed assignments unchanged; each actual GPU runs250episodes."
+}

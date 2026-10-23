@@ -1,0 +1,19 @@
+{
+  "depth_source": "simulator_ground_truth",
+  "checkpoint_step": 500,
+  "adapter_sha256": "7304d9a5763502ced33698b2307cc5e18f4a48611d4fd4649a1e2d66d8a469a3",
+  "global_selection_sha256": "45a1445c859c8e05f5529bd5862d7702a429c8da86729b4cdd42b286e6aafd93",
+  "source_depth_units": "millimetres",
+  "convert_to_metres": 0.001,
+  "depth_clamp_metres": [
+    0,
+    1.5
+  ],
+  "depth_normalization": "clamp(0,1.5)/1.5*2-1",
+  "teacher_models_loaded": false,
+  "future_depth_input": false,
+  "action_and_history_settings_unchanged": true,
+  "estimated_depth_results_counted": false,
+  "policy_sha256": "ec6e42560f221fcd984ecd6ce9179aca89d256f5d4000214fe2214a982d415ad",
+  "total_valid_target": 500
+}

@@ -1,0 +1,519 @@
+{
+  "format": "s1_c2r50x10_v1",
+  "checkpoint_step": 500,
+  "configuration": "demo_randomized",
+  "instruction_split": "unseen",
+  "task_list_sha256": "dc87239f234bb234a4a7f374c09d7f72ec1f9957ca080a4fce1da906be1c18bb",
+  "tasks": [
+    "blocks_ranking_rgb",
+    "handover_block",
+    "move_playingcard_away",
+    "place_a2b_left",
+    "place_cans_plasticbox",
+    "place_object_basket",
+    "put_bottles_dustbin",
+    "stack_blocks_three"
+  ],
+  "requested_episodes": 500,
+  "episodes_per_task": 10,
+  "seed_rule": "1000000 + task_index*100000 + slot_index*1000 + replacement_index; zero-based indices, replacement_index0..99",
+  "max_seeds_per_slot": 100,
+  "max_consecutive_simulator_errors": 5,
+  "policy_failure_rule": "Native unsuccessful/action-limit outcomes count and are never replaced. Action validation, policy RPC/model errors and unknown timeouts halt for diagnosis.",
+  "simulator_failure_rule": "Logged setup/expert/simulator-call exceptions or confirmed native crashes receive next seed; raw artifacts retained.",
+  "deadline_utc": null,
+  "deadline_extension_authorized": true,
+  "created_utc": "2026-10-23T01:02:49.770157+00:00",
+  "episodes": [
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 1,
+      "seed_base": 1200000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 2,
+      "seed_base": 1201000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 3,
+      "seed_base": 1202000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 4,
+      "seed_base": 1203000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 5,
+      "seed_base": 1204000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 6,
+      "seed_base": 1205000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 7,
+      "seed_base": 1206000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 8,
+      "seed_base": 1207000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 9,
+      "seed_base": 1208000
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_index": 2,
+      "task_episode": 10,
+      "seed_base": 1209000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 1,
+      "seed_base": 1800000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 2,
+      "seed_base": 1801000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 3,
+      "seed_base": 1802000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 4,
+      "seed_base": 1803000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 5,
+      "seed_base": 1804000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 6,
+      "seed_base": 1805000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 7,
+      "seed_base": 1806000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 8,
+      "seed_base": 1807000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 9,
+      "seed_base": 1808000
+    },
+    {
+      "task": "handover_block",
+      "task_index": 8,
+      "task_episode": 10,
+      "seed_base": 1809000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 1,
+      "seed_base": 2400000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 2,
+      "seed_base": 2401000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 3,
+      "seed_base": 2402000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 4,
+      "seed_base": 2403000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 5,
+      "seed_base": 2404000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 6,
+      "seed_base": 2405000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 7,
+      "seed_base": 2406000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 8,
+      "seed_base": 2407000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 9,
+      "seed_base": 2408000
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_index": 14,
+      "task_episode": 10,
+      "seed_base": 2409000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 1,
+      "seed_base": 3000000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 2,
+      "seed_base": 3001000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 3,
+      "seed_base": 3002000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 4,
+      "seed_base": 3003000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 5,
+      "seed_base": 3004000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 6,
+      "seed_base": 3005000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 7,
+      "seed_base": 3006000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 8,
+      "seed_base": 3007000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 9,
+      "seed_base": 3008000
+    },
+    {
+      "task": "place_a2b_left",
+      "task_index": 20,
+      "task_episode": 10,
+      "seed_base": 3009000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 1,
+      "seed_base": 3600000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 2,
+      "seed_base": 3601000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 3,
+      "seed_base": 3602000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 4,
+      "seed_base": 3603000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 5,
+      "seed_base": 3604000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 6,
+      "seed_base": 3605000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 7,
+      "seed_base": 3606000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 8,
+      "seed_base": 3607000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 9,
+      "seed_base": 3608000
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_index": 26,
+      "task_episode": 10,
+      "seed_base": 3609000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 1,
+      "seed_base": 4200000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 2,
+      "seed_base": 4201000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 3,
+      "seed_base": 4202000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 4,
+      "seed_base": 4203000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 5,
+      "seed_base": 4204000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 6,
+      "seed_base": 4205000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 7,
+      "seed_base": 4206000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 8,
+      "seed_base": 4207000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 9,
+      "seed_base": 4208000
+    },
+    {
+      "task": "place_object_basket",
+      "task_index": 32,
+      "task_episode": 10,
+      "seed_base": 4209000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 1,
+      "seed_base": 4800000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 2,
+      "seed_base": 4801000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 3,
+      "seed_base": 4802000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 4,
+      "seed_base": 4803000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 5,
+      "seed_base": 4804000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 6,
+      "seed_base": 4805000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 7,
+      "seed_base": 4806000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 8,
+      "seed_base": 4807000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 9,
+      "seed_base": 4808000
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_index": 38,
+      "task_episode": 10,
+      "seed_base": 4809000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 1,
+      "seed_base": 5400000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 2,
+      "seed_base": 5401000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 3,
+      "seed_base": 5402000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 4,
+      "seed_base": 5403000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 5,
+      "seed_base": 5404000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 6,
+      "seed_base": 5405000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 7,
+      "seed_base": 5406000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 8,
+      "seed_base": 5407000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 9,
+      "seed_base": 5408000
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_index": 44,
+      "task_episode": 10,
+      "seed_base": 5409000
+    }
+  ],
+  "authorized_checkpoint_change": {
+    "from": 490,
+    "to": 500,
+    "user_instruction": "use 500",
+    "received_utc": "2026-10-23T01:04:00+00:00"
+  },
+  "time_authorization": "User: yes, you can run until validation finishes; received2026-10-23T01:07UTC",
+  "shard_id": 2,
+  "total_global_episodes": 500,
+  "global_selection_sha256": "45a1445c859c8e05f5529bd5862d7702a429c8da86729b4cdd42b286e6aafd93"
+}
