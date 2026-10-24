@@ -90,6 +90,31 @@ def main():
                     'batched_mask_reference_vs_zero_student':difference(shaped,student),
                     'context':difference([args['context']],[context]),
                     'rgb_cache':{str(i):difference([ref_cache[i]['k'],ref_cache[i]['v']],[cache[i]['k'],cache[i]['v']]) for i in range(40)}}
+                ref_parameters=dict(runtime.reference.action_expert.named_parameters())
+                evidence['action_parameter_mismatches']=[name for name,value in runtime.model.action_expert.named_parameters()
+                    if not torch.equal(value,ref_parameters[name])]
+                def trace(model,call_args):
+                    values={};handles=[]
+                    def hook(name):
+                        def save(module,inputs,output):values[name]=output.detach().clone()
+                        return save
+                    for name,module in model.action_expert.named_modules():
+                        if isinstance(module,(torch.nn.Linear,torch.nn.LayerNorm)):
+                            handles.append(module.register_forward_hook(hook(name)))
+                    try:predict_noise(model,**call_args)
+                    finally:
+                        for handle in handles:handle.remove()
+                    return values
+                ref_trace=trace(runtime.reference,dict(ref_args,rgb_pre=ref_pre,rgb_cache=ref_cache))
+                student_trace=trace(runtime.model,dict(ref_args,context=context,context_mask=mask,rgb_pre=pre,rgb_cache=cache))
+                evidence['action_intermediate_mismatches']={name:difference([ref_trace[name]],[value])[0]
+                    for name,value in student_trace.items() if not torch.equal(ref_trace[name],value)}
+                runtime.model.mot.eval()
+                try:
+                    evaluated=predict_noise(runtime.model,**dict(ref_args,context=context,context_mask=mask,rgb_pre=pre,rgb_cache=cache))
+                    evidence['teacher_vs_eval_student']=difference(teacher,evaluated)
+                finally:
+                    runtime.model.mot.train();runtime.reference.eval()
                 atomic_json(Path(a.attempt)/f'zero_gate_failure_rank{rank}.json',evidence)
                 raise ValueError('Zero-gate original-Star equivalence failed; diagnostic receipt saved')
         finally:
