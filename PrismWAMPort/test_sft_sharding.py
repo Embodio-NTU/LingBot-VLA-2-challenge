@@ -117,8 +117,11 @@ def main():
         named={'adapter.'+n:p for n,p in adapter.named_parameters()}
         fresh=ShardedOptimizer(named,{n:'adapter' for n in named},config)
         restored=GlobalSampler(8192,config.seed)
+        expected_rng=torch.load(parent_path/'rng_0.pt',weights_only=False)['torch']
+        torch.manual_seed(987654321)
         migrated=migrate_parent(parent_path,SimpleNamespace(adapter=adapter),fresh,restored,parent.run_id)
         assert migrated['step']==500 and restored.cursor==512000 and migrated['rng_mode']=='parent-same-world-exact-rng'
+        assert torch.equal(torch.get_rng_state(),expected_rng)
         for n,p in fresh.master.items():
             assert torch.equal(p,old.master[n.removeprefix('adapter.')])
             assert float(fresh.optimizer.state[p]['step'])==500
