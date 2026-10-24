@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -86,6 +87,27 @@ class TearerIntegrity(unittest.TestCase):
             f.seek(-2,2); f.write(b'xx')
         with self.assertRaisesRegex(ValueError,'file mismatch'):
             self.load()
+
+    def test_existing_adapter_may_reference_frozen_star_parameters(self):
+        loaded=self.load()
+        prefix=torch.nn.Module(); prefix.flow=torch.nn.Module()
+        for key in self.values:
+            prefix.flow.register_parameter(key.removeprefix('prefix.flow.'),
+                                           torch.nn.Parameter(torch.zeros(1,dtype=torch.bfloat16)))
+        adapter=torch.nn.Module(); adapter.lora_bound=1.
+        adapter.register_parameter('learned',torch.nn.Parameter(torch.ones(1,dtype=torch.bfloat16)))
+        adapter.register_parameter('frozen_star',torch.nn.Parameter(torch.ones(1),requires_grad=False))
+        from full_checkpoint import tensor_digest
+        value=adapter.learned.detach()
+        loaded.manifest['frozen_bridge_tensors']={'learned':dict(tensor_spec(value),sha256=tensor_digest(value))}
+        with patch.object(tear,'bridge_shapes',return_value={'learned':[1]}), \
+             patch.dict('sys.modules',{'prefix':SimpleNamespace(clear_visual_cache=lambda flow:None)}):
+            loaded.load_into_existing(prefix,adapter)
+            for key,value in self.values.items():
+                self.assertTrue(torch.equal(prefix.state_dict()[key.removeprefix('prefix.')],value))
+            with torch.no_grad(): adapter.learned.fill_(2)
+            with self.assertRaisesRegex(ValueError,'Wrong frozen parent500 bridge'):
+                loaded.load_into_existing(prefix,adapter)
 
     def test_stream_writer_rejects_nonfinite(self):
         value=torch.tensor([float('nan')],dtype=torch.bfloat16)

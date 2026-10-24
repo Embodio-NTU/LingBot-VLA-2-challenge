@@ -18,7 +18,7 @@ from safetensors import safe_open
 from full_checkpoint import (FullCheckpoint, check_space, digest, read_json, relative_file,
                              require, tensor_digest, tensor_spec, verify_tensor_stream,
                              write_json, write_weights)
-from export_full_checkpoint import (ADAPTER_RUN, PREFIX_HASH, VLM_SCHEMA, safe_load,
+from export_full_checkpoint import (ADAPTER_RUN, PREFIX_HASH, VLM_SCHEMA, bridge_shapes, safe_load,
                                     verify_checkpoint, verify_training, vlm_masters)
 
 FORMAT = 'lingbot_prism_vlm_inference_v1'
@@ -96,7 +96,11 @@ class TornCheckpoint:
         """
         bridge = dict(adapter.named_parameters())
         expected_bridge = self.manifest['frozen_bridge_tensors']
-        require(set(bridge) == set(expected_bridge), 'Frozen parent bridge keys differ')
+        require(set(expected_bridge) == set(bridge_shapes()) and set(expected_bridge) <= set(bridge),
+                'Frozen parent bridge keys differ')
+        require(adapter.lora_bound == 1., 'Wrong parent500 bridge bound')
+        # Adapter layers also reference frozen Star cross-attention parameters.
+        # Check exactly the 202 learned bridge tensors, not those shared references.
         for name, spec in expected_bridge.items():
             value = bridge[name].detach().cpu().contiguous()
             require(tensor_spec(value) == {k: spec[k] for k in ('shape', 'dtype', 'bytes')}
