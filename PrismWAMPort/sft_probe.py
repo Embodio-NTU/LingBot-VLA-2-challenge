@@ -109,6 +109,26 @@ def main():
                 student_trace=trace(runtime.model,dict(ref_args,context=context,context_mask=mask,rgb_pre=pre,rgb_cache=cache))
                 evidence['action_intermediate_mismatches']={name:difference([ref_trace[name]],[value])[0]
                     for name,value in student_trace.items() if not torch.equal(ref_trace[name],value)}
+                del ref_trace,student_trace
+                evidence['action_rope']=difference([runtime.reference.action_expert.freqs],[runtime.model.action_expert.freqs])
+                def attention_trace(model,call_args):
+                    original=model.mot._mixed_attention;values=[]
+                    def traced(*,q_cat,k_cat,v_cat,attention_mask):
+                        output=original(q_cat,k_cat,v_cat,attention_mask)
+                        if len(values)<1:
+                            values.append([v.detach().clone() for v in (q_cat,k_cat,v_cat,attention_mask,output)])
+                        return output
+                    model.mot._mixed_attention=traced
+                    try:predict_noise(model,**call_args)
+                    finally:model.mot._mixed_attention=original
+                    return values[0]
+                ref_attention=attention_trace(runtime.reference,dict(ref_args,rgb_pre=ref_pre,rgb_cache=ref_cache))
+                student_attention=attention_trace(runtime.model,dict(ref_args,context=context,context_mask=mask,rgb_pre=pre,rgb_cache=cache))
+                evidence['first_mixed_attention_q_k_v_mask_output']=difference(ref_attention,student_attention)
+                for label,model,values in [('reference',runtime.reference,ref_attention),('student',runtime.model,student_attention)]:
+                    rerun=model.mot._mixed_attention(*values[:4])
+                    evidence[label+'_attention_replay']=difference([values[4]],[rerun])
+                del ref_attention,student_attention,rerun
                 runtime.model.mot.eval()
                 try:
                     evaluated=predict_noise(runtime.model,**dict(ref_args,context=context,context_mask=mask,rgb_pre=pre,rgb_cache=cache))
