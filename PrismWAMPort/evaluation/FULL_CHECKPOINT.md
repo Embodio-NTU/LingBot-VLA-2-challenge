@@ -115,6 +115,29 @@ evaluation has passed. Store reports outside the immutable package.
 
 ## Policy server and one RoboTwin episode
 
+For an authorized Drive transfer produced with `lingbot_full_transport_v1`,
+stage the weights and companion archive onto CPU-runtime local disk first.
+The helper reads an already mounted Drive directory, requires the upload
+completion marker and independently supplied expected hashes, checks free disk,
+copies and hashes weights in one pass, safely extracts companion files, and
+verifies the exact package inventory. It never changes Drive files or requests
+authorization. A failed pending directory is retained; the destination appears
+only after successful validation. Keep transport metadata outside the resulting
+inference package.
+
+```bash
+python stage_full_from_drive.py \
+  --source /path/to/mounted/completed-transport-folder \
+  --out /local/disk/full-checkpoint \
+  --expected-weights-sha256 EXPECTED_WEIGHTS_SHA256 \
+  --expected-manifest-sha256 EXPECTED_PACKAGE_MANIFEST_SHA256
+```
+
+`PASS_CPU_STAGED_HASHES_NOT_MODEL_RELOAD` verifies transfer integrity only.
+Install compatible runtime dependencies and run the strict CPU model reload
+before allocating GPU. The staging helper's standard-library tests run with
+`python -m unittest -v test_stage_full_from_drive`.
+
 Use an explicitly authorized GPU allocation. For the current validation task,
 use Google Colab G4 and keep training GPUs untouched. Prepare dependencies and
 private weights on CPU/Drive before allocating GPU, and release idle or blocked
