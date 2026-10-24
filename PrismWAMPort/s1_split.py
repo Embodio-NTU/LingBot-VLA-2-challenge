@@ -1,0 +1,110 @@
+"""Canonical split resume state: frozen base once, adapter/moments/runtime apart.
+
+The adapter file is sufficient only for model reconstruction with its frozen
+base. Exact training continuation also requires optimizer, runtime and rank RNG.
+No float subtraction, quantization or cumulative delta chain is used.
+"""
+from pathlib import Path
+import torch
+from s1_port import TOPOLOGY_V2, scheduled_gain, trainable_names
+
+FORMAT = 'port_v2_split_resume_v1'
+STATE_FILES = ('adapter.pt', 'optimizer.pt', 'runtime.pt')
+
+
+def inference_state(config, step):
+    if config.get('topology') != TOPOLOGY_V2:
+        raise ValueError('Split checkpoints require convex_replace_v2')
+    return {'topology': TOPOLOGY_V2, 'schedule_update': step,
+            'gain': scheduled_gain(step, config.get('gate_start_updates', 0),
+                                   config['gate_ramp_updates'], config['gate_target']),
+            'gate_offset': config['gate_offset'],
+            'gain_semantics': 'checkpoint_boundary_next_update'}
+
+
+def validate_state(state, expected_step=None):
+    optim = state['optim']; step = optim['update']; config = optim['config']
+    if optim['microstep'] != 0 or state['sampler']['cursor'] != step * 1024:
+        raise ValueError('Split checkpoint is not a complete global update')
+    if expected_step is not None and step != expected_step:
+        raise ValueError('Split checkpoint step mismatch')
+    if state['augmentation'] != 'per-global-ordinal-v1':
+        raise ValueError('Unknown global sample RNG semantics')
+    master = optim['master']
+    if set(master) != trainable_names(TOPOLOGY_V2):
+        raise ValueError('Split adapter parameter inventory mismatch')
+    for name, value in master.items():
+        shape = (1280, 2560) if name == 'projection.weight' else (1280,) if name == 'projection.bias' else ()
+        if tuple(value.shape) != shape or value.dtype != torch.float32 or not bool(torch.isfinite(value).all()):
+            raise ValueError('Invalid split adapter tensor: ' + name)
+    expected = inference_state(config, step)
+    if state.get('inference', expected) != expected:
+        raise ValueError('Saved gain differs from checkpoint schedule')
+    adam = optim['optimizer']
+    ids = [i for group in adam.get('param_groups', []) for i in group['params']]
+    if len(ids) != len(master) or len(set(ids)) != len(ids):
+        raise ValueError('Optimizer parameter mapping mismatch')
+    if set(adam['state']) != (set(ids) if step else set()):
+        raise ValueError('Missing/foreign Adam state')
+    for name, ident in zip(master, ids):
+        if not step:
+            continue
+        item = adam['state'][ident]
+        if set(item) != {'step', 'exp_avg', 'exp_avg_sq'} or float(item['step']) != step:
+            raise ValueError('Adam step/fields mismatch: ' + name)
+        for key in ('exp_avg', 'exp_avg_sq'):
+            v = item[key]
+            if v.shape != master[name].shape or v.dtype != torch.float32 or not bool(torch.isfinite(v).all()):
+                raise ValueError('Invalid Adam moment: ' + name)
+    return expected
+
+
+def write_state(write, pending, state):
+    inference = validate_state(state)
+    optim = state['optim']
+    write(pending, 'adapter.pt', {'format': 'port_v2_adapter_fp32_v1',
+                                'master': optim['master'], 'inference': inference})
+    write(pending, 'optimizer.pt', {'format': 'port_v2_adam_v1',
+                                  'parameter_names': list(optim['master']),
+                                  'optimizer': optim['optimizer']})
+    write(pending, 'runtime.pt', {'format': FORMAT,
+                                'optim_metadata': {k: v for k, v in optim.items()
+                                                   if k not in ('master', 'optimizer')},
+                                'sampler': state['sampler'],
+                                'augmentation': state['augmentation'],
+                                'inference': inference})
+
+
+def read_state(path, manifest):
+    """Call only after verifying the owning checkpoint's file hashes."""
+    path = Path(path)
+    if manifest['format'] != FORMAT:
+        return torch.load(path / 'state.pt', map_location='cpu', weights_only=False)
+    adapter = torch.load(path / 'adapter.pt', map_location='cpu', weights_only=True)
+    optimizer = torch.load(path / 'optimizer.pt', map_location='cpu', weights_only=True)
+    runtime = torch.load(path / 'runtime.pt', map_location='cpu', weights_only=False)
+    if (adapter['format'], optimizer['format'], runtime['format']) != (
+            'port_v2_adapter_fp32_v1', 'port_v2_adam_v1', FORMAT):
+        raise ValueError('Split payload format mismatch')
+    if optimizer['parameter_names'] != list(adapter['master']):
+        raise ValueError('Named Adam mapping differs from adapter order')
+    if adapter['inference'] != runtime['inference']:
+        raise ValueError('Split inference state mismatch')
+    state = {'optim': dict(runtime['optim_metadata'], master=adapter['master'],
+                           optimizer=optimizer['optimizer']),
+             'sampler': runtime['sampler'], 'augmentation': runtime['augmentation'],
+             'inference': runtime['inference']}
+    validate_state(state, manifest['step'])
+    return state
+
+
+def restore_initialization(provenance, base, *, resume):
+    """Retain verified warm-start lineage without reapplying it on resume."""
+    if not resume:
+        return provenance
+    previous = base['provenance']
+    if 'init_from' in provenance:
+        raise ValueError('Resume cannot reapply initialization')
+    if 'init_from' in previous:
+        provenance = dict(provenance, init_from=previous['init_from'])
+    return provenance
