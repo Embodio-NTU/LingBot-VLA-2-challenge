@@ -32,14 +32,17 @@ Zero anchor loss at zero gain does not prove a global minimum of the combined
 action objective. Small fixture ablations do not establish that CLIP is
 universally dispensable.
 
-Formal initialization is deliberately unresolved in this revision. The docs'
-teammate checkpoint190 must be identified by its original run provenance;
-an unrelated checkpoint190 is not interchangeable. Projection-only transfer
-from the separately identified calibrated adapter500 requires the user's
-choice. The full-VLM run705 is not an implicit initializer. A zero-update probe
-uses temporary seeded weights solely to test interfaces and gradients.
+Formal initialization is the user-selected calibrated adapter checkpoint500,
+run `e75461d2d31c40319099263b3a7d6586`, source state SHA256
+`797ce6f7c19a713cdced2364026c0d57eef0549d6f7773b21150086957a5280d`.
+Only `projection.weight` and `projection.bias` migrate. Their original FP32
+values seed the optimizer masters directly; forward copies are BF16. All40
+new gates are zero, and moments/sampler/LR/gain schedules are fresh. The
+original frozen prefix10500 is retained. No old KV LoRA, gates or VLM705
+weights are inherited. The regrafted payload SHA256 is
+`44ff29e1ef4c6858ef4447cd768b0f9eb0d225e7cd0a73073df4bae59afa117e`.
 
-Once resolved, the new run starts fresh Adam/sampler/schedules for 600 updates
+The new run starts fresh Adam/sampler/schedules for 600 updates
 with global batch1024. LR is 1e-4, 50-update warmup, cosine minimum1e-5. The
 initialization receipt is immutable in `base.json` and survives resume without
 reapplying the source projection. Validation uses at most4 idle GPUs; formal
@@ -135,5 +138,5 @@ gate-independent detached teacher and identical frozen hashes before/after:
 Microbatch4 encode/student/teacher/backward measured2.880 and2.598s, peak
 allocated117.049GiB / reserved124.168GiB. These are two passes on the same
 deterministic clean batch, not independent-dataset throughput or complete-update
-speed. All GPU processes were released. Formal initialization and multi-update
-save/resume acceptance remain pending; no formal run was launched.
+speed. All GPU processes were released. The projection500 initializer is now selected; multi-update
+save/resume acceptance remains pending; no formal run was launched.

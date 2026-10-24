@@ -176,6 +176,11 @@ def main():
     if dist.is_initialized():
         dist.barrier()
     optim = ElasticOptimizer(named, config, rank, world)
+    if a.init_from:
+        from s1_split import initialize_projection_masters
+        saved_projection = torch.load(a.init_from, map_location='cpu', weights_only=True)['projection']
+        initialize_projection_masters(optim, saved_projection)
+        del saved_projection
     sampler = GlobalSampler(size, config.seed)
     if a.resume:
         receipt = load_distributed(store, optim, sampler)
@@ -247,6 +252,7 @@ def main():
         validate()
     while optim.update < a.updates:
         phase('training')
+        torch.cuda.reset_peak_memory_stats()
         start = time.monotonic()
         gain = apply_gain()
         positions = sampler.next_update()
@@ -283,6 +289,8 @@ def main():
                'objective_parts_mean': None if local_parts is None else (local_parts / sum(map(len, plan))).tolist(),
                'objective_parts_order': ['depth_flow', 'action_flow', 'depth_anchor', 'action_anchor'],
                'effective_gain_min_max': None if gains is None else [min(gains), max(gains)],
+               'peak_allocated_GiB': torch.cuda.max_memory_allocated()/2**30,
+               'peak_reserved_GiB': torch.cuda.max_memory_reserved()/2**30,
                'seconds': time.monotonic() - start, **stats}
         with (Path(a.attempt) / f'updates_rank{rank}.jsonl').open('a') as f:
             f.write(json.dumps(row) + '\n')
@@ -293,6 +301,13 @@ def main():
                 break
         elif optim.update % a.validate_every == 0:
             validate()
+    if runtime is not None and policy['purpose'] == 'validation':
+        after = broadcast(frozen_digest(runtime.model, runtime.prefix) if rank == 0 else None)
+        if after != frozen:
+            raise ValueError('Frozen weights changed during acceptance')
+        if rank == 0:
+            atomic_json(Path(a.attempt)/'frozen_invariant.json',
+                        {'step':optim.update,'before':frozen,'after':after,'equal':True})
     if rank == 0:
         control.phase('finished', optim.update)
     if dist.is_initialized():

@@ -65,6 +65,26 @@ class SplitTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
+    def test_warm_start_preserves_fp32_source_and_fresh_gates(self):
+        from s1_elastic import ElasticOptimizer
+        from s1_split import initialize_projection_masters
+        named={'projection.weight':torch.nn.Parameter(torch.zeros(2,3,dtype=torch.bfloat16)),
+               'projection.bias':torch.nn.Parameter(torch.zeros(2,dtype=torch.bfloat16)),
+               'layers.0.gate':torch.nn.Parameter(torch.tensor(0.))}
+        optim=ElasticOptimizer(named,config(),0,1)
+        source={'projection.weight':torch.full((2,3),.123456789),
+                'projection.bias':torch.full((2,),.234567891)}
+        initialize_projection_masters(optim,source)
+        for name,value in source.items():
+            self.assertTrue(torch.equal(optim.master[name],value))
+            self.assertTrue(torch.equal(named[name],value.bfloat16()))
+            self.assertFalse(torch.equal(value,value.bfloat16().float()))
+        self.assertEqual(float(optim.master['layers.0.gate']),0.)
+        self.assertFalse(optim.optimizer.state)
+        optim.update=5
+        with self.assertRaisesRegex(ValueError,'fresh'):
+            initialize_projection_masters(optim,source)
+
     def test_remote_bundle_restore_preserves_bytes_and_next_adam_update(self):
         from s1_split_bundle import create_base,stage_checkpoint,restore
         store,cp,source=build(self.tmp_path)

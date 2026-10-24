@@ -12,6 +12,24 @@ FORMAT = 'port_v2_split_resume_v1'
 STATE_FILES = ('adapter.pt', 'optimizer.pt', 'runtime.pt')
 
 
+def initialize_projection_masters(optim, projection):
+    """Keep source FP32 precision; BF16 forward copies must not seed masters."""
+    if optim.update or optim.microstep or optim.optimizer.state:
+        raise ValueError('Projection initialization requires a fresh optimizer')
+    if set(projection)!={'projection.weight','projection.bias'}:
+        raise ValueError('Only projection weight and bias may migrate')
+    with torch.no_grad():
+        for name,value in projection.items():
+            master=optim.master[name]
+            if value.dtype!=torch.float32 or value.shape!=master.shape or not bool(torch.isfinite(value).all()):
+                raise ValueError('Invalid warm-start master: '+name)
+            master.copy_(value)
+            optim.named[name].copy_(master)
+        for name,master in optim.master.items():
+            if name not in projection and (not name.endswith('.gate') or bool(master.any())):
+                raise ValueError('Non-projection trainables must be fresh zero gates')
+
+
 def inference_state(config, step):
     if config.get('topology') != TOPOLOGY_V2:
         raise ValueError('Split checkpoints require convex_replace_v2')
