@@ -22,8 +22,8 @@ These settings passed the bounded real-model acceptance described below.
 
 - `base.json`: immutable provenance, source/dependency hashes, exact config,
   calibrated manifest/receipt hashes, parent provenance, frozen loaded-weight
-  digest, trainable counts/groups, and `bridge_parent 500_sha256`.
-- `bridge_parent 500.pt`: format `frozen_bridge_parent 500_v1`, `state` maps the
+  digest, trainable counts/groups, and `bridge_parent500_sha256`.
+- `bridge_parent500.pt`: format `frozen_bridge_parent500_v1`, `state` maps the
   original adapter names to their runtime dtypes (BF16 projections/KV weights,
   FP32 scalar gates), plus parent receipt and bound 1.
   Keys: `projection.weight`, `projection.bias`, and for all 40 layers
