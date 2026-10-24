@@ -101,6 +101,31 @@ def test_rms_scale_is_one_when_the_reference_is_empty():
                        torch.ones(2, 1, 1, dtype=torch.float64))
 
 
+def test_rms_scale_ignores_the_padded_prefix_positions():
+    """The LingBot prefix is padded to 286; pad slots still carry activations.
+
+    They are dropped by the attention mask, so letting them into the statistic
+    would match the port's magnitude on keys nothing attends to.
+    """
+    reference = torch.randn(2, 11, 6, dtype=torch.float64)
+    source = torch.randn(2, 11, 6, dtype=torch.float64)
+    mask = torch.ones(2, 1, 1, 11, dtype=torch.bool)
+    mask[..., 7:] = False
+    factor = rms_scale(source, reference, mask)
+    source[:, 7:] *= 1000.                                    # pad grows without bound
+    assert torch.allclose(rms_scale(source, reference, mask), factor)
+    assert not torch.allclose(rms_scale(source, reference), factor)
+    for i in range(2):
+        assert float((source[i, :7] * factor[i]).pow(2).mean().sqrt()) == pytest.approx(
+            float(reference[i].pow(2).mean().sqrt()), rel=1e-6)
+
+
+def test_rms_scale_without_a_mask_is_the_plain_token_mean():
+    source, reference = torch.randn(2, 5, 3), torch.randn(2, 5, 3)
+    assert torch.allclose(rms_scale(source, reference, torch.ones(2, 1, 1, 5, dtype=torch.bool)),
+                          rms_scale(source, reference), rtol=1e-6)
+
+
 def test_rms_scale_requires_matching_batch_token_contexts():
     with pytest.raises(ValueError):
         rms_scale(torch.zeros(2, 4, 3), torch.zeros(3, 4, 3))
@@ -204,6 +229,13 @@ def test_shipped_v2_config_is_accepted_and_schedules_correctly():
     # anchor is a distillation target rather than the suppressor it was in v1.
     assert (config.lambda_depth, config.lambda_action) == (0., 1.)
     assert 0 < config.anchor_action < 1 and config.lora_bound is None
+    # The depth stream has no loss of its own under these rules, yet its image
+    # port is the one being replaced and it is the most load-bearing branch
+    # measured (depth_zero 16.75x seed jitter). The depth anchor is the only
+    # thing keeping that unsupervised world model near Star, and it costs no
+    # extra forward: the teacher pass already runs for the action anchor.
+    assert 0 < config.anchor_depth <= config.lambda_action
+    assert config.uses_star_anchor
 
 
 def test_v2_requires_a_positive_target_and_no_lora_bound():

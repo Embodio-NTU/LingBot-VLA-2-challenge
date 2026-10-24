@@ -72,16 +72,51 @@ v 侧膨胀被删除而不是被运行时裁剪：既然 VLM 的 v 由与 CLIP �
 
 **g = 0 时是逐位等价的**：`(1-0)·clip_out` 恰好是 `clip_out`，`0·vlm_out` 是 ±0，`x + (-0.0) == x`，且 `torch.equal` 比较值而非符号位。所以 `s1_train.py` 既有的 `zero_gate_stochastic_noise_exact` 断言（零门前向必须逐位等于 release 的可微核心）继续成立。
 
+需要说清楚一点，避免把这次修改说成省算力：**推理 FLOPs 一点没少，反而多了**。CLIP encoder 仍然要跑（RGB expert 读的就是它），VLM 两条 attention 现在都算（gain=0 时也算，否则门的导数会死）。少的是**可训练参数（9×）和表示冗余**，不是计算量。真正的算力杠杆在第 9 节。
+
 ## 4. 怎么让模型学会用一条它本来不用的分支
 
 这是本次修改的核心，由四件事共同构成，缺一件都会退回第 2 节的失效模式。
 
 1. **强制、非学习的 gain 调度。** `g` 是优化器 update 的确定性函数（`s1_port.scheduled_gain`：`gate_start_updates` 之前为 0，然后 `gate_ramp_updates` 步线性升到 `gate_target`）。端口是否打开**不由优化器决定**。因为它是 update 的纯函数，resume 和改变 world size 时都是重建而非读档。
 2. **只学一个有界的偏移。** 每层仍有一个标量 `gate`，但它只贡献 `gate_offset · tanh(gate)`，合成后 `clamp(0,1)`。取 `gate_target = 0.9`、`gate_offset = 0.1`，最终有效 gain 落在 **[0.8, 1.0]**：允许逐层回退，但**永远关不掉**，而且不贴 clamp 边界、门的梯度不死（见 `test_effective_gain_is_differentiable_at_the_closed_gate`）。
-3. **重新解释 anchor。** 一旦 adapter 不能空转，`anchor_action` 就从"抑制器"变成**免费的蒸馏目标**——"让 VLM 经这个端口的行为像 CLIP 经这个端口的行为"。所以它从 1.0 降到 **0.5**，而不是降到 0：降到 0 会同时丢掉唯一一个把新端口拉回 Star 已知工作点的约束。
+3. **重新解释 anchor。** 一旦 adapter 不能空转，`anchor_action` 就从"抑制器"变成**免费的蒸馏目标**——"让 VLM 经这个端口的行为像 CLIP 经这个端口的行为"。所以它从 1.0 降到 **0.5**，而不是降到 0：降到 0 会同时丢掉唯一一个把新端口拉回 Star 已知工作点的约束。同理 `anchor_depth` 从 0 提到 **0.5**（第 5.4 节）。
 4. **既有的 `clip_drop = 0.5` 不用改。** 在 g = 1 时 `(1-g)·clip_out = 0`，与 `clip_keep` 无关，所以这个 dropout 自动从"第三个分布"变成"对部署条件的暴露"。
 
-## 5. 500-update v1 ckpt 的拆分与重组
+## 5. 训练后的信息拓扑：两个模型各自的长处分别落在哪里
+
+这一节是按 `d528719` 的代码逐行核对出来的，不是设计意图的复述。
+
+### 5.1 三条流分别看到什么
+
+| expert | 输入 | v2 之后是否改变 |
+| --- | --- | --- |
+| RGB `h_R` | CLIP(history 3 机位 mosaic) + umT5 + proprio | **完全不变** |
+| depth `h_D` | umT5 + proprio + `[(1-g)·CLIP + g·VLM]` + 链式注意力读 `h_R` | 仅图像端口被替换 |
+| action `h_A` | umT5 + proprio + 链式注意力读 `h_D` | **完全不变** |
+
+RGB 侧不变是有代码保证的，不是约定：`predict_noise` 只把 VLM payload 追加到 `depth_pre['context']`，而 `MixedImageCrossAttention.forward` 在 `len(ctx) == 2` 时直接走 `super().forward`。RGB prefill（`_prefill_rgb`，在 `no_grad` 下算完进 `rgb_cache`）和 `star_reference` 的教师前向都落在这条分支上 —— 即使 `rgb_expert.blocks is video_expert.blocks`（同一批 block 对象被两条流共用），装了 adapter 的 block 对 RGB 流仍是逐位原样。
+
+### 5.2 两个模型的长处是否都留住了
+
+**PrismWAM-Star 的长处是链式注意力本身**：action expert 不直接看 RGB，必须经由 depth 的几何表示。论文 Table 3 量化了这条约束的价值 —— 让 action 直接观察 RGB 掉 6.05（RGB 随机化下掉 13.8）。v2 **没有碰这条链**：VLM 只能经 `h_D` 影响动作，这正是 Star 的设计意图，而不是对它的绕过。上一轮我一度想把 VLM 直接接进 action expert，那会直接废掉这条链，已被否掉。
+
+**LingBot VLA 的长处是语言落地的逐视角视觉**：286 token 前缀里，语言 72 + query 16 是在 Qwen3-VL 因果 LM 里看过全部 patch 的，而 patch 198 来自三个相机各自的 8×8 ViT 网格（含两个腕部视角）。Star 原本**没有任何通路**拿到这种东西：它的图像端口只有一张 history mosaic 过 CLIP-H 的 257 token 全局特征，而 umT5 这一路是纯文本、与像素无关。所以新端口带进来的是 Star 结构上缺的那一类信息，不是同一信息的第二份拷贝。
+
+**替换掉 CLIP 不等于丢掉 CLIP。** depth expert 仍然经链式注意力读 `h_R`，而 `h_R` 是用 CLIP 建的。所以 CLIP 的 history 语义**间接仍然到达 depth 流**，被删掉的只是"同一份全局特征再直接进 depth 一次"这个重复。这是本次替换在信息上成立的全部理由；如果 RGB 流也被改了，这句话就不成立。
+
+### 5.3 调度与 dropout 是对齐的，不是各管各的
+
+`decisions()` 里按同一个 `ramp(update)` 升起来的 `text_drop = 0.2`（抽掉 depth 的 umT5）与 `edge_drop = 0.3`（断掉 depth→RGB 边）各自制造一种"旧通路暂时不可用"的样本，而 `gate_ramp_updates = 150` 与 `ramp_updates = 150` 同步 —— 端口被强制打开的那段时间，恰好也是模型最需要找一条新通路的时间。`clip_drop = 0.5` 在 g→0.9 之后已接近恒等（见第 4 节第 4 点）。
+
+### 5.4 审出来的问题与改法
+
+1. **（已改）depth 世界模型同时无监督、无锚、且端口被换掉。** `lambda_depth = 0` 是规则逼出来的（无真值 depth），但原配置里 `anchor_depth` 也是 0，于是这条实测最承重的分支（`depth_zero` 16.75×、`depth_noise` 10.24×）在整个训练中**没有任何约束**。step900 的崩塌正是在 `lambda_depth = 0, anchor_depth = 0, anchor_action = 1` 下发生的 —— 光有 action anchor 经验上不足以当信赖域。改为 **`anchor_depth = 0.5`**：目标是冻结基座自己在相同噪声输入上的 depth velocity，**不涉及任何真值 depth，合规**；教师前向本来就为 action anchor 跑了，所以**零额外算力**。取 0.5 而不是 1.0 是因为 VLM 唯一的出口就是 depth 流，锚太紧会把新端口一起锁死；`lambda_action = 1` 仍是最大权重，且两个 anchor 项在门关闭时都从 0 起步。
+2. **（已改）消融工具写死了 v1 的 `layer.theta`**，在 v2 ckpt 上会直接坏掉 —— 而那恰好是判断"端口到底连上没有"唯一的测量（判据：`dev(vlm_off) ≥ 2 × 0.0107 = 0.0214 rad`）。改为统一走 `GateControl` 的 `gate_state` / `apply_gate_state` / `disable_vlm`，并新增 v2 专属条件 `vlm_only`（gain 驱到 1.0），用来区分"剩下的 0.1 份 CLIP 还有用"和"端口已由 VLM 承担"。顺带修了一个隐患：原来每个 condition 不重置门状态，`vlm_off` 会泄漏进下一个 condition。
+3. **（已改）`s1_monitor.evaluate` 算了 depth 偏离却不汇总。** 既然 depth 流无监督，它对原始 Star 的漂移就是世界模型是否还完好的唯一读数，现在与 `star_action_deviation_mean` 并列输出 `star_depth_deviation_mean`。
+4. **（已改）`rms_scale` 把 padding 位算进了统计。** 前缀定长补到 286，pad 位的 decoder 激活非零但会被 attention mask 丢掉，拿它们参与幅度匹配是错的；现在只统计未被 mask 的 token。同时把注释改诚实：`img_emb` 的 `MLPProj` 首尾都是 LayerNorm，所以这个因子本来就该接近 1，它是保险而不是主要的尺度修正。
+
+## 6. 500-update v1 ckpt 的拆分与重组
 
 `PrismWAMPort/s1_regraft.py`：verify 一个 committed elastic checkpoint，从 FP32 optimizer masters 里取出**只有两个**能跨拓扑存活的张量 —— `projection.weight` / `projection.bias`（3,278,080 参数）。它们原样转移，因为 `projection` 是逐 prefix token 应用、不含任何位置或逐层参数，在两种端口下含义相同。
 
@@ -91,7 +126,7 @@ v 侧膨胀被删除而不是被运行时裁剪：既然 VLM 的 v 由与 CLIP �
 
 这是**新 run 的初始条件，不是 resume**：Adam 一二阶矩、sampler cursor、LR 调度、gate 调度全部从零开始，provenance 也不同，所以旧 checkpoint store 不可能与新 run 混淆。`--init-from` 在 `s1_elastic_train.py` 里与 `--resume` 互斥，并且在 `ElasticOptimizer` 构造**之前**执行，这样 FP32 masters 是从嫁接值建立的，而不是建立后被覆盖。
 
-## 6. 训练配置（`PrismWAMPort/s1_config_port_v2.json`）
+## 7. 训练配置（`PrismWAMPort/s1_config_port_v2.json`）
 
 | 项 | v1 `fix_b1`（在跑） | v2 `port_v2` | 理由 |
 | --- | --- | --- | --- |
@@ -103,6 +138,7 @@ v 侧膨胀被删除而不是被运行时裁剪：既然 VLM 的 v 由与 CLIP �
 | `lambda_depth` | 0.0 | 0.0 | 无真值 depth（第 0 节） |
 | `lambda_action` | 1.0 | 1.0 | |
 | `anchor_action` | 1.0 | **0.5** | 从抑制器变蒸馏目标 |
+| `anchor_depth` | 0.0 | **0.5** | 第 5.4 节：被替换端口所在的分支本身无监督 |
 | `total_updates` | 3000 | **600** | 剩余训练时间 |
 | `warmup_updates` | 200 | 50 | 随 horizon 等比 |
 | `min_lr` | 2e-5 | 1e-5 | |
@@ -112,7 +148,7 @@ v 侧膨胀被删除而不是被运行时裁剪：既然 VLM 的 v 由与 CLIP �
 
 所有新增 `S1Config` 字段都进了 `OBJECTIVE_DEFAULTS`，所以 `fix_b1` 的 `as_dict()` 逐字节不变 —— 正在跑的 v1 run 的 provenance、checkpoint 身份和可 resume 性未被触碰（`test_legacy_provenance_bytes_are_unchanged_by_the_new_fields`）。
 
-## 7. 代码改动
+## 8. 代码改动
 
 | 文件 | 改动 |
 | --- | --- |
@@ -122,15 +158,19 @@ v 侧膨胀被删除而不是被运行时裁剪：既然 VLM 的 v 由与 CLIP �
 | `s1_optim.py` | `checked_trainables` 的允许名单改为由 topology 推导 |
 | `s1_elastic_train.py` | `--init-from`（与 `--resume` 互斥，在 optimizer 之前）；每个 update 前写入调度 gain；gain 进 jsonl 与 provenance |
 | `s1_supervisor.py` | `--init-from` 透传，仅用于一个 run 的首次 attempt |
-| `s1_monitor.py` / `s1_train.py` | 诊断改用 `gate_state` / `disable_vlm` / `apply_gate_state` / `effective_gains` |
-| `s1_regraft.py`（新） | 第 5 节 |
+| `s1_monitor.py` / `s1_train.py` | 诊断改用 `gate_state` / `disable_vlm` / `apply_gate_state` / `effective_gains`；`evaluate` 增出 `star_depth_deviation_mean`（第 5.4 节第 3 条） |
+| `evaluation/c2r500_gt/diagnose_vlm_ablations.py` | 门的读写全部经 `GateControl`（原来写死 v1 的 `layer.theta`）；每个 condition 从 snapshot 门态重新开始；v2 下多一个 `vlm_only`（gain=1.0）条件；report 记 `topology` / `scheduled_gain`（第 5.4 节第 2 条） |
+| `s1_port.py` | 新增 `token_rms(x, mask)`，`rms_scale` 只统计未被 mask 的 token（第 5.4 节第 4 条） |
+| `s1_regraft.py`（新） | 第 6 节 |
 | `s1_export_snapshot.py`（新） | 仓内的 eval snapshot 生产者（原导出器在 git-ignored 的 `Operations/` 下），导出后用真实的 `verify_snapshot` 自检，含逐位 master 比对 |
 | `evaluation/{,c2r500_gt/}verify_snapshot.py` | `expected` 与参数数按 topology 分派；v1 仍是 29,492,520；v2 要求 `topology`/`gain`/`gate_offset` 并校验 gain 等于配置的 `gate_target` |
 | `evaluation/{,c2r500_gt/}s1_eval_policy.py` | 按 snapshot 的 topology 构造 adapter 并恢复 gain（原来靠 `lora_bound` 是否存在来推断行为，对 v2 会静默跑错） |
 
-单测：`test_s1_port.py`（29）、`test_s1_regraft.py`（9）、`test_s1_export_snapshot.py`（8），在 conda 环境 `AntiDataGen`（torch 2.7.0+cu128）下 CPU 运行全绿；既有 prismwam-free 套件 115 passed，2 个失败是本机环境既有（无 `prismwam`、本机 python 无 `os.pidfd_open`），在干净树上同样复现。
+单测：`test_s1_port.py`（31）、`test_s1_regraft.py`（9）、`test_s1_export_snapshot.py`（8）、`evaluation/c2r500_gt/test_vlm_ablations.py`（17 passed / 3 skipped，缺 `lingbotvla` 源码时跳过前缀布局那几条），在 conda 环境 `AntiDataGen`（torch 2.7.0+cu128）下 CPU 运行全绿。整个 prismwam-free 套件 **158 passed / 3 skipped / 2 failed**；2 个失败是本机环境既有（无 `prismwam` 包、本机 python 无 `os.pidfd_open`），在干净树上同样复现，与本次改动无关。
 
-## 8. 没有做的事
+消融 harness 的门处理现在用 adapter 真正的 `GateControl` 做测试（按文件路径加载 `s1_port.py`，因为该目录也会被单独部署到评测节点），两种 topology 都参数化跑一遍；另加一条回归测试，钉住"`vlm_off` 不会泄漏进下一个 condition"。
+
+## 9. 没有做的事
 
 * **`lambda_depth` 仍为 0。** 一个"尺度无关的 depth 损失"无法按先前设想实现：flow 的目标是 `scheduler.training_target(clean, noise, t)`，在**隐空间**；逐视角闭式尺度是米制深度空间的构造，不能平移过去。诚实的选项是已经在用的 per-view sidecar 标定，加上一个饱和掩码（teacher 在腕部视角 1.5 m 截断饱和率 24.3%，GT 是 0.00%）—— 后者需要新的空间掩码管线。这是下一个杠杆，而不是悄悄加进来的东西。
 * **Port B**（depth expert 内有界的语言残差，T5 不动）未测，故意推迟，这样 Port A 的效果仍然可归因。

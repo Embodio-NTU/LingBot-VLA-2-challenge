@@ -98,15 +98,37 @@ def test_kept_positions_cover_exactly_the_named_segments():
     assert len(kept_positions(spans, ['current_depth', 'future_depth'])) == 16
 
 
+def gate_control():
+    """`s1_port` loaded by file path, for the real `GateControl`.
+
+    Same reason as `source_utils`: this directory is also deployed standalone on
+    the evaluation node, so `import s1_port` cannot be assumed to resolve. Using
+    the real class rather than a stub is the point -- the harness has to keep
+    working on a `convex_replace_v2` snapshot, whose gate parameter is not named
+    `theta` and which carries a scheduled gain besides.
+    """
+    import importlib.util
+    path = Path(__file__).resolve().parents[2] / 's1_port.py'
+    if not path.exists():
+        pytest.skip('s1_port.py is not reachable from this checkout')
+    spec = importlib.util.spec_from_file_location('s1_port_under_test', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 # ---- the two runtime seams, exercised without the model -----------------------
-def make_seams():
+def make_seams(topology='lora_residual_v1'):
     """Lift the real Seams class out of the script, bypassing its argparse+CUDA top level.
 
     The class body is executed verbatim, so these tests exercise the same code
     the evaluation node runs; only `adapter_module` and `report` are stubbed.
+    The adapter stub subclasses the real `GateControl`, so the gate handling
+    under test is the adapter's own, for either topology.
     """
     torch = pytest.importorskip('torch')
     import types
+    port = gate_control()
     mod = types.ModuleType('seams_under_test')
     src = Path(__file__).with_name('diagnose_vlm_ablations.py').read_text()
     start = src.index('class Seams:')
@@ -119,11 +141,26 @@ def make_seams():
     exec(compile(body, str(Path(__file__).with_name('diagnose_vlm_ablations.py')), 'exec'),
          mod.__dict__)
     mod.recorded_calls = calls
-    adapter = types.SimpleNamespace(
-        layers=[types.SimpleNamespace(theta=torch.nn.Parameter(torch.tensor(0.3 + 0.01 * i)))
-                for i in range(40)],
-        payload=lambda hidden, mask=None: (('ctx',), mask))
-    policy = types.SimpleNamespace(adapter=adapter, context=None, model=None)
+    v1 = topology == port.TOPOLOGY_V1
+
+    class Layer:
+        def __init__(self, value):
+            setattr(self, 'theta' if v1 else 'gate', torch.nn.Parameter(torch.tensor(value)))
+            self.gain, self.gate_offset = 0., 0. if v1 else 0.1
+
+        def effective_gain(self):
+            return (.5 * self.theta.float().tanh() if v1 else
+                    port.effective_gain(self.gain, self.gate, self.gate_offset))
+
+    class Adapter(port.GateControl):
+        def __init__(self):
+            self.topology, self.gain = topology, 0.
+            self.layers = [Layer(0.3 + 0.01 * i) for i in range(40)]
+            self.payload = lambda hidden, mask=None: (('ctx',), mask)
+            if not v1:
+                self.set_gain(0.9)                      # the deployed gate_target
+
+    policy = types.SimpleNamespace(adapter=Adapter(), context=None, model=None)
     return torch, mod.Seams(policy), policy, mod
 
 
@@ -158,13 +195,34 @@ def test_payload_wrapper_refuses_an_empty_key_set():
         seams.payload(None, mask)
 
 
-def test_gate_zero_and_restore_are_exact():
-    torch, seams, policy, _ = make_seams()
-    original = [float(layer.theta) for layer in policy.adapter.layers]
+@pytest.mark.parametrize('topology,name,gain', [('lora_residual_v1', 'theta', 0.),
+                                                ('convex_replace_v2', 'gate', 0.9)])
+def test_gate_zero_and_restore_are_exact(topology, name, gain):
+    torch, seams, policy, _ = make_seams(topology)
+    adapter = policy.adapter
+    original = [float(getattr(layer, name)) for layer in adapter.layers]
     seams.set(vlm_on=False)
-    assert all(float(layer.theta) == 0.0 for layer in policy.adapter.layers)
+    assert all(float(getattr(layer, name)) == 0.0 for layer in adapter.layers)
+    assert adapter.gain == 0.                       # v2: the port reverts to pure CLIP
     seams.restore_gates()
-    assert [float(layer.theta) for layer in policy.adapter.layers] == original
+    assert [float(getattr(layer, name)) for layer in adapter.layers] == original
+    assert adapter.gain == gain
+
+
+def test_every_condition_starts_from_the_snapshot_gate_state():
+    """`vlm_off` must not leak into whichever condition the table runs next."""
+    torch, seams, policy, _ = make_seams('convex_replace_v2')
+    adapter = policy.adapter
+    original = [float(layer.gate) for layer in adapter.layers]
+    seams.set(vlm_on=False)
+    seams.set(clip_off=True)
+    assert [float(layer.gate) for layer in adapter.layers] == original
+    assert adapter.gain == 0.9 and all(layer.gain == 0.9 for layer in adapter.layers)
+    seams.set(gain=1.)                              # the convex-port-only condition
+    assert adapter.gain == 1.0 and all(layer.gain == 1.0 for layer in adapter.layers)
+    assert [float(layer.gate) for layer in adapter.layers] == original
+    seams.set()
+    assert adapter.gain == 0.9
 
 
 def test_t5_splice_replaces_text_and_preserves_the_proprio_tail():

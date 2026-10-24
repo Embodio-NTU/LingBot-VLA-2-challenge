@@ -21,7 +21,7 @@
   "vae_channels_last": true,
   "lambda_depth": 0.0,
   "lambda_action": 1.0,
-  "anchor_depth": 0.0,
+  "anchor_depth": 0.5,
   "anchor_action": 0.5,
   "topology": "convex_replace_v2",
   "gate_target": 0.9,

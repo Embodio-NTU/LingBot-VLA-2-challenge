@@ -67,19 +67,39 @@ def effective_gain(gain, gate, offset):
     return value.clamp(0., 1.)
 
 
-def rms_scale(source, reference):
+def token_rms(x, mask=None):
+    """Per-example RMS over real tokens only; padded keys never enter the mix.
+
+    The LingBot prefix is padded to a fixed 286 positions and the pad slots still
+    carry nonzero decoder activations, so an unmasked mean mixes in keys that
+    `flash_attention` is about to discard.
+    """
+    x = x.float()
+    if mask is None:
+        return x.pow(2).mean(dim=(-2, -1), keepdim=True).sqrt()
+    keep = mask.reshape(x.shape[0], x.shape[1], 1).to(device=x.device, dtype=x.dtype)
+    total = keep.sum(dim=(-2, -1), keepdim=True).clamp_min(1.) * x.shape[-1]
+    return (x.pow(2) * keep).sum(dim=(-2, -1), keepdim=True).div(total).sqrt()
+
+
+def rms_scale(source, reference, mask=None):
     """Detached per-example factor matching `source` token RMS to `reference`.
 
-    `img_emb` was fit on CLIP-H features; the projected LingBot prefix is a
-    different distribution. This aligns magnitude only -- it is detached, so it
-    never changes the gradient direction on `projection`, and it is computed in
-    the same 5120-d space that feeds `k_img`/`v_img`. A zero-RMS reference falls
-    back to 1 rather than silently muting the port.
+    This is insurance, not the load-bearing scale fix. Both port contexts are
+    produced by the SAME frozen `img_emb`, whose released `MLPProj` both starts
+    and ends in a LayerNorm, so the projection's output is renormalised before
+    the frozen MLP and the two contexts already leave it at nearly equal token
+    RMS; the measured factor should sit near 1 and is logged as such. What it
+    actually guards is the case where the projection drives `img_emb` into a
+    regime where that no longer holds. Detached, so it never changes the
+    gradient direction on `projection`; computed in the same 5120-d space that
+    feeds `k_img`/`v_img`. A zero-RMS reference falls back to 1 rather than
+    silently muting the port.
     """
     if source.ndim != 3 or reference.ndim != 3 or source.shape[0] != reference.shape[0]:
         raise ValueError('Expected matching-batch [B,N,D] port contexts')
-    s = source.float().pow(2).mean(dim=(-2, -1), keepdim=True).sqrt()
-    r = reference.float().pow(2).mean(dim=(-2, -1), keepdim=True).sqrt()
+    s = token_rms(source, mask)
+    r = token_rms(reference)
     return torch.where(r > 0, r / s.clamp_min(1e-6), torch.ones_like(r)).detach()
 
 

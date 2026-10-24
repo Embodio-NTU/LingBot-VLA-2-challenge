@@ -112,7 +112,7 @@ class MixedImageCrossAttention(ImageTextCrossAttention):
         q = self.norm_q(self.q(x))
         out = flash_attention(q, self.norm_k(self.k(text)), self.v(text), self.num_heads, ctx_mask)
         clip_out = flash_attention(q, self.norm_k_img(self.k_img(image)), self.v_img(image), self.num_heads)
-        matched = vlm * rms_scale(vlm, image).to(vlm.dtype)
+        matched = vlm * rms_scale(vlm, image, vlm_mask).to(vlm.dtype)
         # Always compute at gain=0: the gate derivative must survive.
         vlm_out = flash_attention(q, self.norm_k_img(self.k_img(matched)), self.v_img(matched),
                                   self.num_heads, vlm_mask)

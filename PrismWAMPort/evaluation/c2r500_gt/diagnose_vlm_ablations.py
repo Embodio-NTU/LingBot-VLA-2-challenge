@@ -15,10 +15,16 @@ source file is patched:
   * `adapter.predict_noise`    -- S1EvalPolicy.predict imports it inside the call,
                                   so rebinding the module attribute takes effect
 
-The VLM-off reference zeroes the 40 gate scalars (the gated term then vanishes
-exactly, i.e. stock Star arithmetic) rather than masking the whole payload: an
-all-false key mask would make the depth cross-attention soft-max over an empty
-set. This mirrors `PrismWAMPort/diagnose_gate_injection.py`.
+The VLM-off reference closes the 40 per-layer gates through the adapter's own
+`GateControl` (under `lora_residual_v1` the gated term then vanishes exactly;
+under `convex_replace_v2` the port reverts to pure CLIP, which is likewise stock
+Star arithmetic) rather than masking the whole payload: an all-false key mask
+would make the depth cross-attention soft-max over an empty set. This mirrors
+`PrismWAMPort/diagnose_gate_injection.py`.
+
+On a `convex_replace_v2` snapshot one extra condition is available: `vlm_only`
+drives the scheduled gain to 1.0, removing the residual CLIP share, which says
+whether the deployed gain of 0.9 is still leaning on the old port.
 
 Writes a JSON report. Loads no optimizer state and writes no checkpoint or
 shared-filesystem path.
@@ -93,7 +99,10 @@ class Seams:
         self.policy = policy
         self.original_payload = policy.adapter.payload
         self.original_predict_noise = adapter_module.predict_noise
-        self.gates = [layer.theta.detach().clone() for layer in policy.adapter.layers]
+        # Topology-agnostic: v1 carries `theta` per layer, v2 carries `gate` plus a
+        # scheduled gain. Going through GateControl keeps this harness usable on
+        # the checkpoint whose port actually connected.
+        self.gates = policy.adapter.gate_state()
         self.keep_positions = None   # None: full 286-token payload
         self.empty_t5 = False
         self.depth_mode = None       # None | 'zero' | 'noise'
@@ -171,19 +180,20 @@ class Seams:
         self.policy.adapter.payload = self.original_payload
         adapter_module.predict_noise = self.original_predict_noise
 
-    def set(self, *, keep_positions=None, empty_t5=False, depth_mode=None, clip_off=False, vlm_on=True):
+    def set(self, *, keep_positions=None, empty_t5=False, depth_mode=None, clip_off=False,
+            vlm_on=True, gain=None):
         self.keep_positions = keep_positions
         self.empty_t5 = empty_t5
         self.depth_mode = depth_mode
         self.clip_off = clip_off
-        with torch.no_grad():
-            for layer, gate in zip(self.policy.adapter.layers, self.gates):
-                layer.theta.copy_(gate if vlm_on else torch.zeros_like(gate))
+        self.restore_gates()           # every condition starts from the snapshot
+        if not vlm_on:
+            self.policy.adapter.disable_vlm()
+        elif gain is not None:
+            self.policy.adapter.set_gain(gain)
 
     def restore_gates(self):
-        with torch.no_grad():
-            for layer, gate in zip(self.policy.adapter.layers, self.gates):
-                layer.theta.copy_(gate)
+        self.policy.adapter.apply_gate_state(self.gates)
 
 
 try:
@@ -198,8 +208,9 @@ try:
                   parameters=policy.receipt['parameters'], gpu=policy.receipt['gpu'])
     save()
 
-    import math
-    report['gate_effective'] = [0.5 * math.tanh(float(layer.theta)) for layer in policy.adapter.layers]
+    report['topology'] = policy.adapter.topology
+    report['scheduled_gain'] = policy.adapter.gain
+    report['gate_effective'] = policy.adapter.effective_gains()
 
     fixtures = []
     for path in a.fixtures:
@@ -269,6 +280,11 @@ try:
         'depth_noise': dict(depth_mode='noise'),
         'clip_off': dict(clip_off=True),
     })
+    if policy.adapter.topology != 'lora_residual_v1':
+        # Convex port only: drive the replacement to completion. Together with
+        # `clip_off` (which zeroes the CLIP share from outside) this separates
+        # "the residual 1-g CLIP still matters" from "the VLM carries the port".
+        conditions['vlm_only'] = dict(gain=1.)
 
     results = {}
     for f in fixtures:

@@ -53,9 +53,16 @@ def evaluate(runtime, dataset, config, indices=None):
     # Under 'convex_replace_v2' the CLIP-kept case is no longer the deployment
     # case at gain=1 -- both clip_dropped arms then coincide, which is itself the
     # receipt that the replacement is complete.
-    deployed = [r['star_deviation'][1] for r in rows if r['vlm_on'] and not r['clip_dropped']]
+    deployed = [r for r in rows if r['vlm_on'] and not r['clip_dropped']]
+    mean = lambda xs: sum(xs)/max(len(xs),1)
+    # Watch the depth stream too. It is the most load-bearing branch measured
+    # (depth_zero 16.75x seed jitter) and under these rules it is simultaneously
+    # unsupervised (lambda_depth=0, no GT depth) and the one whose image port is
+    # being replaced -- so its drift from original Star is the only signal that
+    # the world model is still intact. step900 collapsed with this unwatched.
     return dict(cases=rows, paired_vlm_loss_deltas=deltas, heldout_windows=len(indices),
         topology=adapter.topology, scheduled_gain=gates['gain'],
         gate_effective_min_max=[min(effective),max(effective)],
-        star_action_deviation_mean=sum(deployed)/max(len(deployed),1),
+        star_action_deviation_mean=mean([r['star_deviation'][1] for r in deployed]),
+        star_depth_deviation_mean=mean([r['star_deviation'][0] for r in deployed]),
         scientific_auto_stop=False, note='Fixed one-window-per-task diagnostic, not rollout success or geometric calibration')
