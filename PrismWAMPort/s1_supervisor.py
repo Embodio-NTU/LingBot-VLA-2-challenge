@@ -312,7 +312,7 @@ def main():
             WorkerControl(attempt).phase('startup', 0)
             env = dict(os.environ, CUDA_VISIBLE_DEVICES=','.join(selected), S1_ATTEMPT_TOKEN=token,
                        CUBLAS_WORKSPACE_CONFIG=':4096:8', OMP_NUM_THREADS='4', TOKENIZERS_PARALLELISM='false',
-                       TORCH_NCCL_ASYNC_ERROR_HANDLING='1')
+                       TORCH_NCCL_ASYNC_ERROR_HANDLING='1', SPT_NOENV='1')
             entry = 'benchmark_s1_elastic_resume.py' if a.model_probe else 's1_elastic_train.py'
             command = [sys.executable, '-m', 'torch.distributed.run', '--standalone', '--max-restarts=0',
                        '--nproc-per-node=' + str(len(selected)), str(Path(__file__).with_name(entry)),

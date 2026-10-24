@@ -13,6 +13,8 @@ import os
 import time
 from pathlib import Path
 
+from s1_process_title import set_training_title
+PROCESS_TITLE = set_training_title()
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
 import torch
 import torch.distributed as dist
@@ -41,6 +43,7 @@ def main():
     p.add_argument('--validate-every', type=int)
     p.add_argument('--resume', action='store_true')
     a = p.parse_args()
+    atomic_json(Path(a.attempt)/f'process_title_rank{os.environ.get("RANK", "0")}.json', PROCESS_TITLE)
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
         raise RuntimeError('Launch through s1_supervisor --model-probe')
     rank, world = int(os.environ['LOCAL_RANK']), int(os.environ['WORLD_SIZE'])
