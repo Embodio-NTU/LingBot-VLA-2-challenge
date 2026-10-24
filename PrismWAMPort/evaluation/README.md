@@ -1,5 +1,10 @@
 # S1 RoboTwin engineering evaluation
 
+For the **new calibrated B300 run checkpoint100**, use
+[CALIBRATED_CHECKPOINT100.md](CALIBRATED_CHECKPOINT100.md). Its exporter was
+published without execution/validation at the user's request. It is a different
+run from the historical checkpoints below.
+
 For the current checkpoint-500 **GT-depth** teammate setup, use
 [utilities/eval](../../utilities/eval/README.md). The instructions below describe
 the separate historical step-15 **estimated-depth** experiment.
