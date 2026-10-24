@@ -117,6 +117,7 @@ child's lifetime, including idle gaps, and releases only after child exit:
   CUDA_VISIBLE_DEVICES="$GPU_UUID" python -u run_action_sensitivity.py \
     --fixtures "$NEW_FIXTURE_DIR/fixtures.json" \
     --checkpoint "$TORN600" --frozen-base "$FULL_PARENT500" \
+    --code-manifest "$PUBLISHED_CODE_MANIFEST" \
     --out "$NEW_RESULTS_DIR" --gpu-uuid "$GPU_UUID" --lock-fd 9 \
     --action-columns 0 1 2 3 4 5 7 8 9 10 11 12 \
     --count-threshold per_fixture_jitter
@@ -130,6 +131,10 @@ records effective gates, actual GPU/software, load/forward timings, peak VRAM,
 source hashes and every raw action. Atomic `measurements.json` is updated after
 each forward and in `finally`; `summary.json` exists only after complete checks.
 No multi-GPU shard merger is used: a single persistent model covers all fixtures.
+The code manifest contains `commit` and a `files` mapping of SHA256 for the
+seven Python files listed in the runner's `code_names`. Generate it from the
+published Git snapshot; the runner checks its own files against that mapping
+before allocating CUDA. This also supports an extracted checkout without `.git`.
 
 Recompute the report on CPU:
 

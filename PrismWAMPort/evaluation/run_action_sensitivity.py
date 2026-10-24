@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 import traceback
@@ -181,6 +182,7 @@ def main():
     parser.add_argument('--lock-fd', type=int, default=9)
     parser.add_argument('--action-columns', type=int, nargs='+')
     parser.add_argument('--count-threshold', choices=['per_fixture_jitter', 'global_mean_jitter'])
+    parser.add_argument('--code-manifest', type=Path, help='Published code commit and SHA256 files for extracted checkouts')
     args = parser.parse_args()
     fixture_manifest, fixtures = fixtures_from_manifest(args.fixtures)
     if args.validate_fixtures_only:
@@ -191,15 +193,21 @@ def main():
                  args.count_threshold]), 'Specify checkpoint, frozen base, output, GPU, metric columns and count threshold')
     require(not {6, 13}.intersection(args.action_columns) and
             all(0 <= i < 14 for i in args.action_columns), 'Radian metric must exclude grippers')
+    code_names = ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py',
+                  'full_policy.py', 'full_checkpoint.py', 'checkpoint_tearer.py', 'export_full_checkpoint.py')
+    code_hashes = {name: digest(Path(__file__).with_name(name)) for name in code_names}
+    require(args.code_manifest, 'Provide published code manifest; do not infer identity from an extracted checkout')
+    code_manifest = json.loads(args.code_manifest.read_text())
+    commit = code_manifest['commit']
+    require(re.fullmatch('[0-9a-f]{40}', commit) and code_manifest['files'] == code_hashes,
+            'Evaluation code differs from the declared published snapshot')
     args.out.mkdir(parents=True, exist_ok=False)
-    commit = subprocess.check_output(['git', '-C', str(Path(__file__).parent), 'rev-parse', 'HEAD'], text=True).strip()
     report = dict(schema='action_sensitivity_measurements_v1', status='STARTING',
                   identity=dict(eval_code_commit=commit), fixtures=[], completed_forwards=0,
                   expert_attempts=0, policy_episodes=0, infrastructure_errors=[], policy_errors=[],
                   fixture_manifest_sha256=digest(args.fixtures),
                   depth_mode=fixture_manifest['depth_mode'],
-                  code_sha256={name: digest(Path(__file__).with_name(name)) for name in
-                               ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py')},
+                  code_sha256=code_hashes,
                   protocol=dict(units='rad', action_shape=[32, 14], action_columns=args.action_columns,
                     action_units=['rad'] * 6 + ['gripper'] + ['rad'] * 6 + ['gripper'],
                     trial_seeds=SEEDS, aggregation='mean_fixture_rms', jitter_method='two_seed_action_rms',
