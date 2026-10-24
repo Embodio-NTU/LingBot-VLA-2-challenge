@@ -7,15 +7,20 @@ import torch
 import torch.distributed as dist
 from s1_logic import capture_rng, restore_rng
 
-ALLOWED = re.compile(r'projection\.(weight|bias)|layers\.(\d+)\.(theta|vlm_[kv]\.[ab]\.weight)')
+ALLOWED = re.compile(r'projection\.(weight|bias)|layers\.(\d+)\.(theta|gate|vlm_[kv]\.[ab]\.weight)')
 
 
 def checked_trainables(adapter, backbone=None, prefix=None, expected_layers=40):
+    """Exact per-update allowlist, derived from the adapter's declared topology.
+
+    v1 `lora_residual_v1`: 202 tensors / 29,492,520 parameters.
+    v2 `convex_replace_v2`:  42 tensors /  3,278,120 parameters (the 26,214,440
+    LoRA parameters have no counterpart once both sources share the frozen
+    `k_img`/`v_img`).
+    """
+    from s1_port import TOPOLOGY_V1, trainable_names
     named = {n: p for n, p in adapter.named_parameters() if p.requires_grad}
-    expected = {'projection.weight', 'projection.bias'}
-    for i in range(expected_layers):
-        expected.add(f'layers.{i}.theta')
-        expected.update(f'layers.{i}.vlm_{branch}.{side}.weight' for branch in 'kv' for side in 'ab')
+    expected = trainable_names(getattr(adapter, 'topology', TOPOLOGY_V1), expected_layers)
     if set(named) != expected or not all(ALLOWED.fullmatch(n) for n in named):
         raise ValueError('Trainable adapter allowlist differs')
     allowed_ids = {id(p) for p in named.values()}

@@ -59,19 +59,42 @@ def verify_snapshot(root, source=None, committed=None):
     require(provenance['global_cursor'] == original['step'] * 1024, 'Global cursor mismatch')
     require(not provenance['optimizer_included'] and not provenance['frozen_weights_included'],
             'Not an adapter-only snapshot')
+    # The image-port topology is part of the trained function. v1 snapshots have
+    # no `topology` key at all, so their absence IS the v1 declaration.
+    topology = payload.get('topology', 'lora_residual_v1')
+    require(topology == base['provenance']['config'].get('topology', 'lora_residual_v1'),
+            'Snapshot topology disagrees with the training config')
     expected = {'projection.weight': (1280, 2560), 'projection.bias': (1280,)}
-    for i in range(40):
-        expected[f'layers.{i}.theta'] = ()
-        for branch in 'kv':
-            expected[f'layers.{i}.vlm_{branch}.a.weight'] = (32, 5120)
-            expected[f'layers.{i}.vlm_{branch}.b.weight'] = (5120, 32)
+    if topology == 'lora_residual_v1':
+        for i in range(40):
+            expected[f'layers.{i}.theta'] = ()
+            for branch in 'kv':
+                expected[f'layers.{i}.vlm_{branch}.a.weight'] = (32, 5120)
+                expected[f'layers.{i}.vlm_{branch}.b.weight'] = (5120, 32)
+        total = 29492520
+    elif topology == 'convex_replace_v2':
+        # Both image sources share the frozen k_img/v_img, so the only per-layer
+        # trainable left is the scalar offset on the forced replacement schedule.
+        for i in range(40):
+            expected[f'layers.{i}.gate'] = ()
+        total = 3278120
+        for key in ('gain', 'gate_offset'):
+            require(key in payload, f'Convex-replacement snapshot must record {key}')
+        require(isinstance(payload['gain'], float) and 0. <= payload['gain'] <= 1.,
+                'Snapshot replacement gain outside [0,1]')
+        require(isinstance(payload['gate_offset'], float) and 0. <= payload['gate_offset'] <= .5,
+                'Snapshot gate offset cap outside [0,0.5]')
+        require(payload['gain'] == base['provenance']['config']['gate_target'],
+                'Snapshot gain is not the configured end-of-schedule gain')
+    else:
+        raise ValueError('Unknown adapter topology: ' + repr(topology))
     state = payload['adapter']
     require(state.keys() == expected.keys(), 'Adapter parameter key mismatch')
     for name, value in state.items():
         require(tuple(value.shape) == expected[name], f'Shape mismatch: {name}')
         require(value.dtype == torch.float32, f'Non-FP32 master: {name}')
         require(bool(torch.isfinite(value).all()), f'Nonfinite parameter: {name}')
-    require(sum(v.numel() for v in state.values()) == provenance['parameters'] == 29492520,
+    require(sum(v.numel() for v in state.values()) == provenance['parameters'] == total,
             'Parameter count mismatch')
     source_matches = {}
     if source:
@@ -94,7 +117,7 @@ def verify_snapshot(root, source=None, committed=None):
         require(exact, 'Export differs from source FP32 masters')
     report = {
         'status': 'ADAPTER_SNAPSHOT_VERIFIED_FULL_MODEL_NOT_LOADED',
-        'step': original['step'], 'run_id': base['run_id'],
+        'step': original['step'], 'run_id': base['run_id'], 'topology': topology,
         'snapshot': str(root.resolve()), 'adapter_sha256': digest(root / 'adapter_model.pt'),
         'source_checkpoint_state_sha256': original['files']['state.pt']['sha256'],
         'snapshot_files_verified': len(manifest['files']), 'tensor_count': len(state),
@@ -125,7 +148,16 @@ def load_into_adapter(adapter, payload):
             p.copy_(state[name])
             require(torch.equal(p.cpu(), state[name].to(dtype=p.dtype)),
                     f'Live parameter failed exact dtype-cast comparison: {name}')
-    return {'strict_adapter_load': True, 'parameters_loaded': len(expected)}
+    receipt = {'strict_adapter_load': True, 'parameters_loaded': len(expected),
+               'topology': adapter.topology}
+    # The replacement fraction is a scheduled, non-learned part of the trained
+    # function, so it must be restored from the snapshot, not left at zero.
+    if adapter.topology != 'lora_residual_v1':
+        require(payload.get('topology') == adapter.topology, 'Snapshot/live topology differ')
+        require(payload['gate_offset'] == adapter.gate_offset, 'Snapshot gate offset cap differs')
+        receipt['gain'] = adapter.set_gain(payload['gain'])
+        receipt['effective_gain_min_max'] = [min(g := adapter.effective_gains()), max(g)]
+    return receipt
 
 
 if __name__ == '__main__':

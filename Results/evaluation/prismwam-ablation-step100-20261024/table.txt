@@ -1,0 +1,17 @@
+step 100  run e75461d2d31c40319099263b3a7d6586  GT depth  20 fixtures x 2 seeds
+measured seed jitter rms 0.0107 rad (step-900 reference 0.014)
+
+condition              rms(rad)   xjitter   max_abs  verdict
+payload_all286           0.0000      0.00    0.0000  NOT_LOAD_BEARING
+payload_lang_query88     0.0014      0.13    0.0110  NOT_LOAD_BEARING
+payload_query16          0.0014      0.13    0.0159  NOT_LOAD_BEARING
+payload_lang72           0.0013      0.12    0.0159  NOT_LOAD_BEARING
+payload_patch198         0.0013      0.13    0.0159  NOT_LOAD_BEARING
+vlm_off                  0.0013      0.12    0.0110  NOT_LOAD_BEARING
+t5_empty                 0.0577      5.38    2.0485  LOAD_BEARING
+t5_empty_vlm_off         0.0577      5.37    2.0485  LOAD_BEARING
+depth_zero               0.1799     16.75    1.2725  LOAD_BEARING
+depth_noise              0.1100     10.24    0.9570  LOAD_BEARING
+clip_off                 0.0057      0.53    0.1276  NOT_LOAD_BEARING
+
+seam identity check (payload_all286 bitwise equal): True

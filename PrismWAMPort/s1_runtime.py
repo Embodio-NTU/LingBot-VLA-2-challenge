@@ -43,7 +43,10 @@ class S1Runtime:
             install_frozen_wan_patch(self.model)
         self.vae_layout_receipt=install_vae_channels_last(self.model.vae,enabled=optimize_vae_channels_last)
         self.vae_layout_receipt['helper_sha256']=sha256(Path(__file__).with_name('s1_vae_layout.py'))
-        self.adapter=DepthAdapter(self.model,lora_bound=None if config is None else config.lora_bound)
+        self.adapter=DepthAdapter(self.model,
+            lora_bound=None if config is None else config.lora_bound,
+            topology='lora_residual_v1' if config is None else config.topology,
+            gate_offset=0. if config is None else config.gate_offset)
         self.model.mot.mot_checkpoint_mixed_attn=True
         self.model.mot.train()
         self.text_cache=TextCache(max_bytes=256*1024**2)

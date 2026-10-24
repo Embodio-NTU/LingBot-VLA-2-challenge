@@ -220,6 +220,7 @@ def main():
     parser.add_argument('--config', default=str(Path(__file__).with_name('s1_config_elastic_b8.json')))
     parser.add_argument('--updates', type=int, required=True, help='Explicit stopping optimizer update, multiple of 5')
     parser.add_argument('--resume', action='store_true', help='Requeue this owned run using latest valid checkpoint')
+    parser.add_argument('--init-from', help='Regrafted v1 projection payload warm-starting a NEW run; not a resume')
     parser.add_argument('--max-gpus', type=int, default=8)
     parser.add_argument('--gpus', nargs='+', help='Optional UUID candidate subset; never reserves occupied GPUs')
     parser.add_argument('--validate-every', type=int, default=100)
@@ -308,6 +309,10 @@ def main():
                        '--updates', str(a.updates), '--validate-every', str(a.validate_every)]
             if last:
                 command.append('--resume')
+            elif a.init_from:
+                # Warm start applies only to the very first attempt of a run; once
+                # a checkpoint exists, resume carries the grafted values forward.
+                command += ['--init-from', a.init_from]
             if a.smoke:
                 command.append('--smoke')
             with (attempt / 'train.log').open('x') as log:

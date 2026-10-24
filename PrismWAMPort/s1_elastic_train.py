@@ -76,9 +76,18 @@ def main():
     p.add_argument('--validate-every', type=int, default=100)
     p.add_argument('--resume', action='store_true')
     p.add_argument('--smoke', action='store_true')
+    # Warm-start the 2560->1280 projection from a regrafted v1 checkpoint. This is
+    # a NEW run's initial condition, not a resume: Adam moments, the sampler and
+    # the gate schedule all start at zero, and the provenance differs, so the old
+    # checkpoint store can never be confused with this one.
+    p.add_argument('--init-from')
     a = p.parse_args()
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
         raise RuntimeError('Use the ownership-aware supervisor')
+    if a.init_from and a.resume:
+        raise ValueError('--init-from initialises a new run; it cannot be combined with --resume')
+    if a.init_from and a.smoke:
+        raise ValueError('--init-from has no synthetic-smoke counterpart')
     # Global rank partitions the batch; the local rank only picks this node's GPU.
     local, world = int(os.environ['LOCAL_RANK']), int(os.environ['WORLD_SIZE'])
     rank = int(os.environ.get('RANK', local))
@@ -120,6 +129,12 @@ def main():
         runtime = S1Runtime(root, Path(a.prefix_export), f'cuda:{local}',
                             optimize_vae_channels_last=config.vae_channels_last, config=config)
         named = checked_trainables(runtime.adapter, runtime.model, runtime.prefix)
+        # Before ElasticOptimizer, so the FP32 masters are built from the grafted
+        # values rather than overwritten by them.
+        init_from = None
+        if a.init_from:
+            receipt = runtime.adapter.load_projection(a.init_from)
+            init_from = {'path': str(Path(a.init_from).resolve()), 'sha256': sha256(a.init_from), **receipt}
         size = len(train)
         # Digest the actual loaded immutable tensors once per process generation,
         # never copy the model or hash targets in the per-update hot loop.
@@ -136,6 +151,10 @@ def main():
                       'source': {f.name: sha256(f) for f in [*Path(__file__).parent.glob('s1_*.py'),
                                  Path(__file__).with_name('adapter.py'), Path(__file__).with_name('prefix.py'),
                                  Path(__file__).with_name('prefix_patch.py')]}}
+        # Keyed in only when used, so a run without a warm start keeps its old
+        # provenance bytes and stays resumable from its existing checkpoints.
+        if init_from is not None:
+            provenance['init_from'] = init_from
     if rank == 0:
         store.set_base(provenance)
     if dist.is_initialized():
@@ -145,6 +164,19 @@ def main():
     if a.resume:
         receipt = load_distributed(store, optim, sampler)
         atomic_json(Path(a.attempt) / f'resume_rank{rank}.json', receipt)
+
+    def apply_gain():
+        """Force the scheduled CLIP->VLM replacement fraction for the NEXT update.
+
+        The gain is a deterministic function of the optimizer update, so it is
+        reconstructed on resume and on any world-size change rather than stored.
+        It is deliberately not learned: under lambda_depth=0/anchor_action>0 the
+        objective's global minimum is "the adapter does nothing", which is why
+        the v1 learned gate sat at |0.5*tanh(theta)| <= 0.0012 after 100 updates.
+        """
+        if runtime is None:
+            return 0.
+        return runtime.adapter.set_gain(config.gain_for_update(min(optim.update, config.total_updates-1)))
 
     def phase(name):
         permitted = broadcast(control.phase(name, optim.update) if rank == 0 else None)
@@ -163,6 +195,7 @@ def main():
 
     def validate():
         phase('evaluation')
+        apply_gain()
         # Evaluation is deterministic/explicit-generator based and preserves
         # incidental global RNG; rank state is identical before/after it.
         from s1_elastic import local_rng, restore_local_rng
@@ -192,6 +225,7 @@ def main():
     while optim.update < a.updates:
         phase('training')
         start = time.monotonic()
+        gain = apply_gain()
         positions = sampler.next_update()
         plan = list(partition_update(positions, rank, world, config.microbatch))
         local_loss = 0.
@@ -216,9 +250,12 @@ def main():
                 local_loss += loss.detach() * len(micro)
                 del encoded, loss, parts, samples, gens, decisions
         stats = optim.step()
+        gains = None if runtime is None else runtime.adapter.effective_gains()
         row = {'step': optim.update, 'world': world, 'rank': rank, 'global_cursor': sampler.cursor,
                'local_samples': sum(map(len, plan)), 'microbatch_sizes': list(map(len, plan)),
-               'global_batch': 1024, 'local_loss_sum': float(local_loss), 'seconds': time.monotonic() - start, **stats}
+               'global_batch': 1024, 'local_loss_sum': float(local_loss), 'scheduled_gain': gain,
+               'effective_gain_min_max': None if gains is None else [min(gains), max(gains)],
+               'seconds': time.monotonic() - start, **stats}
         with (Path(a.attempt) / f'updates_rank{rank}.jsonl').open('a') as f:
             f.write(json.dumps(row) + '\n')
         if rank == 0:

@@ -1,0 +1,109 @@
+"""Export an immutable, adapter-only evaluation snapshot from a committed checkpoint.
+
+`evaluation/verify_snapshot.py` is the consumer and the specification; this is
+its in-repo producer, so a new run is evaluable end to end without the external
+operations copy. Nothing frozen and no optimizer state is exported: the snapshot
+is the FP32 masters plus enough identity to prove which run and update they came
+from.
+
+The masters are copied verbatim, so `verify_snapshot --committed <checkpoint>`
+can assert bitwise equality against the source. Existing snapshot directories
+are never overwritten.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import torch
+
+from s1_elastic import GLOBAL_BATCH, CheckpointStore, atomic_json
+from s1_logic import sha256
+from s1_port import TOPOLOGY_V1, TOPOLOGY_V2, trainable_names
+
+EXPORT_FORMAT = 'lingbot_s1_eval_adapter_fp32_v1'
+
+
+def export(store, checkpoint, out):
+    manifest = store.verify(checkpoint)
+    base = json.loads((store.root / 'base.json').read_text())
+    config = base['provenance']['config']
+    topology = config.get('topology', TOPOLOGY_V1)
+    # Locally produced, owner-verified training checkpoint with a checked sha256.
+    state = torch.load(checkpoint / 'state.pt', map_location='cpu', weights_only=False)
+    optim = state['optim']
+    if optim['microstep'] or optim['update'] != manifest['step']:
+        raise ValueError('Checkpoint is not the committed update boundary')
+    if optim['config'] != config:
+        raise ValueError('Checkpoint config differs from the run base')
+    if state['sampler']['cursor'] != manifest['step'] * GLOBAL_BATCH:
+        raise ValueError('Sampler/update disagreement')
+    adapter = {n: v.detach().cpu().float().clone() for n, v in optim['master'].items()}
+    if set(adapter) != trainable_names(topology, 40):
+        raise ValueError('Masters are not the declared trainable set for ' + topology)
+    for name, value in adapter.items():
+        if value.dtype != torch.float32 or not torch.isfinite(value).all():
+            raise ValueError('Invalid master tensor: ' + name)
+    provenance = {'run_id': store.run_id, 'optimizer_step': manifest['step'],
+                  'global_cursor': manifest['step'] * GLOBAL_BATCH,
+                  'world_at_checkpoint': manifest['world'],
+                  'source_checkpoint': checkpoint.name,
+                  'source_state_sha256': manifest['files']['state.pt']['sha256'],
+                  'base_sha256': manifest['base_sha256'], 'topology': topology,
+                  'parameters': sum(v.numel() for v in adapter.values()),
+                  'tensors': len(adapter), 'optimizer_included': False,
+                  'frozen_weights_included': False,
+                  'note': 'Adapter-only snapshot; the frozen Star release and LingBot '
+                          'prefix are referenced by base.json hashes, never copied.'}
+    payload = {'format': EXPORT_FORMAT, 'adapter': adapter, 'config': config,
+               'provenance': provenance, 'optimizer_step': manifest['step'],
+               'topology': topology}
+    if topology == TOPOLOGY_V2:
+        # The end-of-schedule replacement fraction is part of the trained
+        # function: an exported adapter evaluated at gain 0 is a different model.
+        payload['gain'] = float(config['gate_target'])
+        payload['gate_offset'] = float(config['gate_offset'])
+    out.mkdir(parents=True, exist_ok=False)
+    atomic_json(out / 'provenance.json', provenance)
+    atomic_json(out / 'config_snapshot.json', config)
+    shutil.copyfile(store.root / 'base.json', out / 'base.json')
+    shutil.copyfile(checkpoint / 'manifest.json', out / 'source_checkpoint_manifest.json')
+    shutil.copyfile(checkpoint / 'COMPLETE.json', out / 'source_checkpoint_COMPLETE.json')
+    with (out / 'adapter_model.pt').open('xb') as f:
+        torch.save(payload, f)
+        f.flush()
+        os.fsync(f.fileno())
+    files = ['adapter_model.pt', 'provenance.json', 'config_snapshot.json', 'base.json',
+             'source_checkpoint_manifest.json', 'source_checkpoint_COMPLETE.json']
+    atomic_json(out / 'snapshot_manifest.json',
+                {'format': EXPORT_FORMAT, 'run_id': store.run_id, 'optimizer_step': manifest['step'],
+                 'topology': topology,
+                 'files': {name: {'bytes': (out / name).stat().st_size, 'sha256': sha256(out / name)}
+                           for name in files}})
+    atomic_json(out / 'COMPLETE.json',
+                {'snapshot_manifest_sha256': sha256(out / 'snapshot_manifest.json')})
+    return provenance
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--run', required=True, help='Owned elastic run root')
+    p.add_argument('--out', required=True, help='New snapshot directory; must not exist')
+    p.add_argument('--checkpoint', help='Checkpoint directory name; default: latest valid')
+    a = p.parse_args()
+    store = CheckpointStore(a.run)
+    checkpoint = store.root / a.checkpoint if a.checkpoint else store.latest()
+    if checkpoint is None:
+        raise RuntimeError('No valid checkpoint in the run')
+    out = Path(a.out)
+    provenance = export(store, Path(checkpoint), out)
+    # Verify through the consumer, including bitwise master equality.
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent / 'evaluation'))
+    from verify_snapshot import verify_snapshot
+    _, report = verify_snapshot(out, committed=checkpoint)
+    print(json.dumps({'provenance': provenance, 'verification': report}, indent=2))
+
+
+if __name__ == '__main__':
+    main()

@@ -9,6 +9,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import torch
 import torch.distributed as dist
 from s1_logic import S1Config,SampleStream,generator,sha256,capture_rng,restore_rng
+from s1_port import TOPOLOGY_V1
 from s1_optim import MasterOptimizer,checked_trainables,frozen_digest,save_checkpoint,load_checkpoint
 from s1_data import CleanWindows
 from s1_runtime import S1Runtime
@@ -127,6 +128,9 @@ def main():
     if a.mode=='train' and optim.update>=a.updates:raise ValueError('Stopping update must be beyond the restored update')
     def update(label):
         if dist.is_initialized():dist.barrier()
+        # Deterministic forced replacement fraction for this update; a no-op for
+        # the v1 LoRA-residual topology, whose gain is pinned at zero.
+        gain=runtime.adapter.set_gain(config.gain_for_update(min(optim.update,config.total_updates-1)))
         torch.cuda.reset_peak_memory_stats();start=stamp();totals={k:0. for k in ('io_augmentation','encoders_prefill','forward','backward')};trace=[];losses=[];decisions_count={k:0 for k in ('photo','style','clip','text','edge')}
         batches=iter_microbatches(train,stream,config,optim.update,config.accumulation)
         for _ in range(config.accumulation):
@@ -154,11 +158,13 @@ def main():
         batches.close()
         before={n:p.detach().clone() for n,p in named.items()}
         optstart=stamp();stats=optim.step();done=stamp()
-        changed={family:sum(int((p!=before[n]).sum()) for n,p in named.items() if family in n) for family in ('projection','theta','vlm_k','vlm_v')}
+        families=('projection','theta','vlm_k','vlm_v') if runtime.adapter.topology==TOPOLOGY_V1 else ('projection','gate')
+        changed={family:sum(int((p!=before[n]).sum()) for n,p in named.items() if family in n) for family in families}
         del before
         row={'label':label,'update':optim.update-1,'warmup':optim.update==1,'total_s':done-start,'components_s':totals,
              'allreduce_optimizer_s':done-optstart,**stats,'loss_mean':np_mean(losses),'trace':trace,'dropouts':decisions_count,
-             'changed_forward_elements':changed,'peak_allocated':torch.cuda.max_memory_allocated(),'peak_reserved':torch.cuda.max_memory_reserved()}
+             'changed_forward_elements':changed,'scheduled_gain':gain,'effective_gains':runtime.adapter.effective_gains(),
+             'peak_allocated':torch.cuda.max_memory_allocated(),'peak_reserved':torch.cuda.max_memory_reserved()}
         with open(out/f'updates_rank{rank}.jsonl','a') as log:
             log.write(json.dumps(row)+'\n');log.flush()
         if a.mode=='pilot':report['updates'].append(row)
@@ -211,14 +217,13 @@ def main():
                         gen=generator(config.seed,'validation',i)
                         sample=val.get(i,gen,False,False)
                         dec={k:torch.zeros(1,dtype=torch.bool) for k in ('photo','style','clip','text','edge')};dec['clip'].fill_(clip_drop)
-                        gates=[x.theta.detach().clone() for x in runtime.adapter.layers]
-                        if not vlm_on:
-                            for layer in runtime.adapter.layers:layer.theta.zero_()
+                        gates=runtime.adapter.gate_state()
+                        if not vlm_on:runtime.adapter.disable_vlm()
                         try:
                             encoded=runtime.encode(sample,gen,dec,config);loss,parts=runtime.loss(encoded)
                             checks.append({'identity':sample['identity'],'clip_dropped':clip_drop,'vlm_on':vlm_on,'losses':[float(x.detach()) for x in parts]})
                         finally:
-                            for layer,gate in zip(runtime.adapter.layers,gates):layer.theta.copy_(gate)
+                            runtime.adapter.apply_gate_state(gates)
                         del encoded,loss,parts
         # Force all selective paths once, independently of the deliberately
         # tiny probabilities in the first three warmup diagnostic updates.
@@ -238,7 +243,9 @@ def main():
         restore_rng(rng);report['heldout_diagnostics']=checks
         report['frozen_after']=frozen_digest(runtime.model,runtime.prefix)
         assert report['frozen_before']==report['frozen_after']
-        report['gate_min_max']=[min(float(x.theta) for x in runtime.adapter.layers),max(float(x.theta) for x in runtime.adapter.layers)]
+        gains=runtime.adapter.effective_gains()
+        report['gate_min_max']=[min(gains),max(gains)]
+        report['topology']=runtime.adapter.topology
     checked_trainables(runtime.adapter,runtime.model,runtime.prefix)
     report['status']='PASS_BOUNDED_S1_ENGINEERING' if a.mode=='pilot' else 'TRAINING_STOP_REACHED';save()
     if dist.is_initialized():dist.barrier();dist.destroy_process_group()

@@ -4,6 +4,7 @@ import torch
 from s1_cache import TextCache
 from s1_logic import S1Config
 from s1_monitor import evaluate,validation_indices
+from s1_port import TOPOLOGY_V1,GateControl
 
 
 class MonitorTests(unittest.TestCase):
@@ -39,8 +40,15 @@ class MonitorTests(unittest.TestCase):
         class Data:
             records=[dict(task='a',length=1)];index=[(0,0)]
             def get(self,i,gen,photo,style):return dict(identity=['a',0,0])
+        class Adapter(GateControl):
+            # The real gate surface, not a stub of it: only the 40 prismwam
+            # cross-attention blocks are replaced by one fake layer.
+            topology=TOPOLOGY_V1;gain=0.
+            def __init__(self):
+                self.layers=[SimpleNamespace(theta=torch.nn.Parameter(torch.tensor(.2)),
+                    effective_gain=lambda:.5*torch.tanh(self.layers[0].theta.float()))]
         class Runtime:
-            adapter=SimpleNamespace(layers=[SimpleNamespace(theta=torch.nn.Parameter(torch.tensor(.2)))])
+            adapter=Adapter()
             def encode(self,sample,gen,decisions,config):
                 return torch.rand((),generator=gen)+torch.rand(()),decisions
             def loss(self,encoded,report_anchor=False):

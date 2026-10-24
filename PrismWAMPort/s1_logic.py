@@ -109,8 +109,16 @@ class S1Config:
     anchor_depth: float = 0.    # match original Star's depth prediction on the same inputs
     anchor_action: float = 0.   # match original Star's action prediction on the same inputs
     lora_bound: float | None = None  # per-token VLM LoRA delta cap relative to the frozen projection
+    # Depth-expert image-port topology. 'convex_replace_v2' hands the near-idle
+    # CLIP port to the VLM on a forced schedule; see s1_port.py for the evidence.
+    topology: str = 'lora_residual_v1'
+    gate_target: float = 0.      # final scheduled CLIP->VLM replacement fraction
+    gate_ramp_updates: int = 1   # updates spent going from 0 to gate_target
+    gate_start_updates: int = 0  # updates held at 0 before the ramp begins
+    gate_offset: float = 0.      # per-layer learned deviation cap around the schedule
 
     def __post_init__(self):
+        from s1_port import TOPOLOGIES, TOPOLOGY_V2
         weights = (self.lambda_depth, self.lambda_action, self.anchor_depth, self.anchor_action)
         if any(not isinstance(w, (int, float)) or not math.isfinite(w) or w < 0 for w in weights):
             raise ValueError('Objective weights must be finite and nonnegative')
@@ -118,6 +126,23 @@ class S1Config:
             raise ValueError('The action path needs a supervised or anchored term')
         if self.lora_bound is not None and not (math.isfinite(self.lora_bound) and self.lora_bound > 0):
             raise ValueError('LoRA bound must be positive or None')
+        if self.topology not in TOPOLOGIES:
+            raise ValueError('Unknown adapter topology')
+        if not 0. <= self.gate_target <= 1. or self.gate_ramp_updates < 1 or self.gate_start_updates < 0:
+            raise ValueError('Invalid gate schedule')
+        if not 0. <= self.gate_offset <= .5:
+            raise ValueError('Gate offset cap must lie in [0,0.5]')
+        if self.gate_target and self.gate_offset and self.gate_target + self.gate_offset > 1.:
+            raise ValueError('Schedule plus offset must stay inside the convex range')
+        if self.topology == TOPOLOGY_V2:
+            if self.lora_bound is not None:
+                raise ValueError('The convex replacement port has no LoRA to bound')
+            if not self.gate_target > 0:
+                raise ValueError('Replacing the CLIP port requires a positive gate target')
+            if self.gate_start_updates + self.gate_ramp_updates > self.total_updates:
+                raise ValueError('Gate schedule must complete inside the horizon')
+        elif self.gate_target or self.gate_offset:
+            raise ValueError('The LoRA-residual topology has no scheduled gain')
         if not isinstance(self.vae_channels_last, bool):
             raise TypeError('VAE execution mode must be an explicit bool')
         if self.microbatch not in (1, 4, 8, 16):
@@ -139,6 +164,10 @@ class S1Config:
     def ramp(self, update):
         return min(max(update / self.ramp_updates, 0.), 1.)
 
+    def gain_for_update(self, update):
+        from s1_port import scheduled_gain
+        return scheduled_gain(update, self.gate_start_updates, self.gate_ramp_updates, self.gate_target)
+
     def decisions(self, update, gen, batch=1):
         ramp = self.ramp(update)
         return {name: torch.rand(batch, generator=gen) < probability*(1. if name == 'photo' else ramp) for name, probability in
@@ -158,7 +187,8 @@ class S1Config:
 
 
 OBJECTIVE_DEFAULTS = {'lambda_depth': 1., 'lambda_action': 1., 'anchor_depth': 0., 'anchor_action': 0.,
-                      'lora_bound': None}
+                      'lora_bound': None, 'topology': 'lora_residual_v1', 'gate_target': 0.,
+                      'gate_ramp_updates': 1, 'gate_start_updates': 0, 'gate_offset': 0.}
 
 
 class SampleStream:
