@@ -19,18 +19,29 @@ def check(device='cpu'):
         default=module(x);stable=frozen_linear_forward(module,x)
     assert torch.equal(original,stable),'Unfreezing changed frozen-policy forward'
     assert torch.equal(module(x.contiguous()),frozen_linear_forward(module,x.contiguous()))
-    # Compare each gradient against an independent per-batch linear oracle.
-    x=x.detach().requires_grad_();loss=frozen_linear_forward(module,x).float().square().mean()
-    actual=torch.autograd.grad(loss,(x,module.weight,module.bias))
-    oracle=torch.stack([F.linear(row,module.weight,module.bias) for row in x])
-    expected=torch.autograd.grad(oracle.float().square().mean(),(x,module.weight,module.bias))
-    tol=dict(atol=2e-6,rtol=.03) if dtype==torch.bfloat16 else dict(atol=1e-9,rtol=1e-6)
+    # Use the SAME upstream derivative for both paths. Squaring two BF16
+    # forwards that differ in arithmetic also changes their loss derivative.
+    # Compare against FP32 analytic matrix derivatives, not a second BF16
+    # implementation with a different batch-reduction rounding order.
+    x=x.detach().requires_grad_();output=frozen_linear_forward(module,x)
+    upstream=torch.randn_like(output)/output.numel()
+    actual=torch.autograd.grad(output,(x,module.weight,module.bias),upstream)
+    oracle_dtype=torch.float32 if dtype==torch.bfloat16 else torch.float64
+    xd=x.detach().to(oracle_dtype);wd=module.weight.detach().to(oracle_dtype);dy=upstream.to(oracle_dtype)
+    expected=(dy@wd,torch.einsum('bso,bsi->oi',dy,xd),dy.sum((0,1)))
+    errors=[]
     assert all(torch.isfinite(g).all() and g.any() for g in actual)
-    for a,b in zip(actual,expected):torch.testing.assert_close(a,b,**tol)
+    for a,b in zip(actual,expected):
+        relative=float(torch.linalg.vector_norm(a.to(oracle_dtype)-b)/torch.linalg.vector_norm(b))
+        if dtype==torch.bfloat16:
+            # BF16 BMM and its batch sum each round to the tensor dtype.
+            assert relative < 2*torch.finfo(dtype).eps,relative
+        else:torch.testing.assert_close(a,b,atol=1e-9,rtol=1e-6)
+        errors.append(relative)
     return {'status':'PASS_FROZEN_LINEAR_ARITHMETIC','device':str(device),'dtype':str(dtype),
             'frozen_forward_exact':True,'default_unfreeze_forward_exact':torch.equal(original,default),
             'default_unfreeze_max_abs':float((original.float()-default.float()).abs().max()),
-            'gradient_oracle':True}
+            'gradient_oracle':True,'gradient_relative_l2_errors':errors}
 
 
 if __name__=='__main__':print(json.dumps(check()))
