@@ -109,5 +109,22 @@ The separate formal run `05b1d7974e7040dbaddcd2f6d424d6fb` was launched from the
 original parent 500 with fresh VLM Adam/scheduler on eight idle B300s. Its objective
 is action-only; the endpoint remains global step 3000. Validation checkpoint 505 belongs
 to a separate validation run and must not be labeled as a formal checkpoint.
-The first trained formal checkpoint and eight-GPU speed were still pending when
-this handoff section was written.
+Formal checkpoint505 has now passed independent payload size/SHA256 and run/base
+identity verification. Its manifest SHA256 is
+`915804f64410e82973380a459278c42f9b457b01a3f77f53f85e3166b82cdb7c`.
+The formal run reproduced all 200 initial held-out action cases exactly and matched
+the accepted frozen-asset digest. Training continued after this checkpoint.
+
+The first five eight-GPU updates measured 104.00 seconds median, with 116.36 GiB peak
+reserved memory. Observed checkpoint-inclusive pace was 111.73 seconds per update,
+projecting 77.4 hours remaining to global step 3000 at sustained eight-GPU availability;
+future collisions and periodic validation can extend that estimate.
+W&B training records through 505 were remotely verified. The separate initial
+checkpoint500 Drive backup contained 20 files / 17,871,095,877 bytes, verified by local
+SHA256 provenance, remote per-file MD5, exact inventory/size and marker readback;
+its completion marker was uploaded last. The 30-minute status monitor and 100-step
+milestone backup services are active, independently of GPU training.
+
+Checkpoint505 is subject to the established rolling retention; its verification
+receipt remains under `monitor/first_trained_checkpoint505.verified.json` after a
+later checkpoint replaces it. All 100-step milestones are permanent.
