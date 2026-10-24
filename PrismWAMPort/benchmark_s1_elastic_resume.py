@@ -114,6 +114,8 @@ def main():
         if not broadcast(control.phase('checkpoint', 0) if rank == 0 else None):
             raise SystemExit(75)
         save_distributed(store, optim, sampler)
+    if not broadcast(control.phase('training', optim.update) if rank == 0 else None):
+        raise SystemExit(75)
     frozen_versions = [(p, p._version) for module in (runtime.model, runtime.prefix)
                        for p in module.parameters() if not p.requires_grad]
     initial = tensor_digest(optim.master)
