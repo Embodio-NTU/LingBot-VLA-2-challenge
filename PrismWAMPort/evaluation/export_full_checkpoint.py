@@ -134,6 +134,10 @@ def verify_training(args):
                 and policy['initialization'] == 'parent500_frozen_bridge_sampler_fresh_vlm_adam'
                 and policy['objective'] == 'demonstration_action_flow_only'
                 and policy['parent_run_id'] == ADAPTER_RUN, 'Wrong full-VLM integration contract')
+        cfg = prov['config']
+        require(tuple(cfg[k] for k in ('lambda_depth', 'lambda_action', 'anchor_depth', 'anchor_action',
+                                       'parent_step', 'lora_bound')) == (0., 1., 0., 0., 500, 1.),
+                'Full-VLM objective/parent/bound config differs')
         require(args.step >= 500 and state['step'] == args.step and state['vft_step'] == args.step - 500,
                 'Wrong full-VLM progress')
         require(digest(args.run_root / 'bridge_parent500.pt') == prov['bridge_parent500_sha256'], 'Frozen bridge hash mismatch')
