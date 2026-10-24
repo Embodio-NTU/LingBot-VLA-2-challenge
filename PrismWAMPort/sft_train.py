@@ -139,10 +139,11 @@ def main():
         parent_receipt = {'synthetic':True,'step':500}
     else:
         parent_receipt = migrate_parent(policy['parent_checkpoint'],runtime,optim,sampler,policy['parent_run_id'])
+        atomic_json(Path(a.attempt)/f'parent_migration_rank{rank}.json',parent_receipt)
         # Includes original-Star reference and all frozen encoders; deduplicates aliases.
         frozen = broadcast(frozen_digest(runtime.model,runtime.prefix,runtime.reference) if rank==0 else None)
         provenance = {'run_policy':policy,'mode':'PlanB-joint-SFT','config':config.as_dict(),'global_batch':1024,
-                      'parent':parent_receipt,'frozen_loaded_weights_sha256':frozen,
+                      'parent':{k:v for k,v in parent_receipt.items() if k!='rng_mode'},'frozen_loaded_weights_sha256':frozen,
                       'trainable_parameters':sum(p.numel() for p in named.values()),
                       'parameter_groups':{g:sum(p.numel() for n,p in named.items() if groups[n]==g) for g in set(groups.values())},
                       'reference':'immutable original-Star; cloned changed base parameters, shared frozen parameters',

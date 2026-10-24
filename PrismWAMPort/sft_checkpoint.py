@@ -241,6 +241,14 @@ def migrate_parent(parent_path, runtime, optim, sampler, expected_run):
     expected = {n.removeprefix('adapter.') for n in optim.named if n.startswith('adapter.')}
     if not expected <= old['master'].keys(): raise ValueError('Missing parent active adapter')
     sampler.load_state_dict(state['sampler']); optim.update = 500
+    if optim.world==meta[0]['world']:
+        restore_local_rng(torch.load(parent_path/f'rng_{optim.rank}.pt',map_location='cpu',weights_only=False))
+        rng_mode='parent-same-world-exact-rng'
+    else:
+        seed=seed_for(sampler.seed,'elastic-restart',500,optim.rank)
+        random.seed(seed);np.random.seed(seed%(2**32));torch.manual_seed(seed)
+        if torch.cuda.is_available():torch.cuda.manual_seed(seed)
+        rng_mode='parent-cross-world-global-ordinal-rng'
     return {'run_id':parent.run_id,'checkpoint':parent_path.name,'step':500,'global_cursor':sampler.cursor,
             'base_sha256':meta[0]['base_sha256'],'manifest_sha256':sha256(parent_path/'manifest.json'),
-            'adapter_adam':'preserved','new_base_adam':'fresh','stage_scheduler':'fresh warmup'}
+            'adapter_adam':'preserved','new_base_adam':'fresh','stage_scheduler':'fresh warmup','rng_mode':rng_mode}

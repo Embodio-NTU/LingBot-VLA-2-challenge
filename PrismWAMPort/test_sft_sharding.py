@@ -118,7 +118,7 @@ def main():
         fresh=ShardedOptimizer(named,{n:'adapter' for n in named},config)
         restored=GlobalSampler(8192,config.seed)
         migrated=migrate_parent(parent_path,SimpleNamespace(adapter=adapter),fresh,restored,parent.run_id)
-        assert migrated['step']==500 and restored.cursor==512000
+        assert migrated['step']==500 and restored.cursor==512000 and migrated['rng_mode']=='parent-same-world-exact-rng'
         for n,p in fresh.master.items():
             assert torch.equal(p,old.master[n.removeprefix('adapter.')])
             assert float(fresh.optimizer.state[p]['step'])==500

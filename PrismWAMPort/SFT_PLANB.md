@@ -44,6 +44,9 @@ All four LR groups warm up for 100 SFT updates, then cosine-decay to 20% of
 their peaks at global update 3000. Existing adapter FP32 masters and Adam
 moments continue from500; newly unfrozen base parameters start fresh Adam.
 The global sampler and per-example ordinal RNG continue at cursor512000.
+Parent incidental RNG state is restored at the same world size; changed-world
+migration uses the existing deterministic elastic reseed while retaining all
+per-example ordinal streams.
 Logs record both global step and SFT-local step (global minus500).
 The parent augmentation/dropout probabilities are retained at their completed
 ramp: photo1, style0.5, CLIP0.5, text0.2, RGB→depth-edge0.3.
