@@ -118,13 +118,15 @@ RGB 侧不变是有代码保证的，不是约定：`predict_noise` 只把 VLM p
 3. **（已改）`s1_monitor.evaluate` 算了 depth 偏离却不汇总。** 既然 depth 流无监督，它对原始 Star 的漂移就是世界模型是否还完好的唯一读数，现在与 `star_action_deviation_mean` 并列输出 `star_depth_deviation_mean`。
 4. **（已改）`rms_scale` 把 padding 位算进了统计。** 前缀定长补到 286，pad 位的 decoder 激活非零但会被 attention mask 丢掉，拿它们参与幅度匹配是错的；现在只统计未被 mask 的 token。同时把注释改诚实：`img_emb` 的 `MLPProj` 首尾都是 LayerNorm，所以这个因子本来就该接近 1，它是保险而不是主要的尺度修正。
 
-## 6. 500-update v1 ckpt 的拆分与重组
+## 6. v1 ckpt 的拆分与重组（实际可用的是 step 190，不是 500）
 
 `PrismWAMPort/s1_regraft.py`：verify 一个 committed elastic checkpoint，从 FP32 optimizer masters 里取出**只有两个**能跨拓扑存活的张量 —— `projection.weight` / `projection.bias`（3,278,080 参数）。它们原样转移，因为 `projection` 是逐 prefix token 应用、不含任何位置或逐层参数，在两种端口下含义相同。
 
 被丢弃的 200 个张量（40 × `theta` + 40 × 4 个 LoRA 因子 = 26,214,440 参数）在 v2 下**没有对应物**。
 
-丢掉了多少功能是**测出来的，不是断言的**：receipt 报告 ckpt 里实际存在的 v1 有效增益 `|0.5·tanh(θ)|` 的 min/max/median。step100 时这个最大值是 0.0012、`vlm_off` 只有 0.12×，即被丢弃的张量几乎什么都没做。跑真实的 500-update ckpt 后应先读这几个数字再决定是否相信这次 warm start。
+丢掉了多少功能是**测出来的，不是断言的**：receipt 报告 ckpt 里实际存在的 v1 有效增益 `|0.5·tanh(θ)|` 的 min/max/median。step100 时这个最大值是 0.0012、`vlm_off` 只有 0.12×，即被丢弃的张量几乎什么都没做。嫁接前应先读这几个数字再决定是否相信这次 warm start。
+
+**可用的 v1 ckpt 是 step 190，不是 500。** `/mnt/cyh/prismwam_s1_fix_b1_run_20261024` 的 `latest.json` 指向 `checkpoint_00000190`（每 25 步一存，最高 190），run 已于 2026-10-24 13:02:57 停止，当前全集群没有任何 s1 进程在跑。所以 `--init-from` 的目标是 `checkpoint_00000190`。嫁接流程本身不变（它读任意一个 committed ckpt 并报实测增益），但 step 190 离 step 100 只有 90 步，而 step 100 的实测有效增益最大值是 0.0012 —— **按这个趋势，warm start 搬过来的 `projection` 很可能几乎等价于随机初始化**，值不值得用由 receipt 的数字决定，不要预设。
 
 这是**新 run 的初始条件，不是 resume**：Adam 一二阶矩、sampler cursor、LR 调度、gate 调度全部从零开始，provenance 也不同，所以旧 checkpoint store 不可能与新 run 混淆。`--init-from` 在 `s1_elastic_train.py` 里与 `--resume` 互斥，并且在 `ElasticOptimizer` 构造**之前**执行，这样 FP32 masters 是从嫁接值建立的，而不是建立后被覆盖。
 
@@ -148,7 +150,22 @@ RGB 侧不变是有代码保证的，不是约定：`predict_noise` 只把 VLM p
 
 `total_updates = 600` 是**一个新 run 的 horizon 选择**，不是把既有 LR 周期截断（遵守 AGENTS.md"停止步数与学习率周期分离"）。
 
-所有新增 `S1Config` 字段都进了 `OBJECTIVE_DEFAULTS`，所以 `fix_b1` 的 `as_dict()` 逐字节不变 —— 正在跑的 v1 run 的 provenance、checkpoint 身份和可 resume 性未被触碰（`test_legacy_provenance_bytes_are_unchanged_by_the_new_fields`）。
+### 7.1 需要多少机器
+
+**全局 batch 与机器数无关。** elastic 路径里 `GLOBAL_BATCH = 1024` 是写死的常量（`s1_elastic.py:21`，provenance 里也固定写 `'global_batch': 1024`），每个 optimizer update 取 1024 个窗口，再按 `positions[rank::world]` 切给各 rank。所以**加机器只买 wall-clock，不改变 batch size、不需要重调 LR**——这是选机器数时唯一需要确认的事，已确认。
+
+吞吐实测（不是文档引用）：v1 run 的 checkpoint mtime 相邻间隔为 112.2 / 111.2 / 112.1 / 111.7 秒每 update（world 24，3 节点 × 8 × A100-80GB），即 **≈112 s/update**，折合 2.60 s/样本/rank（world 24 时最慢的 rank 拿 43 个样本）。按此线性外推 600 updates：
+
+| 节点数 | world | 每 rank 样本 | s/update | 600 updates |
+| --- | --- | --- | --- | --- |
+| 2 | 16 | 64 | ~166 | ~27.7 h |
+| 3 | 24 | 43 | **112（实测）** | **~18.7 h** |
+| 4 | 32 | 32（整除，无长尾） | ~83 | **~13.9 h** |
+| 5 | 40 | 26 | ~68 | ~11.3 h |
+
+硬约束：**必须是 A100-80GB**。microbatch 1 峰值显存 71.4 GiB，40 GB 卡装不下（`docs/prismwam_s1_regression_fixes.md`：首次 11 节点启动即因此 OOM）。`partition_update` 对 world 没有整除要求（1..128，长尾按 microbatch=1 处理），所以**不满 8 卡的节点也能用**，world 取实际可用卡数即可。
+
+，所以 `fix_b1` 的 `as_dict()` 逐字节不变 —— 正在跑的 v1 run 的 provenance、checkpoint 身份和可 resume 性未被触碰（`test_legacy_provenance_bytes_are_unchanged_by_the_new_fields`）。
 
 ## 8. 代码改动
 
