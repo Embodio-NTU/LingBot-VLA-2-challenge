@@ -115,12 +115,17 @@ evaluation has passed. Store reports outside the immutable package.
 
 ## Policy server and one RoboTwin episode
 
-Coordinate GPU allocation with the training owner first. The historical resident
-policy guard requires one GPU with at least72GiB free. This is a conservative
-existing guard, not a measured new full-checkpoint peak. The simulator also needs
-an allocated rendering-capable GPU. Do not run concurrently with the current
-4GPU training acceptance unless allocation is explicitly coordinated; the total
-test budget remains at most4GPUs. No Colab or full multi-task run is launched here.
+Use an explicitly authorized GPU allocation. For the current validation task,
+use Google Colab G4 and keep training GPUs untouched. Prepare dependencies and
+private weights on CPU/Drive before allocating GPU, and release idle or blocked
+GPU runtimes. Do not substitute a different GPU, purchase credits, or launch a
+full multi-task campaign. The total test budget remains at most four GPUs.
+
+The historical resident policy guard requires one GPU with at least 72 GiB free;
+this is a conservative existing guard, not a measured full-checkpoint peak.
+Inspect actual hardware and free VRAM before loading. The simulator also needs
+rendering support. A new Drive access grant requires exact user consent at the
+permission prompt. CPU reload success does not verify GPU kernels or rollouts.
 
 ```bash
 # Explicitly allocated device only, after resource coordination.
