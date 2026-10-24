@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 from contextlib import contextmanager
 
 from s1_elastic import CheckpointStore, atomic_json
-from s1_run_policy import HARD_MAX_GPUS, validate_policy
+from s1_run_policy import HARD_MAX_GPUS, VALIDATION_MAX_GPUS, validate_policy
 
 PROTECTED = {'checkpoint', 'evaluation'}
 
@@ -221,7 +221,7 @@ def main():
     parser.add_argument('--config', default=str(Path(__file__).with_name('s1_config_fix_b8.json')))
     parser.add_argument('--updates', type=int, required=True, help='Explicit stopping optimizer update, multiple of 5')
     parser.add_argument('--resume', action='store_true', help='Requeue this owned run using latest valid checkpoint')
-    parser.add_argument('--max-gpus', type=int, default=HARD_MAX_GPUS)
+    parser.add_argument('--max-gpus', type=int, default=VALIDATION_MAX_GPUS)
     parser.add_argument('--policy', help='Immutable calibrated fresh-run policy; required for real S1')
     parser.add_argument('--gpus', nargs='+', help='Optional UUID candidate subset; never reserves occupied GPUs')
     parser.add_argument('--validate-every', type=int, default=100)
@@ -235,7 +235,7 @@ def main():
     parser.add_argument('--model-probe', action='store_true', help='Actual S1 partial-update save/restore probe; zero optimizer updates')
     a = parser.parse_args()
     if not 1 <= a.max_gpus <= HARD_MAX_GPUS or a.updates < 5 or a.updates % 5 or a.max_seconds <= 0:
-        parser.error('Require 1..4 GPUs, stopping update multiple of 5, and positive time budget')
+        parser.error('Require 1..8 GPUs within the run policy, stopping update multiple of 5, and positive time budget')
     if a.poll_seconds <= 0 or a.debounce_seconds < 0 or a.phase_timeout <= 0 or a.validate_every < 1 or a.max_restarts < 0:
         parser.error('Invalid timing/cadence/restart limit')
     if a.smoke and a.model_probe:

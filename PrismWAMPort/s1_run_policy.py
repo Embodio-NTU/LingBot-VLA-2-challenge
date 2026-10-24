@@ -1,9 +1,10 @@
-"""Immutable four-GPU deployment contract for calibrated, fresh S1 runs."""
+"""Immutable resource and calibration deployment contract for calibrated, fresh S1 runs."""
 import json
 from pathlib import Path
 from s1_logic import S1Config, sha256
 
-HARD_MAX_GPUS = 4
+HARD_MAX_GPUS = 8
+VALIDATION_MAX_GPUS = 4
 OBJECTIVE = 'action_flow_plus_frozen_star_velocity_mse'
 
 
@@ -11,8 +12,12 @@ def validate_policy(path, manifest, config_path, prefix_export, *, updates, worl
     policy = json.loads(Path(path).read_text())
     if policy.get('format') != 's1_calibrated_fresh_v1':
         raise ValueError('Explicit calibrated fresh-run policy required')
-    if not 1 <= world <= policy['max_gpus'] <= HARD_MAX_GPUS:
-        raise ValueError('Run policy permits at most four GPUs')
+    purpose = policy.get('purpose')
+    if purpose not in ('validation', 'formal'):
+        raise ValueError('Run policy must distinguish validation from formal training')
+    ceiling = VALIDATION_MAX_GPUS if purpose == 'validation' else HARD_MAX_GPUS
+    if not 1 <= world <= policy['max_gpus'] <= ceiling:
+        raise ValueError('Validation permits <=4 GPUs; formal training permits <=8 GPUs')
     if policy['global_batch'] != 1024 or policy['initialization'] != 'fresh_adapters_optimizer_sampler':
         raise ValueError('Require fresh initialization and constant global batch 1024')
     config = S1Config(**json.loads(Path(config_path).read_text()))
