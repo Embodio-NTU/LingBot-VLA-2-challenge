@@ -18,6 +18,16 @@ Also obtain the original calibrated-cache `completion.json`; its hash is recorde
 in `base.json -> provenance.run_policy.calibration_receipt_sha256`.
 Moving these files is supported; editing their contents is not.
 
+In the existing new-run Drive backup, the original base is at
+`run_base/base.json`. Place it beside `checkpoint_00000100/` in `RUN_ROOT`.
+The calibration receipt is supplied separately at
+`supporting_provenance/calibration_completion.json`; pass its downloaded path
+to `--calibration-receipt`. Its contents were copied unchanged and readback
+SHA256 verified as
+`e163eeb2c4aaa5e10ef5a7d172d9a809689e12509887321076137a73ca860af4`.
+This metadata-copy verification is **not** exporter execution or validation.
+Private artifact links are distributed through the existing team handoff channel.
+
 ```bash
 git clone --branch feature/b300-calibrated-eval-20261024 \
   git@github.com:Embodio-NTU/LingBot-VLA-2-challenge.git
