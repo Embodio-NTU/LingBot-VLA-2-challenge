@@ -95,7 +95,11 @@ including inactive-prefix hashes, before replacing trained tensors. It clears
 cached visual embeddings. The caller must separately verify its other frozen
 components and preprocessing against the supplied manifests; this API cannot
 inspect components it was not given. A checkpoint100 policy cannot be upgraded
-by replacing only its VLM: it also needs the correct parent500 bridge.
+by replacing only its VLM: it also needs the correct parent500 bridge. Use the
+existing [calibrated adapter exporter](CALIBRATED_CHECKPOINT100.md) with
+`--step 500` and a new output path to obtain that small adapter snapshot from
+the calibrated adapter run. Reuse the same original frozen assets; downloading
+the 59.7 GB standalone package is optional for this existing-policy route.
 The standard `--frozen-base` route verifies the whole dependency package itself.
 
 CPU reconstruction/architecture checks are not GPU kernel, action parity or
