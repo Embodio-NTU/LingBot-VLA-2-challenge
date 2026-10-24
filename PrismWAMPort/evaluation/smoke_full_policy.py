@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--checkpoint', type=Path, required=True)
+    parser.add_argument('--frozen-base', type=Path, help='Full parent500 dependency for VLM-only export')
     parser.add_argument('--expected-run-id', required=True)
     parser.add_argument('--expected-step', type=int, required=True)
     parser.add_argument('--expected-gpu-name', required=True)
@@ -46,7 +47,8 @@ def main():
                                    free_bytes=free, total_bytes=total)
         stage = 'policy_load'
         policy = load_policy(args.checkpoint, expected_run_id=args.expected_run_id,
-                             expected_step=args.expected_step, depth_mode='gt', device='cuda:0')
+                             expected_step=args.expected_step, depth_mode='gt', device='cuda:0',
+                             frozen_base=args.frozen_base)
         receipt['load_seconds'] = time.monotonic() - start
         receipt['load'] = dict(policy.receipt, depth_source=receipt['depth_source'])
         receipt['load_peak_allocated_bytes'] = torch.cuda.max_memory_allocated(0)

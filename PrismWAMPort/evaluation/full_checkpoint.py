@@ -106,13 +106,13 @@ def verify_tensor_stream(file, offset, size, dtype):
     return h.hexdigest()
 
 
-def write_weights(path, specs, tensors):
+def write_weights(path, specs, tensors, *, format=FORMAT):
     """Write safetensors in a single sequential pass; at most CHUNK extra bytes.
 
     The caller supplies one input mmap at a time. Never concatenate state dicts
     or deduplicate equal-valued but semantically independent parameters.
     """
-    header = {'__metadata__': {'format': FORMAT}}
+    header = {'__metadata__': {'format': format}}
     offset = 0
     for name, item in specs.items():
         require(name != '__metadata__', 'Reserved tensor name')

@@ -1,5 +1,9 @@
 # Full inference checkpoint
 
+For a small trained-VLM-only export from a full-VLM resumable checkpoint, use
+[checkpoint_tearer](CHECKPOINT_TEARER.md). It reuses frozen dependencies and is
+not the standalone package described below.
+
 `export_full_checkpoint.py` merges actual inference tensors into one
 `model.safetensors`. The companion directory contains hashed configs,
 tokenizers, preprocessing statistics, exact local source modules and provenance.

@@ -216,13 +216,15 @@ def preprocessing(bundle):
     return transform, Resize((data.img_size, data.img_size)), stats
 
 
-def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, device='cuda:0'):
+def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, device='cuda:0', frozen_base=None):
     require(depth_mode == 'gt', 'Calibrated predicted depth is blocked pending camera-pose metadata integration; no fallback')
     device = torch.device(device)
     require(device.type == 'cuda', 'Policy rollout requires an explicitly allocated GPU')
     free, total = torch.cuda.mem_get_info(device)
     require(free >= 72 * 1024**3, 'Historical full-policy guard requires >=72 GiB free; no implicit offload')
-    bundle = FullCheckpoint(checkpoint, expected_run_id=expected_run_id, expected_step=expected_step)
+    from checkpoint_tearer import open_inference_checkpoint
+    bundle = open_inference_checkpoint(checkpoint, expected_run_id=expected_run_id,
+                                       expected_step=expected_step, frozen_base=frozen_base)
     prefix, model, adapter = load_components(bundle, device)
     # Reuse the exact GT observation/prediction arithmetic, without invoking the
     # old external-file constructor or any expert feasibility runner.
@@ -239,7 +241,8 @@ def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, devic
     policy.receipt = dict(status='FULL_LOADED_NOT_ROLLOUT_VERIFIED', run_id=expected_run_id, step=expected_step,
                           depth_source='simulator_ground_truth', weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'],
                           gpu_total_bytes=total, shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
-                          expert_attempts=0, policy_episodes=0)
+                          expert_attempts=0, policy_episodes=0, package_format=bundle.manifest['format'],
+                          frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'))
     policy.reset()
     return policy
 
@@ -250,15 +253,20 @@ def main():
     p.add_argument('--expected-run-id', required=True)
     p.add_argument('--expected-step', type=int, required=True)
     p.add_argument('--report', type=Path, required=True)
+    p.add_argument('--frozen-base', type=Path, help='Required full parent500 package for VLM-only exports')
     a = p.parse_args()
     torch.set_num_threads(2)
-    bundle = FullCheckpoint(a.checkpoint, expected_run_id=a.expected_run_id, expected_step=a.expected_step)
+    from checkpoint_tearer import open_inference_checkpoint
+    bundle = open_inference_checkpoint(a.checkpoint, expected_run_id=a.expected_run_id,
+                                       expected_step=a.expected_step, frozen_base=a.frozen_base)
     prefix, model, adapter = load_components(bundle, 'cpu')
     preprocessing(bundle)
     from full_checkpoint import write_json
     receipt = dict(status='PASS_CPU_STRICT_ARCHITECTURE_RELOAD', run_id=a.expected_run_id, step=a.expected_step,
                    shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
                    tensor_count=len(bundle.manifest['tensors']), gpu_inference=False,
+                   package_format=bundle.manifest['format'],
+                   frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'),
                    policy_episodes=0, expert_attempts=0, infrastructure_errors=0,
                    weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'])
     write_json(a.report, receipt)

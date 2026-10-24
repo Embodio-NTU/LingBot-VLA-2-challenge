@@ -17,6 +17,7 @@ from full_policy import load_policy
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--checkpoint', type=Path, required=True)
+    p.add_argument('--frozen-base', type=Path, help='Full parent500 dependency for VLM-only export')
     p.add_argument('--expected-run-id', required=True)
     p.add_argument('--expected-step', type=int, required=True)
     p.add_argument('--depth-mode', choices=('gt', 'predicted-calibrated'), required=True)
@@ -41,7 +42,7 @@ def main():
     stage = 'policy_load'
     try:
         policy = load_policy(a.checkpoint, expected_run_id=a.expected_run_id, expected_step=a.expected_step,
-                             depth_mode=a.depth_mode, device=a.device)
+                             depth_mode=a.depth_mode, device=a.device, frozen_base=a.frozen_base)
         report.update(status='READY', load=policy.receipt)
         save()
         with socket.socket() as server:
