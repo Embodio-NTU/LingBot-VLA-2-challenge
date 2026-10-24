@@ -66,7 +66,32 @@ def main():
             teacher=runtime.reference_predictions(encoded)
             student=runtime.student_predictions(encoded)
             zero_exact=[torch.equal(x,y) for x,y in zip(teacher,student)]
-            if not all(zero_exact):raise ValueError('Zero-gate original-Star equivalence failed')
+            if not all(zero_exact):
+                # Preserve numerical evidence without weakening the acceptance
+                # gate or taking an optimizer step. This separates cached RGB,
+                # base-model and per-example attention-mask differences.
+                from adapter import predict_noise
+                def difference(xs,ys):
+                    return [{'equal':torch.equal(x,y),'finite':bool(torch.isfinite(x).all() and torch.isfinite(y).all()),
+                             'max_abs':float((x.float()-y.float()).abs().max()),
+                             'rms':float((x.float()-y.float()).square().mean().sqrt())} for x,y in zip(xs,ys)]
+                args=encoded[0][2];captured=encoded[1]
+                ref_args={k:v for k,v in args.items() if k not in ('depth_context_mask','depth_clip_keep','drop_depth_rgb_edge')}
+                context,mask=runtime.model._append_proprio_to_context(**captured['state'])
+                ref_pre,ref_cache=runtime.reference._prefill_rgb(**captured['prefill'])
+                pre,cache=type(runtime.model)._prefill_rgb.__wrapped__(runtime.model,
+                    **dict(captured['prefill'],context=context,context_mask=mask))
+                base=predict_noise(runtime.model,**dict(ref_args,context=context,context_mask=mask,rgb_pre=pre,rgb_cache=cache))
+                shaped=predict_noise(runtime.reference,**dict(ref_args,rgb_pre=ref_pre,rgb_cache=ref_cache,
+                    drop_depth_rgb_edge=args['drop_depth_rgb_edge']))
+                evidence={'teacher_vs_zero_student':difference(teacher,student),
+                    'teacher_vs_student_without_payload':difference(teacher,base),
+                    'teacher_vs_batched_mask_reference':difference(teacher,shaped),
+                    'batched_mask_reference_vs_zero_student':difference(shaped,student),
+                    'context':difference([args['context']],[context]),
+                    'rgb_cache':{str(i):difference([ref_cache[i]['k'],ref_cache[i]['v']],[cache[i]['k'],cache[i]['v']]) for i in range(40)}}
+                atomic_json(Path(a.attempt)/f'zero_gate_failure_rank{rank}.json',evidence)
+                raise ValueError('Zero-gate original-Star equivalence failed; diagnostic receipt saved')
         finally:
             for layer,gate in zip(runtime.adapter.layers,gates):layer.theta.copy_(gate)
         reference_hash=tensor_digest({str(i):x for i,x in enumerate(teacher)})
