@@ -101,7 +101,9 @@ RGB 侧不变是有代码保证的，不是约定：`predict_noise` 只把 VLM p
 
 **PrismWAM-Star 的长处是链式注意力本身**：action expert 不直接看 RGB，必须经由 depth 的几何表示。论文 Table 3 量化了这条约束的价值 —— 让 action 直接观察 RGB 掉 6.05（RGB 随机化下掉 13.8）。v2 **没有碰这条链**：VLM 只能经 `h_D` 影响动作，这正是 Star 的设计意图，而不是对它的绕过。上一轮我一度想把 VLM 直接接进 action expert，那会直接废掉这条链，已被否掉。
 
-**LingBot VLA 的长处是语言落地的逐视角视觉**：286 token 前缀里，语言 72 + query 16 是在 Qwen3-VL 因果 LM 里看过全部 patch 的，而 patch 198 来自三个相机各自的 8×8 ViT 网格（含两个腕部视角）。Star 原本**没有任何通路**拿到这种东西：它的图像端口只有一张 history mosaic 过 CLIP-H 的 257 token 全局特征，而 umT5 这一路是纯文本、与像素无关。所以新端口带进来的是 Star 结构上缺的那一类信息，不是同一信息的第二份拷贝。
+**LingBot VLA 的长处是语言落地的视觉**：286 token 前缀里，语言 72 + query 16 在 Qwen3-VL 的因果 LM 里已经看过全部 patch，所以它们是**被指令调制过的**视觉摘要。Star 这一侧没有对应物：它的图像端口是一张三机位 mosaic 过 CLIP-H 的 257 token，纯视觉、与指令无交互；umT5 那一路则是纯文本、与像素无交互。**两种模态在 Star 内部第一次相遇是在 depth expert 的 cross-attention 里**，也就是说融合完全交给了那 40 层去自己完成。VLM 端口把"已经融合好"的表示直接送进同一个位置。
+
+需要说实话的是**空间分辨率上的优势有限**：`s1_data.py` 把三个相机拼成 mosaic 再喂 Star，所以 CLIP 的 256 个 patch token 本来就覆盖了三个视角（含腕部），只是分辨率被 collage 摊薄。patch 198（三相机各 8×8 + 6 个边界 token）带来的增量主要是逐相机的独立网格而不是"Star 看不到腕部"。真正正交的是语言 grounding 和 depth query token 这两类。
 
 **替换掉 CLIP 不等于丢掉 CLIP。** depth expert 仍然经链式注意力读 `h_R`，而 `h_R` 是用 CLIP 建的。所以 CLIP 的 history 语义**间接仍然到达 depth 流**，被删掉的只是"同一份全局特征再直接进 depth 一次"这个重复。这是本次替换在信息上成立的全部理由；如果 RGB 流也被改了，这句话就不成立。
 
