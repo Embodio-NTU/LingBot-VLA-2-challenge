@@ -24,7 +24,8 @@ These are candidate settings until real-model acceptance completes.
   calibrated manifest/receipt hashes, parent provenance, frozen loaded-weight
   digest, trainable counts/groups, and `bridge_parent500_sha256`.
 - `bridge_parent500.pt`: format `frozen_bridge_parent500_v1`, `state` maps the
-  original adapter names to BF16 frozen tensors, plus parent receipt and bound1.
+  original adapter names to their runtime dtypes (BF16 projections/KV weights,
+  FP32 scalar gates), plus parent receipt and bound1.
   Keys: `projection.weight`, `projection.bias`, and for all40layers
   `layers.<i>.theta`, `layers.<i>.vlm_{k,v}.{a,b}.weight` (29,492,520 parameters).
   Layer39 is retained for exact architecture/state compatibility.
