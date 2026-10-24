@@ -150,6 +150,25 @@ Inspect actual hardware and free VRAM before loading. The simulator also needs
 rendering support. A new Drive access grant requires exact user consent at the
 permission prompt. CPU reload success does not verify GPU kernels or rollouts.
 
+`smoke_full_policy.py` performs exactly one deterministic synthetic RGB/depth
+forward on one explicitly named GPU. It records hardware, load timing, peak
+allocated memory, finite action shape, and any error without retrying. Synthetic
+depth is labeled separately from simulator GT. This checks model execution;
+it does not count as a RoboTwin episode, establish calibration parity, or measure
+task success. Prepare and verify the checkpoint and dependencies on CPU first.
+
+```bash
+CUDA_VISIBLE_DEVICES=ALLOCATED_GPU "$PY" \
+  "$REPO/PrismWAMPort/evaluation/smoke_full_policy.py" \
+  --checkpoint "$OUT" --expected-run-id e75461d2d31c40319099263b3a7d6586 \
+  --expected-step 500 --expected-gpu-name 'EXACT_VERIFIED_GPU_NAME' \
+  --out /new/synthetic-smoke-directory
+```
+
+When changing Colab runtime hardware, preserve CPU-prepared artifacts first:
+the UI warns that the current session may be terminated. Do not assume that
+local `/content` files survive or allocate a GPU for dependency compilation.
+
 ```bash
 # Explicitly allocated device only, after resource coordination.
 CUDA_VISIBLE_DEVICES=ALLOCATED_GPU "$PY" \
