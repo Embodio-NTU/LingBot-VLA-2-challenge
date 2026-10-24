@@ -217,7 +217,9 @@ def preprocessing(bundle):
 
 
 def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, device='cuda:0', frozen_base=None):
-    require(depth_mode == 'gt', 'Calibrated predicted depth is blocked pending camera-pose metadata integration; no fallback')
+    require(depth_mode in ('gt', 'cached_calibrated_fixture'),
+            'Online predicted depth is blocked pending camera-pose metadata integration; no fallback')
+    depth_source = 'simulator_ground_truth' if depth_mode == 'gt' else 'offline_cached_calibrated_teacher_fixture'
     device = torch.device(device)
     require(device.type == 'cuda', 'Policy rollout requires an explicitly allocated GPU')
     free, total = torch.cuda.mem_get_info(device)
@@ -239,11 +241,20 @@ def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, devic
     policy.history = module.ObservationHistory()
     policy._prefix_inputs = S1Runtime.prefix_inputs.__get__(policy)
     policy.receipt = dict(status='FULL_LOADED_NOT_ROLLOUT_VERIFIED', run_id=expected_run_id, step=expected_step,
-                          depth_source='simulator_ground_truth', weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'],
+                          depth_source=depth_source, weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'],
                           gpu_total_bytes=total, shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
                           expert_attempts=0, policy_episodes=0, package_format=bundle.manifest['format'],
                           frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'))
     policy.reset()
+    if depth_mode == 'cached_calibrated_fixture':
+        # Offline sensitivity consumes already calibrated, hash-bound fixture
+        # depth. This does not implement or claim online calibrated prediction.
+        original_predict = policy.predict
+        def predict_cached(seed=0):
+            action, metric = original_predict(seed=seed)
+            metric['depth_source'] = depth_source
+            return action, metric
+        policy.predict = predict_cached
     return policy
 
 
