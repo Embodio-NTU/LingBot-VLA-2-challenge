@@ -20,6 +20,7 @@ from s1_elastic import (CheckpointStore, ElasticOptimizer, GlobalSampler, atomic
                         load_distributed, partition_update, save_distributed, MAX_WORLD)
 from s1_logic import S1Config, generator, sha256
 from s1_supervisor import WorkerControl
+from s1_run_policy import validate_policy
 
 
 def broadcast(value):
@@ -75,6 +76,7 @@ def main():
     p.add_argument('--updates', type=int, required=True)
     p.add_argument('--validate-every', type=int, default=100)
     p.add_argument('--resume', action='store_true')
+    p.add_argument('--verify-resume', action='store_true')
     p.add_argument('--smoke', action='store_true')
     a = p.parse_args()
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
@@ -96,6 +98,8 @@ def main():
     if not 5 <= a.updates <= config.total_updates or a.updates % 5:
         raise ValueError('Explicit stopping update must be a multiple of five within schedule')
     torch.manual_seed(config.seed)
+    policy = None if a.smoke else validate_policy(Path(a.out)/'run_policy.json', a.manifest, a.config,
+                                                   a.prefix_export, updates=a.updates, world=world)
     store = CheckpointStore(a.out)
     control = WorkerControl(a.attempt) if rank == 0 else None
     root = Path(a.root)
@@ -124,7 +128,7 @@ def main():
         # Digest the actual loaded immutable tensors once per process generation,
         # never copy the model or hash targets in the per-update hot loop.
         frozen = broadcast(frozen_digest(runtime.model, runtime.prefix) if rank == 0 else None)
-        provenance = {'mode': 'S1-full-clean', 'config': config.as_dict(), 'global_batch': 1024,
+        provenance = {'run_policy': policy, 'mode': 'S1-full-clean', 'config': config.as_dict(), 'global_batch': 1024,
                       'vae_layout': runtime.vae_layout_receipt,
                       'data_manifest': {'path': str(Path(a.manifest).resolve()), 'sha256': sha256(a.manifest)},
                       'prefix_manifest': {'path': str(Path(a.prefix_export).resolve()),
@@ -145,6 +149,13 @@ def main():
     if a.resume:
         receipt = load_distributed(store, optim, sampler)
         atomic_json(Path(a.attempt) / f'resume_rank{rank}.json', receipt)
+
+    if a.verify_resume:
+        if not a.resume or runtime is None:
+            raise ValueError('Real-model resume is required for replay acceptance')
+        from s1_resume_acceptance import verify_resume
+        acceptance = verify_resume(runtime, train, optim, sampler, store, config, rank, world, load_batch)
+        atomic_json(Path(a.attempt)/f'resume_acceptance_rank{rank}.json', acceptance)
 
     def phase(name):
         permitted = broadcast(control.phase(name, optim.update) if rank == 0 else None)
@@ -195,6 +206,8 @@ def main():
         positions = sampler.next_update()
         plan = list(partition_update(positions, rank, world, config.microbatch))
         local_loss = 0.
+        local_parts = None
+        torch.cuda.reset_peak_memory_stats()
         if a.smoke:
             for micro in plan:
                 xs, ys = [], []
@@ -210,15 +223,23 @@ def main():
         else:
             from s1_microbatch import encode_microbatch
             for micro, (samples, gens, decisions) in iter_batches(train, plan, config, optim.update):
+                # Uneven elastic tails have unequal microbatch counts: no collective here.
+                if rank == 0:
+                    control.phase('training', optim.update)
                 encoded = encode_microbatch(runtime, samples, gens, decisions, replace(config, microbatch=len(micro)))
                 loss, parts = runtime.loss(encoded)
                 optim.backward_samples(loss, len(micro))
                 local_loss += loss.detach() * len(micro)
+                values = torch.stack([part.detach() for part in parts]) * len(micro)
+                local_parts = values if local_parts is None else local_parts + values
                 del encoded, loss, parts, samples, gens, decisions
         stats = optim.step()
         row = {'step': optim.update, 'world': world, 'rank': rank, 'global_cursor': sampler.cursor,
                'local_samples': sum(map(len, plan)), 'microbatch_sizes': list(map(len, plan)),
-               'global_batch': 1024, 'local_loss_sum': float(local_loss), 'seconds': time.monotonic() - start, **stats}
+               'global_batch': 1024, 'local_loss_sum': float(local_loss),
+               'objective_parts_mean': None if local_parts is None else (local_parts/sum(map(len,plan))).tolist(),
+               'objective_parts_order': ['depth_flow', 'action_flow', 'depth_anchor', 'action_anchor'],
+               'peak_allocated': torch.cuda.max_memory_allocated(), 'peak_reserved': torch.cuda.max_memory_reserved(), 'seconds': time.monotonic() - start, **stats}
         with (Path(a.attempt) / f'updates_rank{rank}.jsonl').open('a') as f:
             f.write(json.dumps(row) + '\n')
         if rank == 0:

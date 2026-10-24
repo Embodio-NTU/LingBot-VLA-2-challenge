@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from contextlib import contextmanager
 
 from s1_elastic import CheckpointStore, atomic_json
+from s1_run_policy import HARD_MAX_GPUS, validate_policy
 
 PROTECTED = {'checkpoint', 'evaluation'}
 
@@ -217,10 +218,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('root', 'manifest', 'prefix-export', 'out', 'lock-root'):
         parser.add_argument('--' + name, required=True)
-    parser.add_argument('--config', default=str(Path(__file__).with_name('s1_config_elastic_b8.json')))
+    parser.add_argument('--config', default=str(Path(__file__).with_name('s1_config_fix_b8.json')))
     parser.add_argument('--updates', type=int, required=True, help='Explicit stopping optimizer update, multiple of 5')
     parser.add_argument('--resume', action='store_true', help='Requeue this owned run using latest valid checkpoint')
-    parser.add_argument('--max-gpus', type=int, default=8)
+    parser.add_argument('--max-gpus', type=int, default=HARD_MAX_GPUS)
+    parser.add_argument('--policy', help='Immutable calibrated fresh-run policy; required for real S1')
     parser.add_argument('--gpus', nargs='+', help='Optional UUID candidate subset; never reserves occupied GPUs')
     parser.add_argument('--validate-every', type=int, default=100)
     parser.add_argument('--poll-seconds', type=float, default=5)
@@ -229,15 +231,26 @@ def main():
     parser.add_argument('--phase-timeout', type=float, default=3600, help='Failed/hung-phase watchdog, seconds')
     parser.add_argument('--max-seconds', type=float, required=True, help='Bounded invocation, includes waiting; protected phase drains')
     parser.add_argument('--smoke', action='store_true', help='Bounded tiny synthetic model; not scientific S1 training')
+    parser.add_argument('--verify-resume', action='store_true', help='Sanity-only real-model replay after loading nonempty Adam')
     parser.add_argument('--model-probe', action='store_true', help='Actual S1 partial-update save/restore probe; zero optimizer updates')
     a = parser.parse_args()
-    if not 1 <= a.max_gpus <= 8 or a.updates < 5 or a.updates % 5 or a.max_seconds <= 0:
-        parser.error('Require 1..8 GPUs, stopping update multiple of 5, and positive time budget')
+    if not 1 <= a.max_gpus <= HARD_MAX_GPUS or a.updates < 5 or a.updates % 5 or a.max_seconds <= 0:
+        parser.error('Require 1..4 GPUs, stopping update multiple of 5, and positive time budget')
     if a.poll_seconds <= 0 or a.debounce_seconds < 0 or a.phase_timeout <= 0 or a.validate_every < 1 or a.max_restarts < 0:
         parser.error('Invalid timing/cadence/restart limit')
     if a.smoke and a.model_probe:
         parser.error('Choose synthetic smoke or actual model probe')
+    policy = None
+    if not a.smoke:
+        if not a.policy:
+            parser.error('--policy is required for real S1; old runs cannot be adopted')
+        policy = validate_policy(a.policy, a.manifest, a.config, a.prefix_export,
+                                 updates=a.updates, world=a.max_gpus)
+        if a.resume and read_json(Path(a.out)/'run_policy.json') != policy:
+            raise ValueError('Run policy changed or old run has no policy; refusing resume')
     store = CheckpointStore(a.out, create=not a.resume)
+    if policy is not None and not a.resume:
+        atomic_json(store.root/'run_policy.json', policy)
     root = store.root
     run_lock = (root / 'supervisor.lock').open('a')
     fcntl.flock(run_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -310,6 +323,10 @@ def main():
                 command.append('--resume')
             if a.smoke:
                 command.append('--smoke')
+            if a.verify_resume:
+                if a.smoke or a.model_probe or not last:
+                    raise ValueError('Resume acceptance requires a committed real training checkpoint')
+                command.append('--verify-resume')
             with (attempt / 'train.log').open('x') as log:
                 child = subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT,
                                          start_new_session=True, pass_fds=tuple(f.fileno() for f in handles.values()))

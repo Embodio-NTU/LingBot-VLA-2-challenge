@@ -10,6 +10,7 @@ from datetime import timedelta
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
@@ -19,7 +20,8 @@ import torch.distributed as dist
 from s1_elastic import (CheckpointStore, ElasticOptimizer, GlobalSampler, atomic_json,
                         load_distributed, partition_update, save_distributed)
 from s1_elastic_train import broadcast, load_batch
-from s1_logic import S1Config, sha256
+from s1_logic import S1Config, sha256, generator
+from s1_run_policy import validate_policy
 from s1_supervisor import WorkerControl
 
 
@@ -57,6 +59,8 @@ def main():
     from s1_optim import checked_trainables, frozen_digest
     from s1_microbatch import encode_microbatch
     config = S1Config(**json.loads(Path(a.config).read_text()))
+    policy = validate_policy(Path(a.out)/'run_policy.json', a.manifest, a.config, a.prefix_export,
+                             updates=a.updates, world=world)
     store = CheckpointStore(a.out)
     control = WorkerControl(a.attempt) if rank == 0 else None
     manifest = store.root / 'probe_manifest.json'
@@ -68,7 +72,7 @@ def main():
             if row['split'] != 'train' or row['task'] in tasks:
                 continue
             row = dict(row)
-            for key in ('path', 'instruction_path', 'depth_path'):
+            for key in ('path', 'instruction_path', 'depth_path', 'depth_scale_path'):
                 row[key] = str((Path(a.manifest).parent / row[key]).resolve())
             with h5py.File(row['path']) as f:
                 length = len(f['joint_action/vector'])
@@ -82,10 +86,10 @@ def main():
         dist.barrier()
     dataset = CleanWindows(manifest, 'train', str(root / 'reference/robotwin'))
     runtime = S1Runtime(root, Path(a.prefix_export), f'cuda:{rank}',
-                        optimize_vae_channels_last=config.vae_channels_last)
+                        optimize_vae_channels_last=config.vae_channels_last, config=config)
     named = checked_trainables(runtime.adapter, runtime.model, runtime.prefix)
     frozen = broadcast(frozen_digest(runtime.model, runtime.prefix) if rank == 0 else None)
-    provenance = {'mode': 'bounded-actual-S1-zero-update-probe', 'config': config.as_dict(),
+    provenance = {'run_policy': policy, 'mode': 'bounded-actual-S1-zero-update-probe', 'config': config.as_dict(),
                   'vae_layout': runtime.vae_layout_receipt,
                   'full_manifest_sha256': sha256(a.manifest), 'probe_manifest_sha256': sha256(manifest),
                   'prefix_manifest_sha256': sha256(Path(a.prefix_export) / 'manifest.json'),
@@ -109,10 +113,50 @@ def main():
     frozen_versions = [(p, p._version) for module in (runtime.model, runtime.prefix)
                        for p in module.parameters() if not p.requires_grad]
     initial = tensor_digest(optim.master)
+    # Real-model objective acceptance at B1, before the configured B8/B4 probe.
+    sample = dataset.get(len(dataset)//2, generator(config.seed, 'objective'), False, False)
+    none = {k: torch.zeros(1, dtype=torch.bool) for k in ('photo','style','clip','text','edge')}
+    torch.cuda.reset_peak_memory_stats()
+    encoded = runtime.encode(sample, generator(config.seed, 'objective-noise'), none, config)
+    with torch.no_grad():
+        loss, parts = runtime.loss(encoded)
+    assert [float(x) for x in parts[2:]] == [0.,0.], 'Fresh zero gates must reproduce Star'
+    assert float(loss) == float(parts[1]), 'Fresh objective must equal action term'
+    acceptance = {'zero_gate_anchor_exact_zero': True, 'objective': 'action_flow_plus_frozen_star_velocity_mse',
+                  'fresh_parts': [float(x) for x in parts], 'trainable_tensors': len(named),
+                  'trainable_parameters': sum(p.numel() for p in named.values())}
+    for gate_value, label in ((0., 'zero_gate'), (.1, 'open_gate')):
+        with torch.no_grad():
+            for layer in runtime.adapter.layers: layer.theta.fill_(gate_value)
+        started = time.monotonic()
+        loss, parts = runtime.loss(encoded)
+        assert torch.allclose(loss, parts[1]+parts[3], rtol=0., atol=1e-6)
+        loss.backward()
+        finite = all(p.grad is not None and bool(torch.isfinite(p.grad).all()) for p in named.values())
+        families = {f: any(float(p.grad.abs().max()) > 0 for n,p in named.items() if f in n)
+                    for f in ('projection','theta','vlm_k','vlm_v')}
+        assert finite and families['theta']
+        if gate_value: assert all(families.values())
+        assert all(p.grad is None for module in (runtime.model,runtime.prefix)
+                   for p in module.parameters() if not p.requires_grad)
+        acceptance[label] = dict(finite_gradients=finite, nonzero_families=families,
+                                 parts=[float(x) for x in parts], seconds=time.monotonic()-started)
+        for p_ in named.values(): p_.grad=None
+        del loss,parts
+    acceptance['b1_peak_allocated'] = torch.cuda.max_memory_allocated()
+    acceptance['b1_peak_reserved'] = torch.cuda.max_memory_reserved()
+    del encoded,sample
+    assert frozen_digest(runtime.model,runtime.prefix) == frozen, 'Frozen weights changed'
+    acceptance['frozen_digest_unchanged'] = True
+    atomic_json(Path(a.attempt)/f'objective_acceptance_rank{rank}.json',acceptance)
+    load_distributed(store,optim,sampler)
+    torch.cuda.empty_cache()
 
     def probe():
         if not broadcast(control.phase('training', 0) if rank == 0 else None):
             raise SystemExit(75)
+        torch.cuda.reset_peak_memory_stats()
+        started=time.monotonic()
         global_positions = sampler.next_update()
         plan = list(partition_update(global_positions, rank, world, config.microbatch))
         micro = plan[0]
@@ -126,9 +170,13 @@ def main():
                'decision': [{k: bool(v) for k, v in d.items()} for d in decisions],
                'full_partition_local_samples': sum(map(len, plan)),
                'global_distinct_samples': len(set(i for i, _ in global_positions))}
+        metrics.append(dict(seconds=time.monotonic()-started, microbatch=len(micro),
+                            parts=[float(x) for x in parts],peak_allocated=torch.cuda.max_memory_allocated(),
+                            peak_reserved=torch.cuda.max_memory_reserved()))
         del encoded, loss, parts, samples, gens, decisions
         return row
 
+    metrics=[]
     first = probe()
     # load_state_dict must clear partial FP32 accumulators and adapter gradients.
     replay_restore = load_distributed(store, optim, sampler)
@@ -141,6 +189,7 @@ def main():
         raise RuntimeError('A frozen parameter was modified')
     receipt = {'status': 'PASS_ACTUAL_S1_PARTIAL_UPDATE_REPLAY', 'rank': rank, 'world': world,
                'vae_layout': runtime.vae_layout_receipt,
+               'objective_acceptance': acceptance, 'microbatch_metrics': metrics,
                'optimizer_updates': optim.update, 'partial_samples_per_probe': len(first['positions']),
                'full_global_update_executed': False, 'resume': restored, 'replay_restore': replay_restore,
                'exact_replay': True, 'frozen_versions_unchanged': True, 'trace': first,
