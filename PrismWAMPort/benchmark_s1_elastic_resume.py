@@ -14,7 +14,8 @@ import time
 from pathlib import Path
 
 from s1_process_title import set_training_title
-PROCESS_TITLE = set_training_title()
+PROCESS_TITLE = (set_training_title() if os.environ.get('LOCAL_RANK') is not None
+                 else {'backend': None, 'reason': 'not a GPU rank'})
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
 import torch
 import torch.distributed as dist
