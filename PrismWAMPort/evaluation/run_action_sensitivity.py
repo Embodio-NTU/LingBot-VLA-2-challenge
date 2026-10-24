@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import time
 import traceback
@@ -17,6 +18,9 @@ RUN = '05b1d7974e7040dbaddcd2f6d424d6fb'
 WEIGHTS = '5a49afec050609a61e9bf4c0fc1f6ee770ef6806f7b5c7e89e9da98b3c3f9049'
 BASE = 'e7341433e5803024862260a52f072d3ab6af6b0e142bb712ac1bbc9f118b2ea3'
 SEEDS = [1000000, 1000001]
+CODE_NAMES = ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py',
+              'full_policy.py', 'full_checkpoint.py', 'checkpoint_tearer.py', 'export_full_checkpoint.py',
+              'run_sensitivity_shards.py')
 
 
 def digest(path):
@@ -31,6 +35,45 @@ def atomic_json(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n')
     temporary.replace(path)
+
+
+def identity_barrier(args, report, fixture_ids):
+    """No shard starts meaningful ablations until all 40 seam cases pass."""
+    if args.shard_count == 1:
+        return
+    ready = {key: report[key] for key in ('identity', 'layout', 'code_sha256', 'fixture_manifest_sha256')}
+    ready.update(shard_index=args.shard_index, shard_count=args.shard_count,
+                 fixture_ids=[f['id'] for f in report['fixtures']],
+                 identity_cases=2 * len(report['fixtures']))
+    atomic_json(args.out / 'identity_ready.json', ready)
+    report['stage'] = 'global_identity_barrier'
+    report['status'] = 'WAITING_FOR_ALL_IDENTITY_CHECKS'
+    atomic_json(args.out / 'measurements.json', report)
+    deadline = time.monotonic() + 1800
+    while True:
+        peers = []
+        for i in range(args.shard_count):
+            folder = args.barrier_root / f'shard_{i:02d}'
+            status_file = folder / 'measurements.json'
+            if status_file.is_file():
+                require(json.loads(status_file.read_text())['status'] != 'FAILED_NO_RETRY', 'Peer shard failed; no ablations permitted')
+            marker = folder / 'identity_ready.json'
+            if not marker.is_file():
+                break
+            peer = json.loads(marker.read_text())
+            require(peer['shard_index'] == i and peer['shard_count'] == args.shard_count,
+                    'Wrong identity barrier shard')
+            require(peer['fixture_ids'] == fixture_ids[i::args.shard_count] and
+                    peer['identity_cases'] == 2 * len(peer['fixture_ids']), 'Wrong identity barrier coverage')
+            for key in ('identity', 'layout', 'code_sha256', 'fixture_manifest_sha256'):
+                require(peer[key] == ready[key], 'Identity barrier mismatch: ' + key)
+            peers.append(peer)
+        if len(peers) == args.shard_count:
+            require(sum(p['identity_cases'] for p in peers) == 40, 'Incomplete global identity coverage')
+            report['global_identity_cases_passed'] = 40
+            return
+        require(time.monotonic() < deadline, 'Identity barrier timeout')
+        time.sleep(1)
 
 
 def fixtures_from_manifest(path):
@@ -137,8 +180,9 @@ def run(args, fixture_manifest, fixtures, report):
                               peak_allocated_bytes=metric['peak_allocated_bytes'])), flush=True)
         return action, record
 
-    # All 40 identity checks precede every meaningful ablation. Fail once, stop.
-    for index, (item, data) in enumerate(fixtures):
+    assigned = list(enumerate(fixtures))[args.shard_index::args.shard_count]
+    # Global barrier below covers all 40 cases across disjoint shards.
+    for index, (item, data) in assigned:
         row = dict(id=item['id'], input_sha256=item['sha256'], task=item['task'],
                    configuration=item['configuration'], scene_seed=item.get('scene_seed'),
                    baseline=[], conditions={k: [] for k in CONDITIONS}, payload_seam_bitwise_equal=False)
@@ -157,18 +201,19 @@ def run(args, fixture_manifest, fixtures, report):
             require(record['hooks']['payload_seam_bitwise_equal'], 'Payload identity failed')
         row['payload_seam_bitwise_equal'] = True
         atomic_json(args.out / 'measurements.json', report)
+    identity_barrier(args, report, [item['id'] for item, _ in fixtures])
     report['status'] = 'RUNNING_ABLATIONS'
-    for index, (_, data) in enumerate(fixtures):
-        row = report['fixtures'][index]
+    for (index, (_, data)), row in zip(assigned, report['fixtures']):
         for condition in CONDITIONS[1:]:
             for seed in SEEDS:
                 _, record = predict(index, data, condition, seed)
                 row['conditions'][condition].append(record)
                 atomic_json(args.out / 'measurements.json', report)
-    require(report['completed_forwards'] == 480, 'Wrong forward count')
-    report['status'] = 'COMPLETE'
+    require(report['completed_forwards'] == 24 * len(assigned), 'Wrong forward count')
+    report['status'] = 'COMPLETE' if args.shard_count == 1 else 'SHARD_COMPLETE'
     report['total_seconds'] = time.perf_counter() - started
-    atomic_json(args.out / 'summary.json', summarize(report, args.out.resolve()))
+    if args.shard_count == 1:
+        atomic_json(args.out / 'summary.json', summarize(report, args.out.resolve()))
 
 
 def main():
@@ -183,6 +228,9 @@ def main():
     parser.add_argument('--action-columns', type=int, nargs='+')
     parser.add_argument('--count-threshold', choices=['per_fixture_jitter', 'global_mean_jitter'])
     parser.add_argument('--code-manifest', type=Path, help='Published code commit and SHA256 files for extracted checkouts')
+    parser.add_argument('--shard-index', type=int, default=0)
+    parser.add_argument('--shard-count', type=int, default=1)
+    parser.add_argument('--barrier-root', type=Path)
     args = parser.parse_args()
     fixture_manifest, fixtures = fixtures_from_manifest(args.fixtures)
     if args.validate_fixtures_only:
@@ -193,9 +241,10 @@ def main():
                  args.count_threshold]), 'Specify checkpoint, frozen base, output, GPU, metric columns and count threshold')
     require(not {6, 13}.intersection(args.action_columns) and
             all(0 <= i < 14 for i in args.action_columns), 'Radian metric must exclude grippers')
-    code_names = ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py',
-                  'full_policy.py', 'full_checkpoint.py', 'checkpoint_tearer.py', 'export_full_checkpoint.py')
-    code_hashes = {name: digest(Path(__file__).with_name(name)) for name in code_names}
+    require(args.shard_count in (1, 8) and 0 <= args.shard_index < args.shard_count, 'Use one worker or eight disjoint shards')
+    if args.shard_count > 1:
+        require(args.barrier_root and args.out.resolve() == (args.barrier_root / f'shard_{args.shard_index:02d}').resolve(), 'Wrong shard output/barrier directory')
+    code_hashes = {name: digest(Path(__file__).with_name(name)) for name in CODE_NAMES}
     require(args.code_manifest, 'Provide published code manifest; do not infer identity from an extracted checkout')
     code_manifest = json.loads(args.code_manifest.read_text())
     commit = code_manifest['commit']
@@ -207,6 +256,8 @@ def main():
                   expert_attempts=0, policy_episodes=0, infrastructure_errors=[], policy_errors=[],
                   fixture_manifest_sha256=digest(args.fixtures),
                   depth_mode=fixture_manifest['depth_mode'],
+                  shard_index=args.shard_index, shard_count=args.shard_count,
+                  fixture_indices=list(range(20))[args.shard_index::args.shard_count],
                   code_sha256=code_hashes,
                   protocol=dict(units='rad', action_shape=[32, 14], action_columns=args.action_columns,
                     action_units=['rad'] * 6 + ['gripper'] + ['rad'] * 6 + ['gripper'],
@@ -231,6 +282,9 @@ def main():
                         'depth_zero': 'Zero three future depth latents at each10 denoising calls, preserve current depth_condition',
                         'depth_noise': 'Replace three future depth latents with seeded standard normal at each10 calls, preserve current depth_condition',
                         'clip_off': 'depth_clip_keep=false gates only depth cross-attention CLIP contribution; RGB prefill and encoder unchanged'}))
+    def stop_signal(signum, frame):
+        raise KeyboardInterrupt('Shard stop requested')
+    signal.signal(signal.SIGTERM, stop_signal)
     try:
         run(args, fixture_manifest, fixtures, report)
     except BaseException as error:

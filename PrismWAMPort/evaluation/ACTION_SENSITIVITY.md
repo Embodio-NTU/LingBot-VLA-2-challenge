@@ -130,9 +130,9 @@ checkpoint600 and frozen parent500 hashes, derives the live token layout,
 records effective gates, actual GPU/software, load/forward timings, peak VRAM,
 source hashes and every raw action. Atomic `measurements.json` is updated after
 each forward and in `finally`; `summary.json` exists only after complete checks.
-No multi-GPU shard merger is used: a single persistent model covers all fixtures.
+The single-worker command remains supported. The requested eight-GPU execution uses the coordinator below.
 The code manifest contains `commit` and a `files` mapping of SHA256 for the
-seven Python files listed in the runner's `code_names`. Generate it from the
+eight Python files listed in the runner's `code_names`. Generate it from the
 published Git snapshot; the runner checks its own files against that mapping
 before allocating CUDA. This also supports an extracted checkout without `.git`.
 
@@ -155,3 +155,29 @@ The heuristic bands below1×,1–2× and at least2× jitter are not statistical 
 Depth sensitivity with an action-only training loss is not evidence of a useful
 world model. Expert attempts=0 and policy episodes=0 for this offline experiment;
 simulator failure counts do not apply because no simulator is launched.
+
+## Eight-GPU execution
+
+After the owner confirms all eight UUIDs are released, run:
+
+```sh
+python -u run_sensitivity_shards.py \
+  --fixtures "$NEW_FIXTURE_DIR/fixtures.json" \
+  --checkpoint "$TORN600" --frozen-base "$FULL_PARENT500" \
+  --code-manifest "$PUBLISHED_CODE_MANIFEST" --out "$NEW_RESULTS_DIR" \
+  --gpu-uuids "$UUID0" "$UUID1" "$UUID2" "$UUID3" "$UUID4" "$UUID5" "$UUID6" "$UUID7"
+```
+
+The coordinator acquires all eight UUID locks, rechecks that no compute process
+occupies them, and launches one persistent model per GPU. Shard i owns exactly
+`fixtures[i::8]`: the first four shards have three fixtures, the others two.
+A global barrier verifies all40 bitwise identity cases and matching identities,
+layouts, code and fixture hashes before any shard runs meaningful ablations.
+The coordinator terminates only its own workers on a failure, retains partial
+reports, and never retries. It holds every lock until every child has exited.
+
+The merger refuses failed/incomplete shards, duplicate or missing fixtures,
+wrong steps/runs/hashes/layouts/gates, repeated GPUs, and bad seam coverage. It
+recomputes all metrics from the480 raw action files across20 fixtures; it never
+averages shard ratios. `COMPLETE.json` is written only after strict merge.
+`coordinator.json` records child exits and lock release even on failure.
