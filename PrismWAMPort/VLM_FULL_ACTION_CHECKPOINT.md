@@ -1,19 +1,19 @@
-# Full retained LingBot VLM, action-only stage after parent500
+# Full retained LingBot VLM, action-only stage after parent 500
 
 This stage updates all 4,466,656,768 active retained prefix parameters. The
 10,295 `flow.input_perturbation.*` parameters are inactive in the retained eval
 forward and remain frozen. The native LingBot action expert is not retained.
-Star/Wan/action expert, T5, CLIP, VAEs and the checkpoint500 bridge stay frozen.
+Star/Wan/action expert, T5, CLIP, VAEs and the checkpoint 500 bridge stay frozen.
 The sole objective is demonstration action flow matching (coefficient 1).
 Depth flow, action/depth reference and KL objectives are absent. Depth-stream
 inputs still use the parent's calibrated cache and normalization.
 
 Parent run: `e75461d2d31c40319099263b3a7d6586`, checkpoint `00000500`.
-Stage step zero is global step500, sample cursor512000. Fresh VLM Adam and
+Stage step zero is global step 500, sample cursor 512000. Fresh VLM Adam and
 scheduler; no parent adapter optimizer state is inherited. The endpoint is
-global3000. Language and prefix peak LR5e-6, vision1e-6; stage warmup100,
-then cosine decay to20% of peak. Global batch1024, initial microbatch4.
-These are candidate settings until real-model acceptance completes.
+global step 3000. Language and prefix peak LR 5e-6, vision 1e-6; stage warmup 100,
+then cosine decay to 20% of peak. Global batch 1024, initial microbatch 4.
+These settings passed the bounded real-model acceptance described below.
 
 ## Resumable training checkpoint
 
@@ -22,11 +22,11 @@ These are candidate settings until real-model acceptance completes.
 
 - `base.json`: immutable provenance, source/dependency hashes, exact config,
   calibrated manifest/receipt hashes, parent provenance, frozen loaded-weight
-  digest, trainable counts/groups, and `bridge_parent500_sha256`.
-- `bridge_parent500.pt`: format `frozen_bridge_parent500_v1`, `state` maps the
+  digest, trainable counts/groups, and `bridge_parent 500_sha256`.
+- `bridge_parent 500.pt`: format `frozen_bridge_parent 500_v1`, `state` maps the
   original adapter names to their runtime dtypes (BF16 projections/KV weights,
-  FP32 scalar gates), plus parent receipt and bound1.
-  Keys: `projection.weight`, `projection.bias`, and for all40layers
+  FP32 scalar gates), plus parent receipt and bound 1.
+  Keys: `projection.weight`, `projection.bias`, and for all 40 layers
   `layers.<i>.theta`, `layers.<i>.vlm_{k,v}.{a,b}.weight` (29,492,520 parameters).
   Layer39 is retained for exact architecture/state compatibility.
 - `checkpoint_<global-step>/state.pt`: `step`, `vft_step=step-500`, `sampler`,
@@ -50,6 +50,13 @@ For example:
 `prefix.flow.qwenvl_with_expert.qwenvl.model.visual...`.
 `vft_runtime.trainable_plan` verifies unique parameter identities. The checkpoint
 registry, not a guessed generic Hugging Face naming conversion, is authoritative.
+The actual registry contains 721 tensors: 4,022,468,096 language parameters,
+415,347,712 vision parameters, and 28,840,960 internal prefix/query parameters.
+CPU inspection confirms every registry name maps to the original retained prefix
+export via `prefix.flow.` + original key with its leading `model.` removed. The
+only five retained tensors outside this registry are `input_perturbation.*`.
+This mapping applies to the retained prefix, not the removed native action expert.
+
 The three optimizer groups are `language`, `vision`, `prefix`. Registry union
 must equal the disjoint master-key union across all optimizer shards.
 
@@ -74,9 +81,33 @@ evaluation worker owns standalone full-package merge/load/evaluation.
 
 ## Acceptance status
 
-CPU regression suites cover analytic projection gradients, patch-projection
-numerical gradients, named Adam save/resume and3-to2resharding, ownership and
-protected checkpoint controls, and sample-weighted global metrics. Real-model
-prediction parity, active VLM gradients, frozen invariance, bounded updates and
-resume, memory/speed remain launch gates. Presence of this code is not evidence
-that formal training has launched.
+The immutable tested training code is commit
+`bdaf4e449bbe6c808a35341e6a4605706ae754b1`; later commits on this branch may add
+handoff documentation without changing its runtime source fingerprints.
+
+All five CPU suites passed. The one-GPU real-model probe confirmed exact parent 500
+prefix/depth/action predictions, all active VLM gradients finite, nonzero gradients
+in all three groups, frozen-weight invariance, and no reference forward. It used
+microbatch 4 with the complete Adam state allocated: 138.3 GiB peak allocated,
+148.1 GiB reserved; one forward/backward took 4.79 seconds.
+
+Five real global-batch 1024 updates passed on four GPUs, with 203.27 seconds median
+per update and 123.01 GiB peak reserved. Checkpoint 505 committed. Its four optimizer
+shards loaded on three GPUs, where all three ranks reproduced nonempty Adam
+masters/moments, sampled targets, loss and gradients exactly at the new world size,
+without additional updates. This does not claim bitwise-identical optimizer
+trajectories across different world sizes. Frozen weights remained unchanged.
+All 721 active tensors had finite gradients; actual FP32 masters and BF16 forward
+weights changed in all three groups. Initial 200 fixed action cases matched the
+parent exactly, and 100 post-update gate-off cases remained exact.
+
+The fixed CLIP-kept/VLM-on action diagnostic changed from 0.004443051584894419 to
+0.004451486013463182 after five warmup updates (+0.19%). These are correctness
+checks and a small diagnostic, not evidence of improved rollout success.
+
+The separate formal run `05b1d7974e7040dbaddcd2f6d424d6fb` was launched from the
+original parent 500 with fresh VLM Adam/scheduler on eight idle B300s. Its objective
+is action-only; the endpoint remains global step 3000. Validation checkpoint 505 belongs
+to a separate validation run and must not be labeled as a formal checkpoint.
+The first trained formal checkpoint and eight-GPU speed were still pending when
+this handoff section was written.
