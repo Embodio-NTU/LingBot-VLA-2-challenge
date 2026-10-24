@@ -19,11 +19,11 @@ data:
   norm_type:
   - arm.position: meanstd
   - hand.position: meanstd
-  num_workers: 0
+  num_workers: 4
   use_future_image: true
 train:
   output_dir: ${RUN_DIR}/output
-  enable_gradient_checkpointing: true
+  enable_gradient_checkpointing: false
   precompute_grid_thw: true
   vlm_causal: true
   vlm_fsdp: true
@@ -76,9 +76,9 @@ train:
   use_shared_expert_gate: false
   use_moe_expert_lr: true
   data_parallel_mode: fsdp2
-  enable_full_shard: false
+  enable_full_shard: true
   module_fsdp_enable: true
-  use_compile: false
+  use_compile: true
   use_wandb: false
   tokenizer_max_length: 72
   action_dim: 31
@@ -86,11 +86,14 @@ train:
   max_state_dim: 55
   chunk_size: 16
   optimizer: muon
-  lr: 5.0e-05
-  lr_decay_style: constant
-  micro_batch_size: 1
-  global_batch_size: 8
-  max_steps: 4000
+  lr: 1.0e-04
+  lr_min: 1.0e-05
+  lr_decay_style: cosine
+  lr_warmup_ratio: 0.03
+  micro_batch_size: 16
+  global_batch_size: 1024
+  gradient_accumulation_steps: 8
+  max_steps: 3000
   save_steps: 500
   ckpt_manager: dcp
   enable_fp32: false
@@ -160,8 +163,8 @@ train:
   save_hf_weights: false
   async_save_hf_weights: false
   save_epochs: 0
-  scheduler_steps: 50000
+  scheduler_steps: 3000
   seed: 42
-  num_train_epochs: 20
+  num_train_epochs: 40
   expected_resume_step: 0
   resume_dataloader_state: true

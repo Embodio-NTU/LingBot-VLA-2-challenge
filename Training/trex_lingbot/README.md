@@ -21,13 +21,13 @@
 |---|---|
 |起点|官方lingbot-vla-v2-6b，完整加载alignment架构|
 |训练|8GPU FSDP2、BF16、Muon、seed42|
-|batch|单卡1、global8、无梯度累积|
-|学习率|constant 5e-5，专家组约1.4142e-4|
-|停止/保存|4000步，每500步保存完整DCP；scheduler horizon保持50000|
+|batch|单卡16×8卡×累积8=global1024（与RoboTwin正式配置相同）|
+|学习率|峰值1e-4，3%预热（90步）后cosine降至1e-5于第3000步；routed expert组按√(32/4)放大（峰值约2.83e-4）|
+|停止/保存|3000步（77373帧/1024=75步/epoch，约40 epoch），每500步保存完整DCP；scheduler horizon=3000|
 |图像辅助目标|保留current/future depth/video alignment，不接触觉|
-|稳定性设置|compile关闭，rmpad关闭，workers0，OMP/MKL/OpenBLAS线程各1，独立缓存|
+|吞吐设置|compile开启、full shard、无gradient checkpointing、workers4；rmpad关闭，OMP/MKL/OpenBLAS线程各1，独立缓存|
 
-4000步是初始训练预算，不宣称收敛。按预期77373训练帧、global8，约消费32000帧样本（0.41个完整数据遍历）；需要更长训练时显式调高停止步数并从完整DCP续训，保持horizon不变。num_train_epochs=20仅提供延长训练的epoch上限，默认仍在4000步停止。
+单卡1/global8/无compile的旧配置约3样本/秒（global1024时约340秒/步）；本配置在lyg2087 8×A100实测约15秒/步（约70样本/秒），3000步约12.5小时。cosine在3000步退火结束，若继续训练需重新设定schedule，不能直接沿用horizon续训。num_train_epochs=40只作为上限，保证不先于max_steps=3000停止。
 本轮不自动启用HF导出或真机控制；DCP用于完整训练恢复。
 
 ## 环境与本机路径
@@ -58,12 +58,12 @@ python Training/trex_lingbot/convert_trex_json_to_lerobot.py \
 ```
 
 更新TREX_DATASET为新的lerobot根目录。正式prepare会拒绝缺少源demo划分manifest、统计哈希不匹配或单demo pilot的数据。
-先用正式全量数据做4步短测，再启动正式4000步：
+先用正式全量数据做4步短测，再启动正式3000步：
 
 ```bash
 bash Training/trex_lingbot/launch.sh --run-dir /absolute/new/full-data-smoke \
   --stop-step 4 --save-steps 2
-bash Training/trex_lingbot/launch.sh --run-dir /absolute/new/formal-0to4000
+bash Training/trex_lingbot/launch.sh --run-dir /absolute/new/formal-0to3000
 ```
 
 启动前重新核对hostname、GPU和磁盘空间。默认8卡；每次新目录，不覆盖既有checkpoint。
@@ -75,7 +75,7 @@ bash Training/trex_lingbot/launch.sh --run-dir /absolute/new/formal-0to4000
 ```bash
 bash Training/trex_lingbot/launch.sh --run-dir /absolute/new/resume500 \
   --resume-checkpoint /absolute/old/output/checkpoints/global_step_500 \
-  --resume-step 500 --stop-step 4000
+  --resume-step 500 --stop-step 3000
 # 仅允许短pilot，禁止把pilot配置用于长训。
 bash Training/trex_lingbot/launch.sh --run-dir /absolute/new/pilot-smoke \
   --allow-pilot --stop-step 4 --save-steps 2
@@ -95,7 +95,7 @@ python Training/trex_lingbot/verify_resume.py \
 该工具检查严格加载日志、8 rank首批指纹、逐步数值和最终数据/RNG状态；全量模型/优化器张量比较的既有证据见烟测报告。
 转换会保留val供后续离线评估；当前训练入口不自动计算验证集task成功率。
 
-完整DCP约50GiB/份，4000步每500步约8份；保留足够空间，不自动删除旧checkpoint。
+完整DCP约50GiB/份，3000步每500步共6份；保留足够空间，不自动删除旧checkpoint。
 
 ```bash
 python -m unittest Training.trex_lingbot.test_pipeline -v
