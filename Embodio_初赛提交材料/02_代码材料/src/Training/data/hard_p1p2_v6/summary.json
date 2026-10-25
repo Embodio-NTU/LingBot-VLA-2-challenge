@@ -1,0 +1,13 @@
+{
+  "task_counts": {
+    "P2": 13,
+    "P1": 35
+  },
+  "episodes": 2400,
+  "frames": 523440,
+  "tier_probability": {
+    "P1": 0.9150326797385621,
+    "P2": 0.0849673202614379
+  },
+  "unspecified_color_episodes": 55
+}
