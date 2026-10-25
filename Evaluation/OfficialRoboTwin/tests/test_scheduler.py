@@ -2,24 +2,58 @@ import tempfile
 import concurrent.futures
 import json
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 from pathlib import Path
 
 from Evaluation.OfficialRoboTwin.dynamic_scheduler import DynamicScheduler
-from Evaluation.OfficialRoboTwin.dynamic_daemon import atomic_json, estimate_worker_capacity
+from Evaluation.OfficialRoboTwin.dynamic_daemon import (
+    atomic_json, estimate_worker_capacity, pending_launch_count, resolve_worker_cap,
+)
+from Evaluation.OfficialRoboTwin.make_campaigns import build
 
 
 class SchedulerTests(unittest.TestCase):
     def test_memory_profile_scales_capacity_and_keeps_running_clients(self):
-        capacity = lambda total, used, active, maximum=5: estimate_worker_capacity(
-            total, used, active, maximum, memory_per_worker_mb=7000, memory_reserve_mb=8192
+        capacity = lambda total, used, active, maximum="auto": estimate_worker_capacity(
+            total, used, active, maximum, memory_per_worker_mb=7000, memory_reserve_mb=8192,
+            auto_worker_cap=5,
         )
-        self.assertEqual(capacity(81920, 17000, 0), 5)  # A100: config cap
+        self.assertEqual(capacity(81920, 17000, 0), 5)  # A100: auto-selected, bounded at five
+        self.assertEqual(capacity(81920, 47000, 0), 3)  # live contention lowers capacity
         self.assertEqual(capacity(40960, 17000, 0), 2)  # A800: only two fit with reserve
         self.assertEqual(capacity(40960, 23000, 1), 2)  # one active; one more fits
         self.assertEqual(capacity(40960, 28700, 2), 2)  # do not cancel active clients
         self.assertEqual(capacity(40960, 37000, 1), 1)  # contention prevents new work
         self.assertEqual(capacity(0, 0, 2), 2)  # unknown memory: existing clients only
+        self.assertEqual(resolve_worker_cap("auto", auto_cap=5), (5, "memory-auto"))
+        self.assertEqual(resolve_worker_cap(2), (2, "memory-capped"))
+
+    def test_mailbox_dispatch_starts_queued_workers_up_to_live_capacity(self):
+        self.assertEqual(pending_launch_count(5, 0, 5), 5)
+        self.assertEqual(pending_launch_count(5, 3, 5), 2)
+        self.assertEqual(pending_launch_count(2, 2, 1), 0)
+        self.assertEqual(pending_launch_count(1, 3, 4), 0)
+
+    def test_campaign_generator_defaults_to_memory_auto_worker_count(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            nodes_path = root / "nodes.json"
+            nodes_path.write_text(json.dumps([{
+                "host": "pub-8", "hostname": "lyg2098", "user": "pubuser",
+                "idle_gpus": [1], "base_code": "/base/code",
+                "base_deployment": "/base/deployment", "model_env": "/env",
+                "sim_install": "/sim", "tokenizer": "/tokenizer", "cuda": "/cuda",
+            }]))
+            configs = build(SimpleNamespace(
+                nodes=str(nodes_path), task_list="Training/data/train_clean.txt",
+                output_dir=str(root / "results"), stamp="auto-test",
+            ))
+            gpu = configs["C-16250"]["nodes"][0]["gpus"][0]
+            self.assertEqual(gpu["sim_workers"], "auto")
+            self.assertEqual(gpu["auto_worker_cap"], 5)
+            self.assertEqual(gpu["memory_per_worker_mb"], 7000)
+            self.assertEqual(gpu["memory_reserve_mb"], 8192)
 
     def test_campaigns_isolate_remote_roots_and_units(self):
         with tempfile.TemporaryDirectory() as td:
@@ -28,7 +62,7 @@ class SchedulerTests(unittest.TestCase):
                 "state_file": str(Path(td) / "state.json"),
                 "nodes": [{
                     "host": "pub-8", "root": "/var/tmp/lingbot-dynamic",
-                    "gpus": [{"gpu": 1, "sim_workers": 2}],
+                    "gpus": [{"gpu": 1, "sim_workers": "auto"}],
                 }],
                 "jobs": [],
             }
@@ -37,7 +71,8 @@ class SchedulerTests(unittest.TestCase):
             try:
                 self.assertNotEqual(first.slots[0].root, second.slots[0].root)
                 self.assertNotEqual(first.unit_name(first.slots[0]), second.unit_name(second.slots[0]))
-                self.assertEqual(first.slots[0].max_workers, 2)
+                self.assertEqual(first.slots[0].max_workers, 5)
+                self.assertEqual(first.slots[0].worker_policy, "memory-auto")
             finally:
                 first.ledger.close()
                 second.ledger.close()

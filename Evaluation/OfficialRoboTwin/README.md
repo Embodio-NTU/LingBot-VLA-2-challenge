@@ -48,9 +48,9 @@ exist on the selected host (including the exported model and RoboTwin install).
       "checkpoint": "paired_control_16000",
       "port_base": 45300,
       "gpus": [
-        {"gpu": 1, "sim_workers": 5,
+        {"gpu": 1, "sim_workers": "auto", "auto_worker_cap": 5,
          "memory_per_worker_mb": 7000, "memory_reserve_mb": 8192},
-        {"gpu": 2, "sim_workers": 2,
+        {"gpu": 2, "sim_workers": "auto", "auto_worker_cap": 5,
          "memory_per_worker_mb": 7000, "memory_reserve_mb": 8192}
       ]
     }
@@ -77,16 +77,20 @@ The configured `root` is therefore a parent directory; the scheduler creates
 
 `server_workers` controls the number of policy servers on one physical GPU and
 must remain one. `sim_workers` is the per-GPU upper bound for independent
-RoboTwin group clients sharing that server. `memory_per_worker_mb` is the
+RoboTwin group clients sharing that server. It may be an integer or `"auto"`.
+With `"auto"`, the daemon uses a bounded cap of `auto_worker_cap` (5 by
+default), then chooses the current worker count from live VRAM; this is the
+recommended setting for mixed A100/A800 pools. `memory_per_worker_mb` is the
 conservative VRAM budget for one additional simulator client, and
 `memory_reserve_mb` is held back for the policy server, CUDA allocator, and
 renderer. Every daemon samples `nvidia-smi` before accepting a mailbox item and
 publishes a live `capacity`; the scheduler only fills the current capacity.
 Thus a GPU that is busy at launch is skipped, a GPU with enough free memory can
-run up to its configured cap, and a later memory increase stops new claims
-without killing active clients. An invalid memory sample permits existing
-clients to finish but admits no new work. Do not increase `server_workers` just
-because a second simulator client is stable.
+run up to its cap, and a later memory increase stops new claims without killing
+active clients. An invalid memory sample permits existing clients to finish but
+admits no new work. Pending mailbox entries are also admitted only while live
+capacity has room. Do not increase `server_workers` just because a second
+simulator client is stable.
 
 Start a campaign after checking GPU ownership:
 
@@ -126,13 +130,14 @@ point: 1, 2, 3, and 5 workers produced 3, 6, 9, and 15 valid episodes, with
 62.4, 103.9, 127.2, and 150.3 valid episodes/hour. Peak memory was 23,034,
 28,788, 34,742, and 45,516 MiB respectively; all group processes exited
 normally and runtime-error directories were empty. Five workers remained
-faster than three and used only about 44.5 GiB of the 80 GiB card, so the
-A100 profile is `sim_workers: 5`, `server_workers: 1`.
+faster than three and used only about 44.5 GiB of the 80 GiB card, so an A100
+uses `sim_workers: "auto"` with `auto_worker_cap: 5`, `server_workers: 1`.
 
 On an A800-SXM4-40GB, the paired one/two-worker smoke was stable at 44.6 and
 74.8 valid episodes/hour, with a two-worker peak of about 28.7 GiB. Keep that
-profile at `sim_workers: 2`, `server_workers: 1`; an unqualified device starts
-at one worker and runs the paired smoke before increasing it.
+profile at `sim_workers: "auto"` with the same cap; live VRAM selects two
+workers on this 40GB card. An unqualified device starts at one worker and runs
+the paired smoke before increasing it.
 Store smoke JSON under Operations/ or a campaign-specific results directory,
 not in the official result denominator.
 

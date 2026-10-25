@@ -87,9 +87,11 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
                 "restart_failed_slots": True, "max_daemon_launches": 2,
                 "memory_per_worker_mb": int(spec.get("memory_per_worker_mb", 7000)),
                 "memory_reserve_mb": int(spec.get("memory_reserve_mb", 8192)),
+                "auto_worker_cap": int(spec.get("auto_worker_cap", 5)),
                 "gpus": [{"gpu": gpu, "server_workers": 1,
-                          "sim_workers": int(spec.get("sim_workers_by_gpu", {}).get(
-                              str(gpu), spec.get("sim_workers", 1))),
+                          "sim_workers": spec.get("sim_workers_by_gpu", {}).get(
+                              str(gpu), spec.get("sim_workers", "auto")),
+                          "auto_worker_cap": int(spec.get("auto_worker_cap", 5)),
                           "memory_per_worker_mb": int(spec.get("memory_per_worker_mb", 7000)),
                           "memory_reserve_mb": int(spec.get("memory_reserve_mb", 8192))}
                          for gpu in sorted(gpus)],
@@ -107,7 +109,8 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
             "report_file": f"{args.output_dir}/{label}/report.json",
             "poll_seconds": 15,
             "bootstrap_concurrency": 1,
-            "memory_policy": {"server_workers": 1, "memory_per_worker_mb": 7000,
+            "memory_policy": {"server_workers": 1, "sim_workers": "auto",
+                              "auto_worker_cap": 5, "memory_per_worker_mb": 7000,
                               "memory_reserve_mb": 8192},
             "official_protocol": {"tasks": 50, "settings": list(SETTINGS),
                                    "episodes_per_task_setting": 100,

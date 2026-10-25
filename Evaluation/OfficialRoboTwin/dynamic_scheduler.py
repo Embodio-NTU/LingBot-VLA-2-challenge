@@ -22,6 +22,7 @@ import time
 from dataclasses import dataclass
 
 from .ledger import Ledger
+from .dynamic_daemon import DEFAULT_AUTO_WORKER_CAP, resolve_worker_cap
 
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -106,6 +107,8 @@ class Slot:
     max_workers: int
     memory_per_worker_mb: int = 7000
     memory_reserve_mb: int = 8192
+    worker_policy: str = "fixed"
+    auto_worker_cap: int = DEFAULT_AUTO_WORKER_CAP
 
     @property
     def slot_id(self) -> str:
@@ -124,6 +127,8 @@ class Slot:
         c.update(
             slot_id=self.slot_id, gpu=self.gpu, worker_index=self.worker_index,
             max_workers=self.max_workers, remote_root=self.root, port=self.port,
+            worker_policy=self.worker_policy,
+            auto_worker_cap=self.auto_worker_cap,
             campaign_id=self.node.get("campaign_id"),
             memory_per_worker_mb=self.memory_per_worker_mb,
             memory_reserve_mb=self.memory_reserve_mb,
@@ -149,10 +154,18 @@ class DynamicScheduler:
         for node in self.config["nodes"]:
             for gpu_cfg in node.get("gpus", []):
                 gpu = int(gpu_cfg if isinstance(gpu_cfg, int) else gpu_cfg["gpu"])
-                sim_workers = int(
-                    node.get("sim_workers", 1)
+                sim_workers = (
+                    node.get("sim_workers", "auto")
                     if isinstance(gpu_cfg, int)
-                    else gpu_cfg.get("sim_workers", node.get("sim_workers", 1))
+                    else gpu_cfg.get("sim_workers", node.get("sim_workers", "auto"))
+                )
+                auto_worker_cap = int(
+                    node.get("auto_worker_cap", DEFAULT_AUTO_WORKER_CAP)
+                    if isinstance(gpu_cfg, int)
+                    else gpu_cfg.get("auto_worker_cap", node.get("auto_worker_cap", DEFAULT_AUTO_WORKER_CAP))
+                )
+                sim_workers, worker_policy = resolve_worker_cap(
+                    sim_workers, auto_cap=auto_worker_cap, default=1
                 )
                 server_workers = int(
                     node.get("server_workers", 1)
@@ -178,7 +191,8 @@ class DynamicScheduler:
                     raise ValueError(f"invalid worker/memory profile for {node['host']} GPU {gpu}")
                 for wi in range(server_workers):
                     self.slots.append(Slot(node, gpu, wi, sim_workers,
-                                           memory_per_worker_mb, memory_reserve_mb))
+                                           memory_per_worker_mb, memory_reserve_mb, worker_policy,
+                                           auto_worker_cap))
         for slot in self.slots:
             self.ledger.add_slot(dict(
                 slot_id=slot.slot_id, host=slot.node["host"], gpu=slot.gpu,

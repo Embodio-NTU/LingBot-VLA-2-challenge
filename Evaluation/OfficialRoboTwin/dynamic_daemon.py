@@ -21,13 +21,54 @@ import uuid
 from pathlib import Path
 
 
+DEFAULT_AUTO_WORKER_CAP = 5
+
+
+def resolve_worker_cap(value: int | str | None, *, auto_cap: int = DEFAULT_AUTO_WORKER_CAP,
+                       default: int = 1) -> tuple[int, str]:
+    """Return a finite worker cap and the policy used to obtain it.
+
+    ``auto`` is deliberately a cap, rather than an unbounded request.  The
+    live VRAM calculation below still decides the number of workers admitted
+    at this instant; the cap only prevents a faulty or unusually large GPU
+    from spawning an accidental process storm.  Keeping the cap finite also
+    makes a campaign reproducible when it is resumed on a different device.
+    """
+    raw = value
+    if raw is None:
+        return max(0, int(default)), "fixed"
+    if isinstance(raw, str) and raw.strip().lower() == "auto":
+        cap = int(auto_cap)
+        if cap < 1:
+            raise ValueError(f"auto worker cap must be >= 1, got {cap}")
+        return cap, "memory-auto"
+    try:
+        cap = int(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"worker cap must be a positive integer or 'auto', got {raw!r}") from exc
+    if cap < 1:
+        raise ValueError(f"worker cap must be >= 1, got {cap}")
+    return cap, "memory-capped"
+
+
+def pending_launch_count(capacity: int, active_workers: int, pending_workers: int) -> int:
+    """Return how many already-assigned mailbox entries can start now.
+
+    Pending entries are queued work waiting to become active, so they must be
+    limited by the remaining active capacity, not subtracted from it.
+    """
+    room = max(0, int(capacity) - max(0, int(active_workers)))
+    return min(room, max(0, int(pending_workers)))
+
+
 def estimate_worker_capacity(
     total_mb: int,
     used_mb: int,
     active_workers: int,
-    max_workers: int,
+    max_workers: int | str,
     memory_per_worker_mb: int,
     memory_reserve_mb: int,
+    auto_worker_cap: int = DEFAULT_AUTO_WORKER_CAP,
 ) -> int:
     """Estimate safe total slots from live free VRAM and active clients.
 
@@ -37,7 +78,7 @@ def estimate_worker_capacity(
     not launch another one.
     """
     active = max(0, int(active_workers))
-    limit = max(0, int(max_workers))
+    limit, _ = resolve_worker_cap(max_workers, auto_cap=auto_worker_cap, default=0)
     budget = int(memory_per_worker_mb)
     if total_mb <= 0 or used_mb < 0 or used_mb > total_mb or budget <= 0:
         return min(active, limit)
@@ -130,14 +171,20 @@ class Daemon:
             active_workers = len(self.active)
             pending_workers = len(list(self.mailbox.glob("assign-*.json")))
         memory = self._gpu_memory()
+        worker_cap, inferred_policy = resolve_worker_cap(
+            self.cfg.get("max_workers", 1),
+            auto_cap=int(self.cfg.get("auto_worker_cap", DEFAULT_AUTO_WORKER_CAP)),
+            default=1,
+        )
         capacity = estimate_worker_capacity(
             memory["total_mb"], memory["used_mb"], active_workers,
-            int(self.cfg.get("max_workers", 1)),
+            worker_cap,
             int(self.cfg.get("memory_per_worker_mb", 7000)),
             int(self.cfg.get("memory_reserve_mb", 8192)),
         )
+        worker_policy = self.cfg.get("worker_policy", inferred_policy)
         return dict(**memory, active_workers=active_workers, pending_workers=pending_workers,
-                    capacity=capacity)
+                    capacity=capacity, worker_policy=worker_policy, worker_cap=worker_cap)
 
     def status(self, state: str | None = None) -> None:
         with self.lock:
@@ -147,7 +194,9 @@ class Daemon:
         memory = self.memory_profile()
         data = dict(slot_id=self.cfg["slot_id"], host=self.cfg.get("host"), gpu=self.cfg["gpu"],
                     state=state or ("running" if active else "idle"), pid=os.getpid(),
-                    capacity=memory["capacity"], max_workers=int(self.cfg.get("max_workers", 1)),
+                    capacity=memory["capacity"], max_workers=memory["worker_cap"],
+                    worker_policy=memory["worker_policy"],
+                    auto_worker_cap=int(self.cfg.get("auto_worker_cap", DEFAULT_AUTO_WORKER_CAP)),
                     memory_per_worker_mb=int(self.cfg.get("memory_per_worker_mb", 7000)),
                     memory_reserve_mb=int(self.cfg.get("memory_reserve_mb", 8192)),
                     gpu_memory_total_mb=memory["total_mb"], gpu_memory_used_mb=memory["used_mb"],
@@ -311,8 +360,11 @@ class Daemon:
             while not self.stop.is_set():
                 self.reap()
                 profile = self.memory_profile()
-                room = profile["capacity"] - profile["active_workers"] - profile["pending_workers"]
-                for path in sorted(self.mailbox.glob("assign-*.json"))[:max(room, 0)]:
+                pending_paths = sorted(self.mailbox.glob("assign-*.json"))
+                start_count = pending_launch_count(
+                    profile["capacity"], profile["active_workers"], len(pending_paths)
+                )
+                for path in pending_paths[:start_count]:
                     self.start_assignment(path)
                 self.status()
                 self.stop.wait(1)
