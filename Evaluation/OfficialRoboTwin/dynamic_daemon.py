@@ -22,6 +22,7 @@ from pathlib import Path
 
 
 DEFAULT_AUTO_WORKER_CAP = 5
+DAEMON_PROTOCOL_VERSION = 2
 
 
 def resolve_worker_cap(value: int | str | None, *, auto_cap: int = DEFAULT_AUTO_WORKER_CAP,
@@ -193,6 +194,7 @@ class Daemon:
             server_ready = self.server_ready
         memory = self.memory_profile()
         data = dict(slot_id=self.cfg["slot_id"], host=self.cfg.get("host"), gpu=self.cfg["gpu"],
+                    daemon_protocol_version=DAEMON_PROTOCOL_VERSION,
                     state=state or ("running" if active else "idle"), pid=os.getpid(),
                     capacity=memory["capacity"], max_workers=memory["worker_cap"],
                     worker_policy=memory["worker_policy"],

@@ -38,6 +38,88 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(pending_launch_count(2, 2, 1), 0)
         self.assertEqual(pending_launch_count(1, 3, 4), 0)
 
+    def test_draining_slot_finishes_existing_work_without_claiming_another_job(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "drain-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "drain_slots": ["node-a:gpu1:w0"],
+                "nodes": [{"host": "node-a", "root": "/tmp/drain-test",
+                           "gpus": [{"gpu": 1, "sim_workers": 5}]}],
+                "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
+                          "target": 10, "chunk_size": 10, "seed_window": 256}],
+            }
+            scheduler = DynamicScheduler(cfg)
+            slot = scheduler.slots[0]
+            scheduler.last_snapshot = {"node-a": {"slots": [{
+                "slot_id": slot.slot_id, "server_ready": True, "state": "idle",
+                "active": [], "pending": 0, "capacity": 5,
+            }]}}
+            try:
+                with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json") as upload:
+                    scheduler.assign_idle()
+                upload.assert_not_called()
+                status = scheduler.ledger.status()
+                self.assertEqual(status["completed"], 0)
+                self.assertEqual(status["attempts"], [])
+            finally:
+                scheduler.ledger.close()
+
+    def test_slot_below_live_capacity_gets_refilled_from_the_ledger(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "refill-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "nodes": [{"host": "node-a", "root": "/tmp/refill-test",
+                           "gpus": [{"gpu": 1, "sim_workers": 5}]}],
+                "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
+                          "target": 20, "chunk_size": 10, "seed_window": 256}],
+            }
+            scheduler = DynamicScheduler(cfg)
+            slot = scheduler.slots[0]
+            scheduler.last_snapshot = {"node-a": {"slots": [{
+                "slot_id": slot.slot_id, "server_ready": True, "state": "running",
+                "active": [{"attempt_id": f"existing-{i}"} for i in range(4)],
+                "pending": 0, "capacity": 5,
+            }]}}
+            try:
+                with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json") as upload:
+                    scheduler.assign_idle()
+                self.assertEqual(upload.call_count, 1)
+                assignment = upload.call_args.args[2]
+                self.assertEqual(assignment["target"], 10)
+                self.assertEqual(len(scheduler.ledger.status()["attempts"]), 1)
+            finally:
+                scheduler.ledger.close()
+
+    def test_drain_control_file_can_pause_and_resume_a_slot_live(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            control = root / "drain-control.json"
+            cfg = {
+                "campaign_id": "drain-file-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "drain_control_file": str(control),
+                "nodes": [{"host": "node-a", "root": "/tmp/drain-file-test",
+                           "gpus": [{"gpu": 1, "sim_workers": 5}]}],
+                "jobs": [],
+            }
+            scheduler = DynamicScheduler(cfg)
+            try:
+                control.write_text(json.dumps({"drain_slots": ["node-a:gpu1:w0"]}))
+                scheduler._refresh_draining_slots()
+                self.assertEqual(scheduler.draining_slots, {"node-a:gpu1:w0"})
+                control.write_text(json.dumps({"drain_slots": []}))
+                scheduler._refresh_draining_slots()
+                self.assertEqual(scheduler.draining_slots, set())
+            finally:
+                scheduler.ledger.close()
+
     def test_remote_json_stream_and_result_filter_are_atomic_and_narrow(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

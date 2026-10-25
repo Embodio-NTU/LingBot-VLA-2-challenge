@@ -215,6 +215,9 @@ class DynamicScheduler:
                 slot_id=slot.slot_id, host=slot.node["host"], gpu=slot.gpu,
                 remote_root=slot.root, max_workers=slot.max_workers,
             ))
+        self._slot_ids = {slot.slot_id for slot in self.slots}
+        self.draining_slots: set[str] = set()
+        self._refresh_draining_slots(initial=True)
         for job in self.config.get("jobs", []):
             self.ledger.add_job(job)
         self._slot_by_id = {s.slot_id: s for s in self.slots}
@@ -222,6 +225,42 @@ class DynamicScheduler:
         self._staged_hosts: set[str] = set()
         self._slot_launch_attempts: dict[str, int] = {}
         self._last_launch_check = 0.0
+
+    def _refresh_draining_slots(self, *, initial: bool = False) -> None:
+        """Reload the optional local drain-control file without restarting."""
+        raw = self.config.get("drain_slots", [])
+        if not isinstance(raw, list):
+            if initial:
+                raise ValueError("drain_slots must be a list of slot IDs")
+            print("invalid drain_slots config; retaining previous drain set", flush=True)
+            return
+        slot_ids = {str(slot_id) for slot_id in raw}
+        control_file = self.config.get("drain_control_file")
+        if control_file:
+            path = pathlib.Path(control_file)
+            if path.exists():
+                try:
+                    control = json.loads(path.read_text())
+                    listed = control.get("drain_slots", []) if isinstance(control, dict) else control
+                    if not isinstance(listed, list):
+                        raise ValueError("drain control must contain a list of slot IDs")
+                    slot_ids.update(str(slot_id) for slot_id in listed)
+                except Exception as exc:
+                    if initial:
+                        raise ValueError(f"could not read drain control {path}: {exc}") from exc
+                    print(f"could not read drain control {path}: {exc}; retaining previous drain set",
+                          flush=True)
+                    return
+        unknown = slot_ids - self._slot_ids
+        if unknown:
+            if initial:
+                raise ValueError(f"drain_slots contains unknown slots: {sorted(unknown)}")
+            print(f"drain control contains unknown slots: {sorted(unknown)}; retaining previous drain set",
+                  flush=True)
+            return
+        if slot_ids != self.draining_slots:
+            print(json.dumps({"draining_slots": sorted(slot_ids)}, sort_keys=True), flush=True)
+            self.draining_slots = slot_ids
 
     def stage_code(self) -> None:
         """Prepare isolated deployment/export, then stage daemon code on each node."""
@@ -293,6 +332,7 @@ class DynamicScheduler:
 
     def launch_idle_slots(self) -> None:
         """Start missing daemons after one batched, per-node resource probe."""
+        self._refresh_draining_slots()
         probe_script = r'''import concurrent.futures,json,subprocess,sys
 d=json.load(sys.stdin)
 host=subprocess.run(['hostname'],capture_output=True,text=True,check=True).stdout.strip()
@@ -407,6 +447,7 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
                 continue
 
     def poll_once(self) -> dict:
+        self._refresh_draining_slots()
         now = time.monotonic()
         launch_check_seconds = max(1.0, float(self.config.get("launch_check_seconds", 15)))
         if now - self._last_launch_check >= launch_check_seconds:
@@ -474,6 +515,7 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
         self.assign_idle()
         snapshot = self.ledger.status()
         snapshot["remote"] = self.last_snapshot
+        snapshot["draining_slots"] = sorted(self.draining_slots)
         atomic_local_json(pathlib.Path(self.config["state_file"]), snapshot)
         report_path = self.config.get("report_file")
         if report_path:
@@ -502,6 +544,11 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
     def assign_idle(self) -> None:
         pending_uploads: list[tuple[Slot, str, dict]] = []
         for slot in self.slots:
+            # A drained slot finishes already-claimed work but receives no new
+            # leases. This permits safe rolling daemon upgrades without
+            # interrupting active RoboTwin episodes.
+            if slot.slot_id in self.draining_slots:
+                continue
             data = self.last_snapshot.get(slot.node["host"], {})
             status = next((x for x in data.get("slots", []) if x.get("slot_id") == slot.slot_id), None)
             if not status or not status.get("server_ready") or status.get("state") in ("starting", "failed", "stopped"):

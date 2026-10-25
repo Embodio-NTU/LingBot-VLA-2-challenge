@@ -97,6 +97,17 @@ admits no new work. Pending mailbox entries are also admitted only while live
 capacity has room. Do not increase `server_workers` just because a second
 simulator client is stable.
 
+For a rolling daemon upgrade, point `drain_control_file` at a local JSON file
+and write exact slot IDs such as `pub-8:gpu1:w0` into it. The coordinator
+reloads this file during polling. Drained slots finish work already claimed
+but receive no new assignments. Once their remote status reports `active: []`
+and `pending: 0`, stop their named user-systemd units; the coordinator will
+relaunch them from the staged daemon code. Confirm `daemon_protocol_version`
+in their fresh heartbeat, then remove the slot IDs from the file to return
+those GPUs to the queue. The file can be a JSON list or
+`{ "drain_slots": [...] }`. `drain_slots` in the campaign JSON provides the
+same behavior but requires a coordinator restart to change.
+
 Start a campaign after checking GPU ownership:
 
 ~~~bash
