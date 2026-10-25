@@ -44,7 +44,11 @@ def export(store, checkpoint, out):
     config = base['provenance']['config']
     topology = config.get('topology', TOPOLOGY_V1)
     # Locally produced, owner-verified training checkpoint with a checked sha256.
-    state = torch.load(checkpoint / 'state.pt', map_location='cpu', weights_only=False)
+    if manifest['format']=='port_v3_split_resume_v1':
+        from s1_split_v3 import read_state
+        state=read_state(checkpoint,manifest,model_only=True)
+    else:
+        state = store.read_state(checkpoint)
     optim = state['optim']
     if optim['microstep'] or optim['update'] != manifest['step']:
         raise ValueError('Checkpoint is not the committed update boundary')
@@ -72,7 +76,8 @@ def export(store, checkpoint, out):
                   'global_cursor': manifest['step'] * GLOBAL_BATCH,
                   'world_at_checkpoint': manifest['world'],
                   'source_checkpoint': checkpoint.name,
-                  'source_state_sha256': manifest['files']['state.pt']['sha256'],
+                  'source_state_sha256': manifest['files'].get('state.pt', {}).get('sha256'),
+                  'source_payload_sha256': {n: v['sha256'] for n, v in manifest['files'].items()},
                   'base_sha256': manifest['base_sha256'], 'topology': topology,
                   'parameters': sum(v.numel() for v in adapter.values()),
                   'tensors': len(adapter), 'optimizer_included': False,
@@ -94,10 +99,11 @@ def export(store, checkpoint, out):
                'provenance': provenance, 'optimizer_step': manifest['step'],
                'topology': topology}
     if topology != TOPOLOGY_V1:
-        # The end-of-schedule replacement fraction is part of the trained
-        # function: an exported adapter evaluated at gain 0 is a different model.
-        payload['gain'] = float(config['gate_target'])
-        payload['gate_offset'] = float(config['gate_offset'])
+        from s1_split import inference_state
+        inference = state.get('inference', inference_state(config, manifest['step']))
+        if inference != inference_state(config, manifest['step']):
+            raise ValueError('Saved checkpoint gain is not its schedule position')
+        payload.update({k: inference[k] for k in ('gain', 'gate_offset', 'gain_semantics', 'schedule_update')})
     out.mkdir(parents=True, exist_ok=False)
     atomic_json(out / 'provenance.json', provenance)
     atomic_json(out / 'config_snapshot.json', config)

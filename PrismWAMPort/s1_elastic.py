@@ -17,6 +17,8 @@ import torch.distributed as dist
 
 from s1_logic import capture_rng, generator, restore_rng, seed_for, sha256
 from s1_optim import MasterOptimizer
+from s1_split import FORMAT as SPLIT_FORMAT, STATE_FILES
+from s1_split_v3 import FORMAT as SPLIT_V3_FORMAT
 
 GLOBAL_BATCH = 1024
 FORMAT = 's1_elastic_v1'
@@ -154,20 +156,23 @@ class ElasticOptimizer(MasterOptimizer):
 
 class CheckpointStore:
     """A dedicated run root. Never adopts/prunes unmarked existing experiments."""
-    def __init__(self, root, *, create=False):
+    def __init__(self, root, *, create=False, checkpoint_format=FORMAT):
         self.root = Path(root)
         if create:
             self.root.mkdir(parents=True, exist_ok=False)
-            atomic_json(self.root / 'owner.json', {'format': FORMAT, 'run_id': uuid.uuid4().hex})
+            if checkpoint_format not in (FORMAT, SPLIT_FORMAT, SPLIT_V3_FORMAT):
+                raise ValueError('Unsupported checkpoint format')
+            atomic_json(self.root / 'owner.json', {'format': checkpoint_format, 'run_id': uuid.uuid4().hex})
         if self.root.is_symlink():
             raise ValueError('Run root must not be a symlink')
         self.owner = json.loads((self.root / 'owner.json').read_text())
-        if self.owner['format'] != FORMAT:
+        if self.owner['format'] not in (FORMAT, SPLIT_FORMAT, SPLIT_V3_FORMAT):
             raise ValueError('Unowned run directory')
+        self.format = self.owner['format']
         self.run_id = self.owner['run_id']
 
     def set_base(self, provenance):
-        base = {'format': FORMAT, 'run_id': self.run_id, 'provenance': provenance}
+        base = {'format': self.format, 'run_id': self.run_id, 'provenance': provenance}
         path = self.root / 'base.json'
         if path.exists():
             if json.loads(path.read_text()) != base:
@@ -192,11 +197,34 @@ class CheckpointStore:
             f.flush()
             os.fsync(f.fileno())
 
+    def write_state(self, pending, state):
+        if self.format == SPLIT_V3_FORMAT:
+            from s1_split_v3 import write_state
+            write_state(self.write, pending, state)
+        elif self.format == SPLIT_FORMAT:
+            from s1_split import write_state
+            write_state(self.write, pending, state)
+        else:
+            self.write(pending, 'state.pt', state)
+
+    def read_state(self, path):
+        if self.format == SPLIT_V3_FORMAT:
+            from s1_split_v3 import read_state
+            return read_state(path, self.verify(path))
+        from s1_split import read_state
+        return read_state(path, self.verify(path))
+
+    def state_files(self, path):
+        if self.format == SPLIT_V3_FORMAT:
+            from s1_split_v3 import required_files
+            return required_files(path)
+        return list(STATE_FILES if self.format == SPLIT_FORMAT else ('state.pt',))
+
     def commit(self, pending):
         owner = json.loads((pending / 'owner.json').read_text())
         if owner['run_id'] != self.run_id:
             raise ValueError('Foreign pending checkpoint')
-        required = ['state.pt'] + [f'rng_{r}.pt' for r in range(owner['world'])]
+        required = self.state_files(pending) + [f'rng_{r}.pt' for r in range(owner['world'])]
         files = {name: {'bytes': (pending / name).stat().st_size,
                         'sha256': sha256(pending / name)} for name in required}
         manifest = dict(owner, base_sha256=sha256(self.root / 'base.json'), files=files)
@@ -223,12 +251,13 @@ class CheckpointStore:
         manifest = json.loads((path / 'manifest.json').read_text())
         marker = json.loads((path / 'COMPLETE.json').read_text())
         owner = json.loads((path / 'owner.json').read_text())
-        if (manifest['format'] != FORMAT or manifest['run_id'] != self.run_id or
+        if (manifest['format'] != self.format or manifest['run_id'] != self.run_id or
                 any(manifest[k] != owner[k] for k in ('format', 'run_id', 'step', 'world')) or
                 marker['manifest_sha256'] != sha256(path / 'manifest.json') or
                 manifest['base_sha256'] != sha256(self.root / 'base.json')):
             raise ValueError('Checkpoint manifest identity/hash mismatch')
-        expected = {'state.pt', *(f'rng_{r}.pt' for r in range(manifest['world']))}
+        expected = {*self.state_files(path),
+                    *(f'rng_{r}.pt' for r in range(manifest['world']))}
         if set(manifest['files']) != expected:
             raise ValueError('Incomplete checkpoint file inventory')
         for name, info in manifest['files'].items():
@@ -282,8 +311,8 @@ def save_distributed(store, optim, sampler):
     if rank == 0:
         if sampler.cursor != optim.update * GLOBAL_BATCH:
             raise ValueError('Sampler/update disagreement')
-        store.write(path, 'state.pt', {'optim': optim.state_dict(), 'sampler': sampler.state_dict(),
-                                      'augmentation': 'per-global-ordinal-v1'})
+        store.write_state(path, {'optim': optim.state_dict(), 'sampler': sampler.state_dict(),
+                                'augmentation': 'per-global-ordinal-v1'})
     # Rank0 writes every rank's RNG file: across nodes, ranks can run under
     # different UIDs on the shared run root, so only one writer owns checkpoints.
     rngs = [None] * world
@@ -316,7 +345,7 @@ def load_distributed(store, optim, sampler):
         raise ValueError('No valid committed checkpoint; refusing silent restart')
     path = Path(selected[0])
     metadata = store.verify(path)
-    state = torch.load(path / 'state.pt', map_location='cpu', weights_only=False)
+    state = store.read_state(path)
     if state['optim']['update'] != metadata['step'] or state['sampler']['cursor'] != metadata['step'] * GLOBAL_BATCH:
         raise ValueError('Checkpoint progress disagreement')
     if state['augmentation'] != 'per-global-ordinal-v1':

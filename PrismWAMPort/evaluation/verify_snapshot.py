@@ -97,8 +97,16 @@ def verify_snapshot(root, source=None, committed=None):
                 'Snapshot replacement gain outside [0,1]')
         require(isinstance(payload['gate_offset'], float) and 0. <= payload['gate_offset'] <= .5,
                 'Snapshot gate offset cap outside [0,0.5]')
-        require(payload['gain'] == config['gate_target'],
-                'Snapshot gain is not the configured end-of-schedule gain')
+        cfg = base['provenance']['config']
+        update = original['step']
+        start = cfg.get('gate_start_updates', 0)
+        initial = float(cfg.get('gate_initial', 0.))
+        gain = initial + (float(cfg['gate_target']) - initial) * min(1., max(0., (update-start) / cfg.get('gate_ramp_updates',1)))
+        require(payload['gain'] == gain and payload.get('schedule_update') == update,
+                'Snapshot gain is not the checkpoint schedule position')
+        require(payload.get('gain_semantics') == 'checkpoint_boundary_next_update',
+                'Snapshot has no exact checkpoint gain semantics')
+        require(payload['gate_offset'] == cfg['gate_offset'], 'Gate offset differs from configuration')
         if topology == 'segment_residual_v3':
             # The residual's row count is the prefix segmentation it was trained
             # on -- four for the 286-token payload: ViT patches, language, current
@@ -171,7 +179,21 @@ def verify_snapshot(root, source=None, committed=None):
         cm = json.loads((committed / 'manifest.json').read_text())
         require(cm == original, 'Different committed checkpoint')
         verify_files(committed, cm)
-        x = torch.load(committed / 'state.pt', map_location='cpu', weights_only=False)
+        if cm['format'] == 'port_v2_split_resume_v1':
+            adapter_state = torch.load(committed / 'adapter.pt', map_location='cpu', weights_only=True)
+            runtime = torch.load(committed / 'runtime.pt', map_location='cpu', weights_only=False)
+            x = {'optim': dict(runtime['optim_metadata'], master=adapter_state['master']),
+                 'sampler': runtime['sampler']}
+            require(adapter_state['inference'] == runtime['inference'], 'Split inference state differs')
+            require(adapter_state['inference']['gain'] == payload['gain'], 'Export changed saved gain')
+        elif cm['format']=='port_v3_split_resume_v1':
+            # Only --committed local audits need the training checkpoint reader.
+            # Standalone inference snapshots remain independent of training code.
+            from s1_split_v3 import read_state
+            x=read_state(committed,cm,model_only=True)
+            require(x['inference']['gain']==payload['gain'],'Export changed saved gain')
+        else:
+            x = torch.load(committed / 'state.pt', map_location='cpu', weights_only=False)
         require(x['optim']['update'] == original['step'] and x['optim']['microstep'] == 0,
                 'Checkpoint is not the committed update boundary')
         require(x['sampler']['cursor'] == provenance['global_cursor'], 'Sampler cursor mismatch')
@@ -195,7 +217,8 @@ def verify_snapshot(root, source=None, committed=None):
         'status': 'ADAPTER_SNAPSHOT_VERIFIED_FULL_MODEL_NOT_LOADED',
         'step': original['step'], 'run_id': base['run_id'], 'topology': topology,
         'snapshot': str(root.resolve()), 'adapter_sha256': digest(root / 'adapter_model.pt'),
-        'source_checkpoint_state_sha256': original['files']['state.pt']['sha256'],
+        'source_checkpoint_state_sha256': original['files'].get('state.pt', {}).get('sha256'),
+        'source_checkpoint_payload_sha256': {n: v['sha256'] for n, v in original['files'].items()},
         'snapshot_files_verified': len(manifest['files']), 'tensor_count': len(state),
         'parameters': sum(v.numel() for v in state.values()),
         'all_finite': True, 'source_files_verified': len(source_matches),

@@ -220,9 +220,11 @@ class MasterOptimizer:
     def state_dict(self):
         if self.microstep:
             raise ValueError('Checkpoint only at update boundaries')
-        return {'master': {n: p.detach().cpu() for n, p in self.master.items()},
+        result = {'master': {n: p.detach().cpu() for n, p in self.master.items()},
                 'optimizer': self.optimizer.state_dict(), 'update': self.update,
                 'config': self.config.as_dict(), 'microstep': 0}
+        if self.config.prefix_trainable:result['unused']=self.unused
+        return result
 
     def load_state_dict(self, state):
         if state['config'] != self.config.as_dict() or state['microstep'] != 0:
@@ -234,6 +236,7 @@ class MasterOptimizer:
                 p.copy_(state['master'][name]); self.named[name].copy_(p)
         self.optimizer.load_state_dict(state['optimizer'])
         self.update = state['update']; self.microstep = 0
+        if self.config.prefix_trainable:self.unused=state.get('unused')
         self.optimizer.zero_grad(set_to_none=True)
         for p in self.named.values():
             p.grad = None

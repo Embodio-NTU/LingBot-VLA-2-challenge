@@ -95,9 +95,9 @@ def test_v2_snapshot_carries_the_scheduled_gain(tmp_path):
     out = tmp_path / 'snapshot'
     export(store, checkpoint, out)
     payload = torch.load(out / 'adapter_model.pt', map_location='cpu', weights_only=True)
-    # Evaluating a convex-replacement adapter at gain 0 is a different model, so
-    # the end-of-schedule gain has to travel with the weights.
-    assert payload['gain'] == .9 and payload['gate_offset'] == .1
+    # Step100 is still in the ramp: exporting at terminal .9 changes the model.
+    assert payload['gain'] == .9 * (100/150) and payload['gate_offset'] == .1
+    assert payload['schedule_update'] == 100
     assert payload['topology'] == TOPOLOGY_V2
 
 

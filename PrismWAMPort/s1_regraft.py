@@ -85,7 +85,7 @@ def regraft(checkpoint, store, target=TOPOLOGY_V2):
     if config.get('topology', TOPOLOGY_V1) != source_topology:
         raise ValueError('Source run is not the ' + source_topology + ' topology')
     # Locally produced, owner-verified training checkpoint with a checked sha256.
-    state = torch.load(checkpoint / 'state.pt', map_location='cpu', weights_only=False)
+    state = store.read_state(checkpoint)
     master = state['optim']['master']
     expected = trainable_names(source_topology, 40, config.get('segment_rank', 0))
     if set(master) != expected:
@@ -108,7 +108,8 @@ def regraft(checkpoint, store, target=TOPOLOGY_V2):
     payload = {'format': REGRAFT_FORMATS[target], 'tensors': tensors,
                'source': {'run_id': store.run_id, 'step': manifest['step'],
                           'world': manifest['world'], 'checkpoint': checkpoint.name,
-                          'state_sha256': manifest['files']['state.pt']['sha256'],
+                          'state_sha256': manifest['files'].get('state.pt',manifest['files'].get('adapter.pt'))['sha256'],
+                          'checkpoint_manifest_sha256': sha256(checkpoint/'manifest.json'),
                           'base_sha256': manifest['base_sha256'],
                           'topology': source_topology,
                           'config': config},
@@ -130,6 +131,12 @@ def regraft(checkpoint, store, target=TOPOLOGY_V2):
         # The original v1->v2 key. Kept so payloads already on disk, and the
         # readers that expect them, are unaffected by the v3 generalization.
         payload['projection'] = payload.pop('tensors')
+    elif target == TOPOLOGY_V3:
+        from s1_split import inference_state
+        source_inference=state.get('inference',inference_state(config,manifest['step']))
+        if source_inference['gain']!=.9:
+            raise ValueError('V3 starts at gain0.9; source checkpoint must have the same saved gain')
+        payload['source']['inference']=source_inference
     return payload
 
 

@@ -17,7 +17,7 @@ import uuid
 import xml.etree.ElementTree as ET
 from contextlib import contextmanager
 
-from s1_elastic import CheckpointStore, atomic_json
+from s1_elastic import CheckpointStore, atomic_json, SPLIT_FORMAT, SPLIT_V3_FORMAT
 
 PROTECTED = {'checkpoint', 'evaluation'}
 # Not every CPython build has these: they are gated on HAVE_PIDFD_OPEN at compile
@@ -240,6 +240,8 @@ def main():
     parser.add_argument('--updates', type=int, required=True, help='Explicit stopping optimizer update, multiple of 5')
     parser.add_argument('--resume', action='store_true', help='Requeue this owned run using latest valid checkpoint')
     parser.add_argument('--init-from', help='Regrafted v1 projection payload warm-starting a NEW run; not a resume')
+    parser.add_argument('--purpose', choices=('validation', 'formal'), default='validation')
+    parser.add_argument('--calibration-receipt', help='Original calibrated-cache completion.json')
     parser.add_argument('--max-gpus', type=int, default=8)
     parser.add_argument('--gpus', nargs='+', help='Optional UUID candidate subset; never reserves occupied GPUs')
     parser.add_argument('--validate-every', type=int, default=100)
@@ -249,7 +251,7 @@ def main():
     parser.add_argument('--phase-timeout', type=float, default=3600, help='Failed/hung-phase watchdog, seconds')
     parser.add_argument('--max-seconds', type=float, required=True, help='Bounded invocation, includes waiting; protected phase drains')
     parser.add_argument('--smoke', action='store_true', help='Bounded tiny synthetic model; not scientific S1 training')
-    parser.add_argument('--model-probe', action='store_true', help='Actual S1 partial-update save/restore probe; zero optimizer updates')
+    parser.add_argument('--model-probe', action='store_true', help='Actual v2 architecture/gradient probe; zero optimizer updates')
     a = parser.parse_args()
     require_pidfd()
     if not 1 <= a.max_gpus <= 8 or a.updates < 5 or a.updates % 5 or a.max_seconds <= 0:
@@ -258,8 +260,27 @@ def main():
         parser.error('Invalid timing/cadence/restart limit')
     if a.smoke and a.model_probe:
         parser.error('Choose synthetic smoke or actual model probe')
-    store = CheckpointStore(a.out, create=not a.resume)
+    if a.model_probe and (a.purpose != 'validation' or a.max_gpus != 1 or a.resume):
+        parser.error('Model probe requires one validation GPU and fresh output')
+    if a.max_gpus > (4 if a.purpose == 'validation' else 8):
+        parser.error('GPU allocation exceeds explicit validation/formal ceiling')
+    policy = None
+    if not a.smoke:
+        if not a.calibration_receipt:
+            parser.error('--calibration-receipt is required')
+        from s1_port_policy import make_policy
+        policy = make_policy(a.config, a.manifest, a.prefix_export, a.calibration_receipt,
+                             a.purpose, a.max_gpus, a.updates)
+    checkpoint_format = (SPLIT_V3_FORMAT if policy and policy.get('topology')=='segment_residual_v3'
+                         else SPLIT_FORMAT if policy else 's1_elastic_v1')
+    store = CheckpointStore(a.out, create=not a.resume,checkpoint_format=checkpoint_format)
     root = store.root
+    if policy:
+        if a.resume:
+            if store.format != checkpoint_format or read_json(root/'run_policy.json') != policy:
+                raise ValueError('Source/calibration/run policy changed on resume')
+        else:
+            atomic_json(root/'run_policy.json', policy)
     run_lock = (root / 'supervisor.lock').open('a')
     fcntl.flock(run_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     stop_requested = []
@@ -320,13 +341,16 @@ def main():
             WorkerControl(attempt).phase('startup', 0)
             env = dict(os.environ, CUDA_VISIBLE_DEVICES=','.join(selected), S1_ATTEMPT_TOKEN=token,
                        CUBLAS_WORKSPACE_CONFIG=':4096:8', OMP_NUM_THREADS='4', TOKENIZERS_PARALLELISM='false',
-                       TORCH_NCCL_ASYNC_ERROR_HANDLING='1')
-            entry = 'benchmark_s1_elastic_resume.py' if a.model_probe else 's1_elastic_train.py'
+                       TORCH_NCCL_ASYNC_ERROR_HANDLING='1', SPT_NOENV='1')
+            entry = ('s1_port_v3_probe.py' if policy and policy.get('topology')=='segment_residual_v3'
+                     else 's1_port_probe.py') if a.model_probe else 's1_elastic_train.py'
             command = [sys.executable, '-m', 'torch.distributed.run', '--standalone', '--max-restarts=0',
                        '--nproc-per-node=' + str(len(selected)), str(Path(__file__).with_name(entry)),
                        '--root', a.root, '--manifest', a.manifest, '--prefix-export', a.prefix_export,
                        '--out', str(root), '--attempt', str(attempt), '--config', a.config,
-                       '--updates', str(a.updates), '--validate-every', str(a.validate_every)]
+                       '--updates', str(a.updates)]
+            if not a.model_probe:
+                command += ['--validate-every', str(a.validate_every)]
             if last:
                 command.append('--resume')
             elif a.init_from:
