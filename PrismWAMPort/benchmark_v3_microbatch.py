@@ -100,14 +100,22 @@ def main():
             diff,ref,cur,dot=t.tolist()
             result[g]=dict(relative_l2=(diff/max(ref,1e-30))**.5,cosine=dot/max((ref*cur)**.5,1e-30))
         return result
+    active_profile=None
+    original_reference=runtime.star_reference
+    def measured_reference(encoded):
+        if active_profile is None:return original_reference(encoded)
+        start=stamp();result=original_reference(encoded);elapsed=stamp()-start
+        active_profile['reference_forward']=active_profile.get('reference_forward',0.)+elapsed
+        return result
+    runtime.star_reference=measured_reference
     def run_case(batch,mode):
-        nonlocal grads_reference,loss_reference,trace_reference
+        nonlocal grads_reference,loss_reference,trace_reference,active_profile
         optim.backward=(baseline_backward if mode=='per_parameter' else new_backward).__get__(optim)
         # First repetition checks semantics; remaining two are warmed timings.
         for rep in range(3):
             restore();torch.cuda.empty_cache();torch.cuda.reset_peak_memory_stats()
             plan=[positions[i:i+batch] for i in range(0,32,batch)]
-            total=0.;traces=[];stages={};start=stamp()
+            total=0.;traces=[];stages={};active_profile=stages if rep==0 else None;start=stamp()
             loader=iter(iter_batches(dataset,plan,config,meta['step']))
             for micro_index,_ in enumerate(plan):
                 t0=stamp() if rep==0 else 0
@@ -117,7 +125,7 @@ def main():
                 if batch==1 and rep==0 and micro_index==0:
                     prof=torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA])
                     prof.__enter__()
-                encoded=encode_microbatch(runtime,samples,gens,decisions,replace(config,microbatch=len(rows)))
+                encoded=encode_microbatch(runtime,samples,gens,decisions,replace(config,microbatch=len(rows)),profile=active_profile)
                 t2=stamp() if rep==0 else 0
                 loss,parts=runtime.loss(encoded)
                 t3=stamp() if rep==0 else 0
@@ -150,6 +158,14 @@ def main():
                     targets_exact=all(torch.equal(x,y) for s,r in zip(assembled,reference) for x,y in zip(s,r)),
                     gradients=comparison,unused_prefix=list(optim.unused or []),
                     frozen_grad_absent=all(p.grad is None for p in runtime.model.parameters() if not p.requires_grad))
+                coverage={k:[] for k in ('language','vision','queries','bridge')}
+                for name,parameter in optim.master.items():
+                    category=('bridge' if not name.startswith('prefix.') else 'vision' if '.visual.' in name
+                              else 'language' if '.language_model.' in name else 'queries')
+                    coverage[category].append(parameter.grad.detach().float().square().sum())
+                check['gradient_components']={k:dict(tensors=len(v),squared_norm=float(torch.stack(v).sum())) for k,v in coverage.items() if v}
+                assert 'language' in check['gradient_components'] and 'vision' in check['gradient_components'],check
+                assert all(v['squared_norm']>0 for v in check['gradient_components'].values()),check
                 report['checks'].append(check);save()
                 assert check['targets_exact'] and not check['unused_prefix'] and check['frozen_grad_absent'],check
                 assert check['loss_relative']<=.01,check

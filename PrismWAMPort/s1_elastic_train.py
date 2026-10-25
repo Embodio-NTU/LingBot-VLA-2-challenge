@@ -322,6 +322,7 @@ def main():
         row = {'step': optim.update, 'world': world, 'rank': rank, 'global_cursor': sampler.cursor,
                'local_samples': sum(map(len, plan)), 'microbatch_sizes': list(map(len, plan)),
                'execution_plan_sha256':None if execution is None else execution['plan_sha256'],
+               'effective_microbatch':effective_microbatch,'local_accumulation_steps':len(plan),
                'global_batch': 1024, 'local_loss_sum': float(local_loss), 'scheduled_gain': gain,
                'anchor_action_scale': anchor,
                'objective_parts_mean': None if local_parts is None else (local_parts / sum(map(len, plan))).tolist(),
@@ -336,7 +337,9 @@ def main():
             print(json.dumps(row), flush=True)
         # One early committed startup state/metrics receipt; thereafter use the
         # requested25-update cadence for the much larger full-prefix state.
-        if optim.update % config.checkpoint_every == 0 or optim.update==stop_at or (config.topology=='segment_residual_v3' and optim.update==5):
+        if (optim.update % config.checkpoint_every == 0 or optim.update==stop_at
+                or (execution is not None and optim.update==execution['start_step']+5)
+                or (config.topology=='segment_residual_v3' and optim.update==5)):
             if not checkpoint(validate_after=optim.update % a.validate_every == 0):
                 break
         elif optim.update % a.validate_every == 0:
