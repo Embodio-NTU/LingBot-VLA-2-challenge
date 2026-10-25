@@ -176,11 +176,16 @@ def load_bridge(bundle, model):
 
 
 def load_components(bundle, device):
-    bootstrap(bundle)
-    package = bundle.root / 'assets/formal-10500-utils'
-    prefix = load_prefix(bundle, package, device)
-    model = load_star(bundle, device)
-    adapter = load_bridge(bundle, model)
+    frozen = bundle.base if hasattr(bundle, 'convex_manifest') else bundle
+    bootstrap(frozen)
+    package = frozen.root / 'assets/formal-10500-utils'
+    prefix = load_prefix(frozen, package, device)
+    model = load_star(frozen, device)
+    if hasattr(bundle, 'convex_manifest'):
+        from convex_checkpoint import load_bridge as load_convex_bridge
+        adapter = load_convex_bridge(bundle, model)
+    else:
+        adapter = load_bridge(bundle, model)
     from s1_wan_patch import install_frozen_wan_patch
     from s1_vae_layout import install_vae_channels_last
     install_frozen_wan_patch(model)
@@ -190,7 +195,7 @@ def load_components(bundle, device):
         require(not any(p.is_meta or p.requires_grad for p in component.parameters()), 'Unloaded/trainable inference parameter')
         require(not any(b.is_meta for b in component.buffers()), 'Meta inference buffer')
     required_components = {'prefix', 'star', 'bridge', 't5', 'clip', 'rgb_vae', 'depth_vae', 'stats'}
-    require({k.split('.', 1)[0] for k in bundle.manifest['tensors']} == required_components, 'Unused/missing inference component')
+    require({k.split('.', 1)[0] for k in frozen.manifest['tensors']} == required_components, 'Unused/missing inference component')
     return prefix, model, adapter
 
 
@@ -245,6 +250,10 @@ def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, devic
                           gpu_total_bytes=total, shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
                           expert_attempts=0, policy_episodes=0, package_format=bundle.manifest['format'],
                           frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'))
+    if hasattr(bundle, 'convex_manifest'):
+        policy.receipt.update(saved_inference=bundle.manifest['inference'],
+                              effective_gains=adapter.effective_gains(),
+                              prefix_source='original_frozen_10500', legacy_bridge_used=False)
     policy.reset()
     if depth_mode == 'cached_calibrated_fixture':
         # Offline sensitivity consumes already calibrated, hash-bound fixture
@@ -280,6 +289,9 @@ def main():
                    frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'),
                    policy_episodes=0, expert_attempts=0, infrastructure_errors=0,
                    weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'])
+    if hasattr(bundle, 'convex_manifest'):
+        receipt.update(saved_inference=bundle.manifest['inference'], effective_gains=adapter.effective_gains(),
+                       prefix_source='original_frozen_10500', legacy_bridge_used=False)
     write_json(a.report, receipt)
     print(json.dumps(receipt, indent=2))
 

@@ -12,7 +12,7 @@ import traceback
 
 import numpy as np
 
-from summarize_action_sensitivity import CONDITIONS, require, summarize
+from summarize_action_sensitivity import CONDITIONS, CONVEX_CONDITIONS, require, summarize
 
 RUN = '05b1d7974e7040dbaddcd2f6d424d6fb'
 WEIGHTS = '5a49afec050609a61e9bf4c0fc1f6ee770ef6806f7b5c7e89e9da98b3c3f9049'
@@ -20,7 +20,7 @@ BASE = 'e7341433e5803024862260a52f072d3ab6af6b0e142bb712ac1bbc9f118b2ea3'
 SEEDS = [1000000, 1000001]
 CODE_NAMES = ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py',
               'full_policy.py', 'full_checkpoint.py', 'checkpoint_tearer.py', 'export_full_checkpoint.py',
-              'run_sensitivity_shards.py')
+              'run_sensitivity_shards.py', 'convex_checkpoint.py')
 
 
 def digest(path):
@@ -29,6 +29,20 @@ def digest(path):
         for block in iter(lambda: stream.read(8 * 1024 * 1024), b''):
             value.update(block)
     return value.hexdigest()
+
+
+def checkpoint_identity(identity_path=None):
+    if identity_path is None:
+        return dict(run_id=RUN, step=600, checkpoint_weights_sha256=WEIGHTS, frozen_base_manifest_sha256=BASE)
+    identity = json.loads(Path(identity_path).read_text())
+    require(set(identity) == {'run_id', 'step', 'checkpoint_weights_sha256',
+                             'frozen_base_manifest_sha256', 'checkpoint_manifest_sha256', 'topology'},
+            'Incomplete explicit checkpoint identity')
+    require(identity['topology'] == 'convex_replace_v2' and type(identity['step']) is int and identity['step'] >= 0,
+            'Unsupported sensitivity identity')
+    for key in ('checkpoint_weights_sha256', 'frozen_base_manifest_sha256', 'checkpoint_manifest_sha256'):
+        require(re.fullmatch('[0-9a-f]{64}', identity[key]) is not None, 'Invalid identity hash')
+    return identity
 
 
 def atomic_json(path, value):
@@ -126,15 +140,33 @@ def run(args, fixture_manifest, fixtures, report):
                               torch=torch.__version__, cuda=torch.version.cuda)
     started = time.perf_counter()
     report['stage'] = 'model_load'
-    policy = load_policy(args.checkpoint, frozen_base=args.frozen_base, expected_run_id=RUN,
-                         expected_step=600, depth_mode=fixture_manifest['depth_mode'])
+    identity = checkpoint_identity(args.identity_json)
+    if 'checkpoint_manifest_sha256' in identity:
+        require(digest(args.checkpoint / 'manifest.json') == identity['checkpoint_manifest_sha256'], 'Changed checkpoint pack')
+    policy = load_policy(args.checkpoint, frozen_base=args.frozen_base, expected_run_id=identity['run_id'],
+                         expected_step=identity['step'], depth_mode=fixture_manifest['depth_mode'])
     report['load_seconds'] = time.perf_counter() - started
-    require(policy.receipt['weights_sha256'] == WEIGHTS and policy.receipt['frozen_base_manifest_sha256'] == BASE,
-            'Wrong checkpoint600 or frozen parent500 identity')
-    report['identity'].update(checkpoint_weights_sha256=WEIGHTS, frozen_base_manifest_sha256=BASE,
-                              run_id=RUN, step=600)
-    gates = [float((.5 * layer.theta.detach().float().tanh()).cpu()) for layer in policy.adapter.layers]
+    require(policy.receipt['weights_sha256'] == identity['checkpoint_weights_sha256'] and
+            policy.receipt['frozen_base_manifest_sha256'] == identity['frozen_base_manifest_sha256'],
+            'Wrong checkpoint or frozen base identity')
+    report['identity'].update(identity)
+    convex = getattr(policy.adapter, 'topology', None) == 'convex_replace_v2'
+    conditions = CONVEX_CONDITIONS if convex else CONDITIONS
+    gates = [float(layer.effective_gain().detach().cpu()) if convex else
+             float((.5 * layer.theta.detach().float().tanh()).cpu()) for layer in policy.adapter.layers]
     report['effective_gates'] = dict(values=gates, max_abs=max(map(abs, gates)))
+    if convex:
+        require(identity.get('topology') == 'convex_replace_v2', 'Missing explicit v2 identity')
+        report['saved_inference'] = policy.receipt['saved_inference']
+        report['protocol']['topology'] = 'convex_replace_v2'
+        definitions = report['protocol']['perturbation_definitions']
+        del definitions['vlm_off(theta=0)']
+        definitions['vlm_off(gain=0,gates=0)'] = 'Zero saved schedule gain AND all40 learned gate offsets; restore both; full CLIP port restored'
+        definitions['t5_empty_vlm_off'] = 'Direct T5 empty plus scheduled gain and all40 offsets zero'
+        definitions['payload_masks_note'] = 'Mask narrowing also changes masked RMS matching in the pinned v2 layer'
+        # Keep the 11 condition keys exact; attach the extra semantic note separately.
+        report['protocol']['payload_rms_semantics'] = definitions.pop('payload_masks_note')
+        definitions['clip_off'] = 'Zero only depth CLIP contribution before convex mix; VLM contribution remains g*VLM; RGB prefill unchanged'
     from prismwam.deployment.policy import PROMPT_TEMPLATE
     report['stage'] = 'empty_text_preparation'
     with torch.inference_mode():
@@ -185,7 +217,7 @@ def run(args, fixture_manifest, fixtures, report):
     for index, (item, data) in assigned:
         row = dict(id=item['id'], input_sha256=item['sha256'], task=item['task'],
                    configuration=item['configuration'], scene_seed=item.get('scene_seed'),
-                   baseline=[], conditions={k: [] for k in CONDITIONS}, payload_seam_bitwise_equal=False)
+                   baseline=[], conditions={k: [] for k in conditions}, payload_seam_bitwise_equal=False)
         report['fixtures'].append(row)
         for seed in SEEDS:
             baseline, record = predict(index, data, 'baseline', seed)
@@ -204,7 +236,7 @@ def run(args, fixture_manifest, fixtures, report):
     identity_barrier(args, report, [item['id'] for item, _ in fixtures])
     report['status'] = 'RUNNING_ABLATIONS'
     for (index, (_, data)), row in zip(assigned, report['fixtures']):
-        for condition in CONDITIONS[1:]:
+        for condition in conditions[1:]:
             for seed in SEEDS:
                 _, record = predict(index, data, condition, seed)
                 row['conditions'][condition].append(record)
@@ -218,6 +250,7 @@ def run(args, fixture_manifest, fixtures, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--identity-json', type=Path, help='Explicit v2 run/step/weights/base/manifest hashes and topology')
     parser.add_argument('--fixtures', type=Path, required=True)
     parser.add_argument('--validate-fixtures-only', action='store_true')
     parser.add_argument('--checkpoint', type=Path)

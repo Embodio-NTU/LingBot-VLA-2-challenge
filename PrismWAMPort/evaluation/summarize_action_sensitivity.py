@@ -18,6 +18,8 @@ CONDITIONS = (
 )
 
 
+CONVEX_CONDITIONS = tuple("vlm_off(gain=0,gates=0)" if c == "vlm_off(theta=0)" else c for c in CONDITIONS)
+
 def require(test, message):
     if not test:
         raise ValueError(message)
@@ -45,10 +47,11 @@ def load_array(root, record, shape, seed):
 def summarize(manifest, root):
     require(manifest['schema'] == 'action_sensitivity_measurements_v1', 'Unknown schema')
     protocol = manifest['protocol']
+    conditions = CONVEX_CONDITIONS if protocol.get('topology') == 'convex_replace_v2' else CONDITIONS
     for field in ('fixture_provenance', 'perturbation_definitions', 'denormalization',
                   'jitter_definition', 'mask_handling', 'noise_seed_handling'):
         require(bool(protocol.get(field)), 'Missing protocol: ' + field)
-    require(set(protocol['perturbation_definitions']) == set(CONDITIONS), 'Incomplete condition definitions')
+    require(set(protocol['perturbation_definitions']) == set(conditions), 'Incomplete condition definitions')
     require(protocol['units'] == 'rad', 'Radian action columns must be explicit')
     shape, columns = protocol['action_shape'], protocol['action_columns']
     require(len(shape) == 2 and all(type(x) is int and x > 0 for x in shape), 'Invalid action shape')
@@ -81,14 +84,14 @@ def summarize(manifest, root):
     rows = []
     for fixture in fixtures:
         require(re.fullmatch('[0-9a-f]{64}', fixture.get('input_sha256', '')), 'Missing fixture input hash')
-        require(set(fixture['conditions']) == set(CONDITIONS), 'Missing/extra conditions')
+        require(set(fixture['conditions']) == set(conditions), 'Missing/extra conditions')
         seeds = protocol['trial_seeds']
         require(len(fixture['baseline']) == 2, 'Exactly two unpatched seed baselines required')
         baseline = [load_array(root, x, shape, seed) for x, seed in zip(fixture['baseline'], seeds)]
         noise = rms(baseline[0], baseline[1], columns)
         require(baseline[0].dtype == baseline[1].dtype, 'Baseline dtypes differ')
         require(fixture.get('payload_seam_bitwise_equal') is True, 'Payload seam was not verified')
-        for condition in CONDITIONS:
+        for condition in conditions:
             records = fixture['conditions'][condition]
             require(len(records) == 2, 'Exactly two paired condition outputs required')
             actions = [load_array(root, x, shape, seed) for x, seed in zip(records, seeds)]
@@ -102,14 +105,14 @@ def summarize(manifest, root):
                              paired_seed_rms_rad=paired, jitter_rad=noise,
                              xfixture_jitter=value / noise if noise > 0 else None,
                              zero_jitter=(noise == 0)))
-    global_jitter = float(np.mean([r['jitter_rad'] for r in rows if r['condition'] == CONDITIONS[0]]))
+    global_jitter = float(np.mean([r['jitter_rad'] for r in rows if r['condition'] == conditions[0]]))
     for row in rows:
         threshold = row['jitter_rad'] if protocol['count_threshold'] == 'per_fixture_jitter' else global_jitter
         row['threshold_rad'] = threshold
         row['xglobal_jitter'] = row['rms_rad'] / global_jitter if global_jitter > 0 else None
         row['at_least_1x'] = row['rms_rad'] >= threshold if threshold > 0 else None
     table = []
-    for condition in CONDITIONS:
+    for condition in conditions:
         chosen = [r for r in rows if r['condition'] == condition]
         aggregate = lambda key: float(np.mean([r[key] for r in chosen]))
         value, noise = aggregate('rms_rad'), aggregate('jitter_rad')

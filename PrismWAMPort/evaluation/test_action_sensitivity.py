@@ -59,6 +59,19 @@ class SensitivityTests(unittest.TestCase):
         self.assertEqual(result['summary'][1]['at_least_1x_count'], 20)
         self.assertAlmostEqual(result['summary'][1]['xjitter_ratio_of_aggregates'], 2)
 
+    def test_convex_conditions_keep_aggregate_denominator(self):
+        report = self.manifest()
+        report['protocol']['topology'] = 'convex_replace_v2'
+        old, new = 'vlm_off(theta=0)', 'vlm_off(gain=0,gates=0)'
+        definitions = report['protocol']['perturbation_definitions']
+        definitions[new] = definitions.pop(old)
+        for row in report['fixtures']:
+            row['conditions'][new] = row['conditions'].pop(old)
+        result = summarize(report, self.root)
+        row = next(r for r in result['summary'] if r['condition'] == new)
+        self.assertAlmostEqual(row['xjitter_ratio_of_aggregates'], 2)
+        self.assertEqual(row['at_least_1x_count'], 20)
+
     def test_zero_jitter_is_undefined(self):
         manifest = self.manifest()
         for f in manifest['fixtures']:

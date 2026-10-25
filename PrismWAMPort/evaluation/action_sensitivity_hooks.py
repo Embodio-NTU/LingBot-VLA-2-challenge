@@ -53,15 +53,20 @@ class SensitivityHooks:
     def __enter__(self):
         self.original_payload = self.policy.adapter.payload
         self.original_noise = self.module.predict_noise
-        self.gates = [layer.theta for layer in self.policy.adapter.layers]
+        self.is_convex = getattr(self.policy.adapter, 'topology', None) == 'convex_replace_v2'
+        self.gates = [getattr(layer, 'gate' if self.is_convex else 'theta')
+                      for layer in self.policy.adapter.layers]
         require(len(self.gates) == 40, 'Expected 40 adapter gates')
         self.saved_gates = [gate.detach().clone() for gate in self.gates]
+        self.saved_gain = self.policy.adapter.gain if self.is_convex else None
         self.patches = []
         try:
-            if self.condition in ('vlm_off(theta=0)', 't5_empty_vlm_off'):
+            if self.condition in ('vlm_off(theta=0)', 'vlm_off(gain=0,gates=0)', 't5_empty_vlm_off'):
                 with torch.no_grad():
                     for gate in self.gates:
                         gate.zero_()
+                    if self.is_convex:
+                        self.policy.adapter.set_gain(0.)
             for obj, name, replacement in ((self.policy.adapter, 'payload', self.payload),
                                             (self.module, 'predict_noise', self.noise)):
                 manager = patch.object(obj, name, replacement)
@@ -78,6 +83,8 @@ class SensitivityHooks:
         with torch.no_grad():
             for gate, original in zip(self.gates, self.saved_gates):
                 gate.copy_(original)
+            if self.is_convex:
+                self.policy.adapter.set_gain(self.saved_gain)
 
     def payload(self, hidden, mask):
         self.payload_calls += 1
@@ -134,4 +141,5 @@ class SensitivityHooks:
     def receipt(self):
         require(self.payload_calls == 1 and self.noise_calls == 10, 'Hooks did not cover the complete prediction')
         return dict(payload_calls=self.payload_calls, noise_calls=self.noise_calls,
-                    payload_seam_bitwise_equal=self.seam_equal, noise_call_index_base=0)
+                    payload_seam_bitwise_equal=self.seam_equal, noise_call_index_base=0,
+                    vlm_disable_semantics='gain_and_all_gate_offsets_zero' if self.is_convex else 'all_theta_zero')

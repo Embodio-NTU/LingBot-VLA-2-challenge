@@ -11,18 +11,17 @@ import sys
 import time
 
 from run_action_sensitivity import (BASE, RUN, WEIGHTS, CODE_NAMES, atomic_json,
-                                    digest, fixtures_from_manifest)
+                                    digest, fixtures_from_manifest, checkpoint_identity)
 from summarize_action_sensitivity import require, summarize
 
 
-def merge(root, fixture_path):
+def merge(root, fixture_path, expected_identity=None):
     manifest = json.loads(fixture_path.read_text())
     expected = manifest['fixtures']
     reports = [json.loads((root / f'shard_{i:02d}/measurements.json').read_text()) for i in range(8)]
     first = reports[0]
-    require(first['identity']['run_id'] == RUN and first['identity']['step'] == 600 and
-            first['identity']['checkpoint_weights_sha256'] == WEIGHTS and
-            first['identity']['frozen_base_manifest_sha256'] == BASE, 'Wrong checkpoint identity')
+    expected_identity = expected_identity or checkpoint_identity()
+    require(all(first['identity'].get(k) == v for k, v in expected_identity.items()), 'Wrong checkpoint identity')
     merged = copy.deepcopy(first)
     merged.update(status='COMPLETE', fixtures=[], completed_forwards=0, shard_index=None,
                   fixture_indices=list(range(20)), shard_hardware=[], shard_load_seconds=[])
@@ -73,6 +72,7 @@ def merge(root, fixture_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--identity-json', type=Path)
     parser.add_argument('--fixtures', type=Path, required=True)
     parser.add_argument('--checkpoint', type=Path, required=True)
     parser.add_argument('--frozen-base', type=Path, required=True)
@@ -80,6 +80,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--gpu-uuids', nargs=8, required=True)
     args = parser.parse_args()
+    expected_identity = checkpoint_identity(args.identity_json)
     fixtures_from_manifest(args.fixtures)  # CPU preflight before any reservation.
     code = json.loads(args.code_manifest.read_text())
     require(code['files'] == {n: digest(Path(__file__).with_name(n)) for n in CODE_NAMES}, 'Unverified worker/coordinator code')
@@ -114,6 +115,8 @@ def main():
                 '--shard-index', str(i), '--shard-count', '8', '--barrier-root', str(args.out),
                 '--action-columns', '0', '1', '2', '3', '4', '5', '7', '8', '9', '10', '11', '12',
                 '--count-threshold', 'per_fixture_jitter']
+            if args.identity_json:
+                command += ['--identity-json', str(args.identity_json)]
             child = subprocess.Popen(command, env=dict(os.environ, CUDA_VISIBLE_DEVICES=uuid),
                 stdout=log, stderr=subprocess.STDOUT, pass_fds=(lock.fileno(),))
             children.append(child)
@@ -124,7 +127,7 @@ def main():
             require(not any(child.poll() not in (None, 0) for child in children), 'A shard failed; stop remaining owned workers without retry')
             time.sleep(1)
         require(all(child.returncode == 0 for child in children), 'A shard failed')
-        merge(args.out, args.fixtures)
+        merge(args.out, args.fixtures, expected_identity)
         status['status'] = 'COMPLETE'
     except BaseException as error:
         status.update(status='FAILED_NO_RETRY', error_type=type(error).__name__, error=str(error))
