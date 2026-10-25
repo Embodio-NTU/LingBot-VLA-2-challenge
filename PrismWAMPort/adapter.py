@@ -9,6 +9,8 @@ from torch import nn
 from prismwam.models.prismwam_star.dit import ImageTextCrossAttention
 from prismwam.models.wan22.wan_video_dit import flash_attention
 from prismwam.models.wan22.rgb_depth_action import build_rgb_depth_action_attention_mask
+from s1_port import (ADAPTER_FORMATS, REGRAFT_FORMAT, TOPOLOGY_V1, TOPOLOGY_V2, GateControl,
+                     effective_gain, mix_image_ports, rms_scale, trainable_names)
 
 
 class BranchLoRA(nn.Module):
@@ -72,13 +74,65 @@ class GatedCrossAttention(ImageTextCrossAttention):
         out = out + (0.5 * self.theta.tanh()).to(out.dtype) * extra
         return self.o(out)
 
+    def effective_gain(self):
+        return .5 * self.theta.float().tanh()
 
-class DepthAdapter(nn.Module):
-    def __init__(self, model, rank=32, lora_bound=None):
+
+class MixedImageCrossAttention(ImageTextCrossAttention):
+    """Convex CLIP->VLM replacement of the depth expert's single image port.
+
+    Both sources traverse the SAME frozen `k_img`/`v_img`/`norm_k_img`, so the
+    VLM's v is produced by exactly the operator CLIP's v is, and the v1 blowup
+    (`||vlm_v||/||v_img||` median 108.6) cannot recur. The scheduled gain lives
+    on the adapter; `gate` is a per-layer bounded offset on top of it.
+    """
+    @classmethod
+    def from_original(cls, original, gate_offset=0.):
+        # Preserve original parameter objects, arithmetic, and dtype.
+        new = cls.__new__(cls)
+        nn.Module.__init__(new)
+        for name, module in original.named_children():
+            new.add_module(name, module)
+        new.num_heads = original.num_heads
+        new.attn_hidden_dim = original.attn_hidden_dim
+        weight = original.k_img.weight
+        new.gate = nn.Parameter(torch.zeros((), device=weight.device, dtype=torch.float32))
+        new.gain = 0.
+        new.gate_offset = float(gate_offset)
+        return new
+
+    def effective_gain(self):
+        return effective_gain(self.gain, self.gate, self.gate_offset)
+
+    def forward(self, x, ctx, ctx_mask=None):
+        if len(ctx) == 2:
+            return super().forward(x, ctx, ctx_mask)
+        image, text, vlm, vlm_mask = ctx[:4]
+        clip_keep = ctx[4] if len(ctx) == 5 else None
+        q = self.norm_q(self.q(x))
+        out = flash_attention(q, self.norm_k(self.k(text)), self.v(text), self.num_heads, ctx_mask)
+        clip_out = flash_attention(q, self.norm_k_img(self.k_img(image)), self.v_img(image), self.num_heads)
+        matched = vlm * rms_scale(vlm, image, vlm_mask).to(vlm.dtype)
+        # Always compute at gain=0: the gate derivative must survive.
+        vlm_out = flash_attention(q, self.norm_k_img(self.k_img(matched)), self.v_img(matched),
+                                  self.num_heads, vlm_mask)
+        out = out + mix_image_ports(clip_out, vlm_out, self.effective_gain(), clip_keep)
+        return self.o(out)
+
+
+class DepthAdapter(GateControl, nn.Module):
+    def __init__(self, model, rank=32, lora_bound=None, topology=TOPOLOGY_V1, gate_offset=0.):
         super().__init__()
+        if topology not in ADAPTER_FORMATS:
+            raise ValueError('Unknown adapter topology: ' + repr(topology))
+        if topology == TOPOLOGY_V2 and lora_bound is not None:
+            raise ValueError('The convex replacement port has no LoRA to bound')
         if lora_bound is not None and not lora_bound > 0:
             raise ValueError('LoRA bound must be positive or None')
+        self.topology = topology
         self.lora_bound = lora_bound
+        self.gate_offset = float(gate_offset)
+        self.gain = 0.
         model.requires_grad_(False)
         if model.rgb_expert.blocks is not model.video_expert.blocks:
             raise ValueError('RGB/depth shared block identity lost')
@@ -87,12 +141,18 @@ class DepthAdapter(nn.Module):
         weight = model.video_expert.img_emb.proj[1].weight
         self.projection = nn.Linear(2560, 1280).to(weight)
         for block in model.video_expert.blocks:
-            if isinstance(block.cross_attn, GatedCrossAttention):
+            if isinstance(block.cross_attn, (GatedCrossAttention, MixedImageCrossAttention)):
                 raise ValueError('Adapter already installed')
-            block.cross_attn = GatedCrossAttention.from_original(block.cross_attn, rank, lora_bound)
+            block.cross_attn = (GatedCrossAttention.from_original(block.cross_attn, rank, lora_bound)
+                                if topology == TOPOLOGY_V1 else
+                                MixedImageCrossAttention.from_original(block.cross_attn, self.gate_offset))
         # Reference without registering the frozen model as adapter state.
         object.__setattr__(self, '_model', model)
         self.layers = nn.ModuleList([b.cross_attn for b in model.video_expert.blocks])
+        expected = trainable_names(topology, len(self.layers))
+        actual = {n for n, p in self.named_parameters() if p.requires_grad}
+        if actual != expected:
+            raise ValueError('Installed topology does not match its declared trainable set')
 
     def trainable_parameters(self):
         return [p for p in self.parameters() if p.requires_grad]
@@ -109,16 +169,21 @@ class DepthAdapter(nn.Module):
 
     def save(self, path, provenance):
         state = {n: p.detach().cpu() for n, p in self.named_parameters() if p.requires_grad}
-        torch.save({'format': 'lingbot_star_depth_adapter_v1', 'state': state, 'provenance': provenance,
-                    'lora_bound': self.lora_bound}, path)
+        torch.save({'format': ADAPTER_FORMATS[self.topology], 'state': state, 'provenance': provenance,
+                    'topology': self.topology, 'lora_bound': self.lora_bound,
+                    'gate_offset': self.gate_offset, 'gain': self.gain}, path)
 
     def load(self, path):
         saved = torch.load(Path(path), map_location='cpu', weights_only=True)
-        if saved['format'] != 'lingbot_star_depth_adapter_v1':
+        if saved['format'] != ADAPTER_FORMATS[self.topology]:
             raise ValueError('Unexpected adapter format')
+        if saved.get('topology', TOPOLOGY_V1) != self.topology:
+            raise ValueError('Adapter topology differs')
         # Weights trained under one injection bound are not valid under another.
         if saved.get('lora_bound') != self.lora_bound:
             raise ValueError('Adapter LoRA bound differs')
+        if self.topology == TOPOLOGY_V2 and saved.get('gate_offset') != self.gate_offset:
+            raise ValueError('Adapter gate offset cap differs')
         expected = {n: p for n, p in self.named_parameters() if p.requires_grad}
         if expected.keys() != saved['state'].keys():
             raise ValueError('Adapter keys differ')
@@ -127,7 +192,38 @@ class DepthAdapter(nn.Module):
                 if p.shape != saved['state'][n].shape:
                     raise ValueError(f'Adapter shape differs: {n}')
                 p.copy_(saved['state'][n])
+        if self.topology == TOPOLOGY_V2:
+            self.set_gain(saved['gain'])
         return saved['provenance']
+
+    def load_projection(self, path):
+        """Graft a regrafted v1 `projection` into a fresh v2 adapter.
+
+        The v1 500-update checkpoint's per-block LoRA and `theta` have no v2
+        counterpart and are dropped by `s1_regraft.py`; only the 2560->1280
+        projection transfers, and it transfers unchanged because `projection` is
+        applied per token with no positional parameters. Call this BEFORE the
+        optimizer is built so the FP32 masters are initialised from it; Adam
+        moments and the sampler deliberately start empty.
+        """
+        if self.topology != TOPOLOGY_V2:
+            raise ValueError('Projection regraft targets the convex replacement port')
+        saved = torch.load(Path(path), map_location='cpu', weights_only=True)
+        if saved['format'] != REGRAFT_FORMAT:
+            raise ValueError('Unexpected regraft format')
+        live = {n: p for n, p in self.named_parameters() if n.startswith('projection.')}
+        if live.keys() != saved['projection'].keys():
+            raise ValueError('Regraft projection keys differ')
+        with torch.no_grad():
+            for name, p in live.items():
+                value = saved['projection'][name]
+                if p.shape != value.shape:
+                    raise ValueError(f'Regraft projection shape differs: {name}')
+                if not torch.isfinite(value).all():
+                    raise ValueError(f'Nonfinite regraft tensor: {name}')
+                p.copy_(value)
+        return {'regrafted': sorted(live), 'parameters': sum(p.numel() for p in live.values()),
+                'source': saved['source'], 'dropped': saved['dropped']}
 
 
 def predict_noise(model, *, rgb_pre, rgb_cache, depth, depth_condition, clip_fea,

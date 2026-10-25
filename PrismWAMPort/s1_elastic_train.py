@@ -12,10 +12,9 @@ import os
 from pathlib import Path
 import time
 
-from s1_process_title import set_training_title
-PROCESS_TITLE = (set_training_title() if os.environ.get('LOCAL_RANK') is not None
-                 else {'backend': None, 'reason': 'not a GPU rank'})
 os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG', ':4096:8')
+from s1_process_title import set_training_title
+PROCESS_TITLE = set_training_title()
 import torch
 import torch.distributed as dist
 
@@ -23,7 +22,6 @@ from s1_elastic import (CheckpointStore, ElasticOptimizer, GlobalSampler, atomic
                         load_distributed, partition_update, save_distributed, MAX_WORLD)
 from s1_logic import S1Config, generator, sha256
 from s1_supervisor import WorkerControl
-from s1_run_policy import validate_policy
 
 
 def broadcast(value):
@@ -79,17 +77,24 @@ def main():
     p.add_argument('--updates', type=int, required=True)
     p.add_argument('--validate-every', type=int, default=100)
     p.add_argument('--resume', action='store_true')
-    p.add_argument('--verify-resume', action='store_true')
     p.add_argument('--smoke', action='store_true')
+    # Warm-start the 2560->1280 projection from a regrafted v1 checkpoint. This is
+    # a NEW run's initial condition, not a resume: Adam moments, the sampler and
+    # the gate schedule all start at zero, and the provenance differs, so the old
+    # checkpoint store can never be confused with this one.
+    p.add_argument('--init-from')
     a = p.parse_args()
-    atomic_json(Path(a.attempt)/f'process_title_rank{os.environ.get("RANK", "0")}.json', PROCESS_TITLE)
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
         raise RuntimeError('Use the ownership-aware supervisor')
+    if a.init_from and a.resume:
+        raise ValueError('--init-from initialises a new run; it cannot be combined with --resume')
+    if a.init_from and a.smoke:
+        raise ValueError('--init-from has no synthetic-smoke counterpart')
     # Global rank partitions the batch; the local rank only picks this node's GPU.
     local, world = int(os.environ['LOCAL_RANK']), int(os.environ['WORLD_SIZE'])
     rank = int(os.environ.get('RANK', local))
-    if not 1 <= world <= MAX_WORLD:
-        raise ValueError(f'World size cap is {MAX_WORLD}')
+    if not 1 <= world <= 8:
+        raise ValueError('This B300 deployment has an eight-GPU ceiling')
     torch.cuda.set_device(local)
     if world > 1:
         # Nodes load the frozen model at different speeds before the first collective.
@@ -99,12 +104,19 @@ def main():
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     config = S1Config(**json.loads(Path(a.config).read_text()))
+    atomic_json(Path(a.attempt) / f'process_title_rank{rank}.json', PROCESS_TITLE)
     if not 5 <= a.updates <= config.total_updates or a.updates % 5:
         raise ValueError('Explicit stopping update must be a multiple of five within schedule')
     torch.manual_seed(config.seed)
-    policy = None if a.smoke else validate_policy(Path(a.out)/'run_policy.json', a.manifest, a.config,
-                                                   a.prefix_export, updates=a.updates, world=world)
     store = CheckpointStore(a.out)
+    policy = None
+    if not a.smoke:
+        from s1_port_policy import make_policy
+        policy = json.loads((Path(a.out) / 'run_policy.json').read_text())
+        actual = make_policy(a.config, a.manifest, a.prefix_export, policy['calibration_receipt'],
+                             policy['purpose'], world, a.updates)
+        if actual != policy:
+            raise ValueError('Worker source/data/calibration policy differs')
     control = WorkerControl(a.attempt) if rank == 0 else None
     root = Path(a.root)
     runtime = train = val = None
@@ -128,11 +140,17 @@ def main():
         runtime = S1Runtime(root, Path(a.prefix_export), f'cuda:{local}',
                             optimize_vae_channels_last=config.vae_channels_last, config=config)
         named = checked_trainables(runtime.adapter, runtime.model, runtime.prefix)
+        # Before ElasticOptimizer, so the FP32 masters are built from the grafted
+        # values rather than overwritten by them.
+        init_from = None
+        if a.init_from:
+            receipt = runtime.adapter.load_projection(a.init_from)
+            init_from = {'path': str(Path(a.init_from).resolve()), 'sha256': sha256(a.init_from), **receipt}
         size = len(train)
         # Digest the actual loaded immutable tensors once per process generation,
         # never copy the model or hash targets in the per-update hot loop.
         frozen = broadcast(frozen_digest(runtime.model, runtime.prefix) if rank == 0 else None)
-        provenance = {'run_policy': policy, 'mode': 'S1-full-clean', 'config': config.as_dict(), 'global_batch': 1024,
+        provenance = {'mode': 'S1-full-clean', 'config': config.as_dict(), 'global_batch': 1024,
                       'vae_layout': runtime.vae_layout_receipt,
                       'data_manifest': {'path': str(Path(a.manifest).resolve()), 'sha256': sha256(a.manifest)},
                       'prefix_manifest': {'path': str(Path(a.prefix_export).resolve()),
@@ -144,31 +162,55 @@ def main():
                       'source': {f.name: sha256(f) for f in [*Path(__file__).parent.glob('s1_*.py'),
                                  Path(__file__).with_name('adapter.py'), Path(__file__).with_name('prefix.py'),
                                  Path(__file__).with_name('prefix_patch.py')]}}
+        provenance['run_policy'] = policy
+        # Keyed in only when used, so a run without a warm start keeps its old
+        # provenance bytes and stays resumable from its existing checkpoints.
+        if init_from is not None:
+            provenance['init_from'] = init_from
+        if a.resume:
+            from s1_split import restore_initialization
+            provenance = restore_initialization(provenance,
+                json.loads((Path(a.out) / 'base.json').read_text()), resume=True)
     if rank == 0:
         store.set_base(provenance)
     if dist.is_initialized():
         dist.barrier()
     optim = ElasticOptimizer(named, config, rank, world)
+    if a.init_from:
+        from s1_split import initialize_projection_masters
+        saved_projection = torch.load(a.init_from, map_location='cpu', weights_only=True)['projection']
+        initialize_projection_masters(optim, saved_projection)
+        del saved_projection
     sampler = GlobalSampler(size, config.seed)
     if a.resume:
         receipt = load_distributed(store, optim, sampler)
         atomic_json(Path(a.attempt) / f'resume_rank{rank}.json', receipt)
 
-    if a.verify_resume:
-        if not a.resume or runtime is None:
-            raise ValueError('Real-model resume is required for replay acceptance')
-        from s1_resume_acceptance import verify_resume
-        acceptance = verify_resume(runtime, train, optim, sampler, store, config, rank, world, load_batch)
-        atomic_json(Path(a.attempt)/f'resume_acceptance_rank{rank}.json', acceptance)
+    def apply_gain():
+        """Force the scheduled CLIP->VLM replacement fraction for the NEXT update.
+
+        The gain is a deterministic function of the optimizer update, so it is
+        reconstructed and checked against the saved inference state on resume.
+        The schedule is fixed by the reviewed config; learned per-layer offsets
+        remain part of the adapter state. No optimality claim follows from it.
+        """
+        if runtime is None:
+            return 0.
+        return runtime.adapter.set_gain(config.gain_for_update(optim.update))
 
     def phase(name):
         permitted = broadcast(control.phase(name, optim.update) if rank == 0 else None)
         if not permitted:
             raise SystemExit(75)
 
-    def checkpoint():
+    def checkpoint(validate_after=False):
         phase('checkpoint')
+        # A checkpoint denotes the next-update/evaluation schedule position.
+        # Save/export/resume all reconstruct this exact non-learned gain.
+        apply_gain()
         save_distributed(store, optim, sampler)
+        if validate_after:
+            validate(protected=True)
         decision = broadcast(control.checkpoint_decision(optim.update) if rank == 0 else None)
         if decision == 'restart':
             return False
@@ -176,8 +218,9 @@ def main():
             raise RuntimeError('Unknown supervisor decision')
         return True
 
-    def validate():
+    def validate(protected=False):
         phase('evaluation')
+        apply_gain()
         # Evaluation is deterministic/explicit-generator based and preserves
         # incidental global RNG; rank state is identical before/after it.
         from s1_elastic import local_rng, restore_local_rng
@@ -197,21 +240,25 @@ def main():
                 atomic_json(Path(a.attempt) / f'validation_{optim.update}.json', {'step': optim.update, 'ranks': gathered})
         finally:
             restore_local_rng(rng)
-        phase('training')
+        if not protected:
+            phase('training')
 
     # Initial committed model/masters make pre-update5 preemption resumable.
     # It is a run-owned step0 milestone, not a duplicated frozen-model base.
-    if not a.resume and not checkpoint():
-        return
-    validate()
+    if not a.resume:
+        if not checkpoint(validate_after=True):
+            return
+    else:
+        validate()
     while optim.update < a.updates:
         phase('training')
+        torch.cuda.reset_peak_memory_stats()
         start = time.monotonic()
+        gain = apply_gain()
         positions = sampler.next_update()
         plan = list(partition_update(positions, rank, world, config.microbatch))
         local_loss = 0.
         local_parts = None
-        torch.cuda.reset_peak_memory_stats()
         if a.smoke:
             for micro in plan:
                 xs, ys = [], []
@@ -227,31 +274,40 @@ def main():
         else:
             from s1_microbatch import encode_microbatch
             for micro, (samples, gens, decisions) in iter_batches(train, plan, config, optim.update):
-                # Uneven elastic tails have unequal microbatch counts: no collective here.
-                if rank == 0:
-                    control.phase('training', optim.update)
                 encoded = encode_microbatch(runtime, samples, gens, decisions, replace(config, microbatch=len(micro)))
                 loss, parts = runtime.loss(encoded)
                 optim.backward_samples(loss, len(micro))
                 local_loss += loss.detach() * len(micro)
-                values = torch.stack([part.detach() for part in parts]) * len(micro)
+                values = torch.stack([p.detach() for p in parts]) * len(micro)
                 local_parts = values if local_parts is None else local_parts + values
                 del encoded, loss, parts, samples, gens, decisions
         stats = optim.step()
+        gains = None if runtime is None else runtime.adapter.effective_gains()
         row = {'step': optim.update, 'world': world, 'rank': rank, 'global_cursor': sampler.cursor,
                'local_samples': sum(map(len, plan)), 'microbatch_sizes': list(map(len, plan)),
-               'global_batch': 1024, 'local_loss_sum': float(local_loss),
-               'objective_parts_mean': None if local_parts is None else (local_parts/sum(map(len,plan))).tolist(),
+               'global_batch': 1024, 'local_loss_sum': float(local_loss), 'scheduled_gain': gain,
+               'objective_parts_mean': None if local_parts is None else (local_parts / sum(map(len, plan))).tolist(),
                'objective_parts_order': ['depth_flow', 'action_flow', 'depth_anchor', 'action_anchor'],
-               'peak_allocated': torch.cuda.max_memory_allocated(), 'peak_reserved': torch.cuda.max_memory_reserved(), 'seconds': time.monotonic() - start, **stats}
+               'effective_gain_min_max': None if gains is None else [min(gains), max(gains)],
+               'peak_allocated_GiB': torch.cuda.max_memory_allocated()/2**30,
+               'peak_reserved_GiB': torch.cuda.max_memory_reserved()/2**30,
+               'seconds': time.monotonic() - start, **stats}
         with (Path(a.attempt) / f'updates_rank{rank}.jsonl').open('a') as f:
             f.write(json.dumps(row) + '\n')
         if rank == 0:
             print(json.dumps(row), flush=True)
-        if optim.update % 5 == 0 and not checkpoint():
-            break
-        if optim.update % a.validate_every == 0:
+        if optim.update % 5 == 0:
+            if not checkpoint(validate_after=optim.update % a.validate_every == 0):
+                break
+        elif optim.update % a.validate_every == 0:
             validate()
+    if runtime is not None and policy['purpose'] == 'validation':
+        after = broadcast(frozen_digest(runtime.model, runtime.prefix) if rank == 0 else None)
+        if after != frozen:
+            raise ValueError('Frozen weights changed during acceptance')
+        if rank == 0:
+            atomic_json(Path(a.attempt)/'frozen_invariant.json',
+                        {'step':optim.update,'before':frozen,'after':after,'equal':True})
     if rank == 0:
         control.phase('finished', optim.update)
     if dist.is_initialized():
