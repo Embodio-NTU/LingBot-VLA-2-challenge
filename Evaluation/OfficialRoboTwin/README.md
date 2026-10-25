@@ -139,9 +139,11 @@ not in the official result denominator.
 `--launch` stages the scripts and starts only configured GPUs that pass the
 read-only idle check. A later scheduler poll can start a GPU that was busy at
 launch time, so a completed task's slot can immediately receive the next
-chunk. A slot whose daemon reports `failed` or `stopped` is left for explicit
-operator recovery; a transient SSH failure is never treated as proof that its
-attempt is safe to duplicate.
+chunk. By default, a slot whose daemon reports `failed` or `stopped` is left
+for explicit operator recovery. A campaign can enable `restart_failed_slots`
+and bound retries with `max_daemon_launches`; only a locally confirmed
+inactive unit and an idle GPU can be restarted. A transient SSH failure is
+never treated as proof that its attempt is safe to duplicate.
 
 The scheduler intentionally does not reclaim an attempt after one failed SSH
 poll. A remote daemon must report failed/stopped, or its heartbeat must be

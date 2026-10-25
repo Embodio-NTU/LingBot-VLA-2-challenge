@@ -84,6 +84,7 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
                 "gpu_lock_dir": f"/var/tmp/lingbot-official-gpu-locks-{user}",
                 "port_base": 42000 + CHECKPOINTS.index((label, step, arm, model_alias)) * 1000,
                 "idle_memory_mb": 100, "idle_utilization": 10,
+                "restart_failed_slots": True, "max_daemon_launches": 2,
                 "memory_per_worker_mb": int(spec.get("memory_per_worker_mb", 7000)),
                 "memory_reserve_mb": int(spec.get("memory_reserve_mb", 8192)),
                 "gpus": [{"gpu": gpu, "server_workers": 1,

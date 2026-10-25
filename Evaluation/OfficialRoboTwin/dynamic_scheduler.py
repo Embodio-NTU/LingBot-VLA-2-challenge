@@ -189,6 +189,7 @@ class DynamicScheduler:
         self._slot_by_id = {s.slot_id: s for s in self.slots}
         self.last_snapshot = {}
         self._staged_hosts: set[str] = set()
+        self._slot_launch_attempts: dict[str, int] = {}
 
     def stage_code(self) -> None:
         """Prepare isolated deployment/export, then stage daemon code on each node."""
@@ -202,8 +203,28 @@ class DynamicScheduler:
             if node.get("hostname") and observed != node["hostname"]:
                 raise RuntimeError(f"{host} hostname mismatch: {observed} != {node['hostname']}")
             exists = remote_shell(host, f"test -e {shlex.quote(node['root'])} && echo exists || echo absent").strip()
+            if exists == "exists":
+                proof_path = f"{node['root']}/prepared.json"
+                proof_check = shlex.join([
+                    node["model_env"] + "/bin/python", "-c",
+                    "import json,sys; d=json.load(open(sys.argv[1])); "
+                    "print('ready' if d.get('verified') is True "
+                    "and d.get('checkpoint_alias') == sys.argv[2] "
+                    "and int(d.get('checkpoint_step', -1)) == int(sys.argv[3]) else 'mismatch')",
+                    proof_path, node["checkpoint"], str(node["checkpoint_step"]),
+                ])
+                ready = remote_shell(host, proof_check).strip()
+                if ready != "ready":
+                    raise FileExistsError(
+                        f"campaign root exists without a matching verified export on {host}: {node['root']}"
+                    )
+                subprocess.run(["scp", "-q", local_daemon,
+                                f"{host}:{node['root']}/dynamic_daemon.py"], check=True)
+                subprocess.run(["scp", "-q", local_group,
+                                f"{host}:{node['root']}/official_group.py"], check=True)
+                return host
             if exists != "absent":
-                raise FileExistsError(f"campaign root already exists on {host}: {node['root']}")
+                raise RuntimeError(f"could not determine campaign root state on {host}: {node['root']}")
             remote_shell(host, f"mkdir -p {shlex.quote(node['root'])} {shlex.quote(node['code'])}")
             subprocess.run(["scp", "-qr", str(HERE.parents[1] / "RTC"),
                             f"{host}:{node['code']}/"], check=True)
@@ -255,12 +276,17 @@ class DynamicScheduler:
             by_id = {s.get("slot_id"): s for s in remote_slots}
             for slot in [s for s in self.slots if s.node is node]:
                 status = by_id.get(slot.slot_id)
-                if status and (status.get("server_ready") or status.get("state") in ("starting", "failed", "stopped")):
-                    continue
                 unit = self.unit_name(slot)
                 try:
                     active = remote_shell(host, f"systemctl --user is-active {shlex.quote(unit)} || true").strip()
-                    if active == "active":
+                    if active in ("active", "activating", "reloading"):
+                        continue
+                    if (status and status.get("state") in ("failed", "stopped")
+                            and not node.get("restart_failed_slots", False)):
+                        continue
+                    launches = self._slot_launch_attempts.get(slot.slot_id, 0)
+                    max_launches = max(1, int(node.get("max_daemon_launches", 2)))
+                    if launches >= max_launches:
                         continue
                     mem, util = usage.get(slot.gpu, (10**9, 100))
                     if mem > int(node.get("idle_memory_mb", 100)) or util > int(node.get("idle_utilization", 10)):
@@ -277,8 +303,11 @@ class DynamicScheduler:
                         "--property=StandardError=append:" + slot.root + "/daemon.log",
                         "/usr/bin/python3", "-B", "-u", cfg["daemon_script"], "--config", cfg_path,
                     ]
+                    remote_shell(host, f"systemctl --user reset-failed {shlex.quote(unit)} || true")
                     remote_shell(host, shlex.join(command))
+                    self._slot_launch_attempts[slot.slot_id] = launches + 1
                 except Exception as exc:
+                    self._slot_launch_attempts[slot.slot_id] = self._slot_launch_attempts.get(slot.slot_id, 0) + 1
                     print(f"skip launch {slot.slot_id}: {exc!r}", flush=True)
 
     def stop(self) -> None:
