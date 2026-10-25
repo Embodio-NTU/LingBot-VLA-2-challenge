@@ -20,7 +20,7 @@ BASE = 'e7341433e5803024862260a52f072d3ab6af6b0e142bb712ac1bbc9f118b2ea3'
 SEEDS = [1000000, 1000001]
 CODE_NAMES = ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py',
               'full_policy.py', 'full_checkpoint.py', 'checkpoint_tearer.py', 'export_full_checkpoint.py',
-              'run_sensitivity_shards.py', 'convex_checkpoint.py')
+              'run_sensitivity_shards.py', 'convex_checkpoint.py', 'segment_checkpoint.py')
 
 
 def digest(path):
@@ -38,7 +38,7 @@ def checkpoint_identity(identity_path=None):
     require(set(identity) == {'run_id', 'step', 'checkpoint_weights_sha256',
                              'frozen_base_manifest_sha256', 'checkpoint_manifest_sha256', 'topology'},
             'Incomplete explicit checkpoint identity')
-    require(identity['topology'] == 'convex_replace_v2' and type(identity['step']) is int and identity['step'] >= 0,
+    require(identity['topology'] in ('convex_replace_v2', 'segment_residual_v3') and type(identity['step']) is int and identity['step'] >= 0,
             'Unsupported sensitivity identity')
     for key in ('checkpoint_weights_sha256', 'frozen_base_manifest_sha256', 'checkpoint_manifest_sha256'):
         require(re.fullmatch('[0-9a-f]{64}', identity[key]) is not None, 'Invalid identity hash')
@@ -150,15 +150,18 @@ def run(args, fixture_manifest, fixtures, report):
             policy.receipt['frozen_base_manifest_sha256'] == identity['frozen_base_manifest_sha256'],
             'Wrong checkpoint or frozen base identity')
     report['identity'].update(identity)
-    convex = getattr(policy.adapter, 'topology', None) == 'convex_replace_v2'
+    convex = getattr(policy.adapter, 'topology', None) in ('convex_replace_v2', 'segment_residual_v3')
     conditions = CONVEX_CONDITIONS if convex else CONDITIONS
     gates = [float(layer.effective_gain().detach().cpu()) if convex else
              float((.5 * layer.theta.detach().float().tanh()).cpu()) for layer in policy.adapter.layers]
     report['effective_gates'] = dict(values=gates, max_abs=max(map(abs, gates)))
     if convex:
-        require(identity.get('topology') == 'convex_replace_v2', 'Missing explicit v2 identity')
+        require(identity.get('topology') == policy.adapter.topology, 'Missing explicit convex/segment identity')
         report['saved_inference'] = policy.receipt['saved_inference']
-        report['protocol']['topology'] = 'convex_replace_v2'
+        report['protocol']['topology'] = policy.adapter.topology
+        if policy.adapter.topology == 'segment_residual_v3':
+            report['identity']['segment_layout'] = policy.receipt['segment_layout']
+            report['protocol']['segment_residual'] = 'Retain the trained rank8 segment residuals in every condition; narrow masks after residual and frozen img_emb'
         definitions = report['protocol']['perturbation_definitions']
         del definitions['vlm_off(theta=0)']
         definitions['vlm_off(gain=0,gates=0)'] = 'Zero saved schedule gain AND all40 learned gate offsets; restore both; full CLIP port restored'
@@ -177,6 +180,9 @@ def run(args, fixture_manifest, fixtures, report):
     def checked_inputs(sample):
         inputs = original_inputs(sample)
         current = prefix_layout(policy.prefix.flow, inputs, 286)
+        if getattr(policy.adapter, 'topology', None) == 'segment_residual_v3':
+            bounds = policy.adapter.segment_bounds(286)
+            require({n: [a, b] for n, a, b in bounds} == current, 'Residual and sensitivity segment maps differ')
         require(not layouts or current == layouts[0], 'Fixture token layout changed')
         if not layouts:
             layouts.append(current)
@@ -250,7 +256,7 @@ def run(args, fixture_manifest, fixtures, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--identity-json', type=Path, help='Explicit v2 run/step/weights/base/manifest hashes and topology')
+    parser.add_argument('--identity-json', type=Path, help='Explicit v2/v3 run/step/weights/base/manifest hashes and topology')
     parser.add_argument('--fixtures', type=Path, required=True)
     parser.add_argument('--validate-fixtures-only', action='store_true')
     parser.add_argument('--checkpoint', type=Path)

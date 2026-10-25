@@ -47,7 +47,7 @@ def load_array(root, record, shape, seed):
 def summarize(manifest, root):
     require(manifest['schema'] == 'action_sensitivity_measurements_v1', 'Unknown schema')
     protocol = manifest['protocol']
-    conditions = CONVEX_CONDITIONS if protocol.get('topology') == 'convex_replace_v2' else CONDITIONS
+    conditions = CONVEX_CONDITIONS if protocol.get('topology') in ('convex_replace_v2', 'segment_residual_v3') else CONDITIONS
     for field in ('fixture_provenance', 'perturbation_definitions', 'denormalization',
                   'jitter_definition', 'mask_handling', 'noise_seed_handling'):
         require(bool(protocol.get(field)), 'Missing protocol: ' + field)

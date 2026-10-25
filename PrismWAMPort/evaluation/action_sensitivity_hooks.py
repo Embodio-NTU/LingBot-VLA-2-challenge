@@ -53,7 +53,7 @@ class SensitivityHooks:
     def __enter__(self):
         self.original_payload = self.policy.adapter.payload
         self.original_noise = self.module.predict_noise
-        self.is_convex = getattr(self.policy.adapter, 'topology', None) == 'convex_replace_v2'
+        self.is_convex = getattr(self.policy.adapter, 'topology', None) in ('convex_replace_v2', 'segment_residual_v3')
         self.gates = [getattr(layer, 'gate' if self.is_convex else 'theta')
                       for layer in self.policy.adapter.layers]
         require(len(self.gates) == 40, 'Expected 40 adapter gates')

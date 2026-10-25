@@ -41,7 +41,7 @@ def bootstrap(bundle):
             require(Path(existing.__file__).resolve().is_relative_to(root), 'Foreign runtime module: ' + module)
 
 
-def load_prefix(bundle, package, device):
+def prefix_blueprint(bundle, package, device):
     # The aggregate ops initializer imports training-only grouped GEMM and
     # probes CUDA at import time. The retained dense VLM never calls it. Expose
     # the real package path and import actual requested submodules directly,
@@ -71,6 +71,12 @@ def load_prefix(bundle, package, device):
         if torch.device(device).type == 'cpu' else nullcontext()
     with torch.device('meta'), probe:
         reference = LingbotVlaV2Policy(cfg, eval=True).model
+    return reference
+
+
+def load_prefix(bundle, package, device):
+    from prefix import FrozenPrefix
+    reference = prefix_blueprint(bundle, package, device)
     original = read_json(bundle.root / 'provenance/prefix_manifest.json')
     expected = reference.state_dict()
     all_keys = {x['key'].removeprefix('model.') for group in ('retained', 'excluded') for x in original[group]}
@@ -176,12 +182,19 @@ def load_bridge(bundle, model):
 
 
 def load_components(bundle, device):
-    frozen = bundle.base if hasattr(bundle, 'convex_manifest') else bundle
+    segment = hasattr(bundle, 'segment_manifest')
+    frozen = bundle.base if hasattr(bundle, 'convex_manifest') or segment else bundle
     bootstrap(frozen)
+    if segment:
+        from segment_checkpoint import install_runtime
+        install_runtime(bundle.pack_root / 'code', frozen)
     package = frozen.root / 'assets/formal-10500-utils'
-    prefix = load_prefix(frozen, package, device)
+    prefix = load_prefix(bundle if segment else frozen, package, device)
     model = load_star(frozen, device)
-    if hasattr(bundle, 'convex_manifest'):
+    if segment:
+        from segment_checkpoint import load_bridge as load_segment_bridge
+        adapter = load_segment_bridge(bundle, model, prefix)
+    elif hasattr(bundle, 'convex_manifest'):
         from convex_checkpoint import load_bridge as load_convex_bridge
         adapter = load_convex_bridge(bundle, model)
     else:
@@ -250,10 +263,19 @@ def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, devic
                           gpu_total_bytes=total, shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
                           expert_attempts=0, policy_episodes=0, package_format=bundle.manifest['format'],
                           frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'))
-    if hasattr(bundle, 'convex_manifest'):
+    if hasattr(bundle, 'convex_manifest') or hasattr(bundle, 'segment_manifest'):
         policy.receipt.update(saved_inference=bundle.manifest['inference'],
                               effective_gains=adapter.effective_gains(),
-                              prefix_source='original_frozen_10500', legacy_bridge_used=False)
+                              prefix_source='trained_v3' if hasattr(bundle, 'segment_manifest') else 'original_frozen_10500',
+                              legacy_bridge_used=False)
+    if hasattr(bundle, 'segment_manifest'):
+        policy.receipt['segment_layout'] = bundle.manifest['segment_layout']
+        original_inputs = policy._prefix_inputs
+        def segment_inputs(sample):
+            inputs = original_inputs(sample)
+            require(inputs['lang_tokens'].shape[-1] == adapter.segment_layout[0], 'V3 instruction width differs')
+            return inputs
+        policy._prefix_inputs = segment_inputs
     policy.reset()
     if depth_mode == 'cached_calibrated_fixture':
         # Offline sensitivity consumes already calibrated, hash-bound fixture
@@ -289,9 +311,12 @@ def main():
                    frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'),
                    policy_episodes=0, expert_attempts=0, infrastructure_errors=0,
                    weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'])
-    if hasattr(bundle, 'convex_manifest'):
+    if hasattr(bundle, 'convex_manifest') or hasattr(bundle, 'segment_manifest'):
         receipt.update(saved_inference=bundle.manifest['inference'], effective_gains=adapter.effective_gains(),
-                       prefix_source='original_frozen_10500', legacy_bridge_used=False)
+                       prefix_source='trained_v3' if hasattr(bundle, 'segment_manifest') else 'original_frozen_10500',
+                       legacy_bridge_used=False)
+    if hasattr(bundle, 'segment_manifest'):
+        receipt['segment_layout'] = bundle.manifest['segment_layout']
     write_json(a.report, receipt)
     print(json.dumps(receipt, indent=2))
 

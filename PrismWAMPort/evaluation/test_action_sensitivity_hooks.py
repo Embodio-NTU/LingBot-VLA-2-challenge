@@ -69,6 +69,25 @@ class HookTests(unittest.TestCase):
             self.assertTrue(all(float(layer.theta.detach()) == 0 for layer in self.adapter.layers))
         self.assertTrue(all(torch.equal(layer.theta, value) for layer, value in zip(self.adapter.layers, values)))
 
+    def test_v3_restores_scheduled_gain_offsets_and_keeps_residual(self):
+        from s1_port import GateControl
+        class Adapter(GateControl): pass
+        adapter = Adapter()
+        adapter.topology = 'segment_residual_v3'
+        adapter.layers = [SimpleNamespace(gate=torch.nn.Parameter(torch.tensor(.03))) for _ in range(40)]
+        adapter.payload = self.adapter.payload
+        adapter.residual = torch.tensor([1.234])
+        adapter.set_gain(.9)
+        self.policy.adapter = adapter
+        with self.assertRaisesRegex(RuntimeError,'intentional'):
+            with self.hooks('vlm_off(gain=0,gates=0)'):
+                self.assertEqual(adapter.gain,0.)
+                self.assertTrue(all(float(layer.gate.detach()) == 0 for layer in adapter.layers))
+                self.assertTrue(torch.equal(adapter.residual,torch.tensor([1.234])))
+                raise RuntimeError('intentional')
+        self.assertEqual(adapter.gain,.9)
+        self.assertTrue(all(layer.gain == .9 and torch.equal(layer.gate,torch.tensor(.03)) for layer in adapter.layers))
+
     def test_future_depth_noise_replay_and_clip_branch(self):
         with self.hooks('depth_zero'):
             result = self.module.predict_noise(None, **self.kwargs)

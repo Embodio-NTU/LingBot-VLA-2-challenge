@@ -72,6 +72,18 @@ class SensitivityTests(unittest.TestCase):
         self.assertAlmostEqual(row['xjitter_ratio_of_aggregates'], 2)
         self.assertEqual(row['at_least_1x_count'], 20)
 
+    def test_v3_condition_names_are_not_legacy_theta(self):
+        report = self.manifest()
+        report['protocol']['topology'] = 'segment_residual_v3'
+        old, new = 'vlm_off(theta=0)', 'vlm_off(gain=0,gates=0)'
+        definitions = report['protocol']['perturbation_definitions']
+        definitions[new] = definitions.pop(old)
+        for row in report['fixtures']:
+            row['conditions'][new] = row['conditions'].pop(old)
+        result = summarize(report, self.root)
+        self.assertIn(new, [r['condition'] for r in result['summary']])
+        self.assertNotIn(old, [r['condition'] for r in result['summary']])
+
     def test_zero_jitter_is_undefined(self):
         manifest = self.manifest()
         for f in manifest['fixtures']:
