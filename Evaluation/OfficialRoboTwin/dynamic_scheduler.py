@@ -385,6 +385,8 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
             remote_slots = self.last_snapshot.get(host, {}).get("slots", [])
             by_id = {s.get("slot_id"): s for s in remote_slots}
             for slot in [s for s in self.slots if s.node is node]:
+                if slot.slot_id in self.draining_slots:
+                    continue
                 status = by_id.get(slot.slot_id)
                 unit = self.unit_name(slot)
                 try:
