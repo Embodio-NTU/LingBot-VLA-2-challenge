@@ -83,6 +83,35 @@ class SamplingTests(unittest.TestCase):
             actual = sum(grads) / world
             torch.testing.assert_close(actual, expected, rtol=2e-6, atol=2e-6)
 
+    def test_microbatch_two_keeps_global_mean_and_uneven_tails(self):
+        config=S1Config(microbatch=2,accumulation=64,max_grad_norm=100.)
+        positions=list(zip(range(1024),range(1024)))
+        for world in (1,3,4,7,8):
+            grads=[];seen=[]
+            for rank in range(world):
+                p=torch.nn.Parameter(torch.tensor([.125]))
+                optim=ElasticOptimizer({'w':p},config,rank,world)
+                for rows in partition_update(positions,rank,world,2):
+                    self.assertIn(len(rows),(1,2));seen.extend(rows)
+                    x=torch.tensor([i/1024 for i,_ in rows])
+                    optim.backward_samples((p-x).square().mean(),len(rows))
+                grads.append(optim.master['w'].grad)
+            self.assertEqual(sorted(seen),positions)
+            expected=2*(.125-torch.arange(1024).float().mean()/1024)
+            torch.testing.assert_close(sum(grads)/world,expected.reshape(1),rtol=2e-6,atol=2e-6)
+
+    def test_nondivisor_microbatches_preserve_exact_sample_coverage(self):
+        positions=list(zip(range(1024),range(1024)))
+        for batch in (3,5,6,7,10,12,16,24,32):
+            for world in (3,4,7,8):
+                seen=[]
+                for rank in range(world):
+                    chunks=list(partition_update(positions,rank,world,batch))
+                    self.assertTrue(all(1<=len(c)<=batch for c in chunks))
+                    self.assertEqual(sum(map(len,chunks)),len(positions[rank::world]))
+                    seen.extend(x for c in chunks for x in c)
+                self.assertEqual(sorted(seen),positions)
+
     def test_incomplete_update_cannot_step_or_save(self):
         p = torch.nn.Parameter(torch.ones(2))
         optim = ElasticOptimizer({'w': p}, S1Config())

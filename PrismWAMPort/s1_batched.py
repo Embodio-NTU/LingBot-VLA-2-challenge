@@ -23,7 +23,6 @@ def flow_per_example(schedulers, clean, generators, coupling):
                  for section in range(3))
 
 
-@torch.no_grad()
 def encode_batch(runtime, samples, generators, decisions, config, profile=None):
     """No encoded-feature cache. Only frozen exact-prompt CPU text cache is reused.
 
@@ -31,7 +30,6 @@ def encode_batch(runtime, samples, generators, decisions, config, profile=None):
     once per example because the released helpers are explicitly B1-only.
     RGB/target VAEs receive the batch; their implementation may internally loop.
     """
-    from prismwam.deployment.policy import PROMPT_TEMPLATE
     if not samples or len(samples)!=len(generators) or len(samples)!=len(decisions):
         raise ValueError('One sample, generator and decision dictionary per example required')
     m=runtime.model;device=m.device;dtype=m.torch_dtype
@@ -41,6 +39,22 @@ def encode_batch(runtime, samples, generators, decisions, config, profile=None):
     start=stamp()
     inputs=cat_prefix_inputs([runtime.prefix_inputs(s) for s in samples])
     hidden,hidden_mask,_=runtime.prefix(**inputs);prefix_done=stamp()
+    # Match S1Runtime.encode: only the trainable prefix builds a graph. Do not
+    # override an enclosing no_grad context used by fixed validation.
+    star = _encode_star_batch(runtime, samples, generators, decisions, config, profile)
+    if profile is not None:
+        profile['prefix'] = profile.get('prefix', 0.) + prefix_done-start
+    return hidden, hidden_mask, *star
+
+
+@torch.no_grad()
+def _encode_star_batch(runtime, samples, generators, decisions, config, profile=None):
+    from prismwam.deployment.policy import PROMPT_TEMPLATE
+    m=runtime.model;device=m.device;dtype=m.torch_dtype
+    def stamp():
+        if profile is not None:torch.cuda.synchronize()
+        return time.perf_counter()
+    prefix_done=stamp()
     history=torch.stack([s['history'] for s in samples])
     rgb=m._encode_rgb_history(history);rgb_vae_done=stamp()
     clip=torch.cat([m._encode_clip(history[i:i+1]) for i in range(len(samples))],0);clip_done=stamp()
@@ -77,9 +91,9 @@ def encode_batch(runtime, samples, generators, decisions, config, profile=None):
         drop_depth_rgb_edge=drops['edge'])
     done=stamp()
     if profile is not None:
-        for key,left,right in [('prefix',start,prefix_done),('rgb_vae',prefix_done,rgb_vae_done),
+        for key,left,right in [('rgb_vae',prefix_done,rgb_vae_done),
             ('clip_serial',rgb_vae_done,clip_done),('condition_vae_serial',clip_done,condition_done),
             ('target_depth_vae',condition_done,depth_vae_done),('text_state',depth_vae_done,text_done),
             ('rgb_prefill',text_done,prefill_done),('flow_masks',prefill_done,done)]:
             profile[key]=profile.get(key,0.)+right-left
-    return hidden,hidden_mask,args,targets,ts,schedulers,valid
+    return args,targets,ts,schedulers,valid

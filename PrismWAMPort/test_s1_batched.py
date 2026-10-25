@@ -1,4 +1,6 @@
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 import torch
 from s1_batched import cat_prefix_inputs,flow_per_example
 from s1_logic import sample_flow,generator
@@ -12,6 +14,24 @@ class BatchedTests(unittest.TestCase):
         self.assertEqual(result['lang_tokens'].tolist(),[[2,3],[9,0]])
         self.assertEqual(result['lang_masks'].tolist(),[[True,True],[True,False]])
         self.assertTrue(torch.equal(result['images'][1],b['images'][0]))
+
+    def test_trainable_prefix_graph_and_validation_no_grad(self):
+        from s1_batched import encode_batch
+        layer = torch.nn.Linear(3, 2)
+        def prefix(**inputs):
+            return layer(inputs['images']), inputs['lang_masks'], None
+        runtime = SimpleNamespace(model=SimpleNamespace(device='cpu',torch_dtype=torch.float32),
+            prefix=prefix, prefix_inputs=lambda sample: sample)
+        samples=[dict(images=torch.ones(1,3)*i,lang_masks=torch.ones(1,1,dtype=torch.bool)) for i in (1,2)]
+        with patch('s1_batched._encode_star_batch',return_value=('frozen',)):
+            hidden,mask,*star=encode_batch(runtime,samples,[None]*2,[None]*2,None)
+            hidden.sum().backward()
+            self.assertIsNotNone(layer.weight.grad)
+            self.assertTrue(torch.isfinite(layer.weight.grad).all())
+            self.assertEqual(star,['frozen'])
+            with torch.no_grad():
+                hidden,_,_=encode_batch(runtime,samples,[None]*2,[None]*2,None)
+            self.assertFalse(hidden.requires_grad)
 
     def test_flow_randomness_independent_of_batch_grouping(self):
         class Scheduler:

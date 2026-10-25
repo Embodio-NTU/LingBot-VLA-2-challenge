@@ -85,6 +85,7 @@ def main():
     # provenance differs, so the old checkpoint store can never be confused with
     # this one.
     p.add_argument('--init-from')
+    p.add_argument('--execution-plan',help='Hash-bound tested execution-only transition')
     a = p.parse_args()
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
         raise RuntimeError('Use the ownership-aware supervisor')
@@ -115,12 +116,17 @@ def main():
     torch.manual_seed(config.seed)
     store = CheckpointStore(a.out)
     policy = None
+    execution = None
     if not a.smoke:
         from s1_port_policy import make_policy
         policy = json.loads((Path(a.out) / 'run_policy.json').read_text())
         actual = make_policy(a.config, a.manifest, a.prefix_export, policy['calibration_receipt'],
                              policy['purpose'], world, a.updates)
-        if actual != policy:
+        if a.execution_plan:
+            if not a.resume:raise ValueError('Execution transition requires resume')
+            from s1_execution import load_plan
+            execution=load_plan(a.execution_plan,a.out,actual,world=world)
+        elif actual != policy:
             raise ValueError('Worker source/data/calibration policy differs')
     control = WorkerControl(a.attempt) if rank == 0 else None
     root = Path(a.root)
@@ -195,11 +201,15 @@ def main():
                 if sha256(source['path'])!=source['sha256']:
                     raise ValueError('Original warm-start payload changed')
                 provenance['initial_trainable_weights_sha256']=previous['initial_trainable_weights_sha256']
+    if execution is not None:
+        from s1_execution import original_provenance
+        provenance=original_provenance(a.out,provenance,execution)
     if rank == 0:
         store.set_base(provenance)
     if dist.is_initialized():
         dist.barrier()
     optim = ElasticOptimizer(named, config, rank, world)
+    optim.execution_plan=execution
     if a.init_from:
         from s1_split import initialize_regrafted_masters
         payload = torch.load(a.init_from, map_location='cpu', weights_only=True)
@@ -272,15 +282,17 @@ def main():
     if not a.resume:
         if not checkpoint(validate_after=True):
             return
-    else:
+    elif not execution or execution['purpose']!='validation':
         validate()
-    while optim.update < a.updates:
+    stop_at=execution['stop_step'] if execution and execution['purpose']=='validation' else a.updates
+    effective_microbatch=execution['microbatch'] if execution else config.microbatch
+    while optim.update < stop_at:
         phase('training')
         torch.cuda.reset_peak_memory_stats()
         start = time.monotonic()
         gain, anchor = apply_schedules()
         positions = sampler.next_update()
-        plan = list(partition_update(positions, rank, world, config.microbatch))
+        plan = list(partition_update(positions, rank, world, effective_microbatch))
         local_loss = 0.
         local_parts = None
         if a.smoke:
@@ -309,6 +321,7 @@ def main():
         gains = None if runtime is None else runtime.adapter.effective_gains()
         row = {'step': optim.update, 'world': world, 'rank': rank, 'global_cursor': sampler.cursor,
                'local_samples': sum(map(len, plan)), 'microbatch_sizes': list(map(len, plan)),
+               'execution_plan_sha256':None if execution is None else execution['plan_sha256'],
                'global_batch': 1024, 'local_loss_sum': float(local_loss), 'scheduled_gain': gain,
                'anchor_action_scale': anchor,
                'objective_parts_mean': None if local_parts is None else (local_parts / sum(map(len, plan))).tolist(),
@@ -323,12 +336,12 @@ def main():
             print(json.dumps(row), flush=True)
         # One early committed startup state/metrics receipt; thereafter use the
         # requested25-update cadence for the much larger full-prefix state.
-        if optim.update % config.checkpoint_every == 0 or (config.topology=='segment_residual_v3' and optim.update==5):
+        if optim.update % config.checkpoint_every == 0 or optim.update==stop_at or (config.topology=='segment_residual_v3' and optim.update==5):
             if not checkpoint(validate_after=optim.update % a.validate_every == 0):
                 break
         elif optim.update % a.validate_every == 0:
             validate()
-    if runtime is not None and policy['purpose'] == 'validation':
+    if runtime is not None and (policy['purpose'] == 'validation' or (execution and execution['purpose']=='validation')):
         after = broadcast(frozen_digest(runtime.model, runtime.prefix) if rank == 0 else None)
         if after != frozen:
             raise ValueError('Frozen weights changed during acceptance')

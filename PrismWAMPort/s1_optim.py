@@ -134,6 +134,7 @@ class MasterOptimizer:
             raise RuntimeError('Nonfinite training loss')
         (loss/self.config.accumulation).backward()
         missing = []
+        finite_checks = []
         for name, parameter in self.named.items():
             if parameter.grad is None:
                 # Every adapter parameter is on the gradient path by construction,
@@ -146,8 +147,10 @@ class MasterOptimizer:
                     raise RuntimeError('Missing gradient: '+name)
                 missing.append(name)
                 continue
-            if not torch.isfinite(parameter.grad).all():
-                raise RuntimeError('Nonfinite gradient: '+name)
+            # Keep every per-tensor finite check, but reduce their CUDA bools
+            # before a single host synchronization. No optimizer update occurs
+            # until this check succeeds. NaN/Inf remains fail-closed.
+            finite_checks.append(torch.isfinite(parameter.grad).all())
             master = self.master[name]
             gradient = parameter.grad.detach().float()
             if master.grad is None:
@@ -155,6 +158,8 @@ class MasterOptimizer:
             else:
                 master.grad.add_(gradient)
             parameter.grad = None
+        if finite_checks and not torch.stack(finite_checks).all():
+            raise RuntimeError('Nonfinite gradient in training microbatch; update aborted')
         if self.unused is None:
             self.unused = missing
         elif self.unused != missing:
@@ -224,9 +229,15 @@ class MasterOptimizer:
                 'optimizer': self.optimizer.state_dict(), 'update': self.update,
                 'config': self.config.as_dict(), 'microstep': 0}
         if self.config.prefix_trainable:result['unused']=self.unused
+        if getattr(self,'execution_plan',None) is not None:result['execution_plan']=self.execution_plan
         return result
 
     def load_state_dict(self, state):
+        if getattr(self,'execution_plan',None) is not None:
+            from s1_execution import check_resume_execution
+            check_resume_execution(state.get('execution_plan'),self.execution_plan,state['update'])
+        elif state.get('execution_plan') is not None:
+            raise ValueError('Resume requires the saved execution plan')
         if state['config'] != self.config.as_dict() or state['microstep'] != 0:
             raise ValueError('Optimizer/schedule mismatch')
         if self.master.keys() != state['master'].keys():

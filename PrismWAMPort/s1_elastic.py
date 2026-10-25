@@ -115,14 +115,14 @@ class GlobalSampler:
 def partition_update(positions, rank, world, microbatch=8):
     if len(positions) != GLOBAL_BATCH or not 1 <= world <= MAX_WORLD or not 0 <= rank < world:
         raise ValueError(f'Require 1024 samples and 1..{MAX_WORLD} ranks')
-    if microbatch not in (1, 4, 8):
-        raise ValueError('Only validated microbatch sizes 1/4/8')
+    if not 1 <= microbatch <= 32:
+        raise ValueError('Microbatch must be 1..32; deployment requires acceptance')
     local = positions[rank::world]
-    # Use validated B8/B4/B1 paths for the uneven tail. No padded examples,
+    # Use exact weighted batches for the uneven tail. No padded examples,
     # no empty forward, and only one gradient collective per optimizer update.
     offset = 0
     while offset < len(local):
-        count = next(b for b in (8, 4, 1) if b <= microbatch and b <= len(local) - offset)
+        count = min(microbatch, len(local) - offset)
         yield local[offset:offset + count]
         offset += count
 
@@ -134,7 +134,7 @@ class ElasticOptimizer(MasterOptimizer):
         self.rank, self.world, self.samples = rank, world, 0
 
     def backward_samples(self, mean_loss, count):
-        if count not in (1, 4, 8):
+        if not 1 <= count <= 32:
             raise ValueError('Invalid real microbatch size')
         # Cancel the legacy accumulation divisor; schedule/config remain fixed.
         super().backward(mean_loss * (self.config.accumulation * self.world * count / GLOBAL_BATCH))

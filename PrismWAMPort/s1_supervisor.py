@@ -252,6 +252,7 @@ def main():
     parser.add_argument('--max-seconds', type=float, required=True, help='Bounded invocation, includes waiting; protected phase drains')
     parser.add_argument('--smoke', action='store_true', help='Bounded tiny synthetic model; not scientific S1 training')
     parser.add_argument('--model-probe', action='store_true', help='Actual v2 architecture/gradient probe; zero optimizer updates')
+    parser.add_argument('--execution-plan', help='Hash-bound tested execution-only transition')
     a = parser.parse_args()
     require_pidfd()
     if not 1 <= a.max_gpus <= 8 or a.updates < 5 or a.updates % 5 or a.max_seconds <= 0:
@@ -275,11 +276,17 @@ def main():
                          else SPLIT_FORMAT if policy else 's1_elastic_v1')
     store = CheckpointStore(a.out, create=not a.resume,checkpoint_format=checkpoint_format)
     root = store.root
+    execution=None
+    if a.execution_plan:
+        if not a.resume or a.smoke or a.model_probe:raise ValueError('Execution plan requires real-model resume')
+        from s1_execution import load_plan
+        execution=load_plan(a.execution_plan,root,policy,world=a.max_gpus)
+        if execution['purpose']!='formal':raise ValueError('Supervisor requires formal accepted execution plan')
     if policy:
-        if a.resume:
+        if a.resume and execution is None:
             if store.format != checkpoint_format or read_json(root/'run_policy.json') != policy:
                 raise ValueError('Source/calibration/run policy changed on resume')
-        else:
+        elif not a.resume:
             atomic_json(root/'run_policy.json', policy)
     run_lock = (root / 'supervisor.lock').open('a')
     fcntl.flock(run_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -357,6 +364,9 @@ def main():
                 # Warm start applies only to the very first attempt of a run; once
                 # a checkpoint exists, resume carries the grafted values forward.
                 command += ['--init-from', a.init_from]
+            if a.execution_plan:
+                command += ['--execution-plan',a.execution_plan]
+                record['execution_plan_sha256']=execution['plan_sha256']
             if a.smoke:
                 command.append('--smoke')
             with (attempt / 'train.log').open('x') as log:

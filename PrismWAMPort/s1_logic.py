@@ -187,7 +187,7 @@ class S1Config:
             raise ValueError('Checkpoint cadence must be a positive multiple of five')
         if not isinstance(self.vae_channels_last, bool):
             raise TypeError('VAE execution mode must be an explicit bool')
-        if self.microbatch not in (1, 4, 8, 16):
+        if not 1 <= self.microbatch <= 32:
             raise ValueError('Unsupported microbatch')
         if not 0 < self.warmup_updates < self.total_updates or self.accumulation < 1:
             raise ValueError('Invalid schedule or accumulation')
