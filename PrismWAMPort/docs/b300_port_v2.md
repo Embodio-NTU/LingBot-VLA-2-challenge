@@ -138,5 +138,27 @@ gate-independent detached teacher and identical frozen hashes before/after:
 Microbatch4 encode/student/teacher/backward measured2.880 and2.598s, peak
 allocated117.049GiB / reserved124.168GiB. These are two passes on the same
 deterministic clean batch, not independent-dataset throughput or complete-update
-speed. All GPU processes were released. The projection500 initializer is now selected; multi-update
-save/resume acceptance remains pending; no formal run was launched.
+speed. All GPU processes were released before the subsequent acceptance.
+
+Completed 2026-10-25: projection500 acceptance ran five global1024 updates on
+four B300s, microbatch4, with median153.151s/update and peak117.012GiB allocated.
+All losses/gradients were finite and the frozen digest remained identical.
+Checkpoint5 was43,425,196 bytes, with cursor5120 and saved scheduled gain0.03.
+CPU split→restore preserved the exact checkpoint bytes, optimizer masters,
+moments and sampler; inference export retained the exact weights and gain.
+The actual immutable trainer then resumed the restored checkpoint on three
+GPUs. All three ranks verified nonempty Adam state, repeated targets/losses/
+gradient hashes and frozen-weight invariance without taking extra optimizer
+updates. Fixed validation completed and checkpoint5 remained byte-identical.
+Acceptance receipt SHA256:
+`0b2c98ab750342f82323cd9609926955510ec657a8d3697e51f651b5b2711e23`.
+
+Formal run `3ce2917da08e4796a0cea9ba693bdb2e` launched on eight idle B300s from
+fresh projection500 initialization, not from acceptance checkpoint5. Its
+immutable training commit is `499eda35cc059c37112e97ae9b44844d5254fa6d`, config
+`s1_config_port_v2_b300_b4.json`; microbatch4 gives32 accumulation batches per
+rank at world8. Initial validation and checkpoint0 completed. Updates1 and2
+measured82.175s and77.075s, respectively; this is early throughput, not a
+long-run estimate. The independent CPU monitor runs every1800s and uploads the
+shared base once and compact checkpoints every100 updates. W&B is independently
+selectable and was not activated at this initial startup handoff.
