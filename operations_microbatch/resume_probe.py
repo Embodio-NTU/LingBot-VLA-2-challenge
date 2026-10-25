@@ -63,14 +63,14 @@ def audited_load(store,optim,sampler):
  control=WorkerControl(attempt) if rank==0 else None
  def probe():
   if not train.broadcast(control.phase('training',endstep) if rank==0 else None):raise SystemExit(75)
-  positions=sampler.next_update();plan=list(partition_update(positions,rank,3,plan['microbatch']));micro=plan[0]
+  positions=sampler.next_update();batches=list(partition_update(positions,rank,3,plan['microbatch']));micro=batches[0]
   samples,gens,decisions=train.load_batch(data,micro,config,optim.update)
   encoded=encode_microbatch(runtime,samples,gens,decisions,replace(config,microbatch=len(micro)))
   loss,parts=runtime.loss(encoded);optim.backward_samples(loss,len(micro))
   return {'loss':float(loss.detach()),'parts':[float(v.detach()) for v in parts],'positions':micro,
    'gradient_sha256':digest({n:p.grad for n,p in optim.master.items()}),'targets_sha256':digest({str(i):v for i,v in enumerate(encoded[3])}),
    'decision':[{k:bool(v) for k,v in d.items()} for d in decisions],
-   'partition_samples':sum(map(len,plan)),'global_distinct_samples':len(set(i for i,_ in positions))}
+   'partition_samples':sum(map(len,batches)),'global_distinct_samples':len(set(i for i,_ in positions))}
  first=probe();original_load(store,optim,sampler);equal(optim.state_dict(),saved['optim']);equal(sampler.state_dict(),saved['sampler'])
  second=probe()
  if first!=second:raise ValueError('Exact target/loss/gradient replay failed')
