@@ -7,6 +7,18 @@ cloud services. A subsequent real global1024 acceptance is required to deploy.
 import argparse,fcntl,importlib.util,json,os,time,signal,threading
 from pathlib import Path
 
+def independent_adam_counters(saved):
+    """Keep immutable CPU checkpoint counters independent of CUDA Adam steps.
+
+    PyTorch intentionally leaves noncapturable Adam's step tensor on CPU and
+    returns it by reference during load_state_dict. Moment tensors move to CUDA;
+    only the small CPU counters need cloning for repeated baseline restores.
+    """
+    adam = saved['optimizer']
+    return dict(saved, optimizer=dict(adam, state={
+        key: dict(slots, step=slots['step'].clone())
+        for key, slots in adam['state'].items()}))
+
 def main():
     p=argparse.ArgumentParser()
     for k in ('root','run','checkpoint','original-source','out','gpu','pause-receipt','lock-root'):
@@ -80,7 +92,8 @@ def main():
     grads_reference=None;loss_reference=None;trace_reference=None
     deadline=time.monotonic()+1800
     def restore():
-        optim.load_state_dict(state['optim'])
+        assert all(int(s['step'])==meta['step'] for s in state['optim']['optimizer']['state'].values())
+        optim.load_state_dict(independent_adam_counters(state['optim']))
         restore_local_rng(saved_rng)
         runtime.adapter.set_gain(config.gain_for_update(optim.update))
         runtime.set_anchor_scale(config.anchor_action_for_update(optim.update))
@@ -184,6 +197,7 @@ def main():
                 assert all(v['relative_l2']<=.03 and v['cosine']>=.999 for v in comparison.values()),check
             before_step=stamp();optim.microstep=config.accumulation
             stats=optim.step();end=stamp()
+            assert all(int(s['step'])==meta['step'] for s in state['optim']['optimizer']['state'].values())
             assert all(p._version==v for p,v in frozen_versions),'Frozen parameter mutated'
             row=dict(batch=batch,mode=mode,repetition=rep,warmup=rep==0,loss=total,profile_stages_s=stages if rep==0 else None,
                 elapsed_s=(accumulation_end-start)+(end-before_step),accumulation_s=accumulation_end-start,
