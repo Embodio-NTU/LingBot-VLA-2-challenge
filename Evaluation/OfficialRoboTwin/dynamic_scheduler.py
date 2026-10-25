@@ -484,6 +484,12 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
                     except KeyError:
                         pass
                 if s.get("state") in ("failed", "stopped"):
+                    if sid in self.draining_slots:
+                        # A rolling upgrade intentionally stops an idle daemon
+                        # while preserving any not-yet-started mailbox leases.
+                        # Leave those leases assigned for the replacement
+                        # daemon to resume from the same mailbox files.
+                        continue
                     slot = self._slot_by_id.get(sid)
                     for attempt in self.ledger.attempts_for_slot(sid):
                         result = self._inspect_attempt(slot, attempt) if slot else {}

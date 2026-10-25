@@ -120,6 +120,38 @@ class SchedulerTests(unittest.TestCase):
             finally:
                 scheduler.ledger.close()
 
+    def test_drained_stopped_slot_preserves_leases_for_replacement_daemon(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "drain-stop-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "drain_slots": ["node-a:gpu1:w0"],
+                "nodes": [{"host": "node-a", "root": "/tmp/drain-stop-test",
+                           "gpus": [{"gpu": 1, "sim_workers": 2}]}],
+                "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
+                          "target": 10, "chunk_size": 10, "seed_window": 256}],
+            }
+            scheduler = DynamicScheduler(cfg)
+            slot = scheduler.slots[0]
+            lease = scheduler.ledger.claim_next(slot.slot_id)
+            scheduler._last_launch_check = __import__("time").monotonic()
+            try:
+                with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.collect_remote",
+                                return_value={"reachable": True, "slots": [{
+                                    "slot_id": slot.slot_id, "state": "stopped",
+                                    "server_ready": False, "active": [], "pending": 1,
+                                }], "results": [], "assignment_ids": [lease["attempt_id"]]}), \
+                     mock.patch.object(scheduler, "assign_idle"):
+                    snapshot = scheduler.poll_once()
+                attempts = scheduler.ledger.status()["attempts"]
+                self.assertEqual(len(attempts), 1)
+                self.assertEqual(attempts[0]["status"], "assigned")
+                self.assertEqual(snapshot["completed"], 0)
+            finally:
+                scheduler.ledger.close()
+
     def test_remote_json_stream_and_result_filter_are_atomic_and_narrow(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
