@@ -17,8 +17,8 @@ import pathlib
 import re
 import shlex
 import subprocess
-import tempfile
 import time
+import uuid
 from dataclasses import dataclass
 
 from .ledger import Ledger
@@ -26,6 +26,16 @@ from .dynamic_daemon import DEFAULT_AUTO_WORKER_CAP, resolve_worker_cap
 
 
 HERE = pathlib.Path(__file__).resolve().parent
+
+
+def atomic_local_json(path: pathlib.Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".{os.getpid()}.{uuid.uuid4().hex}.tmp")
+    with tmp.open("x") as f:
+        json.dump(value, f, indent=2, default=str)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
 
 
 def run_ssh(host: str, args: list[str], *, input_text: str | None = None, timeout: int = 30) -> subprocess.CompletedProcess:
@@ -40,43 +50,50 @@ def remote_shell(host: str, command: str, timeout: int = 30) -> str:
 
 
 def write_remote_json(host: str, path: str, value: dict) -> None:
-    """Upload through a temporary file and atomically rename it."""
-    parent = str(pathlib.PurePosixPath(path).parent)
-    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(value, f, indent=2)
-        tmp = f.name
-    remote_tmp = path + f".tmp-{os.getpid()}"
-    try:
-        remote_shell(host, f"mkdir -p {shlex.quote(parent)}")
-        subprocess.run(
-            ["scp", "-q", tmp, f"{host}:{remote_tmp}"],
-            check=True, capture_output=True,
-        )
-        remote_shell(host, f"mv {shlex.quote(remote_tmp)} {shlex.quote(path)}")
-    finally:
-        pathlib.Path(tmp).unlink(missing_ok=True)
+    """Upload through one SSH stream and atomically rename it.
+
+    Assignments are small JSON messages.  Using one SSH connection instead of
+    ``mkdir`` + ``scp`` + ``mv`` cuts three round trips down to one, which is
+    material when a large pool refills hundreds of workers at once.
+    """
+    command = r'''import json,os,pathlib,sys,uuid
+path=pathlib.Path(sys.argv[1]); value=json.load(sys.stdin); path.parent.mkdir(parents=True,exist_ok=True)
+tmp=path.with_name(path.name+'.tmp-'+uuid.uuid4().hex)
+with tmp.open('x') as f:
+ json.dump(value,f,indent=2); f.flush(); os.fsync(f.fileno())
+os.replace(tmp,path)'''
+    payload = json.dumps(value, indent=2)
+    run_ssh(host, ["python3", "-c", command, path], input_text=payload, timeout=30)
 
 
-def collect_remote(node: dict) -> dict:
-    """Read all slot heartbeats/results in one SSH call per node."""
+def collect_remote(node: dict, pending_results: dict[str, list[str]] | None = None) -> dict:
+    """Read heartbeats, queued assignments, and expected results per node."""
     script = r'''
-import json, pathlib
+import json, pathlib, sys
 root=pathlib.Path(%r)
-out={'reachable':True,'slots':[],'results':[]}
+requested=json.loads(sys.argv[1])
+out={'reachable':True,'slots':[],'results':[],'assignment_ids':[]}
 for p in sorted(root.glob('slots/gpu*-w*/status.json')):
     try:
         out['slots'].append(json.loads(p.read_text()))
     except Exception as e:
         out['slots'].append({'state':'read_error','error':repr(e),'path':str(p)})
-for p in sorted(root.glob('slots/gpu*-w*/results/*.json')):
+for slot_rel,attempt_ids in requested.items():
+  for aid in attempt_ids:
+    p=root/slot_rel/'results'/(aid+'.json')
+    if not p.exists(): continue
     try:
         out['results'].append(json.loads(p.read_text()))
     except Exception as e:
         out['results'].append({'status':'read_error','error':repr(e),'path':str(p)})
+for pattern,prefix in (('assign-*.json','assign-'),('active-assign-*.json','active-assign-')):
+ for p in root.glob('slots/gpu*-w*/mailbox/'+pattern):
+  out['assignment_ids'].append(p.name[len(prefix):-5])
 print(json.dumps(out))
 ''' % node["root"]
     try:
-        p = run_ssh(node["host"], ["python3", "-"], input_text=script, timeout=35)
+        requested_json = json.dumps(pending_results or {})
+        p = run_ssh(node["host"], ["python3", "-c", script, requested_json], timeout=35)
         return json.loads(p.stdout)
     except Exception as exc:
         return {"reachable": False, "error": repr(exc), "slots": [], "results": []}
@@ -204,6 +221,7 @@ class DynamicScheduler:
         self.last_snapshot = {}
         self._staged_hosts: set[str] = set()
         self._slot_launch_attempts: dict[str, int] = {}
+        self._last_launch_check = 0.0
 
     def stage_code(self) -> None:
         """Prepare isolated deployment/export, then stage daemon code on each node."""
@@ -267,32 +285,70 @@ class DynamicScheduler:
         """Stage code and start any configured GPU slot that is currently idle."""
         self.stage_code()
         self.launch_idle_slots()
+        self._last_launch_check = time.monotonic()
 
     def unit_name(self, slot: Slot) -> str:
         safe = slot.node["host"].replace("_", "-").replace(".", "-")
         return f"lingbot-official-dynamic-{self.campaign_id}-{safe}-g{slot.gpu}-w{slot.worker_index}"
 
     def launch_idle_slots(self) -> None:
-        """Start missing daemons when their configured physical GPU becomes idle."""
-        for node in self.config["nodes"]:
+        """Start missing daemons after one batched, per-node resource probe."""
+        probe_script = r'''import concurrent.futures,json,subprocess,sys
+d=json.load(sys.stdin)
+host=subprocess.run(['hostname'],capture_output=True,text=True,check=True).stdout.strip()
+p=subprocess.run(['nvidia-smi','--query-gpu=index,memory.used,utilization.gpu','--format=csv,noheader,nounits'],capture_output=True,text=True,timeout=8,check=True)
+usage={}
+for line in p.stdout.splitlines():
+ f=[x.strip() for x in line.split(',')]
+ if len(f)!=3: continue
+ try: i,m,u=map(int,f)
+ except ValueError: continue
+ usage[str(i)]=[m,u]
+def unit_state(item):
+ sid,unit=item
+ try:
+  q=subprocess.run(['systemctl','--user','is-active',unit],capture_output=True,text=True,timeout=5)
+  return sid,q.stdout.strip() or 'inactive'
+ except Exception as e: return sid,'unknown:'+repr(e)
+with concurrent.futures.ThreadPoolExecutor(max_workers=max(1,len(d['units']))) as pool:
+ units=dict(pool.map(unit_state,d['units'].items()))
+print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
+
+        def inspect_node(node: dict) -> tuple[dict, dict | None, str | None]:
             host = node["host"]
             if host not in self._staged_hosts:
-                continue
+                return node, None, "host not staged"
+            slots = [s for s in self.slots if s.node is node]
+            payload = json.dumps({"units": {
+                s.slot_id: self.unit_name(s) for s in slots
+            }})
             try:
-                observed = remote_shell(host, "hostname").strip()
-                if node.get("hostname") and observed != node["hostname"]:
-                    raise RuntimeError(f"{host} hostname mismatch: {observed} != {node['hostname']}")
-                usage = parse_gpu_usage(host)
+                p = run_ssh(host, ["python3", "-c", probe_script], input_text=payload, timeout=25)
+                return node, json.loads(p.stdout), None
             except Exception as exc:
-                print(f"skip launch on {host}: {exc!r}", flush=True)
+                return node, None, repr(exc)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(self.config["nodes"]))) as pool:
+            inspections = list(pool.map(inspect_node, self.config["nodes"]))
+
+        for node, data, error in inspections:
+            host = node["host"]
+            if error:
+                if error != "host not staged":
+                    print(f"skip launch on {host}: {error}", flush=True)
                 continue
+            observed = data.get("hostname")
+            if node.get("hostname") and observed != node["hostname"]:
+                print(f"skip launch on {host}: hostname mismatch {observed} != {node['hostname']}", flush=True)
+                continue
+            usage = {int(k): tuple(v) for k, v in data.get("usage", {}).items()}
             remote_slots = self.last_snapshot.get(host, {}).get("slots", [])
             by_id = {s.get("slot_id"): s for s in remote_slots}
             for slot in [s for s in self.slots if s.node is node]:
                 status = by_id.get(slot.slot_id)
                 unit = self.unit_name(slot)
                 try:
-                    active = remote_shell(host, f"systemctl --user is-active {shlex.quote(unit)} || true").strip()
+                    active = data.get("units", {}).get(slot.slot_id, "unknown")
                     if active in ("active", "activating", "reloading"):
                         continue
                     if (status and status.get("state") in ("failed", "stopped")
@@ -351,9 +407,22 @@ class DynamicScheduler:
                 continue
 
     def poll_once(self) -> dict:
-        self.launch_idle_slots()
+        now = time.monotonic()
+        launch_check_seconds = max(1.0, float(self.config.get("launch_check_seconds", 15)))
+        if now - self._last_launch_check >= launch_check_seconds:
+            self.launch_idle_slots()
+            self._last_launch_check = now
+        result_requests: dict[str, dict[str, list[str]]] = {}
+        for slot in self.slots:
+            attempts = self.ledger.attempts_for_slot(slot.slot_id)
+            if attempts:
+                slot_rel = f"slots/gpu{slot.gpu}-w{slot.worker_index}"
+                result_requests.setdefault(slot.node["host"], {})[slot_rel] = [
+                    a["attempt_id"] for a in attempts
+                ]
+
         def get(node):
-            return node, collect_remote(node)
+            return node, collect_remote(node, result_requests.get(node["host"], {}))
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(self.config["nodes"]))) as pool:
             # ``node`` is a dict and cannot be used as a dictionary key. Keep
@@ -383,12 +452,29 @@ class DynamicScheduler:
                             tried_seeds=result.get("tried_seeds", result.get("seeds", [])),
                             status="failed", error=f"daemon state={s.get('state')}; {s.get('error', '')}",
                         )
+                elif (s.get("state") in ("running", "idle") and s.get("server_ready")
+                      and 0 <= time.time() - float(s.get("heartbeat", 0)) < 20):
+                    # Recover an attempt lost between the durable SQLite claim
+                    # and its remote mailbox/active record. This also makes a
+                    # coordinator restart safe without disturbing live workers.
+                    live_ids = set(data.get("assignment_ids", []))
+                    live_ids.update(a.get("attempt_id") for a in s.get("active", []))
+                    for attempt in self.ledger.attempts_for_slot(sid):
+                        if attempt["attempt_id"] in live_ids:
+                            continue
+                        slot = self._slot_by_id.get(sid)
+                        result = self._inspect_attempt(slot, attempt) if slot else {}
+                        self.ledger.finish(
+                            attempt["attempt_id"], int(result.get("valid", 0)), result.get("seeds", []),
+                            outcomes=result.get("episodes", []),
+                            tried_seeds=result.get("tried_seeds", result.get("seeds", [])),
+                            status="failed", error="attempt missing from fresh remote daemon state",
+                        )
 
         self.assign_idle()
         snapshot = self.ledger.status()
         snapshot["remote"] = self.last_snapshot
-        pathlib.Path(self.config["state_file"]).parent.mkdir(parents=True, exist_ok=True)
-        pathlib.Path(self.config["state_file"]).write_text(json.dumps(snapshot, indent=2, default=str))
+        atomic_local_json(pathlib.Path(self.config["state_file"]), snapshot)
         report_path = self.config.get("report_file")
         if report_path:
             jobs = []
@@ -410,11 +496,11 @@ class DynamicScheduler:
                 "jobs_total": len(snapshot["jobs"]), "jobs": jobs,
             }
             path = pathlib.Path(report_path)
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(report, indent=2))
+            atomic_local_json(path, report)
         return snapshot
 
     def assign_idle(self) -> None:
+        pending_uploads: list[tuple[Slot, str, dict]] = []
         for slot in self.slots:
             data = self.last_snapshot.get(slot.node["host"], {})
             status = next((x for x in data.get("slots", []) if x.get("slot_id") == slot.slot_id), None)
@@ -427,12 +513,27 @@ class DynamicScheduler:
                 if assignment is None:
                     break
                 path = f"{slot.root}/mailbox/assign-{assignment['attempt_id']}.json"
-                try:
-                    write_remote_json(slot.node["host"], path, assignment)
-                except Exception as exc:
-                    self.ledger.abandon(assignment["attempt_id"], f"assignment upload failed: {exc!r}")
-                    break
+                pending_uploads.append((slot, path, assignment))
                 active += 1
+
+        def upload(item: tuple[Slot, str, dict]) -> tuple[Slot, dict, Exception | None]:
+            slot, path, assignment = item
+            try:
+                write_remote_json(slot.node["host"], path, assignment)
+                return slot, assignment, None
+            except Exception as exc:
+                return slot, assignment, exc
+
+        if pending_uploads:
+            concurrency = max(1, int(self.config.get("assignment_concurrency", 32)))
+            with concurrent.futures.ThreadPoolExecutor(
+                max_workers=min(concurrency, len(pending_uploads))
+            ) as pool:
+                for slot, assignment, error in pool.map(upload, pending_uploads):
+                    if error is not None:
+                        self.ledger.abandon(
+                            assignment["attempt_id"], f"assignment upload failed: {error!r}"
+                        )
 
     def run(self, *, once: bool = False) -> None:
         while True:
@@ -453,7 +554,7 @@ class DynamicScheduler:
                 return
             if once:
                 return
-            time.sleep(float(self.config.get("poll_seconds", 15)))
+            time.sleep(float(self.config.get("poll_seconds", 2)))
 
     def _inspect_attempt(self, slot: Slot, attempt: dict) -> dict:
         """Recover completed episodes when a remote daemon dies mid-attempt."""

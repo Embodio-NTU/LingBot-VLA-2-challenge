@@ -15,6 +15,9 @@ The scheduler has three layers:
 3. dynamic_scheduler.py polls all nodes in parallel. Any slot with capacity
    claims the largest remaining job. Finished attempts are merged by seed;
    failed attempts are isolated and requeued with a disjoint candidate range.
+   Result polling is short (one second by default), while expensive idle-GPU
+   launch checks run less often. Assignment uploads are concurrent, so a
+   completed worker can be refilled without waiting for every other slot.
 
 A job is split into chunks. The default chunk_size is 10 valid episodes and
 seed_window is 256 candidate seeds. Each attempt gets a disjoint
@@ -32,7 +35,9 @@ exist on the selected host (including the exported model and RoboTwin install).
   "campaign_id": "control16000-dynamic",
   "ledger": "Results/evaluation/dynamic-16000/ledger.sqlite",
   "state_file": "Results/evaluation/dynamic-16000/state.json",
-  "poll_seconds": 15,
+  "poll_seconds": 1,
+  "launch_check_seconds": 15,
+  "assignment_concurrency": 32,
   "nodes": [
     {
       "host": "pub-8",

@@ -1,12 +1,15 @@
 import tempfile
 import concurrent.futures
 import json
+import subprocess
 import unittest
 from types import SimpleNamespace
 from unittest import mock
 from pathlib import Path
 
-from Evaluation.OfficialRoboTwin.dynamic_scheduler import DynamicScheduler
+from Evaluation.OfficialRoboTwin.dynamic_scheduler import (
+    DynamicScheduler, collect_remote, write_remote_json,
+)
 from Evaluation.OfficialRoboTwin.dynamic_daemon import (
     atomic_json, estimate_worker_capacity, pending_launch_count, resolve_worker_cap,
 )
@@ -35,6 +38,32 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(pending_launch_count(2, 2, 1), 0)
         self.assertEqual(pending_launch_count(1, 3, 4), 0)
 
+    def test_remote_json_stream_and_result_filter_are_atomic_and_narrow(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            slot = root / "slots" / "gpu1-w0"
+            (slot / "results").mkdir(parents=True)
+            (slot / "mailbox").mkdir(parents=True)
+            (slot / "status.json").write_text(json.dumps({"slot_id": "h:gpu1:w0", "state": "running"}))
+            (slot / "results" / "a.json").write_text(json.dumps({"attempt_id": "a", "status": "done"}))
+            (slot / "results" / "stale.json").write_text(json.dumps({"attempt_id": "stale"}))
+            (slot / "mailbox" / "assign-b.json").write_text("{}")
+
+            def local_ssh(host, args, *, input_text=None, timeout=30):
+                completed = subprocess.run(
+                    ["python3", *args[1:]], input=input_text, text=True,
+                    capture_output=True, check=True,
+                )
+                return subprocess.CompletedProcess(args, 0, completed.stdout, completed.stderr)
+
+            with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.run_ssh", side_effect=local_ssh):
+                data = collect_remote({"host": "local", "root": str(root)}, {"slots/gpu1-w0": ["a"]})
+                write_remote_json("local", str(slot / "mailbox" / "assign-x.json"), {"x": 1})
+
+            self.assertEqual([r["attempt_id"] for r in data["results"]], ["a"])
+            self.assertEqual(data["assignment_ids"], ["b"])
+            self.assertEqual(json.loads((slot / "mailbox" / "assign-x.json").read_text()), {"x": 1})
+
     def test_campaign_generator_defaults_to_memory_auto_worker_count(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -54,6 +83,9 @@ class SchedulerTests(unittest.TestCase):
             self.assertEqual(gpu["auto_worker_cap"], 5)
             self.assertEqual(gpu["memory_per_worker_mb"], 7000)
             self.assertEqual(gpu["memory_reserve_mb"], 8192)
+            self.assertEqual(configs["C-16250"]["poll_seconds"], 1)
+            self.assertEqual(configs["C-16250"]["launch_check_seconds"], 15)
+            self.assertEqual(configs["C-16250"]["assignment_concurrency"], 32)
 
     def test_campaigns_isolate_remote_roots_and_units(self):
         with tempfile.TemporaryDirectory() as td:
@@ -142,12 +174,22 @@ class SchedulerTests(unittest.TestCase):
 
             def remote(host, command, timeout=30):
                 commands.append(command)
-                if "is-active" in command:
-                    return "failed\n"
                 return ""
+
+            def ssh(host, args, *, input_text=None, timeout=30):
+                if args[0] == "python3" and args[1] == "-c":
+                    return subprocess.CompletedProcess(
+                        args, 0,
+                        stdout=json.dumps({
+                            "hostname": "node-a", "usage": {"1": [0, 0]},
+                            "units": {"node-a:gpu1:w0": "failed"},
+                        }), stderr="",
+                    )
+                return subprocess.CompletedProcess(args, 0, stdout="", stderr="")
 
             try:
                 with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.remote_shell", side_effect=remote), \
+                     mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.run_ssh", side_effect=ssh), \
                      mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.parse_gpu_usage",
                                 return_value={1: (0, 0)}), \
                      mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json"):
