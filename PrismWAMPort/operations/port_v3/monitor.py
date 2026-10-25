@@ -68,6 +68,15 @@ def latest_attempt():
     paths = list(ROOT.glob('attempt_*/launch.json'))
     return max(paths, key=lambda p: p.stat().st_mtime).parent if paths else None
 
+def progress_timeout(attempt, rows):
+    """Allow slower elastic world sizes; the trainer watchdog remains authoritative."""
+    launch = read_json(attempt / 'launch.json', {}) if attempt else {}
+    world = max(1, len(launch.get('gpus', [])))
+    if not rows:
+        return 3600.
+    expected = max(r['seconds'] * r.get('world', world) / world for r in rows)
+    return max(900., min(3600., 3 * expected))
+
 def owned_service_processes(name):
     result = []
     for p in Path('/proc').iterdir():
@@ -115,10 +124,11 @@ def self_health(reason):
         errors.append('Missing or duplicate run supervisor')
     if result['last_completed_routine'] and time.time() > result['next_routine_due'] + 120:
         errors.append('Routine status is stale')
-    if phase.get('phase') == 'training' and time.time() - phase.get('time', time.time()) > 900:
+    timeout = progress_timeout(attempt, updates)
+    if phase.get('phase') == 'training' and time.time() - phase.get('time', time.time()) > timeout:
         errors.append('Training progress is stale')
     result.update(reason=reason, monitors=monitors, supervisors=supervisors,
-        optimizer_step=step, phase=phase,
+        optimizer_step=step, phase=phase, progress_timeout_seconds=timeout,
         last_upload_success={k: success[k] for k in ('completed_time', 'step', 'destination') if k in success},
         last_upload_failure=read_json(MON / 'last_upload_failure.json'), upload_blocked=read_json(MON/'upload_blocked.json'), errors=errors)
     atomic_json(MON / 'self_health.json', result)
@@ -230,8 +240,9 @@ def routine():
         errors.append('Foreign GPU clients detected; existing supervisor owns yielding/protected phases')
     if latest and (last_step - latest['step'] > 25 or latest['step'] % 5):
         errors.append('Checkpoint cadence/progress mismatch')
-    if phase.get('phase') == 'training' and time.time() - phase.get('time', time.time()) > 900:
-        errors.append('No training phase/update progress for over 15 minutes')
+    timeout = progress_timeout(attempt, rows)
+    if phase.get('phase') == 'training' and time.time() - phase.get('time', time.time()) > timeout:
+        errors.append('No training phase/update progress beyond measured elastic allowance')
     if any(not math.isfinite(r[k]) for r in rows for k in ('local_loss_sum', 'grad_norm', 'seconds')):
         errors.append('Nonfinite update statistics')
     if (MON/'upload_blocked.json').exists():errors.append('Drive upload blocked: storageQuotaExceeded; local checkpoints preserved')
@@ -241,7 +252,7 @@ def routine():
     result = dict(time=time.time(), run_id=RUN_ID, phase=phase, attempt=attempt.name if attempt else None,
         last_optimizer_step=last_step, latest_checkpoint=latest, checkpoints=checkpoints,
         invalid_checkpoints=invalid, unexpected_retention=extra, gpu=gpu_rows, disk_free=usage.free,
-        rank_updates=rows, errors=errors, routine_period_seconds=PERIOD,
+        rank_updates=rows, errors=errors, routine_period_seconds=PERIOD, progress_timeout_seconds=timeout,
         drive_destination=REMOTE, drive_parent_id=DRIVE_PARENT,
         verified_uploads=[p.name for p in sorted(MON.glob('upload_*.verified.json'))])
     atomic_json(MON / 'latest_status.json', result)
