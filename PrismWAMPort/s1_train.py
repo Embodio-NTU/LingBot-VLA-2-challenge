@@ -9,7 +9,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import torch
 import torch.distributed as dist
 from s1_logic import S1Config,SampleStream,generator,sha256,capture_rng,restore_rng
-from s1_port import TOPOLOGY_V1
+from s1_port import TOPOLOGY_V1,TOPOLOGY_V3
 from s1_optim import MasterOptimizer,checked_trainables,frozen_digest,save_checkpoint,load_checkpoint
 from s1_data import CleanWindows
 from s1_runtime import S1Runtime
@@ -49,6 +49,13 @@ def main():
     if world!=4 or config.microbatch not in (1,4,8) or world*config.microbatch*config.accumulation not in (64,1024):
         raise ValueError('Require four ranks, validated microbatch1/4/8, and explicit global64 or1024')
     if a.mode=='pilot' and a.updates!=3:raise ValueError('Pilot has exactly three diagnostic updates including replay')
+    # This harness is the four-A100 pilot. Adding the prefix to the optimizer costs
+    # FP32 masters, their gradients and two Adam moments over 4.47e9 parameters --
+    # about 152GiB per rank on top of the 71.4GiB microbatch-1 peak, which no 80GiB
+    # card can hold. The residual half of segment_residual_v3 (prefix_trainable
+    # false) runs here exactly as v2 does; the unfreeze belongs to the elastic
+    # worker on 288GiB parts.
+    if config.prefix_trainable:raise ValueError('Finetuning the LingBot prefix requires s1_elastic_train.py on >=288GiB devices')
     torch.manual_seed(config.seed)
     out=Path(a.out)
     if rank==0:out.mkdir(exist_ok=False,parents=True)
@@ -158,7 +165,9 @@ def main():
         batches.close()
         before={n:p.detach().clone() for n,p in named.items()}
         optstart=stamp();stats=optim.step();done=stamp()
-        families=('projection','theta','vlm_k','vlm_v') if runtime.adapter.topology==TOPOLOGY_V1 else ('projection','gate')
+        families=(('projection','theta','vlm_k','vlm_v') if runtime.adapter.topology==TOPOLOGY_V1
+                  else ('projection','gate','residual') if runtime.adapter.topology==TOPOLOGY_V3
+                  else ('projection','gate'))
         changed={family:sum(int((p!=before[n]).sum()) for n,p in named.items() if family in n) for family in families}
         del before
         row={'label':label,'update':optim.update-1,'warmup':optim.update==1,'total_s':done-start,'components_s':totals,

@@ -17,9 +17,27 @@ import uuid
 import xml.etree.ElementTree as ET
 from contextlib import contextmanager
 
-from s1_elastic import CheckpointStore, atomic_json, SPLIT_FORMAT
+from s1_elastic import CheckpointStore, atomic_json, SPLIT_FORMAT, SPLIT_V3_FORMAT
 
 PROTECTED = {'checkpoint', 'evaluation'}
+# Not every CPython build has these: they are gated on HAVE_PIDFD_OPEN at compile
+# time, and conda builds targeting an old glibc omit them even on a 5.15 kernel
+# (the local CPU test environment is one). See require_pidfd.
+PIDFD = hasattr(os, 'pidfd_open') and hasattr(signal, 'pidfd_send_signal')
+
+
+def require_pidfd():
+    """Refuse to supervise at all rather than degrade to `os.kill`.
+
+    `signal_owned` re-verifies ownership while already holding the pidfd, which
+    is what makes signalling a recycled PID impossible. On a shared GPU node a
+    recycled PID can belong to another user's job, so an `os.kill` fallback would
+    silently reintroduce exactly that race. Checked at startup so an interpreter
+    without pidfds is a refusal to launch, not an AttributeError during the
+    teardown of a run that is already in trouble.
+    """
+    if not PIDFD:
+        raise RuntimeError('This interpreter has no pidfd support; supervision would not be PID-reuse safe')
 
 
 @contextmanager
@@ -82,6 +100,7 @@ def recover_session(token):
 
 
 def signal_owned(token, session, sig):
+    require_pidfd()
     signalled = []
     for pid in owned_processes(token, session):
         try:
@@ -234,14 +253,15 @@ def main():
     parser.add_argument('--smoke', action='store_true', help='Bounded tiny synthetic model; not scientific S1 training')
     parser.add_argument('--model-probe', action='store_true', help='Actual v2 architecture/gradient probe; zero optimizer updates')
     a = parser.parse_args()
+    require_pidfd()
     if not 1 <= a.max_gpus <= 8 or a.updates < 5 or a.updates % 5 or a.max_seconds <= 0:
         parser.error('Require 1..8 GPUs, stopping update multiple of 5, and positive time budget')
     if a.poll_seconds <= 0 or a.debounce_seconds < 0 or a.phase_timeout <= 0 or a.validate_every < 1 or a.max_restarts < 0:
         parser.error('Invalid timing/cadence/restart limit')
     if a.smoke and a.model_probe:
         parser.error('Choose synthetic smoke or actual model probe')
-    if a.model_probe and (a.purpose != 'validation' or a.max_gpus != 1 or a.resume or a.init_from):
-        parser.error('Zero-update probe requires one validation GPU, fresh output and no warm start')
+    if a.model_probe and (a.purpose != 'validation' or a.max_gpus != 1 or a.resume):
+        parser.error('Model probe requires one validation GPU and fresh output')
     if a.max_gpus > (4 if a.purpose == 'validation' else 8):
         parser.error('GPU allocation exceeds explicit validation/formal ceiling')
     policy = None
@@ -251,12 +271,13 @@ def main():
         from s1_port_policy import make_policy
         policy = make_policy(a.config, a.manifest, a.prefix_export, a.calibration_receipt,
                              a.purpose, a.max_gpus, a.updates)
-    store = CheckpointStore(a.out, create=not a.resume,
-                            checkpoint_format=SPLIT_FORMAT if policy else 's1_elastic_v1')
+    checkpoint_format = (SPLIT_V3_FORMAT if policy and policy.get('topology')=='segment_residual_v3'
+                         else SPLIT_FORMAT if policy else 's1_elastic_v1')
+    store = CheckpointStore(a.out, create=not a.resume,checkpoint_format=checkpoint_format)
     root = store.root
     if policy:
         if a.resume:
-            if store.format != SPLIT_FORMAT or read_json(root/'run_policy.json') != policy:
+            if store.format != checkpoint_format or read_json(root/'run_policy.json') != policy:
                 raise ValueError('Source/calibration/run policy changed on resume')
         else:
             atomic_json(root/'run_policy.json', policy)
@@ -321,7 +342,8 @@ def main():
             env = dict(os.environ, CUDA_VISIBLE_DEVICES=','.join(selected), S1_ATTEMPT_TOKEN=token,
                        CUBLAS_WORKSPACE_CONFIG=':4096:8', OMP_NUM_THREADS='4', TOKENIZERS_PARALLELISM='false',
                        TORCH_NCCL_ASYNC_ERROR_HANDLING='1', SPT_NOENV='1')
-            entry = 's1_port_probe.py' if a.model_probe else 's1_elastic_train.py'
+            entry = ('s1_port_v3_probe.py' if policy and policy.get('topology')=='segment_residual_v3'
+                     else 's1_port_probe.py') if a.model_probe else 's1_elastic_train.py'
             command = [sys.executable, '-m', 'torch.distributed.run', '--standalone', '--max-restarts=0',
                        '--nproc-per-node=' + str(len(selected)), str(Path(__file__).with_name(entry)),
                        '--root', a.root, '--manifest', a.manifest, '--prefix-export', a.prefix_export,
@@ -393,6 +415,8 @@ def main():
                 request_stop(attempt, 'worker-exited', failed=True)
                 terminate_attempt(attempt, record)
             child.wait(timeout=20)
+            if child.returncode==0 and reason=='worker-failure':
+                reason='completed'
             atomic_json(attempt / 'exit.json', {'returncode': child.returncode, 'reason': reason})
             event(root, 'worker_exit', returncode=child.returncode)
         except BaseException:

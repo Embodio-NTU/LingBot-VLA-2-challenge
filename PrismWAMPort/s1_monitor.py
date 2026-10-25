@@ -13,13 +13,62 @@ def validation_indices(dataset):
     return [i for i, item in enumerate(dataset.index) if item in wanted]
 
 
+def swapped_instructions(dataset):
+    """task -> the NEXT task's instruction, in sorted task order.
+
+    Built from the full split's records rather than from the rank's slice of the
+    validation indices, so the pairing is identical at every world size. Under an
+    elastic supervisor the world changes mid-run; a pairing that depended on it
+    would make the metric below incomparable across exactly the restarts it is
+    meant to be read through.
+    """
+    tasks = sorted({r['task']: r['instruction'] for r in dataset.records}.items())
+    if len(tasks) < 2:
+        return {}
+    return {task: tasks[(i + 1) % len(tasks)][1] for i, (task, _) in enumerate(tasks)}
+
+
+@torch.no_grad()
+def instruction_probe(runtime, sample, swaps, encoded, parts):
+    """Re-run ONLY the VLM prefix on another task's instruction.
+
+    This is the tripwire for the failure mode `segment_residual_v3` introduces.
+    With the 4.47e9-parameter prefix trainable, the cheapest way to satisfy the
+    frozen-Star action anchor is for the VLM to make its 286-token payload behave
+    like the CLIP features Star was built on -- which means discarding exactly the
+    language grounding the port was opened for, while every loss in the objective
+    keeps improving. A collapse is silent in `star_action_deviation_mean` and in
+    `paired_vlm_loss_deltas`; it is not silent here.
+
+    Everything except the prefix is held fixed: the same noise, the same
+    timesteps, and in particular Star's OWN frozen T5 context still carries the
+    TRUE instruction. So the delta is attributable to the VLM payload's language
+    content alone, and is not a restatement of the already-known `t5_empty`
+    sensitivity (5.38x seed jitter in the step100 ablation).
+
+    A healthy run has a clearly positive `action_loss_delta`; a value decaying
+    toward zero while the action loss improves is the anchor winning.
+    """
+    probe = dict(sample)
+    probe['instruction'] = swaps[sample['identity'][0]]
+    hidden, mask, _ = runtime.prefix(**runtime.prefix_inputs(probe))
+    loss, swapped = runtime.loss((hidden, mask, *encoded[2:]), report_anchor=True)
+    if not torch.isfinite(loss):
+        raise RuntimeError('Nonfinite swapped-instruction held-out loss')
+    return dict(identity=sample['identity'],
+                depth_loss_delta=float(swapped[0].detach() - parts[0].detach()),
+                action_loss_delta=float(swapped[1].detach() - parts[1].detach()),
+                star_action_deviation_delta=float(swapped[3].detach() - parts[3].detach()))
+
+
 @torch.no_grad()
 def evaluate(runtime, dataset, config, indices=None):
     indices = validation_indices(dataset) if indices is None else indices
     rng = capture_rng()
     adapter = runtime.adapter
     gates = adapter.gate_state()
-    rows = []
+    swaps = swapped_instructions(dataset)
+    rows, language = [], []
     try:
         for index in indices:
             for clip_drop in (False, True):
@@ -36,6 +85,8 @@ def evaluate(runtime, dataset, config, indices=None):
                     rows.append(dict(identity=sample['identity'], clip_dropped=clip_drop, vlm_on=vlm_on,
                         losses=[float(x.detach()) for x in parts[:2]],
                         star_deviation=[float(x.detach()) for x in parts[2:]]))
+                    if vlm_on and not clip_drop and sample['identity'][0] in swaps:
+                        language.append(instruction_probe(runtime, sample, swaps, encoded, parts))
                     del sample, encoded, loss, parts
     finally:
         adapter.apply_gate_state(gates)
@@ -65,4 +116,12 @@ def evaluate(runtime, dataset, config, indices=None):
         gate_effective_min_max=[min(effective),max(effective)],
         star_action_deviation_mean=mean([r['star_deviation'][1] for r in deployed]),
         star_depth_deviation_mean=mean([r['star_deviation'][0] for r in deployed]),
+        # Language-grounding tripwire; see instruction_probe. Reported as None
+        # rather than 0.0 when no probe ran, so "not measured" never reads as
+        # "measured and collapsed".
+        swapped_instruction_cases=language,
+        swapped_instruction_windows=len(language),
+        swapped_instruction_action_loss_delta=mean([r['action_loss_delta'] for r in language]) if language else None,
+        swapped_instruction_depth_loss_delta=mean([r['depth_loss_delta'] for r in language]) if language else None,
+        swapped_instruction_action_deviation_delta=mean([r['star_action_deviation_delta'] for r in language]) if language else None,
         scientific_auto_stop=False, note='Fixed one-window-per-task diagnostic, not rollout success or geometric calibration')

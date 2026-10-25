@@ -18,6 +18,7 @@ import torch.distributed as dist
 from s1_logic import capture_rng, generator, restore_rng, seed_for, sha256
 from s1_optim import MasterOptimizer
 from s1_split import FORMAT as SPLIT_FORMAT, STATE_FILES
+from s1_split_v3 import FORMAT as SPLIT_V3_FORMAT
 
 GLOBAL_BATCH = 1024
 FORMAT = 's1_elastic_v1'
@@ -159,13 +160,13 @@ class CheckpointStore:
         self.root = Path(root)
         if create:
             self.root.mkdir(parents=True, exist_ok=False)
-            if checkpoint_format not in (FORMAT, SPLIT_FORMAT):
+            if checkpoint_format not in (FORMAT, SPLIT_FORMAT, SPLIT_V3_FORMAT):
                 raise ValueError('Unsupported checkpoint format')
             atomic_json(self.root / 'owner.json', {'format': checkpoint_format, 'run_id': uuid.uuid4().hex})
         if self.root.is_symlink():
             raise ValueError('Run root must not be a symlink')
         self.owner = json.loads((self.root / 'owner.json').read_text())
-        if self.owner['format'] not in (FORMAT, SPLIT_FORMAT):
+        if self.owner['format'] not in (FORMAT, SPLIT_FORMAT, SPLIT_V3_FORMAT):
             raise ValueError('Unowned run directory')
         self.format = self.owner['format']
         self.run_id = self.owner['run_id']
@@ -197,21 +198,33 @@ class CheckpointStore:
             os.fsync(f.fileno())
 
     def write_state(self, pending, state):
-        if self.format == SPLIT_FORMAT:
+        if self.format == SPLIT_V3_FORMAT:
+            from s1_split_v3 import write_state
+            write_state(self.write, pending, state)
+        elif self.format == SPLIT_FORMAT:
             from s1_split import write_state
             write_state(self.write, pending, state)
         else:
             self.write(pending, 'state.pt', state)
 
     def read_state(self, path):
+        if self.format == SPLIT_V3_FORMAT:
+            from s1_split_v3 import read_state
+            return read_state(path, self.verify(path))
         from s1_split import read_state
         return read_state(path, self.verify(path))
+
+    def state_files(self, path):
+        if self.format == SPLIT_V3_FORMAT:
+            from s1_split_v3 import required_files
+            return required_files(path)
+        return list(STATE_FILES if self.format == SPLIT_FORMAT else ('state.pt',))
 
     def commit(self, pending):
         owner = json.loads((pending / 'owner.json').read_text())
         if owner['run_id'] != self.run_id:
             raise ValueError('Foreign pending checkpoint')
-        required = list(STATE_FILES if self.format == SPLIT_FORMAT else ('state.pt',)) + [f'rng_{r}.pt' for r in range(owner['world'])]
+        required = self.state_files(pending) + [f'rng_{r}.pt' for r in range(owner['world'])]
         files = {name: {'bytes': (pending / name).stat().st_size,
                         'sha256': sha256(pending / name)} for name in required}
         manifest = dict(owner, base_sha256=sha256(self.root / 'base.json'), files=files)
@@ -243,7 +256,7 @@ class CheckpointStore:
                 marker['manifest_sha256'] != sha256(path / 'manifest.json') or
                 manifest['base_sha256'] != sha256(self.root / 'base.json')):
             raise ValueError('Checkpoint manifest identity/hash mismatch')
-        expected = {* (STATE_FILES if self.format == SPLIT_FORMAT else ('state.pt',)),
+        expected = {*self.state_files(path),
                     *(f'rng_{r}.pt' for r in range(manifest['world']))}
         if set(manifest['files']) != expected:
             raise ValueError('Incomplete checkpoint file inventory')

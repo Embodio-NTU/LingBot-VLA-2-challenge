@@ -6,7 +6,7 @@ No float subtraction, quantization or cumulative delta chain is used.
 """
 from pathlib import Path
 import torch
-from s1_port import TOPOLOGY_V2, scheduled_gain, trainable_names
+from s1_port import TOPOLOGY_V2, TOPOLOGY_V3, scheduled_gain, trainable_names
 
 FORMAT = 'port_v2_split_resume_v1'
 STATE_FILES = ('adapter.pt', 'optimizer.pt', 'runtime.pt')
@@ -31,13 +31,32 @@ def initialize_projection_masters(optim, projection):
 
 
 def inference_state(config, step):
-    if config.get('topology') != TOPOLOGY_V2:
-        raise ValueError('Split checkpoints require convex_replace_v2')
-    return {'topology': TOPOLOGY_V2, 'schedule_update': step,
+    if config.get('topology') not in (TOPOLOGY_V2, TOPOLOGY_V3):
+        raise ValueError('Split checkpoints require v2/v3 topology')
+    result = {'topology': config['topology'], 'schedule_update': step,
             'gain': scheduled_gain(step, config.get('gate_start_updates', 0),
-                                   config['gate_ramp_updates'], config['gate_target']),
+                                   config.get('gate_ramp_updates',1), config['gate_target'], initial=config.get('gate_initial',0.)),
             'gate_offset': config['gate_offset'],
             'gain_semantics': 'checkpoint_boundary_next_update'}
+    if config['topology']==TOPOLOGY_V3:
+        from s1_logic import S1Config
+        c=S1Config(**config)
+        result['anchor_action_scale']=c.anchor_action_for_update(min(step,c.total_updates-1))
+        result['segment_rank']=config['segment_rank']
+    return result
+
+
+def initialize_regrafted_masters(optim, tensors):
+    """Copy exact FP32 carried weights after master creation; never a BF16 round trip."""
+    expected=trainable_names(TOPOLOGY_V2) if optim.config.topology==TOPOLOGY_V3 else {'projection.weight','projection.bias'}
+    if optim.update or optim.microstep or optim.optimizer.state or set(tensors)!=expected:
+        raise ValueError('Invalid fresh initialization or carried parameter set')
+    with torch.no_grad():
+        for name,value in tensors.items():
+            master=optim.master[name]
+            if value.dtype!=torch.float32 or value.shape!=master.shape or not bool(torch.isfinite(value).all()):
+                raise ValueError('Invalid regrafted master: '+name)
+            master.copy_(value);optim.named[name].copy_(master)
 
 
 def validate_state(state, expected_step=None):

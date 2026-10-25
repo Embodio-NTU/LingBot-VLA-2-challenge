@@ -28,9 +28,9 @@ def inventory(source):
     return result
 
 
-def upload_directory(source, destination, marker, call):
+def upload_directory(source, destination, marker, call, inventory_fn=inventory):
     """An injectable rclone caller permits exact protocol tests without Drive."""
-    source=Path(source);expected=inventory(source)
+    source=Path(source);expected=inventory_fn(source)
     if marker not in expected:raise ValueError('Missing local completion marker')
     call('mkdir',destination)
     def listing():

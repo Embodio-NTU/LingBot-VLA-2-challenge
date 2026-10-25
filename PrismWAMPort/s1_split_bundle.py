@@ -12,6 +12,7 @@ import shutil
 from s1_elastic import CheckpointStore, atomic_json, fsync_dir
 from s1_logic import sha256
 from s1_split import FORMAT, STATE_FILES, read_state
+from s1_split_v3 import FORMAT as V3_FORMAT
 
 BASE_FILES = {'owner.json','base.json','run_policy.json','frozen_assets.json',
               'recovery_requirements.json','calibration_completion.json'}
@@ -47,7 +48,7 @@ def seal(root, manifest_name, marker_name, metadata):
 
 def create_base(run, out, frozen_assets):
     store = CheckpointStore(run)
-    if store.format != FORMAT:
+    if store.format not in (FORMAT,V3_FORMAT):
         raise ValueError('Only the reviewed split run is transportable here')
     base = json.loads((store.root/'base.json').read_text())
     # URIs are retrieval hints, never authority to weaken the actual loaded
@@ -65,7 +66,7 @@ def create_base(run, out, frozen_assets):
         copy_file(store.root/name,out/name)
     atomic_json(out/'frozen_assets.json', frozen_assets)
     atomic_json(out/'recovery_requirements.json', {
-        'format':'port_v2_external_dependencies_v1','frozen_weights_included':False,
+        'format':'port_external_dependencies_v1','frozen_weights_included':False,
         'dataset_included':False,'run_id':store.run_id,
         'frozen_loaded_weights_sha256':base['provenance']['frozen_loaded_weights_sha256'],
         'data_manifest':base['provenance']['data_manifest'],
@@ -77,7 +78,8 @@ def create_base(run, out, frozen_assets):
         raise ValueError('Calibration receipt changed')
     copy_file(calibration,out/'calibration_completion.json')
     seal(out,'base_manifest.json','BASE_COMPLETE.json',
-         {'format':'port_v2_shared_base_v1','run_id':store.run_id,'base_sha256':sha256(store.root/'base.json')})
+         {'format':'port_v2_shared_base_v1' if store.format==FORMAT else 'port_v3_shared_base_v1',
+          'run_id':store.run_id,'base_sha256':sha256(store.root/'base.json')})
     verify_base(out)
     return out
 
@@ -86,13 +88,14 @@ def verify_base(root):
     root = Path(root)
     manifest = read_metadata(root,'base_manifest.json')
     marker = read_metadata(root,'BASE_COMPLETE.json')
-    if (manifest['format']!='port_v2_shared_base_v1' or set(manifest['files'])!=BASE_FILES or
+    if (manifest['format'] not in ('port_v2_shared_base_v1','port_v3_shared_base_v1') or set(manifest['files'])!=BASE_FILES or
             marker['manifest_sha256']!=sha256(root/'base_manifest.json')):
         raise ValueError('Incomplete shared base')
     verify_files(root,manifest['files'])
     base = json.loads((root/'base.json').read_text());owner=json.loads((root/'owner.json').read_text())
     if (base['run_id']!=owner['run_id'] or base['run_id']!=manifest['run_id'] or
-            owner['format']!=FORMAT or sha256(root/'base.json')!=manifest['base_sha256']):
+            owner['format']!=(FORMAT if manifest['format']=='port_v2_shared_base_v1' else V3_FORMAT)
+            or sha256(root/'base.json')!=manifest['base_sha256']):
         raise ValueError('Shared base identity mismatch')
     policy=read_metadata(root,'run_policy.json')
     if (policy!=base['provenance']['run_policy'] or
@@ -103,8 +106,8 @@ def verify_base(root):
 
 def stage_checkpoint(run, checkpoint, out):
     store=CheckpointStore(run);manifest=store.verify(checkpoint)
-    if store.format!=FORMAT:
-        raise ValueError('Refuse legacy full-VLM checkpoint transport')
+    if store.format not in (FORMAT,V3_FORMAT):
+        raise ValueError('Refuse legacy monolithic checkpoint transport')
     store.read_state(checkpoint)
     out=Path(out);out.mkdir(parents=True,exist_ok=False)
     # Copy existing verified bytes. No reserialization changes checkpoint SHA.
@@ -119,15 +122,22 @@ def verify_bundle(base, checkpoint):
     base=Path(base);checkpoint=Path(checkpoint);bm=verify_base(base)
     manifest=read_metadata(checkpoint,'manifest.json');marker=read_metadata(checkpoint,'COMPLETE.json')
     owner=read_metadata(checkpoint,'owner.json')
-    required={*STATE_FILES,*(f'rng_{r}.pt' for r in range(manifest['world']))}
-    if (manifest['format']!=FORMAT or manifest['run_id']!=bm['run_id'] or
+    expected_format=FORMAT if bm['format']=='port_v2_shared_base_v1' else V3_FORMAT
+    if expected_format==V3_FORMAT:
+        from s1_split_v3 import required_files
+        required={*required_files(checkpoint),*(f'rng_{r}.pt' for r in range(manifest['world']))}
+    else:required={*STATE_FILES,*(f'rng_{r}.pt' for r in range(manifest['world']))}
+    if (manifest['format']!=expected_format or manifest['run_id']!=bm['run_id'] or
             manifest['base_sha256']!=bm['base_sha256'] or set(manifest['files'])!=required or
             not 1<=manifest['world']<=8 or
             any(manifest[k]!=owner[k] for k in ('format','run_id','step','world')) or
             marker['manifest_sha256']!=sha256(checkpoint/'manifest.json')):
         raise ValueError('Incomplete/incompatible resume bundle')
     verify_files(checkpoint,manifest['files'])
-    state=read_state(checkpoint,manifest)
+    if expected_format==V3_FORMAT:
+        from s1_split_v3 import read_state as read_v3
+        state=read_v3(checkpoint,manifest)
+    else:state=read_state(checkpoint,manifest)
     return manifest,state
 
 
