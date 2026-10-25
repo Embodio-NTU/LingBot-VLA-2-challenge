@@ -155,6 +155,11 @@ class TornOverlay(FullCheckpoint):
 
 
 def open_inference_checkpoint(path, *, expected_run_id, expected_step, frozen_base=None):
+    if Path(path).is_file():
+        from single_segment_checkpoint import SingleSegmentCheckpoint
+        require(frozen_base is not None, 'Single compact checkpoint requires an explicit cached frozen base')
+        return SingleSegmentCheckpoint(path, expected_run_id=expected_run_id, expected_step=expected_step,
+                                       frozen_base_root=frozen_base)
     fmt = read_json(Path(path) / 'manifest.json')['format']
     if fmt == 'lingbot_prism_segment_standalone_v1':
         from merge_segment_checkpoint import StandaloneCheckpoint

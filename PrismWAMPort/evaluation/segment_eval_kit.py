@@ -6,6 +6,7 @@ validation happens at load time, before any policy action. Nothing is uploaded.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ import sys
 
 
 CODE_FILES = ('segment_eval_kit.py', 'merge_segment_checkpoint.py', 'full_checkpoint.py',
+              'single_compact_file.py', 'single_segment_checkpoint.py', 'segment_contract.py',
               'segment_checkpoint.py', 'convex_checkpoint.py', 'checkpoint_tearer.py',
               'export_full_checkpoint.py', 'full_policy.py', 'serve_full_policy.py',
               'run_robotwin_full.py', 'eval_rpc.py')
@@ -31,23 +33,34 @@ def require(ok, message):
 
 
 def create(compact, frozen_base, out, run_id, step):
-    from merge_segment_checkpoint import inspect_inputs
-    from full_checkpoint import write_json
-    base, m, _, _, _ = inspect_inputs(compact, frozen_base, run_id, step)
+    if Path(compact).is_file():
+        from single_compact_file import verify
+        single = verify(compact, run_id=run_id, step=step, base_digest=digest(Path(frozen_base) / 'manifest.json'))
+        identity = dict(checkpoint_kind='single_safetensors', checkpoint_manifest_sha256=single['source_manifest_sha256'],
+                        checkpoint_weights_sha256=single['sha256'], frozen_base_manifest_sha256=single['frozen_base_manifest_sha256'])
+    else:
+        from merge_segment_checkpoint import inspect_inputs
+        base, m, _, _, _ = inspect_inputs(compact, frozen_base, run_id, step)
+        identity = dict(checkpoint_kind='compact_directory', checkpoint_manifest_sha256=digest(Path(compact) / 'manifest.json'),
+                        checkpoint_weights_sha256=m['files']['model.safetensors']['sha256'],
+                        frozen_base_manifest_sha256=digest(base.root / 'manifest.json'))
     root = Path(__file__).parent; out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
     for name in CODE_FILES: shutil.copyfile(root / name, out / name)
     shutil.copyfile(root / 'V3_MERGE_AND_EVAL.md', out / 'README.md')
+    shutil.copyfile(root / 'SINGLE_COMPACT.md', out / 'SINGLE_COMPACT.md')
     files = {p.name: dict(bytes=p.stat().st_size, sha256=digest(p)) for p in out.iterdir()}
     manifest = dict(format=FORMAT, run_id=run_id, step=step, topology='segment_residual_v3',
-        checkpoint_manifest_sha256=digest(Path(compact) / 'manifest.json'),
-        checkpoint_weights_sha256=m['files']['model.safetensors']['sha256'],
-        frozen_base_manifest_sha256=digest(base.root / 'manifest.json'),
-        depth_mode='gt', tensor_validation='performed by strict loader, not kit creation',
+        **identity,
+        depth_mode='gt', tensor_validation='single-file tensors checked at creation; production lineage/model checked on load'
+            if identity['checkpoint_kind'] == 'single_safetensors' else 'performed by strict loader, not kit creation',
         weights_included=False, simulator_assets_included=False, optimizer_included=False,
         exact_training_resume=False, files=files)
-    write_json(out / 'kit.json', manifest)
-    write_json(out / 'COMPLETE.json', dict(manifest_sha256=digest(out / 'kit.json')))
+    # Keep single-file kit creation standard-library-only and CPU-only.
+    for name, value in [('kit.json', manifest), ('COMPLETE.json', None)]:
+        if value is None: value = dict(manifest_sha256=digest(out / 'kit.json'))
+        with (out / name).open('x') as f:
+            json.dump(value, f, indent=2, sort_keys=True, allow_nan=False); f.flush(); os.fsync(f.fileno())
     return manifest
 
 
@@ -62,8 +75,15 @@ def command(kit_root, mode, checkpoint, frozen_base, extra):
         path = root / name
         require(Path(name).name == name and not path.is_symlink() and
                 path.stat().st_size == item['bytes'] and digest(path) == item['sha256'], 'Changed kit code/assets')
-    require(digest(Path(checkpoint) / 'manifest.json') == m['checkpoint_manifest_sha256'] and
-            digest(Path(frozen_base) / 'manifest.json') == m['frozen_base_manifest_sha256'], 'Wrong compact checkpoint/cache')
+    require(digest(Path(frozen_base) / 'manifest.json') == m['frozen_base_manifest_sha256'], 'Wrong compact checkpoint/cache')
+    if m.get('checkpoint_kind', 'compact_directory') == 'single_safetensors':
+        from single_compact_file import single_metadata, sha
+        require(Path(checkpoint).is_file() and digest(checkpoint) == m['checkpoint_weights_sha256'], 'Wrong single checkpoint checksum')
+        _, bundle, _, _ = single_metadata(checkpoint, run_id=m['run_id'], step=m['step'], base_digest=m['frozen_base_manifest_sha256'])
+        require(sha(bundle['assets']['manifest.json'].encode()) == m['checkpoint_manifest_sha256'], 'Wrong embedded checkpoint identity')
+    else:
+        require(m.get('checkpoint_kind', 'compact_directory') == 'compact_directory' and
+                digest(Path(checkpoint) / 'manifest.json') == m['checkpoint_manifest_sha256'], 'Wrong compact checkpoint/cache')
     # Identity and depth are fixed by the kit, not replaceable through passthrough.
     forbidden = {'--checkpoint', '--frozen-base', '--expected-run-id', '--expected-step', '--depth-mode'}
     require(not any(x.split('=', 1)[0] in forbidden for x in extra), 'Cannot override kit identity/depth')

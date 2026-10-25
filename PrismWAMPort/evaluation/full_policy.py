@@ -254,6 +254,9 @@ def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, devic
     spec.loader.exec_module(module)
     policy = module.S1EvalPolicy.__new__(module.S1EvalPolicy)
     policy.device, policy.prefix, policy.model, policy.adapter = device, prefix, model, adapter
+    # Keep embedded, hash-validated runtime text alive for the policy lifetime.
+    if hasattr(bundle, '_assets_owner'):
+        policy._checkpoint_assets = bundle._assets_owner
     from s1_runtime import S1Runtime
     policy.transform, policy.resize, policy.stats = preprocessing(bundle)
     policy.history = module.ObservationHistory()

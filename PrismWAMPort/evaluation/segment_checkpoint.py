@@ -31,11 +31,8 @@ ARCHITECTURE = 'f93bb658ceb4e342f510e113f382779f0e29918c'
 FROZEN_HASH = '6bff6f3960df918c33b2b3980bca9a5c8b5d15436d49bc7a70c807d06958d68a'
 PARENT_MANIFEST = 'd85d13a059106de1d342d708230cfd9983a2ffaec868240bc291e5ca7a8b3a63'
 INITIALIZER_HASH = '94855d6d285bda9aa740f706cd5e56428e9a7d245f0aca996b0000fe939efe1c'
-SOURCE_HASHES = {
-    'adapter.py': '364751b29e3c65350ca42de9137ddd9a2e86e77d6b94d3555ffb560bfe02e2f0',
-    's1_port.py': 'a49fa35b5e2840dbaa271129ae06628d4760cc0784a926ec7f9045ba70c8fce7',
-    'prefix.py': 'e7f896a0114ca4377706d24db273b9e785ac8b28eb5d5bab7768ab45b5a3d257',
-}
+from segment_contract import SOURCE_HASHES
+
 
 
 def adapter_shapes():
@@ -98,21 +95,8 @@ def tensors_from_shards(root, index, names, precision):
 
 def check_inference(saved, config, step, port_path=None):
     path = Path(port_path) if port_path else Path(__file__).resolve().parents[1] / 's1_port.py'
-    require(digest(path) == SOURCE_HASHES['s1_port.py'], 'Changed schedule implementation')
-    spec = importlib.util.spec_from_file_location('_segment_schedule_contract', path)
-    contract = importlib.util.module_from_spec(spec); spec.loader.exec_module(contract)
-    require(config['topology'] == 'segment_residual_v3' and config['prefix_trainable'] is True
-            and config['segment_rank'] == 8, 'Wrong v3 topology/segment/prefix contract')
-    require(type(step) is int and step >= 0 and config['total_updates'] > 0, 'Invalid update')
-    expected = dict(topology=config['topology'], schedule_update=step,
-        gain=contract.scheduled_gain(step, config.get('gate_start_updates', 0), config.get('gate_ramp_updates', 1),
-                                     config['gate_target'], initial=config.get('gate_initial', 0.)),
-        gate_offset=config['gate_offset'], gain_semantics='checkpoint_boundary_next_update', segment_rank=config['segment_rank'],
-        anchor_action_scale=contract.anchor_action_scale(min(step, config['total_updates'] - 1),
-            config['anchor_hold_updates'], config['total_updates'], config['anchor_action'], config['anchor_action_final']))
-    require(saved == expected, 'Saved gain/segment/anchor schedule differs')
-    require(math.isfinite(saved['gain']) and 0 <= saved['gain'] <= 1 and
-            math.isfinite(saved['gate_offset']) and saved['gate_offset'] >= 0, 'Invalid gain state')
+    from segment_contract import check_inference as check_saved
+    check_saved(saved, config, step, path.read_bytes().decode('utf-8'))
 
 
 def check_lineage(base, dependency):

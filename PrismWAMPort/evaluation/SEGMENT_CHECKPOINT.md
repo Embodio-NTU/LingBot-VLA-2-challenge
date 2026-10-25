@@ -9,6 +9,10 @@ For a one-file standalone weights merge and the small relocatable evaluation
 kit, see [V3_MERGE_AND_EVAL.md](V3_MERGE_AND_EVAL.md). The compact-plus-cached-base
 path below remains supported and avoids duplicating frozen weights per checkpoint.
 
+[SINGLE_COMPACT.md](SINGLE_COMPACT.md) documents the single-file compact
+safetensors container with embedded metadata, default FP32 storage and the same
+external frozen-base dependency. Existing directory packages remain supported.
+
 The model includes **both trained VLM and bridge**: 721 VLM tensors plus 46
 bridge tensors, totaling 4,470,027,048 parameters. The bridge includes the
 shared projection, forty FP32 gate offsets, and rank-8 per-segment scale, shift,

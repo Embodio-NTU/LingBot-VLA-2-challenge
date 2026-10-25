@@ -20,7 +20,8 @@ BASE = 'e7341433e5803024862260a52f072d3ab6af6b0e142bb712ac1bbc9f118b2ea3'
 SEEDS = [1000000, 1000001]
 CODE_NAMES = ('run_action_sensitivity.py', 'action_sensitivity_hooks.py', 'summarize_action_sensitivity.py',
               'full_policy.py', 'full_checkpoint.py', 'checkpoint_tearer.py', 'export_full_checkpoint.py',
-              'run_sensitivity_shards.py', 'convex_checkpoint.py', 'segment_checkpoint.py', 'merge_segment_checkpoint.py')
+              'run_sensitivity_shards.py', 'convex_checkpoint.py', 'segment_checkpoint.py', 'merge_segment_checkpoint.py',
+              'segment_contract.py', 'single_compact_file.py', 'single_segment_checkpoint.py')
 
 
 def digest(path):
