@@ -23,6 +23,7 @@ def main():
     p=argparse.ArgumentParser()
     for k in ('root','run','checkpoint','original-source','out','gpu','pause-receipt','lock-root'):
         p.add_argument('--'+k,required=True)
+    p.add_argument('--prior-sweep')
     a=p.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=False)
     paused=json.loads(Path(a.pause_receipt).read_text())
     assert paused['status']=='STOPPED_NO_OWNED_WORKERS'
@@ -123,11 +124,11 @@ def main():
         active_profile['reference_forward']=active_profile.get('reference_forward',0.)+elapsed
         return result
     runtime.star_reference=measured_reference
-    def run_case(batch,mode):
+    def run_case(batch,mode,repetitions=3):
         nonlocal grads_reference,loss_reference,trace_reference,active_profile
         optim.backward=(baseline_backward if mode=='per_parameter' else new_backward).__get__(optim)
         # First repetition checks semantics; remaining two are warmed timings.
-        for rep in range(3):
+        for rep in range(repetitions):
             report['active_case']=dict(batch=batch,mode=mode,repetition=rep);save()
             print(json.dumps({'event':'case_started',**report['active_case']}),flush=True)
             restore();torch.cuda.empty_cache();torch.cuda.reset_peak_memory_stats()
@@ -139,7 +140,7 @@ def main():
                 rows,(samples,gens,decisions)=next(loader)
                 t1=stamp() if rep==0 else 0
                 prof=None
-                if batch==1 and rep==0 and micro_index==0:
+                if batch==1 and rep==0 and micro_index==0 and not a.prior_sweep:
                     prof=torch.profiler.profile(activities=[torch.profiler.ProfilerActivity.CPU,torch.profiler.ProfilerActivity.CUDA])
                     prof.__enter__()
                 encoded=encode_microbatch(runtime,samples,gens,decisions,replace(config,microbatch=len(rows)),profile=active_profile)
@@ -194,7 +195,17 @@ def main():
                 report['checks'].append(check);save()
                 assert check['targets_exact'] and not check['unused_prefix'] and check['frozen_grad_absent'],check
                 assert check['loss_relative']<=.01,check
-                assert all(v['relative_l2']<=.03 and v['cosine']>=.999 for v in comparison.values()),check
+                # Batching changes BF16 kernel/reduction arithmetic. The user
+                # explicitly accepts this; exact B1 gradients are not required.
+                # Keep broad direction/magnitude guards and all structural,
+                # target/RNG, finite-gradient and frozen-weight checks above.
+                check['gradient_norm_ratio']={g:(
+                    sum(v['squared_norm'] for k,v in check['gradient_components'].items() if (k=='bridge')==(g=='adapter')) /
+                    sum(v['squared_norm'] for k,v in report['checks'][0]['gradient_components'].items() if (k=='bridge')==(g=='adapter')))**.5
+                    for g in ('adapter','prefix')}
+                save()
+                assert all(v['cosine']>=.995 for v in comparison.values()),check
+                assert all(.8<=v<=1.25 for v in check['gradient_norm_ratio'].values()),check
             before_step=stamp();optim.microstep=config.accumulation
             stats=optim.step();end=stamp()
             assert all(int(s['step'])==meta['step'] for s in state['optim']['optimizer']['state'].values())
@@ -204,15 +215,29 @@ def main():
                 adam_s=end-before_step,peak_allocated_GiB=torch.cuda.max_memory_allocated()/2**30,
                 peak_reserved_GiB=torch.cuda.max_memory_reserved()/2**30,optimizer=stats)
             report['rows'].append(row);save();print(json.dumps(row),flush=True)
-        rows=[r for r in report['rows'] if r['batch']==batch and r['mode']==mode and not r['warmup']]
+        rows=[r for r in report['rows'] if r['batch']==batch and r['mode']==mode and (not r['warmup'] or repetitions==1)]
         return dict(batch=batch,mode=mode,elapsed_s=sum(r['elapsed_s'] for r in rows)/len(rows),
                     peak_allocated_GiB=max(r['peak_allocated_GiB'] for r in rows),
                     peak_reserved_GiB=max(r['peak_reserved_GiB'] for r in rows))
     try:
         import gc
-        baseline=run_case(1,'per_parameter');passed=[];lo=0;hi=None
+        passed=[];lo=0;hi=None
+        if a.prior_sweep:
+            prior=json.loads(Path(a.prior_sweep).read_text())
+            assert prior['checkpoint_manifest_sha256']==report['checkpoint_manifest_sha256']
+            assert prior['original_optimizer_sha256']==report['original_optimizer_sha256']
+            old=[r for r in prior['rows'] if r['batch']==1 and r['mode']=='per_parameter' and not r['warmup']]
+            assert len(old)==2
+            baseline={'elapsed_s':sum(r['elapsed_s'] for r in old)/len(old)}
+            run_case(1,'batched',repetitions=1)  # fresh full gradient reference
+            first=next(r for r in prior['passed_candidates'] if r['batch']==1)
+            passed.append(first);report['passed_candidates']=[first];lo=1
+            report['reused_b1_measurement']={'receipt':a.prior_sweep,'sha256':sha256(a.prior_sweep),'baseline':baseline}
+            report['numerical_acceptance']='User accepts BF16 batching differences; structural/RNG/finite/frozen checks plus direction and norm sanity'
+        else:
+            baseline=run_case(1,'per_parameter')
         total_GiB=torch.cuda.get_device_properties(0).total_memory/2**30
-        queue=[1,2,4,8,16,32]
+        queue=[2,4,8,16,32] if a.prior_sweep else [1,2,4,8,16,32]
         while queue:
             if time.monotonic()>deadline:raise TimeoutError('Bounded sweep time exhausted')
             batch=queue.pop(0);mode='batched'
