@@ -96,6 +96,40 @@ class SchedulerTests(unittest.TestCase):
             finally:
                 scheduler.ledger.close()
 
+    def test_mailbox_claims_count_during_daemon_startup_race(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "mailbox-race-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "nodes": [{"host": "node-a", "root": "/tmp/mailbox-race-test",
+                           "gpus": [{"gpu": 1, "sim_workers": 5}]}],
+                "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
+                          "target": 20, "chunk_size": 10, "seed_window": 256}],
+            }
+            scheduler = DynamicScheduler(cfg)
+            slot = scheduler.slots[0]
+            scheduler.last_snapshot = {"node-a": {
+                "slots": [{
+                    "slot_id": slot.slot_id, "server_ready": True, "state": "running",
+                    # The daemon has renamed one assignment but has not yet
+                    # registered its child in status.json.
+                    "active": [{"attempt_id": f"active-{i}"} for i in range(4)],
+                    "pending": 0, "capacity": 5,
+                }],
+                "active_ids_by_slot": {"slots/gpu1-w0": [f"active-{i}" for i in range(4)]
+                                        + ["renamed-not-yet-registered"]},
+                "pending_ids_by_slot": {},
+            }}
+            try:
+                with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json") as upload:
+                    scheduler.assign_idle()
+                upload.assert_not_called()
+                self.assertEqual(scheduler.ledger.status()["attempts"], [])
+            finally:
+                scheduler.ledger.close()
+
     def test_drain_control_file_can_pause_and_resume_a_slot_live(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -176,6 +210,8 @@ class SchedulerTests(unittest.TestCase):
 
             self.assertEqual([r["attempt_id"] for r in data["results"]], ["a"])
             self.assertEqual(data["assignment_ids"], ["b"])
+            self.assertEqual(data["pending_ids_by_slot"], {"slots/gpu1-w0": ["b"]})
+            self.assertEqual(data["active_ids_by_slot"], {})
             self.assertEqual(json.loads((slot / "mailbox" / "assign-x.json").read_text()), {"x": 1})
 
     def test_campaign_generator_defaults_to_memory_auto_worker_count(self):

@@ -73,6 +73,9 @@ import json, pathlib, sys
 root=pathlib.Path(%r)
 requested=json.loads(sys.argv[1])
 out={'reachable':True,'slots':[],'results':[],'assignment_ids':[]}
+out['assignment_ids_by_slot']={}
+out['pending_ids_by_slot']={}
+out['active_ids_by_slot']={}
 for p in sorted(root.glob('slots/gpu*-w*/status.json')):
     try:
         out['slots'].append(json.loads(p.read_text()))
@@ -88,7 +91,12 @@ for slot_rel,attempt_ids in requested.items():
         out['results'].append({'status':'read_error','error':repr(e),'path':str(p)})
 for pattern,prefix in (('assign-*.json','assign-'),('active-assign-*.json','active-assign-')):
  for p in root.glob('slots/gpu*-w*/mailbox/'+pattern):
-  out['assignment_ids'].append(p.name[len(prefix):-5])
+  attempt_id=p.name[len(prefix):-5]
+  slot_rel=str(p.parent.parent.relative_to(root))
+  out['assignment_ids'].append(attempt_id)
+  out['assignment_ids_by_slot'].setdefault(slot_rel,[]).append(attempt_id)
+  target=out['pending_ids_by_slot'] if prefix == 'assign-' else out['active_ids_by_slot']
+  target.setdefault(slot_rel,[]).append(attempt_id)
 print(json.dumps(out))
 ''' % node["root"]
     try:
@@ -561,7 +569,14 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
             status = next((x for x in data.get("slots", []) if x.get("slot_id") == slot.slot_id), None)
             if not status or not status.get("server_ready") or status.get("state") in ("starting", "failed", "stopped"):
                 continue
-            active = len(status.get("active", [])) + int(status.get("pending", 0))
+            slot_rel = f"slots/gpu{slot.gpu}-w{slot.worker_index}"
+            # status.json and mailbox files are written by different daemon
+            # threads. Use the file inventory as the lower-level source of
+            # truth so a stale status snapshot cannot over-claim leases while
+            # an assignment is still being atomically renamed.
+            active_ids = data.get("active_ids_by_slot", {}).get(slot_rel, [])
+            pending_ids = data.get("pending_ids_by_slot", {}).get(slot_rel, [])
+            active = max(len(status.get("active", [])), len(active_ids)) + len(pending_ids)
             capacity = min(slot.max_workers, max(0, int(status.get("capacity", slot.max_workers))))
             while active < capacity:
                 assignment = self.ledger.claim_next(slot.slot_id)
