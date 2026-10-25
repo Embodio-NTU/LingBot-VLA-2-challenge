@@ -1,80 +1,98 @@
-# B300 stage 3 integration
+# B300 port v3 training and checkpoint handoff
 
 Requested architecture: `f93bb658ceb4e342f510e113f382779f0e29918c`.
-Operations branch: `feature/b300-port-v3-20261025`. Experimental, not for contest
-submission. The previous v2 run is stopped and is never modified in place.
+Tested training core: `6ded3eb1d34eadcf41d822ebccbda815c0639e25`.
+Operations: `38e98d95802e9e65479c3cf0fb02a039a6b31a15`.
+Published branch: `feature/b300-port-v3-20261025`.
+This remains an experimental port, not a contest submission.
 
-## Initialization and scientific configuration
+## Initialization and architecture
 
-The parent is v2 run `3ce2917da08e4796a0cea9ba693bdb2e`, committed checkpoint405,
-cursor414720. Milestone400 validation finished before the stop. All42 parent
-projection/gate tensors migrate without a BF16 round trip; source checkpoint
-manifest SHA256 is `d85d13a059106de1d342d708230cfd9983a2ffaec868240bc291e5ca7a8b3a63`.
-Regraft SHA256 is `94855d6d285bda9aa740f706cd5e56428e9a7d245f0aca996b0000fe939efe1c`.
-No v2 optimizer, sampler or schedule state is reused. Original prefix10500 is
-retained as the VLM starting point. Neither the older full-VLM705 nor adapter500
-is substituted for the requested parent.
+The requested revision's `s1_config_port_v3.README.md`, lines 3–5, prescribes
+warm-starting from the **v2 run's final checkpoint**. It does not hard-code 405.
+The verified final endpoint of B300 v2 run `3ce2917da08e4796a0cea9ba693bdb2e`
+is checkpoint 405, cursor 414720. Its milestone 400 validation finished before
+that run stopped. The old run and its source remain unchanged.
 
-V3 adds channel affine and rank8 residuals to the patch, language, current-depth
-query and future-depth query segments after the shared2560→1280 projection.
-Scale/shift/up start zero; down starts random. Projection and40 gates are kept,
-and scheduled gain starts/stays0.9. The residual therefore initially preserves
-the v2 function, while down gradients become active after up changes.
+All 42 projection/gate tensors transfer exactly from FP32 masters, without a
+BF16 round trip. Parent checkpoint manifest SHA256:
+`d85d13a059106de1d342d708230cfd9983a2ffaec868240bc291e5ca7a8b3a63`.
+Initializer SHA256:
+`94855d6d285bda9aa740f706cd5e56428e9a7d245f0aca996b0000fe939efe1c`.
+Original prefix10500 supplies the VLM weights. VLM705 and adapter500 are not
+substituted. Optimizer, sampler and LR schedule start fresh for this new stage;
+parent identity and step remain in immutable provenance.
 
-The real deployed prefix declares **721 tensors / 4,466,656,768 parameters**.
-All721 received gradients in the bounded real-model probe. The adapter has
-46 tensors /3,370,280 parameters: total **767 tensors /4,470,027,048**. This
-actual count replaces the slightly different approximate count in the upstream
-README. Star/Wan/action expert, T5, CLIP, VAEs and input perturbation stay frozen.
-The VLM remains in eval mode, with gradients enabled for its declared parameters.
+V3 adds a channel affine transformation and rank-8 residual to each of four
+segments: patch, language, current-depth queries and future-depth queries.
+These act after the shared 2560→1280 projection and before frozen `img_emb` and
+shared image K/V projections. Scale, shift and up factors start at zero; down
+factors start random. The inherited projection and 40 gates are retained.
+Scheduled gain starts and stays at 0.9, preserving the v2 function at update 0.
 
-The unchanged requested objective is action flow1, supervised depth flow0,
-original-Star depth-velocity anchor0.5, and action-velocity anchor0.5 for the
-first150 updates then cosine decay to0.1. Anchors are MSE, not KL or GT depth
-supervision. Both use an independent no-grad pass through the frozen original
-Star on the same noise/timesteps. Teacher-depth cache calibration is unchanged.
+The actual trainable set is 721 VLM tensors / 4,466,656,768 parameters plus
+46 adapter tensors / 3,370,280 parameters: **767 tensors / 4,470,027,048 total**.
+All 721 VLM tensors received gradients in acceptance. Star/Wan, its action
+expert, T5, CLIP, VAEs and input perturbation remain frozen. The VLM uses eval
+mode with gradients enabled, as prescribed by the requested implementation.
 
-Formal config is `s1_config_port_v3.json`:600 new updates, global1024,
-microbatch1, adapter peakLR1e-4/weightdecay0.01, prefix peakLR1e-5/weightdecay0,
-50-update warmup, separate gradient clipping for the two groups. Formal
-checkpoint cadence follows the requested revision:25 updates, plus one early
-checkpoint5 to establish resumability and committed startup metrics. Acceptance uses
-the same scientific configuration with checkpoint cadence5, so a bounded
-five-update save/resume check does not require25 full updates. Validation uses
-at most4 idle GPUs; formal elastic training at most8, with constant global1024.
+## Objective and schedule
 
-## Operational corrections
+`s1_config_port_v3.json` specifies 600 new updates, global batch 1024 and
+microbatch 1. Adapter peak LR is 1e-4, weight decay 0.01; VLM peak LR is 1e-5,
+weight decay 0. Both groups use 50-update warmup and separate gradient clipping.
 
-The integration retains source/calibration provenance, process ownership and
-collision yielding. Checkpoint plus scheduled validation remains protected
-before any restart/expansion decision. Warm-start provenance survives resume;
-the exact FP32 carried weights seed masters directly. Gain and anchor schedule
-are recorded at checkpoint boundaries, including terminal600, rather than
-forcing the wrong schedule position during export. Cross-world resume preserves
-the global sample cursor and per-example noise/augmentation convention.
+The objective is action flow loss with coefficient 1, depth velocity MSE anchor
+with coefficient 0.5, and action velocity MSE anchor with coefficient 0.5 held
+for 150 updates then cosine-decayed toward 0.1. Supervised depth flow loss is 0.
+The anchors are neither KL nor GT depth supervision. They use an independent
+no-grad original-Star pass with the same noise and timesteps. The calibrated
+teacher-depth cache is unchanged.
 
-## Split checkpoint and upload contract
+Formal checkpoints follow the requested 25-update cadence, with one additional
+startup checkpoint at update 5. Validation is scheduled every 100 updates.
+Checkpoint writing plus scheduled validation stays protected before yielding or
+expanding. The elastic supervisor uses only idle GPUs, at most eight, preserves
+global batch 1024 and yields its own workers on foreign-process collisions.
 
-Local `port_v3_split_resume_v1` checkpoints contain:
+## Acceptance evidence
 
-- `model_*.pt`: all FP32 trainable masters, sliced into256MiB tensor payloads.
-- `adam_*.pt`: exact Adam moments and per-parameter steps.
-- `state_index.json`, `runtime.pt`, per-rank RNG and SHA256/size manifest.
-- `COMPLETE.json`: final atomic completion marker.
+42 CPU tests passed for sharding, corruption detection, optimizer recovery,
+clipping, schedules, split/merge, upload exclusions and existing elastic behavior.
+Six metrics-sidecar tests passed. The real-model probe passed exact v2/v3
+initial prediction parity, independent frozen reference behavior and gradient
+coverage. Residual down gradients correctly activate after the zero up factor
+changes. Frozen-weight hashes stayed unchanged.
 
-These are full local resume states, approximately53.6GB at this parameter count.
-They are not one monolithic `state.pt`. Model values are not quantized or stored
-as approximate differences. Retention and ownership checks apply to entire
-atomic checkpoints. Existing checkpoints remain untouched.
+Five complete global-batch updates passed on four GPUs. Slowest-rank times were
+396.867, 391.718, 393.159, 393.440 and 394.431 seconds; peak allocation was
+141.853 GiB. Checkpoint 5 committed atomically and all workers exited with code 0.
+CPU reconstruction matched every exported FP32 master exactly. The actual
+trainer then resumed a separate restored copy on three GPUs: masters, nonempty
+Adam moments and sampler matched, and two replays produced identical targets,
+loss and gradients. Cursor remained 5120, no extra optimizer updates occurred,
+and frozen weights remained unchanged. Acceptance is sealed before formal launch.
 
-The proposed remote milestone package is **inference-only**, about17.9GB:
-model shards, runtime/schedule and source provenance, plus one shared `run_base`
-containing the calibration receipt and frozen-asset references. It deliberately
-omits Adam and rank RNG. It cannot provide exact remote training resume; loss of
-the local resume state would require a new optimizer run from the recovered
-model. The upload validator rejects Adam files and any payload over20GiB. It
-verifies SHA256 locally, remote exact names/count/size/MD5, then writes the
-completion marker last. It never overwrites conflicting remote files.
+## Local resume versus remote inference
+
+| Artifact | Acceptance checkpoint 5 size | Recovery guarantee |
+| --- | ---: | --- |
+| Full local split checkpoint | 53,646,478,332 bytes | Exact optimizer/scheduler/sampler recovery; saved rank RNG for same-world restart |
+| Remote model-only package | 17,885,448,557 bytes | Exact trained VLM and adapter reconstruction; no optimizer or rank RNG recovery |
+
+Local `port_v3_split_resume_v1` checkpoints contain FP32 `model_*.pt` and
+`adam_*.pt` shards, `state_index.json`, runtime/sampler metadata, per-rank RNG,
+SHA256/size manifests and an atomic `COMPLETE.json` marker. Cross-world restart
+preserves the global sample cursor and per-example noise/augmentation convention;
+incidental rank RNG is deterministically reseeded for the new world size.
+
+Drive receives only model shards plus schedule/provenance, with one shared
+`run_base` holding calibration and frozen-asset references. Adam shards and rank
+RNG are excluded. The uploader rejects non-model files and payloads over 20 GiB,
+checks local SHA256 and remote names/count/size/MD5, and writes completion last.
+It refuses conflicting remote files. It never uploads all 53.6 GB in chunks.
+Loss of local optimizer state would require a new optimizer run from recovered
+weights; a model-only package is not advertised as resumable.
 
 ```bash
 python s1_split_bundle.py base --run "$RUN" --out "$BASE" \
@@ -88,20 +106,37 @@ python s1_v3_transport.py merge --base "$DOWNLOADED_BASE" \
   --package "$DOWNLOADED_PACKAGE" --out "$SNAPSHOT"
 ```
 
-Merge reconstructs `adapter_model.pt` plus `prefix_finetuned.pt` exactly. The
-snapshot binds the two files and records the saved gain. The evaluator must load
-both, as well as the hash-pinned frozen Star and original untrained prefix assets.
-Using the original prefix in place of the trained prefix evaluates a different
-model. Evaluation development is owned separately after formal stabilization.
+Merge reconstructs `adapter_model.pt` and `prefix_finetuned.pt` exactly, binds
+the files together and preserves the saved gain. Evaluation must load both,
+alongside the hash-pinned frozen Star and original prefix assets. Substituting
+the original VLM for the trained VLM evaluates a different model. This acceptance
+verifies weights and training behavior; it is not a simulator rollout result.
 
-## Evidence so far
+## Formal run
 
-CPU sharding, corruption, clipping, schedule, split/merge, optimizer exclusion,
-elastic/lifecycle and v2 regression tests passed. The real one-GPU two-window
-probe on commit `0d172e01939ae73fb21dc9432ab6436d395adc57` passed exact parent
-payload/depth/action parity, original-Star reference independence, all declared
-gradient coverage and frozen-weight invariance. Allocated peak141.383GiB;
-single-window forward/backward/Adam measured2.803s then1.966s. These are probe
-measurements, not global1024 throughput. All probe updates are discarded.
-Full global1024 multi-GPU update/save/resume acceptance and formal launch are
-still pending; this document makes no successful-training or rollout claim.
+Run ID: `27d32e535ff94e5a961cc5d0bfed3520`. The supervisor launched at
+2026-10-25 10:25 UTC in a new output directory, with all eight idle B300s selected.
+The first five formal updates passed. Slowest-rank update times were 199.046,
+195.816, 197.139, 194.293 and 192.972 seconds: median **195.816 seconds/update**.
+Peak allocation was **141.847 GiB**. Checkpoint 5 is atomically committed and
+hash-verified at cursor 5120; its full local size is 53,646,537,368 bytes and its
+manifest SHA256 is
+`8060b31f99d53afd210e5111098c63ba7e5cbb42ee06a7e874611609ea8f0ca3`.
+At that speed, the remaining 595 updates need about 32.36 hours of update compute;
+allow approximately 34 hours with saves and validation while eight GPUs remain
+available. Collision-related pauses can extend that estimate.
+
+The persistent services are `port-v3-27d32e53-monitor.service` and
+`port-v3-27d32e53-wandb.service`. The monitor checks health every 30 minutes and
+backs up each 100-update model-only milestone. The shared base is already verified
+in the [separate Drive folder](https://drive.google.com/drive/folders/1kT4CGoMqFwccvTYDE4o-n9daQzLKj7z1).
+The first step-100 model upload is not due yet. The
+[private W&B run](https://wandb.ai/lingbot-challenge/lingbot-prismwam/runs/port-v3-27d32e535ff94e5a961cc5d0bfed3520)
+has verified eight records through checkpoint 5, with no pending events at the
+startup audit. It receives metrics and sanitized configuration only. Metrics are
+committed after checkpoint boundaries and can therefore lag live training logs.
+
+All eight GPU ranks display `Flexible training (stops upon any other process)`.
+Ownership and yielding use run identity and PID checks, independent of that title.
+No foreign GPU process was present at the final startup audit. Training remains
+active toward update 600; monitoring handoff does not restart it.
