@@ -40,11 +40,12 @@ def relative_features(current, history, world_from_base):
 
 
 class HistoryEncoder(nn.Module):
-    def __init__(self, mean=None, std=None, kind='target', kinematics=None):
+    def __init__(self, mean=None, std=None, kind='target', kinematics=None, bounded_gates=False):
         super().__init__()
         from .target_memory import target_spec
         self.spec = target_spec(kind)
         self.kind = kind
+        self.bounded_gates = bounded_gates
         self.fk=None
         if kind=='target_v2':
             from .kinematics import DualArmFK
@@ -56,8 +57,9 @@ class HistoryEncoder(nn.Module):
         if kind=='target_v2':
             self.latent_norm=nn.LayerNorm(self.spec['temporal_dim'])
             self.action_output=nn.Linear(self.spec['temporal_dim'],768,bias=False)
-            self.state_gate=nn.Parameter(torch.tensor(.05))
-            self.action_gate=nn.Parameter(torch.tensor(.05))
+            initial_gate = torch.atanh(torch.tensor(.04)) if bounded_gates else torch.tensor(.05)
+            self.state_gate=nn.Parameter(initial_gate.clone())
+            self.action_gate=nn.Parameter(initial_gate.clone())
         else:nn.init.zeros_(self.output.weight)
         dimensions=self.spec['norm_dim']
         shape=(10,dimensions) if kind=='target_v2' else (dimensions,)
@@ -100,17 +102,20 @@ class HistoryEncoder(nn.Module):
         x = torch.nn.functional.silu(self.temporal(encoded_frames))
         if self.kind=='target_v2':x=self.latent_norm(x)
         encoded = self.output(x).float()
-        if self.kind=='target_v2':encoded=encoded*self.state_gate
+        if self.kind=='target_v2':encoded=encoded*self.effective_gate(self.state_gate)
         residual = torch.zeros_like(state_token,dtype=torch.float32).index_copy(0, index, encoded)
         # Preserve exact bypass for disabled samples, even after training.
         combined = state_token.index_copy(0, index, (state_token[index].float() + encoded).to(state_token.dtype))
         if return_action:
             action_residual=None
             if self.kind=='target_v2':
-                action_encoded=self.action_output(x).float()*self.action_gate
+                action_encoded=self.action_output(x).float()*self.effective_gate(self.action_gate)
                 action_residual=torch.zeros_like(state_token,dtype=torch.float32).index_copy(0,index,action_encoded)
             return combined,residual,action_residual
         return combined,residual
+
+    def effective_gate(self, parameter):
+        return .5 * parameter.tanh() if self.bounded_gates else parameter
 
 
 def history_enabled(valid, *, training, generator=None, dropout=0.4):

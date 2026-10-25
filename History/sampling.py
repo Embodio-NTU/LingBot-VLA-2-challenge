@@ -113,6 +113,8 @@ def build_task_weighted_dataloader(*, weights_path, allow_legacy_resume, **kwarg
     from lingbotvla.data.data_collator import CollatePipeline, MakeMicroBatchCollator
     from lingbotvla.distributed.parallel_state import get_parallel_state
     parallel = get_parallel_state()
+    if hasattr(kwargs['dataset'], 'configure_augmentation_clock'):
+        kwargs['dataset'].configure_augmentation_clock(kwargs['seed'])
     if kwargs['rmpad'] or kwargs['rmpad_with_pos_ids'] or parallel.sp_enabled:
         raise ValueError('Task weighting currently supports fixed VLA microbatches only')
     collator = CollatePipeline(kwargs['collate_fn'])
@@ -120,7 +122,11 @@ def build_task_weighted_dataloader(*, weights_path, allow_legacy_resume, **kwarg
         num_micro_batch=kwargs['global_batch_size']//(kwargs['micro_batch_size']*parallel.dp_size),
         internal_data_collator=collator)
     policy=json.loads(Path(weights_path).read_text())['policy']
-    sampler_class=AmbiguityWeightedSampler if policy=='ambiguity_frame_weighted' else TaskWeightedSampler
+    if policy == 'task_tier_then_conditional_frame':
+        from History.paired10500.sampling import HierarchicalSampler
+        sampler_class = HierarchicalSampler
+    else:
+        sampler_class=AmbiguityWeightedSampler if policy=='ambiguity_frame_weighted' else TaskWeightedSampler
     sampler = sampler_class(kwargs['dataset'], weights_path=weights_path,
         allow_legacy_resume=allow_legacy_resume, num_replicas=parallel.dp_size,
         rank=parallel.dp_rank, shuffle=True, seed=kwargs['seed'])

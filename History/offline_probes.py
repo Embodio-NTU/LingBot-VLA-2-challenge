@@ -84,7 +84,8 @@ def freeze(args):
     from History.dataset import HistoryDataset
     arguments = training_arguments(args.config)
     arguments.data.image_augment = False
-    arguments.data.aug = {}
+    if not arguments.train.paired10500_arm:
+        arguments.data.aug = {}
     arguments.data.chunk_size = arguments.train.chunk_size
     config, _ = training_config(arguments)
     processor = build_processor(arguments.model.tokenizer_path)
@@ -92,11 +93,14 @@ def freeze(args):
                                 config=config, processor=processor, use_depth_align=bool(arguments.train.align_params))
     manifest = json.loads(Path(args.manifest).read_text())
     dataset = HistoryDataset(original, manifest['sidecars'])
+    if arguments.train.paired10500_arm:
+        dataset.configure_augmentation_clock(arguments.train.seed)
+        dataset.augmentation_set_epoch(0)
     teachers = TeacherTargets(arguments.train.align_params)
     provenance = dict(training_config=str(Path(args.config).resolve()), config_sha256=file_sha256(args.config),
                       arguments=asdict(arguments), dataset_class='History.dataset.HistoryDataset',
                       collator_class='lingbotvla.data.VLADataCollatorWithPacking', image_augment=False,
-                      augmentation={}, history_perturbations=False, history_dropout=False,
+                      augmentation=arguments.data.aug, history_perturbations=False, history_dropout=False,
                       teacher_source='lingbotvla.models.vla.vision_models.module_utils', teacher_autocast='bfloat16')
     with isolated_rng(390042):
         freeze_batches(args.manifest, dataset, VLADataCollatorWithPacking(), args.output,
@@ -120,12 +124,15 @@ def checkpoint_state(path):
         saved = torch.load(extra, map_location='cpu', weights_only=False)
         if saved['global_step'] != step or saved['lr_scheduler']['last_epoch'] != step:
             raise ValueError('Checkpoint step/scheduler mismatch')
-        signature = fingerprint(saved.get('history', {}).get('encoder') if saved.get('history') else None)
+        saved_history = saved.get('history')
+        if saved_history and saved_history.get('policy') == 'visual10500_unramped_global_clean_subset_v1':
+            saved_history = saved_history['history']
+        signature = fingerprint(saved_history.get('encoder') if saved_history else None)
         if history_signature is not None and signature != history_signature:
             raise ValueError('History weights differ across checkpoint ranks')
         history_signature = signature
         if state is None:
-            state = saved.get('history')
+            state = saved_history
     return step, state
 
 
@@ -164,7 +171,8 @@ def load_model(arguments, checkpoint=None, weights=None, step=None):
     model.eval()
     history = SimpleNamespace(enabled=saved_history is not None, encoder=None)
     if saved_history:
-        encoder = HistoryEncoder(kind=saved_history['kind'], kinematics=saved_history.get('kinematics'))
+        encoder = HistoryEncoder(kind=saved_history['kind'], kinematics=saved_history.get('kinematics'),
+                                 bounded_gates=saved_history.get('bounded_gates', False))
         encoder.load_state_dict(saved_history['encoder'], strict=True)
         history.encoder = encoder.cuda().eval()
         history.encoder.requires_grad_(False)
@@ -212,7 +220,7 @@ def run(args):
     for entry in index['batches']:
         payload = move_batch(load_frozen_batch(args.inputs, entry), 'cuda')
         batch, donor = payload['batch'], payload['donor']
-        conditions = ('normal', 'off', 'other_episode', 'oscillation') if entry['cohort'] == 'ambiguous' and history.enabled else ('normal',)
+        conditions = ('normal', 'off', 'other_episode', 'oscillation') if history.enabled and donor is not None else ('normal',)
         for condition in conditions:
             with isolated_rng(390042), training_moe_path(), frozen_moe_buffers(model), isolated_visual_cache(model), capture_visual_counts(model) as visual:
                 residual, action, active = history_residual(batch, history, condition, donor, seed=190042 + entry['rank'])

@@ -11,7 +11,7 @@ student = (1 - alpha) * image + alpha * regular_noise * luminance
 luminance = mean_channels(image) / max(mean_all(image), 1)
 ```
 
-规律噪声 → 小范围几何变换 → 色彩扰动 → 色温、运动模糊、JPEG → 遮挡块。规律噪声默认触发概率为 0.3，alpha 为 0.1–0.3，保留全部 15 类程序图案。当前帧和未来帧共享参数；每个相机使用独立随机流。teacher 只做相同几何变换。
+规律噪声 → 小范围几何变换 → 色彩扰动 → 色温、运动模糊、JPEG → 遮挡块。规律噪声默认触发概率为 0.3，alpha 为 0.1–0.3，保留全部 15 类程序图案。当前帧和未来帧共享参数；每个相机使用独立随机流。teacher 从增广前图像生成，只做相同几何变换；颜色、噪声、模糊、压缩和遮挡不会进入深度或 DINO teacher。
 
 ```python
 from pathlib import Path

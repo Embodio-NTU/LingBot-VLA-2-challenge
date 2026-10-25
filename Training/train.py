@@ -121,7 +121,17 @@ def get_moe_param_groups(model: "torch.nn.Module", args_train) -> Optional[List[
 
 @dataclass
 class MyTrainingArguments(TrainingArguments):
+    input_perturbation: Dict[str, Any] = field(default_factory=dict,
+        metadata={"help": "Training-only normalized state, visual masking and feature noise"})
+    initialize_input_perturbation: bool = field(default=False,
+        metadata={"help": "Initialize only new perturbation vectors while strictly resuming a legacy DCP"})
+    depth_priority: Dict[str, Any] = field(default_factory=dict,
+        metadata={"help": "Training-only depth-loss ramp and action-side partial RGB attention cut"})
     history_sidecars: str = field(default="")
+    paired10500_arm: str = field(default="")
+    history_bootstrap_step: int = field(default=8000)
+    checkpoint_step_offset: int = field(default=0)
+    backbone_lr_scale: float = field(default=1.)
     history_dropout: float = field(default=0.4)
     history_lr_multiplier: float = field(default=10.0)
     history_warmup_steps: int = field(default=100)
@@ -198,6 +208,7 @@ class MyTrainingArguments(TrainingArguments):
     )
     expected_resume_step: int = field(default=0, metadata={"help": "Required checkpoint step; zero means fresh training."})
     scheduler_steps: int = field(default=50000, metadata={"help": "Original LR horizon, independent of max_steps."})
+    diagnostic_interval: int = field(default=0, metadata={"help": "Checkpoint diagnostic cadence; independent worker reads a fixed input snapshot."})
     resume_dataloader_state: bool = field(
         default=True,
         metadata={"help": "Whether to resume dataloader."},
@@ -344,6 +355,10 @@ class Arguments:
 
 def main():
     args = parse_args(Arguments)
+    from input_perturbation.config import validate_training_config
+    validate_training_config({'train': vars(args.train), 'data': vars(args.data)})
+    from depth_priority.config import validate as validate_depth_priority
+    validate_depth_priority(vars(args.train))
     logger.info(f"Process rank: {args.train.global_rank}, world size: {args.train.world_size}")
     logger.info_rank0(json.dumps(asdict(args), indent=2))
     torch.cuda.set_device(f"cuda:{args.train.local_rank}")
@@ -391,6 +406,10 @@ def main():
         config_kwargs=config_kwargs,
         moe_implementation=getattr(args.model, 'moe_implementation', None),
     )
+    from depth_priority.schedule import DepthPriority
+    depth_priority = DepthPriority(vars(args.train), args.train.seed, args.train.global_rank)
+    if depth_priority.cut_enabled and 'action_rgb_cut_ratio' not in __import__('inspect').signature(type(model).forward).parameters:
+        raise ValueError("DEPTH_PRIORITY_SOURCE_NOT_INSTALLED")
     use_depth_align = True if args.train.align_params != {} else False
     use_future_depth = args.train.align_params.get('depth', {}).get('use_future_depth', False)
     use_future_video = use_depth_align and args.train.align_params.get('use_future_video', False)
@@ -452,7 +471,8 @@ def main():
         if args.data.datasets_type == 'vla':
             args.data.chunk_size = args.train.chunk_size
             train_dataset = build_vla_dataset(dataset_config=args.data, model_config=args.model, config=model.config, processor=processor, use_depth_align=use_depth_align)
-            train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
+            if args.train.history_sidecars or args.train.task_weights:
+                train_dataset = HistoryDataset(train_dataset, args.train.history_sidecars)
             args.train.compute_train_steps(args.data.max_seq_len, args.data.train_size, len(train_dataset))
         
         dataloader_builder = build_dataloader
@@ -654,7 +674,11 @@ def main():
         empty_cache_steps=args.train.empty_cache_steps,
     )
 
-    history = HistoryTraining(args.train)
+    if args.train.paired10500_arm:
+        from History.paired10500.training import PairedTraining
+        history = PairedTraining(args.train)
+    else:
+        history = HistoryTraining(args.train)
     load_checkpoint_path = None
     candidates = []
     if args.train.load_checkpoint_path or args.train.enable_resume:
@@ -683,20 +707,50 @@ def main():
         for cp in candidates:
             state = {"model": model, "ema": None, "optimizer": optimizer, "extra_state": {}}  # cannot be None
             try:
-                Checkpointer.load(cp, state, allow_partial_load=getattr(args.train, 'allow_partial_checkpoint', False))
+                if args.train.initialize_input_perturbation:
+                    from lingbotvla.checkpoint.input_perturbation import load_legacy_checkpoint
+                    load_legacy_checkpoint(cp, state)
+                    logger.info_rank0("INPUT_PERTURBATION_INITIALIZED: new vectors only; legacy model/optimizer restored strictly")
+                else:
+                    Checkpointer.load(cp, state, allow_partial_load=getattr(args.train, 'allow_partial_checkpoint', False))
+                saved_perturbation = state["extra_state"].get("input_perturbation")
+                if not args.train.initialize_input_perturbation and saved_perturbation is not None and saved_perturbation != args.train.input_perturbation:
+                    raise ValueError("RESUME_INPUT_PERTURBATION_CONFIG_MISMATCH")
+                if args.train.input_perturbation.get("require_sample_gates", False) and not args.train.initialize_input_perturbation:
+                    if saved_perturbation != args.train.input_perturbation or state["extra_state"].get("input_mixture") != getattr(args.data, "aug", {}).get("mixture"):
+                        raise ValueError("RESUME_INPUT_MIXTURE_CONFIG_MISMATCH")
+                saved_depth_priority = state["extra_state"].get("depth_priority")
+                if saved_depth_priority and saved_depth_priority != args.train.depth_priority:
+                    raise ValueError("RESUME_DEPTH_PRIORITY_CONFIG_MISMATCH")
                 if state["extra_state"].get("scheduler_steps", 50000) != args.train.scheduler_steps:
                     raise ValueError("RESUME_SCHEDULER_HORIZON_MISMATCH")
                 global_step = state["extra_state"]["global_step"]
                 assert global_step == args.train.expected_resume_step, f"STRICT_RESUME_STEP_MISMATCH: {global_step}"
-                start_epoch = global_step // args.train.train_steps
-                start_step = global_step % args.train.train_steps
+                if getattr(args.data, "hard_sampling_manifest", "") and args.train.resume_dataloader_state:
+                    if "data_epoch" not in state["extra_state"] or "data_epoch_step" not in state["extra_state"]:
+                        raise ValueError("HARD_RESUME_REQUIRES_DATA_CURSOR")
+                start_epoch = state["extra_state"].get("data_epoch", global_step // args.train.train_steps)
+                start_step = state["extra_state"].get("data_epoch_step", global_step % args.train.train_steps)
+                if start_step >= args.train.train_steps:
+                    start_epoch += start_step // args.train.train_steps
+                    start_step %= args.train.train_steps
                 lr_scheduler.load_state_dict(state["extra_state"]["lr_scheduler"])
                 assert lr_scheduler.last_epoch == global_step
                 for group, expected_lr in zip(optimizer.param_groups, lr_scheduler.get_last_lr()):
                     assert abs(group["lr"] - expected_lr) < 1e-12, "RESUME_LR_MISMATCH"
                 logger.info_rank0(f"STRICT_RESUME_LR_VERIFIED horizon={args.train.scheduler_steps} lr={lr_scheduler.get_last_lr()}")
+                if args.train.paired10500_arm:
+                    from History.paired10500.rollback import apply_scale
+                    applied_lrs = apply_scale(optimizer, lr_scheduler,
+                        state['extra_state'].get('backbone_lr_scale', 1.), args.train.backbone_lr_scale)
+                    logger.info_rank0(f"PAIRED_BACKBONE_SCALE {args.train.backbone_lr_scale} lr={applied_lrs}")
                 if start_step > 0 and args.train.resume_dataloader_state:
                     train_dataloader.load_state_dict(state["extra_state"]["train_dataloader"])
+                if not args.train.resume_dataloader_state:
+                    # A different task subset starts a new data stream while the
+                    # model, optimizer and LR retain their original global step.
+                    start_epoch, start_step = 0, 0
+                    logger.info_rank0("FINETUNE_DATALOADER_RESET epoch=0 step=0; optimizer/scheduler/global_step retained")
                 environ_meter.load_state_dict(state["extra_state"]["environ_meter"])
                 torch.set_rng_state(state["extra_state"]["torch_rng_state"])
                 extra = state["extra_state"]
@@ -772,7 +826,17 @@ def main():
                 initial=start_step,
                 disable=args.train.local_rank != 0,
             )
-        data_iterator = iter(train_dataloader)
+        # Recreating a mid-epoch StatefulDataLoader iterator draws a base seed.
+        # The uninterrupted iterator already drew it before this checkpoint;
+        # do not advance the restored training CPU RNG a second time.
+        resume_mid_epoch = bool(
+            load_checkpoint_path and args.train.resume_dataloader_state
+            and epoch == start_epoch and start_step > 0
+        )
+        with torch.random.fork_rng(devices=[], enabled=resume_mid_epoch):
+            data_iterator = iter(train_dataloader)
+        if resume_mid_epoch:
+            logger.info_rank0("STRICT_RESUME_ITERATOR_CPU_RNG_PRESERVED")
         for epoch_step in range(start_step, args.train.train_steps):
             current_epoch_step_for_eval = epoch_step + 1
             global_step += 1
@@ -799,6 +863,9 @@ def main():
                 from History.state_audit import fingerprint
                 full_batch = [{k:v for k,v in batch.items() if not k.startswith('history_')} for batch in micro_batches]
                 logger.info(f"FULL_BATCH_FINGERPRINT rank={args.train.global_rank} step={global_step} sha256={fingerprint(full_batch)} cuda_rng={fingerprint(torch.cuda.get_rng_state())}")
+                if args.train.paired10500_arm:
+                    fields = {key:fingerprint([batch[key] for batch in full_batch]) for key in sorted(full_batch[0])}
+                    logger.info(f"PAIRED_FIELD_FINGERPRINT rank={args.train.global_rank} step={global_step} fields={fields}")
             if global_step == 1:
                 helper.print_example(example=micro_batches[0], rank=args.train.local_rank)
 
@@ -820,7 +887,7 @@ def main():
             ignore_batch_num = 0
             torch.cuda.synchronize()
             start_time = time.time()
-            for micro_batch in micro_batches:
+            for micro_index, micro_batch in enumerate(micro_batches):
                 future_video_targets = None
                 future_video_current_preds = None
                 future_video_cls_targets = None
@@ -863,6 +930,19 @@ def main():
                         depth_forward_time = time.time() - depth_start_time
 
                 history.prepare(micro_batch)
+                if args.train.diagnostic_interval and global_step == resume_initial_step + 1 and micro_index == 0 and args.train.global_rank == 0:
+                    from depth_priority.diagnostics import save_probe_inputs
+                    try:
+                        save_probe_inputs(args.train.output_dir, global_step - 1, micro_batch, pil_images,
+                            dict(depth_targets=depth_targets, future_depth_targets=future_depth_targets,
+                                 future_video_targets=future_video_targets,
+                                 future_video_cls_targets=future_video_cls_targets,
+                                 future_video_current_patch=future_video_current_dino))
+                    except Exception as exc:
+                        logger.warning(f"DIAGNOSTIC_SNAPSHOT_FAILED: {exc!r}")
+                if depth_priority.cut_enabled:
+                    micro_batch['action_rgb_cut_ratio'] = depth_priority.cut_ratios(
+                        global_step, micro_index, micro_batch['state'].shape[0]).cuda(non_blocking=True)
                 with model_fwd_context:
                     model_outputs = model(
                         **micro_batch,
@@ -892,6 +972,10 @@ def main():
                     else:
                         raise ValueError(f"Unexpected model output length: {len(model_outputs)}")
 
+                    if depth_priority.enabled:
+                        # Logged depth terms stay raw: the model scales them by the base weight only.
+                        loss = loss + depth_priority.extra_loss(global_step, depth_loss, future_depth_loss)
+                        loss_log.update(depth_priority.metrics(global_step))
                     loss = loss / len(micro_batches)
                     vla_loss = vla_loss / len(micro_batches)
                     depth_loss = depth_loss / len(micro_batches)
@@ -1012,12 +1096,14 @@ def main():
 
             if args.train.global_rank == 0:
                 # Exact scalars for paired-window health monitoring and curves.
+                metric_row = dict(step=global_step,loss=float(total_loss),vla_loss=float(total_vla_loss),
+                    depth_loss=float(total_depth_loss),future_depth_loss=float(total_future_depth_loss),
+                    future_video_loss=float(total_future_video_loss),grad_norm=float(grad_norm),
+                    lr=float(lr),expert_lr=float(expert_lr) if expert_lr is not None else None,
+                    step_seconds=float(delta_time), **({} if not depth_priority.enabled else dict(zip(
+                        ('depth_weight', 'future_depth_weight'), depth_priority.weights(global_step)))))
                 with open(os.path.join(args.train.output_dir, "training_metrics.jsonl"), "a") as metrics_file:
-                    metrics_file.write(json.dumps(dict(step=global_step,loss=float(total_loss),vla_loss=float(total_vla_loss),
-                        depth_loss=float(total_depth_loss),future_depth_loss=float(total_future_depth_loss),
-                        future_video_loss=float(total_future_video_loss),grad_norm=float(grad_norm),
-                        lr=float(lr),expert_lr=float(expert_lr) if expert_lr is not None else None,
-                        step_seconds=float(delta_time))) + "\n")
+                    metrics_file.write(json.dumps(metric_row) + "\n")
                 writer.add_scalar("training/loss", total_loss, global_step)
                 writer.add_scalar("training/vla_loss", total_vla_loss, global_step)
                 writer.add_scalar("training/depth_loss", total_depth_loss, global_step)
@@ -1162,7 +1248,7 @@ def main():
                                     current_pred_feats=future_video_current_preds,
                                 )
 
-            if args.train.save_steps and global_step % args.train.save_steps == 0:
+            if args.train.save_steps and (global_step - args.train.checkpoint_step_offset) % args.train.save_steps == 0:
                 helper.empty_cache()
                 save_checkpoint_path = os.path.join(args.train.save_checkpoint_path, f"global_step_{global_step}")
                 
@@ -1182,15 +1268,21 @@ def main():
                     "optimizer": optimizer,
                     "extra_state": {
                         "global_step": global_step,
+                        "data_epoch": epoch,
+                        "data_epoch_step": epoch_step + 1,
                         "lr_scheduler": lr_scheduler.state_dict(),
                         "train_dataloader": train_dataloader.state_dict(),
                         "environ_meter": environ_meter.state_dict(),
+                        "input_perturbation": args.train.input_perturbation,
+                        "depth_priority": args.train.depth_priority,
+                        "input_mixture": getattr(args.data, "aug", {}).get("mixture"),
                         "torch_rng_state": torch.get_rng_state(),
                         "cuda_rng_state": torch.cuda.get_rng_state(),
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
                         "history": history.state_dict(),
+                        "backbone_lr_scale": args.train.backbone_lr_scale,
                     },
                 }
                 if args.train.global_rank == 0:
@@ -1221,7 +1313,7 @@ def main():
         start_step = 0
         helper.print_device_mem_info(f"VRAM usage after epoch {epoch + 1}")
         if reached_max_steps:
-            already_saved = args.train.save_steps and global_step % args.train.save_steps == 0
+            already_saved = args.train.save_steps and (global_step - args.train.checkpoint_step_offset) % args.train.save_steps == 0
             if not already_saved:
                 helper.empty_cache()
                 save_checkpoint_path = os.path.join(args.train.save_checkpoint_path, f"global_step_{global_step}")
@@ -1231,15 +1323,21 @@ def main():
                     "optimizer": optimizer,
                     "extra_state": {
                         "global_step": global_step,
+                        "data_epoch": epoch,
+                        "data_epoch_step": epoch_step + 1,
                         "lr_scheduler": lr_scheduler.state_dict(),
                         "train_dataloader": train_dataloader.state_dict(),
                         "environ_meter": environ_meter.state_dict(),
+                        "input_perturbation": args.train.input_perturbation,
+                        "depth_priority": args.train.depth_priority,
+                        "input_mixture": getattr(args.data, "aug", {}).get("mixture"),
                         "torch_rng_state": torch.get_rng_state(),
                         "cuda_rng_state": torch.cuda.get_rng_state(),
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
                         "history": history.state_dict(),
+                        "backbone_lr_scale": args.train.backbone_lr_scale,
                     },
                 }
                 assert __import__("shutil").disk_usage(args.train.output_dir).free > 200 * 1024**3, "CHECKPOINT_SPACE_LOW"
@@ -1265,15 +1363,21 @@ def main():
                 "optimizer": optimizer,
                 "extra_state": {
                     "global_step": global_step,
+                    "data_epoch": epoch,
+                    "data_epoch_step": epoch_step + 1,
                     "lr_scheduler": lr_scheduler.state_dict(),
                     "train_dataloader": train_dataloader.state_dict(),
                     "environ_meter": environ_meter.state_dict(),
+                    "input_perturbation": args.train.input_perturbation,
+                    "depth_priority": args.train.depth_priority,
+                    "input_mixture": getattr(args.data, "aug", {}).get("mixture"),
                     "torch_rng_state": torch.get_rng_state(),
                         "cuda_rng_state": torch.cuda.get_rng_state(),
                         "python_rng_state": random.getstate(),
                         "numpy_rng_state": np.random.get_state(),
                         "scheduler_steps": args.train.scheduler_steps,
                         "history": history.state_dict(),
+                        "backbone_lr_scale": args.train.backbone_lr_scale,
                 },
             }
             Checkpointer.save(args.train.save_checkpoint_path, state, global_steps=global_step)

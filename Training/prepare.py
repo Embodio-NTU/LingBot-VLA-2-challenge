@@ -11,8 +11,14 @@ import subprocess
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-HISTORY_PROFILES = ('history_8k', 'history_v2_8k')
-MEMORY_PROFILES = HISTORY_PROFILES + ('control_8k', 'control_v2_8k')
+PAIRED_PROFILES = ('history_10500', 'control_10500', 'visual_control_10500', 'depth_priority_16000',
+                   'depth_priority_17000_A', 'depth_priority_17000_B')
+# First step of each paired continuation; later restarts must resume the data cursor.
+PAIRED_START = {'depth_priority_16000': 16000, 'depth_priority_17000_A': 17000,
+                'depth_priority_17000_B': 17000}
+HISTORY_PROFILES = ('history_8k', 'history_v2_8k', 'history_10500', 'visual_control_10500')
+MEMORY_PROFILES = HISTORY_PROFILES + ('control_8k', 'control_v2_8k', 'control_10500', 'depth_priority_16000',
+                                      'depth_priority_17000_A', 'depth_priority_17000_B')
 V2_PROFILES = ('history_v2_8k', 'control_v2_8k')
 
 
@@ -20,15 +26,54 @@ def prepare(a):
     run = Path(a.run_dir).expanduser().resolve()
     if run.exists():
         raise FileExistsError(f'Use a new run directory: {run}')
+    a.task_list = getattr(a, "task_list", None)
     profile = REPO / 'Training/configs' / (a.profile + '.yaml')
     env = dict(os.environ, REPO_ROOT=str(REPO), RUN_DIR=str(run))
     required = ['MODEL_PATH', 'TOKENIZER_PATH', 'MOGE_PATH', 'PROCESSED_DATA', 'RAW_DATA']
-    if a.profile == 'finetune_v2b':
+    if a.profile in ('finetune_v2b', 'finetune_hard_p1'):
         required.append('DISTRACTOR_LIBRARY')
-    if a.profile in V2_PROFILES:
+    if a.profile in V2_PROFILES + PAIRED_PROFILES:
         required.append('HISTORY_SIDECARS')
     original = yaml.safe_load(profile.read_text())
+    perturbation_file = getattr(a, 'input_perturbation', None)
+    if perturbation_file:
+        original['train']['input_perturbation'] = yaml.safe_load(Path(perturbation_file).read_text())
+    if getattr(a, 'initialize_input_perturbation', False):
+        original['train']['initialize_input_perturbation'] = True
+    hard_profile = a.profile == 'finetune_hard_p1p2_v6'
+    resume_hard = getattr(a, 'resume_dataloader', False)
+    if resume_hard and not hard_profile and a.profile not in PAIRED_PROFILES:
+        raise ValueError('--resume-dataloader requires a hard or paired10500 profile')
+    if hard_profile and not a.task_list:
+        a.task_list = str(REPO / 'Training/data/hard_p1p2_v6/tasks.txt')
+    task_list = Path(a.task_list).expanduser().resolve() if a.task_list else REPO / 'Training/data/train_clean.txt'
+    task_rows = task_list.read_text().splitlines()
+    allowed = set((REPO / 'Training/data/train_clean.txt').read_text().splitlines())
+    if not task_rows or len(task_rows) != len(set(task_rows)) or any(row not in allowed for row in task_rows):
+        raise ValueError('Task list must contain unique entries from the official clean task list')
+    if a.profile == 'finetune_hard_p1' and not a.task_list:
+        raise ValueError('finetune_hard_p1 requires an explicit --task-list')
+    if a.task_list and original['train'].get('resume_dataloader_state', True) and not hard_profile:
+        raise ValueError('Changing the task list requires resume_dataloader_state=false')
     expected = a.resume_step if a.resume_step is not None else original['train']['expected_resume_step']
+    if a.profile in PAIRED_PROFILES:
+        start = PAIRED_START.get(a.profile, 10500)
+        initial_depth_pair = a.profile in ('depth_priority_17000_A', 'depth_priority_17000_B') and expected == start
+        if (not resume_hard and expected != start) or (resume_hard and expected <= start and not initial_depth_pair):
+            raise ValueError(f'Paired stage starts at{start}; later restarts require --resume-dataloader')
+        original['train']['resume_dataloader_state'] = resume_hard or initial_depth_pair
+        if task_rows != (REPO / 'Training/data/train_clean.txt').read_text().splitlines():
+            raise ValueError('Paired stage requires all50 clean tasks in the canonical order')
+    if hard_profile:
+        if (not resume_hard and expected != 9500) or (resume_hard and expected <= 9500):
+            raise ValueError('Hard stage starts at 9500; later restarts require --resume-dataloader and --resume-step >9500')
+        original['train']['resume_dataloader_state'] = resume_hard
+        # The initial transition adds vectors; later restarts restore them.
+        original['train']['initialize_input_perturbation'] = not resume_hard
+        if resume_hard and getattr(a, 'initialize_input_perturbation', False):
+            raise ValueError('Hard-stage restarts must restore the learned perturbation vectors')
+        if task_rows != (REPO / 'Training/data/hard_p1p2_v6/tasks.txt').read_text().splitlines():
+            raise ValueError('Hard profile requires the exact manifest task order')
     if expected:
         required.append('RESUME_CHECKPOINT')
     for key in required:
@@ -47,13 +92,17 @@ def prepare(a):
     cfg = {section: {k: v for k, v in values.items() if v is not None and v != []}
            for section, values in cfg.items()}
     cfg['train']['expected_resume_step'] = expected
+    if getattr(a, 'backbone_lr_scale', None) is not None:
+        if a.profile not in PAIRED_PROFILES or a.backbone_lr_scale not in (1., .5):
+            raise ValueError('Backbone scale is restricted to the paired10500 rollback')
+        cfg['train']['backbone_lr_scale'] = a.backbone_lr_scale
     if a.stop_step is not None:
         cfg['train']['max_steps'] = a.stop_step
-    if a.resume_probe_batches:
-        if not expected or not 1 <= a.resume_probe_batches <= 3:
+    if getattr(a, "resume_probe_batches", 0):
+        if not expected or not 1 <= getattr(a, "resume_probe_batches", 0) <= 3:
             raise ValueError('Resume-only probe requires a checkpoint and 1–3 batches')
-        cfg['train']['resume_probe_batches'] = a.resume_probe_batches
-    task_weights = a.task_weights or cfg['train'].get('task_weights')
+        cfg['train']['resume_probe_batches'] = getattr(a, "resume_probe_batches", 0)
+    task_weights = getattr(a, "task_weights", None) or cfg['train'].get('task_weights')
     if task_weights:
         weights = Path(task_weights).resolve()
         if not weights.is_file() or a.profile not in MEMORY_PROFILES:
@@ -68,25 +117,31 @@ def prepare(a):
             raise ValueError('History v2 requires the paired 2.5x ambiguity sampling manifest')
         if Path(sampling['sidecars']).resolve() != Path(env['HISTORY_SIDECARS']).resolve():
             raise ValueError('History and sampling sidecars must match')
-    if a.history_lr_multiplier is not None:
-        if a.profile not in HISTORY_PROFILES or a.history_lr_multiplier <= 0:
+    if getattr(a, "history_lr_multiplier", None) is not None:
+        if a.profile not in HISTORY_PROFILES or getattr(a, "history_lr_multiplier", None) <= 0:
             raise ValueError('History LR multiplier requires a positive history profile value')
-        cfg['train']['history_lr_multiplier'] = a.history_lr_multiplier
-    if a.history_dropout is not None:
-        if a.profile not in HISTORY_PROFILES or not 0 <= a.history_dropout <= 1:
+        cfg['train']['history_lr_multiplier'] = getattr(a, "history_lr_multiplier", None)
+    if getattr(a, "history_dropout", None) is not None:
+        if a.profile not in HISTORY_PROFILES or not 0 <= getattr(a, "history_dropout", None) <= 1:
             raise ValueError('Invalid history dropout override')
-        cfg['train']['history_dropout'] = a.history_dropout
-    if a.history_warmup_steps is not None:
-        if a.history_warmup_steps<=0:raise ValueError('History warmup must be positive')
-        cfg['train']['history_warmup_steps']=a.history_warmup_steps
-    if a.save_steps is not None:
-        if a.save_steps<=0:raise ValueError('Checkpoint interval must be positive')
-        cfg['train']['save_steps']=a.save_steps
-    if a.fixed_probe_manifest:
-        if not Path(a.fixed_probe_manifest).is_file():raise ValueError('Fixed probe manifest missing')
-        cfg['train']['fixed_probe_manifest']=str(Path(a.fixed_probe_manifest).resolve())
+        cfg['train']['history_dropout'] = getattr(a, "history_dropout", None)
+    if getattr(a, "history_warmup_steps", None) is not None:
+        if getattr(a, "history_warmup_steps", None)<=0:raise ValueError('History warmup must be positive')
+        cfg['train']['history_warmup_steps']=getattr(a, "history_warmup_steps", None)
+    if getattr(a, "save_steps", None) is not None:
+        if getattr(a, "save_steps", None)<=0:raise ValueError('Checkpoint interval must be positive')
+        cfg['train']['save_steps']=getattr(a, "save_steps", None)
+    if getattr(a, "fixed_probe_manifest", None):
+        if not Path(getattr(a, "fixed_probe_manifest", None)).is_file():raise ValueError('Fixed probe manifest missing')
+        cfg['train']['fixed_probe_manifest']=str(Path(getattr(a, "fixed_probe_manifest", None)).resolve())
     if cfg['train']['max_steps'] <= expected:
         raise ValueError('Stop step must exceed resume step')
+    from input_perturbation.config import validate_training_config
+    validate_training_config(cfg)
+    from depth_priority.config import validate as validate_depth_priority
+    validate_depth_priority(cfg['train'])
+    if cfg['train'].get('depth_priority') and a.profile not in PAIRED_PROFILES:
+        raise ValueError('Depth priority is integrated only with the paired input-perturbation source')
     run.mkdir(parents=True, exist_ok=False)
     if task_weights:
         shutil.copy2(weights, run/'task_weights.json')
@@ -97,13 +152,31 @@ def prepare(a):
     if a.profile in MEMORY_PROFILES:
         subprocess.run(['patch', '--batch', '--forward', '-p1', '-i', str(REPO / 'History/integration.patch')], cwd=source, check=True)
     shutil.copytree(REPO / 'History', source / 'History', ignore=shutil.ignore_patterns('__pycache__'))
+    if a.profile not in MEMORY_PROFILES or a.profile in PAIRED_PROFILES:
+        from input_perturbation.install import install as install_input_perturbation, install_dataset_gates
+        install_input_perturbation(source)
+        install_dataset_gates(source)
+        if cfg['train'].get('depth_priority'):
+            from depth_priority.install import install as install_depth_priority
+            install_depth_priority(source)
+    elif cfg['train'].get('input_perturbation'):
+        raise ValueError('Combined history/input perturbation integration is not yet configured')
     aug_source = REPO / ('Augmentation/V6/augment.py' if cfg['data'].get('aug', {}).get('profile') == 'v6' else 'Augmentation/augment.py')
     shutil.copy2(aug_source, source / 'lingbotvla/data/vla_data/augment.py')
+    if cfg['data'].get('aug', {}).get('strong_visual'):
+        shutil.copy2(REPO / 'Augmentation/V6/strong_visual.py', source / 'lingbotvla/data/vla_data/strong_visual.py')
+    if hard_profile:
+        from hard_tasks.install import install
+        install(source)
+        from hard_tasks.validate import validate
+        validate(REPO / 'Training/data/hard_p1p2_v6/manifest.json', Path(env['PROCESSED_DATA']), REPO)
+        shutil.copy2(REPO / 'Training/data/hard_p1p2_v6/manifest.json', run / 'sampling-manifest.json')
+        cfg['data']['hard_sampling_manifest'] = str(run / 'sampling-manifest.json')
     robot = run / 'robot_configs'
     robot.mkdir()
     (robot / 'robotwin.yaml').write_text(Template((REPO / 'Training/data/robotwin.yaml').read_text()).substitute(env))
     rows = []
-    for line in (REPO / 'Training/data/train_clean.txt').read_text().splitlines():
+    for line in task_rows:
         robot_type, task = line.split()
         path = Path(env['PROCESSED_DATA']) / task
         if not (path / 'meta/info.json').is_file():
@@ -127,20 +200,33 @@ def prepare(a):
     (run / 'provenance.json').write_text(json.dumps(dict(profile=a.profile, expected_resume_step=expected,
         stop_step=cfg['train']['max_steps'], scheduler_steps=cfg['train']['scheduler_steps'],
         paths={k:env[k] for k in required}, train_list_sha256=hashlib.sha256(train_list.encode()).hexdigest(),
+        task_list=str(task_list), task_list_sha256=hashlib.sha256(task_list.read_bytes()).hexdigest(),
+        tasks=[row.split()[1] for row in task_rows], resume_dataloader_state=cfg['train'].get('resume_dataloader_state', True),
         augmentation_source=str(aug_source.relative_to(REPO)),
         augmentation_sha256=hashlib.sha256(aug_source.read_bytes()).hexdigest(),
+        input_perturbation=cfg['train'].get('input_perturbation', {}),
+        initialize_input_perturbation=cfg['train'].get('initialize_input_perturbation', False),
+        depth_priority=cfg['train'].get('depth_priority', {}),
+        sampling_manifest_sha256=hashlib.sha256((run / 'sampling-manifest.json').read_bytes()).hexdigest() if hard_profile else None,
         repo_files=hashes), indent=2) + '\n')
-    if a.profile == 'finetune_v2b':
-        shutil.copy2(REPO / 'Training/configs/finetune_v2b.NOT_FOR_SUBMISSION', run / 'NOT_FOR_SUBMISSION')
+    marker = profile.with_suffix('.NOT_FOR_SUBMISSION')
+    if marker.is_file():
+        shutil.copy2(marker, run / 'NOT_FOR_SUBMISSION')
     print(f'Prepared {run}')
 
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b', 'finetune_v6', *MEMORY_PROFILES], required=True)
+    p.add_argument('--profile', choices=['baseline_initial', 'baseline_resume1k', 'baseline_10k', 'finetune_v2b', 'finetune_v2b_no_objects', 'finetune_hard_p1', 'finetune_v6', 'finetune_hard_p1p2_v6', *MEMORY_PROFILES], required=True)
+    p.add_argument('--backbone-lr-scale', type=float, choices=(1., .5))
     p.add_argument('--run-dir', required=True)
+    p.add_argument('--task-list', help='Explicit subset of Training/data/train_clean.txt; requires a fresh dataloader')
     p.add_argument('--stop-step', type=int)
     p.add_argument('--resume-step', type=int)
+    p.add_argument('--input-perturbation', help='YAML options for training-only state / visual perturbations')
+    p.add_argument('--initialize-input-perturbation', action='store_true',
+                   help='One-time strict migration from DCP without the new learned vectors')
+    p.add_argument('--resume-dataloader', action='store_true', help='Resume an existing hard-stage weighted stream; not the initial 9500 transition')
     p.add_argument('--history-lr-multiplier', type=float)
     p.add_argument('--history-dropout', type=float)
     p.add_argument('--history-warmup-steps',type=int)

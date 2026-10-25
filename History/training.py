@@ -28,7 +28,8 @@ class HistoryTraining:
             raise ValueError('Sparse target contract mismatch')
         with torch.random.fork_rng(devices=[torch.cuda.current_device()]):
             torch.manual_seed(8042)
-            self.encoder=HistoryEncoder(stats['mean'],stats['std'],kind=self.kind,kinematics=stats.get('kinematics')).cuda()
+            self.encoder=HistoryEncoder(stats['mean'],stats['std'],kind=self.kind,kinematics=stats.get('kinematics'),
+                bounded_gates=bool(getattr(args, 'paired10500_arm', ''))).cuda()
         self.generator=torch.Generator(device='cuda').manual_seed(90042+self.rank)
         self.streams=make_generators('cuda',190042+self.rank*10000) if self.kind=='target_v2' else None
         self.optimizer=torch.optim.AdamW(self.encoder.parameters(),lr=args.lr*args.history_lr_multiplier,betas=(.9,.95),eps=1e-8,weight_decay=0)
@@ -104,13 +105,14 @@ class HistoryTraining:
     def step(self,base_lr,global_step):
         if not self.enabled:return
         self.updates+=1
-        lr=base_lr*self.args.history_lr_multiplier*min(self.updates/float(self.args.history_warmup_steps),1.)
+        lr=self.learning_rate(base_lr)
         for group in self.optimizer.param_groups:group['lr']=lr
         self.optimizer.step();self.optimizer.zero_grad(set_to_none=True)
         metrics=dict(step=global_step,updates=self.updates,lr=lr,grad_norms=self.grad_metrics,
               output_weight_norm=float(self.encoder.output.weight.detach().norm()),micro_batches=self.micro_metrics)
         if self.kind=='target_v2':
-            metrics['gates']=dict(state=float(self.encoder.state_gate.detach()),action=float(self.encoder.action_gate.detach()))
+            metrics['gates']=dict(state=float(self.encoder.effective_gate(self.encoder.state_gate).detach()),
+                action=float(self.encoder.effective_gate(self.encoder.action_gate).detach()))
             metrics['parameter_update_norms']={name:float((parameter.detach()-self.initial_parameters[name]).norm())
                 for name,parameter in self.encoder.named_parameters()}
         with self.log_path.open('a') as f:f.write(json.dumps(metrics)+'\n')
@@ -119,6 +121,9 @@ class HistoryTraining:
             if self.kind=='target_v2':good=good and all(value>0 for value in metrics['parameter_update_norms'].values())
             if not good:raise RuntimeError('HISTORY_GRADIENT_NOT_STARTED_AT_50')
         self.micro_metrics=[]
+
+    def learning_rate(self, base_lr):
+        return base_lr*self.args.history_lr_multiplier*min(self.updates/float(self.args.history_warmup_steps),1.)
 
     def state_dict(self):
         if not self.enabled:return None
@@ -136,7 +141,7 @@ class HistoryTraining:
             if state is not None:raise ValueError('Control cannot restore a history checkpoint')
             return
         if state is None:
-            if step!=8000:raise ValueError('Missing history state outside baseline8k bootstrap')
+            if step!=getattr(self.args, 'history_bootstrap_step', 8000):raise ValueError('Missing history state outside bootstrap')
             return
         if state['normalization_sha256']!=self.norm_hash or state['kind']!=self.kind:raise ValueError('History representation/statistics mismatch')
         self.encoder.load_state_dict(state['encoder'],strict=True)
@@ -148,7 +153,7 @@ class HistoryTraining:
             if state.get('injection_version')!='dual_gated_fp32_v1':raise ValueError('History injection resume mismatch')
             for name,generator in self.streams.items():generator.set_state(state['augmentation_rng'][name].cpu())
         if state['dropout']!=self.args.history_dropout:raise ValueError('Resume dropout mismatch')
-        if self.updates!=step-8000:raise ValueError('History scheduler step mismatch')
+        if self.updates!=step-getattr(self.args, 'history_bootstrap_step', 8000):raise ValueError('History scheduler step mismatch')
         from .state_audit import assert_same
         restored=self.state_dict()
         keys=['encoder','optimizer','generator','updates','normalization_sha256','dropout','kind']

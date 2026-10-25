@@ -13,6 +13,7 @@ class InputPerturbation(nn.Module):
     def __init__(self, config, state_dim, vision_dim, deepstack_count):
         super().__init__()
         self.config = validate_config(config, state_dim)
+        self.require_sample_gates = self.config.get('require_sample_gates', False)
         state = self.config.get('state', {})
         self.state_enabled = state.get('enabled', False)
         self.drop_p = state.get('drop_p', 0.) if self.state_enabled else 0.
@@ -40,11 +41,33 @@ class InputPerturbation(nn.Module):
             for param in self.parameters():
                 param.zero_()
 
-    def perturb_state(self, state):
+    def _gate(self, gates, column, batch, device):
+        if gates is None:
+            if self.require_sample_gates:
+                raise ValueError('Missing shared clean/augmentation sample gates')
+            return torch.ones(batch, dtype=torch.bool, device=device)
+        if gates.shape != (batch, 5) or gates.dtype != torch.bool:
+            raise ValueError('Expected boolean gates [batch, 5]: branch,V6,A,B,C')
+        # Enforce the clean branch even if a caller supplies inconsistent flags.
+        return gates[:, 0].to(device) & gates[:, column].to(device)
+
+    def perturb_state(self, state, sample_gates=None, paired_state_noise=None, paired_state_drop=None):
         if not self.training or not self.state_enabled:
             return state
+        if paired_state_noise is not None or paired_state_drop is not None:
+            if paired_state_noise is None or paired_state_drop is None:
+                raise ValueError('Incomplete paired state perturbation plan')
+            if paired_state_noise.shape != state.shape or paired_state_drop.shape != (len(state),):
+                raise ValueError('Paired state perturbation shape mismatch')
+            if self.null_state is None:
+                raise ValueError('Paired state dropout requires the restored null embedding')
+            active = state.new_tensor(self.state_active, dtype=torch.bool)
+            empty = self.null_state.to(state.dtype) * active
+            result = (state.float() + paired_state_noise).to(state.dtype)
+            return torch.where(paired_state_drop[:, None], empty, result)
         if state.ndim != 2 or state.shape[-1] != len(self.state_std):
             raise ValueError('Expected normalized state [batch, max_state_dim]')
+        gate = self._gate(sample_gates, 2, state.shape[0], state.device)[:, None]
         result = state
         if any(self.state_std):
             result = (state.float() + torch.randn_like(state, dtype=torch.float32)
@@ -54,7 +77,7 @@ class InputPerturbation(nn.Module):
             active = state.new_tensor(self.state_active, dtype=torch.bool)
             empty = self.null_state.to(state.dtype) * active
             result = torch.where(drop, empty, result)
-        return result
+        return torch.where(gate, result, state)
 
     @staticmethod
     def _sample_range(bounds, batch, device):
@@ -69,7 +92,7 @@ class InputPerturbation(nn.Module):
         perturbed = (x + torch.randn_like(x) * rms * ratio).to(features.dtype)
         return torch.where(valid, perturbed, features)
 
-    def perturb_visual(self, features, deepstack, image_masks):
+    def perturb_visual(self, features, deepstack, image_masks, sample_gates=None):
         if not self.training or not (self.mask_range[1] or self.noise_range[1]):
             return features, deepstack
         if features.ndim != 4:
@@ -79,14 +102,16 @@ class InputPerturbation(nn.Module):
             raise ValueError('DeepStack stage count changed')
         valid = image_masks.to(torch.bool).reshape(batch, cameras, 1, 1)
         if self.noise_range[1]:
+            noise_valid = valid & self._gate(sample_gates, 4, batch, features.device).reshape(batch, 1, 1, 1)
             ratio = self._sample_range(self.noise_range, batch, features.device)
-            features = self._relative_noise(features, ratio, valid)
-            deepstack = [self._relative_noise(x, ratio, valid) for x in deepstack]
+            features = self._relative_noise(features, ratio, noise_valid)
+            deepstack = [self._relative_noise(x, ratio, noise_valid) for x in deepstack]
         if self.mask_range[1]:
             ratio = self._sample_range(self.mask_range, batch, features.device)
             count = (ratio * patches).round().to(torch.long)
             ranks = torch.rand((batch, cameras, patches, 1), device=features.device).argsort(dim=2).argsort(dim=2)
-            masked = (ranks < count) & valid
+            mask_valid = valid & self._gate(sample_gates, 3, batch, features.device).reshape(batch, 1, 1, 1)
+            masked = (ranks < count) & mask_valid
             # Noise precedes masking: all masked inputs become learned constants.
             features = torch.where(masked, self.mask_embedding.to(features.dtype), features)
             deepstack = [torch.where(masked, self.deepstack_masks[i].to(x.dtype), x)

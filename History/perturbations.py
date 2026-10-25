@@ -32,11 +32,11 @@ def interpolate_history(dense, steps, offsets):
     return history.masked_fill(~valid[...,None],0),valid
 
 
-def oscillate(history, valid, offsets, generator, probability=.3):
+def oscillate(history, valid, offsets, generator, probability=.3, strength=1.):
     device=history.device
     batch=len(history)
     requested=torch.rand(batch,device=device,generator=generator)<probability
-    amplitudes=.005+.015*torch.rand(batch,device=device,generator=generator)
+    amplitudes=(.005+.015*torch.rand(batch,device=device,generator=generator))*strength
     periods=4+8*torch.rand(batch,device=device,generator=generator)
     phases=2*math.pi*torch.rand(batch,device=device,generator=generator)
     count=torch.randint(1,4,(batch,),device=device,generator=generator)
@@ -53,24 +53,25 @@ def oscillate(history, valid, offsets, generator, probability=.3):
     return history+change,dict(requested=requested,applied=applied,amplitude=amplitudes,period=periods,joint_mask=joint_mask)
 
 
-def perturb_history(dense, steps, generators, fk, gripper_sequence):
+def perturb_history(dense, steps, generators, fk, gripper_sequence, *, strength=1., scale_probability=.5,
+                    frame_drop_probability=.15, oscillation_probability=.3, pause_probability=.15):
     device=dense.device
     batch=len(dense)
     nominal=torch.tensor(SPARSE_OFFSETS,device=device,dtype=torch.float32)[None].expand(batch,-1)
-    scale_requested=torch.rand(batch,device=device,generator=generators['scale'])<.5
+    scale_requested=torch.rand(batch,device=device,generator=generators['scale'])<scale_probability
     speed=torch.exp(math.log(.7)+(math.log(1.4)-math.log(.7))*torch.rand(batch,device=device,generator=generators['scale']))
-    speed=torch.where(scale_requested,speed,torch.ones_like(speed))
+    speed=torch.where(scale_requested,1+(speed-1)*strength,torch.ones_like(speed))
     width=(.15*nominal).round().clamp_min(1)
-    jitter=(torch.rand(batch,10,device=device,generator=generators['jitter'])*(2*width+1)).floor()-width
+    jitter=((torch.rand(batch,10,device=device,generator=generators['jitter'])*(2*width+1)).floor()-width)*strength
     source_offsets=nominal*speed[:,None]+jitter
     offsets=source_offsets/speed[:,None]
     past,valid=interpolate_history(dense,steps,source_offsets)
     before_drop=valid.clone()
-    frame_drop=torch.rand(batch,10,device=device,generator=generators['frame_drop'])<.15
+    frame_drop=torch.rand(batch,10,device=device,generator=generators['frame_drop'])<frame_drop_probability
     valid=valid & ~frame_drop
     past= past.masked_fill(~valid[...,None],0)
-    past,oscillation=oscillate(past,valid,offsets,generators['oscillation'])
-    pause_requested=torch.rand(batch,device=device,generator=generators['pause'])<.15
+    past,oscillation=oscillate(past,valid,offsets,generators['oscillation'],oscillation_probability,strength)
+    pause_requested=torch.rand(batch,device=device,generator=generators['pause'])<pause_probability
     pause_length=torch.randint(2,5,(batch,),device=device,generator=generators['pause'])
     pause_applied=torch.zeros(batch,device=device,dtype=torch.bool)
     pause_ranges=torch.full((batch,2),-1.,device=device)
@@ -88,7 +89,7 @@ def perturb_history(dense, steps, generators, fk, gripper_sequence):
         pause_applied[index]=True
     uniform=torch.rand(past.shape,device=device,generator=generators['noise'])
     bound=torch.erf(torch.tensor(3/math.sqrt(2),device=device))
-    noise=math.sqrt(2)*torch.erfinv((2*uniform-1)*bound)*.002
+    noise=math.sqrt(2)*torch.erfinv((2*uniform-1)*bound)*.002*strength
     noise[...,[6,13]]=0
     past=(past+noise).masked_fill(~valid[...,None],0)
     raw=torch.cat((dense[:,:1],past),1)
@@ -105,5 +106,5 @@ def perturb_history(dense, steps, generators, fk, gripper_sequence):
         oscillation_requested=int(oscillation['requested'].sum()),oscillation_applied=int(oscillation['applied'].sum()),
         pause_requested=int(pause_requested.sum()),pause_applied=int(pause_applied.sum()),
         enabled_after_perturbation=int(enabled.sum()),valid_frame_histogram=torch.bincount(valid.sum(-1),minlength=11).tolist(),
-        noise_std_rad=.002,gripper_noise_std_normalized_command=0.)
+        noise_std_rad=.002*strength,gripper_noise_std_normalized_command=0.)
     return features,enabled,metrics,details

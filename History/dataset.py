@@ -32,6 +32,13 @@ class HistoryDataset(Dataset):
                     raise ValueError('Invalid complete gripper history sidecars')
                 self.contexts.append((dense,steps,grippers,episodes,global_features))
     def __len__(self):return len(self.original)
+
+    def augmentation_set_epoch(self, epoch):
+        return self.original.augmentation_set_epoch(epoch)
+
+    def configure_augmentation_clock(self, seed):
+        return self.original.configure_augmentation_clock(seed)
+
     def __getitem__(self,index):
         # Never let upstream retry a different frame while keeping this history.
         item=self.original.getdata(index)

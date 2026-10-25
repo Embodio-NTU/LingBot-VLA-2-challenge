@@ -58,3 +58,13 @@ prepare 按 `data.aug.profile` 安装 V6 模块，来源与哈希写入每次运
 统一入口支持三项独立的模型内训练扰动：归一化关节高斯噪声与可学习空状态替换、保留 mRoPE 位置的可学习视觉 patch 掩码、按特征 RMS 缩放的视觉高斯噪声。视觉遮挡同步覆盖 DeepStack；推理 `.eval()` 全部关闭。
 
 通过 `--input-perturbation Training/input_perturbation/default.yaml` 启用，示例参数为关节 std 0.03、状态丢弃 25%、patch 遮挡 10–30%、特征相对噪声 5–10%。首次从旧 DCP 启用新增向量时加 `--initialize-input-perturbation`；从新 checkpoint 重启时去掉该选项。已有配置默认关闭，详细参数、旧 checkpoint 迁移与验证范围见 [使用说明](input_perturbation/README.md)。
+
+## 10500 历史注入配对续训
+
+`history_10500` / `control_10500` 从同一完整10500 DCP训练到13500，在11500、12500、13500保存完整状态。全部50任务使用三层任务采样，再在指定任务内增加歧义帧权重，保持任务占比。模型、优化器、学习率和RNG完整恢复；由于任务集合/采样定义改变，初次10500转阶段统一重置数据流，后续重启须使用 `--resume-dataloader --resume-step STEP` 恢复新采样器。
+
+视觉门控和参数逐项沿用10500，不爬坡。独立随机流在原视觉clean桶内抽20%形成全局10%clean桶；新历史/状态扰动在300步内爬坡。完整设计与核验入口见 [配对说明](../History/paired10500/README.md)。
+
+## 16000 深度优先续训
+
+`depth_priority_16000` 沿用 V7 control 配方从 16000 训练到 18000，参照 PrismWAM 增加两项仅训练期的改动：深度/未来深度教师权重在 500 步内从 0.004 线性爬坡到 0.04；动作 state/action 行随机看不到部分相机视角的 RGB patch（最多 50% 样本、每视角 30–70%），语言与深度 query 仍完整看到 RGB，推理不变。设计、恢复命令与消融建议见 [深度优先说明](depth_priority/README.md)。

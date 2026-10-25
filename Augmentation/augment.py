@@ -37,6 +37,16 @@ def enabled(config, policy_eval=False):
     return not policy_eval and profile != 'none'
 
 
+def sample_enabled(config, seed, epoch, index, policy_eval=False):
+    """One deterministic gate for every view, frame and transform of a sample."""
+    probability = float(config.get('sample_p', 1.0))
+    if not 0.0 <= probability <= 1.0:
+        raise ValueError('aug.sample_p must be between zero and one')
+    if not enabled(config, policy_eval) or probability == 0.0:
+        return False
+    return probability == 1.0 or sample_rng(seed, epoch, index, 'sample_gate').random() < probability
+
+
 def uint8_hwc(tensor):
     return tensor.detach().cpu().numpy().transpose(1, 2, 0).astype(np.uint8)
 

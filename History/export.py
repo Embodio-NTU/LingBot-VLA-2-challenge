@@ -47,10 +47,12 @@ def main(a):
         if x['global_step']!=step or x['lr_scheduler']['last_epoch']!=step:
             raise ValueError('Checkpoint step/scheduler mismatch')
         h=x.get('history')
+        if h and h.get('policy') == 'visual10500_unramped_global_clean_subset_v1':
+            h = h['history']
         if a.history != (h is not None):
             raise ValueError('History/control checkpoint mismatch')
         if h:
-            if h['kind'] not in ('target','target_sparse96','target_v2') or h['updates']!=step-8000:
+            if h['kind'] not in ('target','target_sparse96','target_v2') or h['updates']!=step-h.get('bootstrap_step',8000):
                 raise ValueError('Wrong history kind/updates')
             common={k:h[k] for k in ['encoder','optimizer','updates','normalization_sha256','dropout','lr_multiplier','kind']}
             if h['kind']=='target_v2':
@@ -62,6 +64,15 @@ def main(a):
         proof['extra_state'].append(dict(file=f.name,sha256=digest(f),step=step))
     (out/'SOURCE_STRUCTURE.json').write_text(json.dumps(proof,indent=2)+'\n')
     sd=dcp_to_torch_state_dict(str(source))
+    added = {key: list(value.shape) for key, value in sd.items() if '.input_perturbation.' in key}
+    if added:
+        suffixes = {key.split('.input_perturbation.', 1)[1]: shape for key, shape in added.items()}
+        if suffixes != {'null_state': [55], 'mask_embedding': [2560],
+                        'deepstack_masks.0': [2560], 'deepstack_masks.1': [2560], 'deepstack_masks.2': [2560]}:
+            raise ValueError('Unexpected learned input perturbation schema')
+        for key in added:
+            sd.pop(key)
+        proof['excluded_training_only_input_embeddings'] = added
     if {k:list(v.shape) for k,v in sd.items()}!=expected:
         raise ValueError('Export differs from complete base tensor schema')
     chunks=[];cur=[];size=0

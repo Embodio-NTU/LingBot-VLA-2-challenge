@@ -47,13 +47,14 @@
      def getitem(self, idx):
          raw_item = self.check_lerobot_item(self.dataset[idx])
          if (
-@@ -276,7 +288,14 @@
+@@ -276,7 +288,15 @@
                  float(self.dataset_meta.fps) / float(max(1, self.chunk_size - 1)),
                  dtype=torch.float32,
              )
 -        item = self.feature_transform.apply(raw_item)
 +        context = None
-+        if self.aug_index is not None:
++        from .augment import sample_enabled
++        if self.aug_index is not None and sample_enabled(self.aug_config, int(self.aug_clock[0]), int(self.aug_clock[1]), self.aug_offset + idx):
 +            from .augment import SampleAugment
 +            episode = int(raw_item["episode_index"])
 +            seen, raw_path, task = self.aug_index[(self.aug_repo, episode)]
@@ -101,15 +102,28 @@
  ):
      """Normalize, resize, and pad images and stack them into a tensor.
  
-@@ -325,7 +326,7 @@
+@@ -315,6 +316,11 @@
+     for key in observation["image"]:
+         img = observation["image"][key]
+         assert img.ndim == 3, f"Expected 3D image, got {img.shape}"
++        if use_depth_align:
++            teacher_img = img if teacher_images is None else teacher_images[key]
++            if teacher_img.shape != img.shape:
++                raise ValueError(f"teacher image shape mismatch for {key}: {teacher_img.shape} != {img.shape}")
++            pil_image_dict[key] = teacher_img.detach().cpu().numpy().copy()
+         if train:
+             if augment_params is None:
+                 augment_params = sample_visual_augmentation_params(img)
+@@ -324,9 +330,6 @@
+                 augment_params,
              )
  
-         if use_depth_align:
+-        if use_depth_align:
 -            pil_image_dict[key] = img.cpu().numpy()
-+            pil_image_dict[key] = (teacher_images[key] if teacher_images is not None else img).cpu().numpy()
- 
+-
          if image_processor is None:
              img = img.to(dtype) / 127.5 - 1.0 # to [-1, 1]
+         else:
 --- a/lingbotvla/data/vla_data/utils.py
 +++ b/lingbotvla/data/vla_data/utils.py
 @@ -372,7 +372,12 @@

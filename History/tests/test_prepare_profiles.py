@@ -88,6 +88,22 @@ class PrepareProfilesTest(unittest.TestCase):
         self.assertEqual((run / 'source/lingbotvla/data/vla_data/augment.py').read_bytes(),
                          (REPO / 'Augmentation/V6/augment.py').read_bytes())
 
+    def test_paired10500_combines_history_and_restored_input_embeddings(self):
+        for arm in ('history', 'control'):
+            run, config = self.build(arm + '_10500')
+            train = config['train']
+            self.assertEqual(train['paired10500_arm'], arm)
+            self.assertEqual(train['expected_resume_step'], 10500)
+            self.assertEqual(train['max_steps'], 13500)
+            self.assertEqual(train['checkpoint_step_offset'], 10500)
+            self.assertFalse(train['initialize_input_perturbation'])
+            previous = yaml.safe_load((REPO / 'Training/configs/finetune_hard_p1p2_v6.yaml').read_text())
+            self.assertEqual({key:value for key,value in config['data']['aug'].items() if key != 'paired10500'}, previous['data']['aug'])
+            self.assertEqual(train['input_perturbation'], previous['train']['input_perturbation'])
+            model = run / 'source/lingbotvla/models/vla/lingbot_vla/modeling_lingbot_vla_v2.py'
+            compile(model.read_text(), str(model), 'exec')
+            self.assertIn('state, input_perturbation_gates, paired_state_noise, paired_state_drop', model.read_text())
+
     def test_v2_rejects_legacy_sampling_before_creating_run(self):
         path = Path(self.env['HISTORY_SIDECARS']) / 'sampling.json'
         path.write_text(json.dumps(dict(policy='task_weighted', marked_weight=3.)))
@@ -95,6 +111,19 @@ class PrepareProfilesTest(unittest.TestCase):
         with patch.dict(os.environ, self.env), self.assertRaisesRegex(ValueError, '2.5x ambiguity'):
             prepare(args)
         self.assertFalse(Path(args.run_dir).exists())
+
+    def test_strong_visual_preserves_history_recipe_and_text_gate(self):
+        _, reference = self.build('history_10500')
+        run, strong = self.build('visual_control_10500')
+        excluded = {'paired10500_arm', 'output_dir', 'task_weights', 'load_checkpoint_path'}
+        self.assertEqual({key:value for key,value in reference['train'].items() if key not in excluded},
+                         {key:value for key,value in strong['train'].items() if key not in excluded})
+        self.assertEqual(reference['data']['aug']['mixture'], strong['data']['aug']['mixture'])
+        self.assertEqual(strong['data']['aug']['strong_visual']['color']['p'], .8)
+        self.assertTrue((run / 'source/lingbotvla/data/vla_data/strong_visual.py').is_file())
+        dataset = (run / 'source/lingbotvla/data/vla_data/base_dataset.py').read_text()
+        self.assertIn('not gates[1]', dataset)
+        self.assertIn('instruction_swap={"enabled": False}', dataset)
 
     def test_v2_rejects_legacy_normalization_before_creating_run(self):
         path = Path(self.env['HISTORY_SIDECARS']) / 'normalization.json'

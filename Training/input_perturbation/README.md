@@ -14,7 +14,15 @@ B 每个样本采样一个遮挡比例，各有效相机独立随机选择对应
 
 C 每个样本采样比例 `r`，每个 token 使用 `sigma = r × sqrt(mean(x²))`；因此噪声的期望平方范数为原特征平方范数的 `r²`，不是每个通道直接使用整个特征范数。尺度从特征上 detach；采样和范数计算使用 FP32，输出恢复输入 dtype。全零特征保持零。各 DeepStack 层独立采样高斯噪声。
 
-所有操作在 `.eval()` 下严格关闭，不消耗扰动 RNG；官方部署入口已调用 `.eval()`。可学习向量注册在模型内，参与优化和 checkpoint 保存。所有新增参数都是一维，现有 Muon/AdamW 划分会将其交给 AdamW。教师输入和目标生成路径不变。模型扰动独立于 `data.aug.sample_p`。
+所有操作在 `.eval()` 下严格关闭，不消耗扰动 RNG；官方部署入口已调用 `.eval()`。可学习向量注册在模型内，参与优化和 checkpoint 保存。所有新增参数都是一维，现有 Muon/AdamW 划分会将其交给 AdamW。教师输入和目标生成路径不变。旧的单独启用模式下，模型扰动独立于 `data.aug.sample_p`；下述高难配置使用统一门控。
+
+## 高难任务的共享clean分支
+
+`finetune_hard_p1p2_v6.yaml` 已内置A/B/C和 `data.aug.mixture`：50%样本完全clean，另外50%中V6/A/B/C分别按70%/70%/70%/30%独立触发。`sample_p=1`，避免重复抽取V6总开关。A的25%空状态是A启用后的条件概率，总概率8.75%；夹爪不加高斯噪声，但整体空状态替换包含夹爪。
+
+数据加载器按seed/epoch/global-frame的独立哈希流生成 `[branch,V6,A,B,C]`，经collator、policy、flow forward传至状态和视觉入口；模型要求该布尔张量存在，缺失即报错。clean分支强制关闭全部扰动。四项独立意味着增强分支允许全部关闭，至少50.945%总样本无扰动；不是固定batch配额。同一frame/epoch重复采样沿用组合，具体模型噪声使用Torch RNG。
+
+高难profile的prepare对9500首次切换自动启用新增向量迁移；从本阶段checkpoint恢复时配合`--resume-dataloader`自动关闭迁移、严格恢复新增向量及动量，同时核对mixture参数。完整命令见 [接替说明](../hard_tasks/HANDOFF.md)。
 
 ## 启用与恢复
 
@@ -46,5 +54,7 @@ PYTHONPATH="$PWD/Training:$PWD" python -m unittest \
 ```
 
 本地 16 项新增测试和 5 项 V6 回归通过；详情见 [验证记录](../../Results/smoke/input-perturbation-20261021/README.md)。包括实际安装后的 prefix 方法执行、完整 prepare、可学习参数梯度、BF16、RNG 重放、`torch.compile` fullgraph/AOTAutograd，以及单进程 DCP 保存/迁移/恢复。尚未验证目标 PyTorch 2.8 / 8×A100 的完整模型训练、FSDP2 分片或策略成功率。
+
+新增共享clean分支后，在B4已有PyTorch2.8环境禁用CUDA运行32项CPU测试（上述21项、6项mixture测试、5项高难采样测试）全部通过；配置组装和实际数据入口也通过。[新版验证报告](../../Results/smoke/hard-p1p2-mixture-20261021/README.md)记录概率、首次迁移及后续恢复配置检查。尚未执行真实6B模型8卡训练。
 
 这些是训练正则化机制，未引入 randomized 数据、外部图像或物体合成。已有规则摘要没有逐项确认特征空间扰动与可学习 token 替换的参赛许可；本文不作提交合规认定，原 profile 的实验标记继续保留。

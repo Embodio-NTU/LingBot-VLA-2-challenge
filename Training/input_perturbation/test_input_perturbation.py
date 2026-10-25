@@ -229,6 +229,12 @@ class IntegrationTests(unittest.TestCase):
         masked = dirty[0][dirty[4]].eq(0).all(-1)
         self.assertTrue(masked.any())
         for features in dirty[5]: self.assertTrue(torch.equal(features.eq(0).all(-1), masked))
+        # Exercise the actual prefix entry with a mixed clean/perturbed batch.
+        gates = torch.tensor([[False, False, False, False, False], [True, False, False, True, True]])
+        mixed = fn(obj, images, masks, lang, lang_mask, grid, input_perturbation_gates=gates)
+        self.assertTrue(torch.equal(mixed[0][0], clean[0][0]))
+        self.assertFalse(torch.equal(mixed[0][1], clean[0][1]))
+        for i in (1, 2, 3, 4): self.assertTrue(torch.equal(clean[i], mixed[i]))
 
     def test_prepare_end_to_end(self):
         from Training.prepare import prepare
