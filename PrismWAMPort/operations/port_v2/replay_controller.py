@@ -25,7 +25,7 @@ selected=list(handles);attempt=run/('attempt_'+uuid.uuid4().hex);attempt.mkdir()
 record={'token':token,'gpus':selected,'time':time.time(),'purpose':'split-restored 4-to-3 replay, zero further optimizer updates'}
 atomic_json(attempt/'launch.json',record);WorkerControl(attempt).phase('startup',5)
 command=[sys.executable,'-m','torch.distributed.run','--standalone','--max-restarts=0','--nproc-per-node=3',str(pathlib.Path(__file__).with_name('resume_probe.py')),
- '--root',a.root,'--manifest',a.manifest,'--prefix-export',a.prefix_export,'--out',str(run),'--attempt',str(attempt),'--config',a.config,'--code',str(CODE)]
+ '--root',a.root,'--manifest',a.manifest,'--prefix-export',a.prefix_export,'--out',str(run),'--attempt',str(attempt),'--config',a.config,'--code',str(CODE),'--updates','5','--validate-every','100','--resume']
 env=dict(os.environ,CUDA_VISIBLE_DEVICES=','.join(selected),S1_ATTEMPT_TOKEN=token,CUBLAS_WORKSPACE_CONFIG=':4096:8',
  OMP_NUM_THREADS='4',TOKENIZERS_PARALLELISM='false',TORCH_NCCL_ASYNC_ERROR_HANDLING='1',SPT_NOENV='1')
 try:
@@ -48,6 +48,7 @@ try:
  if child.returncode:raise RuntimeError('Resume replay failed')
  receipts=list(attempt.glob('resume_acceptance_rank*.json'))
  if len(receipts)!=3 or any(read_json(x)['status']!='PASS_NONEMPTY_ADAM_PORT_V2_RESUME' for x in receipts):raise ValueError('Missing resume receipts')
+ if not read_json(attempt/'frozen_invariant.json')['equal']:raise ValueError('Frozen acceptance missing')
  if list(attempt.glob('updates_rank*.jsonl')) or store.verify(store.latest())['step']!=5:raise ValueError('Unexpected optimizer update')
 except BaseException:
  if child is not None:
