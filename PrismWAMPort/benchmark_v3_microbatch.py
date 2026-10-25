@@ -138,6 +138,7 @@ def main():
                         'context':list(args['context'].shape),'rgb_tokens':list(args['rgb_pre']['tokens'].shape),
                         'depth':list(args['depth'].shape),'depth_condition':list(args['depth_condition'].shape),
                         'action':list(args['action'].shape)}
+                    del args
                 loss,parts=runtime.loss(encoded)
                 t3=stamp() if rep==0 else 0
                 optim.backward(loss*(config.accumulation*len(rows)/32))
