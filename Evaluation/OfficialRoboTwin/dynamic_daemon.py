@@ -47,7 +47,11 @@ def estimate_worker_capacity(
 
 def atomic_json(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    # status() is called by both the main loop and the heartbeat thread. A
+    # process-only temporary name lets those writers unlink each other's temp
+    # file between write() and replace(). Include the thread identity so each
+    # concurrent writer owns its temporary path.
+    tmp = path.with_name(path.name + f".{os.getpid()}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(value, indent=2, default=str))
     os.replace(tmp, path)
 
