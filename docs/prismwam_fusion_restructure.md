@@ -195,3 +195,127 @@ RGB 侧不变是有代码保证的，不是约定：`predict_noise` 只把 VLM p
 * **Port B**（depth expert 内有界的语言残差，T5 不动）未测，故意推迟，这样 Port A 的效果仍然可归因。
 * **payload 切分实验**（214 vs 286 token）要等门真的连上：判据是某个 ckpt 自己的 `dev(vlm_off) ≥ 2 × 0.0107 = 0.0214 rad`。
 * **target-depth VAE latent cache**（28.13 s/update，精确未增广缓存 ≈ 85.4 GiB）是剩下最大的训练算力削减项，未实现。
+
+## 10. 下一阶段 v3（`segment_residual_v3`）：逐段残差 + 全量 VLM finetune
+
+配置：`PrismWAMPort/s1_config_port_v3.json`，说明：`PrismWAMPort/s1_config_port_v3.README.md`。
+它是 v2 的**续跑**，不是新实验：用 `s1_regraft.py --target segment_residual_v3` 从 v2 run 的末尾 checkpoint 造 `--init-from` payload。
+
+### 10.1 为什么只加逐段残差，而不是换一套 mapping
+
+那一个 2560→1280 的 `projection` 被无差别地施加在全部 286 个 prefix 位置上，但这些位置不是同一种 token：
+
+| 段 | 位置 | 是什么 |
+| --- | --- | --- |
+| `patch` | 0..198 | 3 相机 × 8×8 ViT patch + 6 个边界 token |
+| `language` | 198..270 | 指令 token（`tokenizer_max_length = 72`，右 padding 到定长） |
+| `current_depth` | 270..278 | 当前深度 task query |
+| `future_depth` | 278..286 | 未来深度 task query |
+
+只有尾部 16 个位置携带 LingBot world model 的 physics 摘要，而不是语言或像素。段边界**在每个样本上都一样**（语言块定长右 padding），所以残差可以每段一行参数，而不必每 token 一行——这是整个方案可行的前提，不是巧合。
+
+残差 = 逐通道 affine + 每段 rank-8 低秩：
+
+```
+residual_parameters(4, 1280, 8) = 4 · 1280 · (2 + 2·8) = 92,160
+projection_parameters()         = 2560 · 1280 + 1280   = 3,278,080     （1/35.6）
+```
+
+**逐通道而不是每段一个标量**：冻结的 `img_emb` MLPProj 开头就是一个 LayerNorm，会把每段单一尺度归一化掉，但归一化不掉一个逐通道的方向改变。
+
+### 10.2 "初始化时输出构造上恒等于现在"需要三件事同时成立
+
+1. `residual.up` / `residual.shift` 初始化为 0，`residual.scale` 在 `1 +` 偏置之前为 0 ⇒ `segment_residual` **逐位**返回输入（IEEE 下 `x*1.0 == x`、`x+0.0 == x`、`(x@down)@0 == 0`）。这保住了 `s1_train.py` 的 `zero_gate_stochastic_noise_exact` 断言。
+2. v2 → v3 的 regraft **什么都不丢**：projection 和 40 个 gate 逐位搬过去（v3 的可训练集是 v2 的超集）。
+3. `gate_initial == gate_target == 0.9`。**这一条原本是个 bug**：`scheduled_gain` 原来总是从 0 起步，于是续跑的第 0 个 update 会去评估"纯 CLIP 的 Star"，那是另一个函数。为此给 `scheduled_gain` 加了 `initial` 参数、给 config 加了 `gate_initial` 字段（默认 0，且 keyed out of `as_dict`，所以在跑的 v2 run 的 provenance 字节与可 resume 性不变）。
+
+`down` 是**随机**初始化的（`kaiming_uniform_`），只有 `up` 是 0。零初始化 LoRA 的梯度结构是：第 0 步只有 `scale`/`shift`/`up` 收到梯度，`down` 的梯度恒为 0；`up` 一旦离开 0，`down` 立刻被唤醒。两个因子都置 0 会是一条永久死掉的分支。
+
+### 10.3 loss 怎么设置：只改一项，`anchor_action` 从常数改成有下限的衰减
+
+| 项 | v2 | v3 | 理由 |
+| --- | --- | --- | --- |
+| `lambda_depth` | 0.0 | **0.0（不变）** | 规则约束，没有真值 depth，teacher-depth flow 项关掉 |
+| `lambda_action` | 1.0 | **1.0（不变）** | |
+| `anchor_depth` | 0.5 | **0.5（不变，且不衰减）** | `lambda_depth = 0` 时它是 depth world model **唯一**的约束；depth 又是实测最承重的分支（`depth_zero` = 16.75× seed jitter）；step900 正是在 `lambda_depth=0, anchor_depth=0` 下塌掉的 |
+| `anchor_action` | 0.5 常数 | **0.5 → 0.1**（前 150 updates 满权重，之后 cosine 衰减） | 见下 |
+
+**为什么只有 action anchor 要衰减。** prefix 冻结时，"用一个被强行打开的 VLM 端口复现原始 Star 的 action velocity"对 3.3e6 个 adapter 参数来说是**不可达**的目标，所以 `anchor_action = 0.5` 事实上只是个 trust region，取多大都无害。放开 4.47e9 个 prefix 参数之后这个目标**变成可达的了**，而达到它最便宜的路径是让 VLM 把自己的 286-token payload 调成"像 Star 当初用的那组 CLIP 特征"——也就是说，一个常数 anchor 现在在**付钱让 VLM 丢掉这个端口正是为之而开的语言接地**。所以：gain 还在变的窗口里（前 150 updates）保持满权重当 trust region，之后把 horizon 交给 `lambda_action`。
+
+实现是 `s1_port.anchor_action_scale`，返回的是 `anchor_action` 上的**乘子** ∈ [0,1]，所以 floor 是 `final/start = 0.2`。
+
+**没有加 L2-SP。** 冻结 Star 的 anchor 已经是一个 trust region，而且它约束的是真正要紧的量（预测的 velocity）而不是权重；再存一份 prefix 的 FP32 初值还要 17.9 GiB。
+
+**没有加内部的 freeze-then-unfreeze 分段**（先只训残差、再放开 VLM）。这是明确的决定：一个 run 全开。
+
+### 10.4 优化器：两个参数组，逐组裁剪
+
+| | adapter | prefix |
+| --- | --- | --- |
+| 参数量 | 3,370,280 | 4,466,667,063 |
+| peak LR | `1e-4` | `1e-5`（`prefix_lr_scale = 0.1`） |
+| weight decay | `0.01` | **`0.0`**（decay-to-zero 对预训练骨干是错的先验） |
+| 命名空间 | 无 | `prefix.` |
+
+**梯度裁剪必须逐组做，不能用全局 norm。** 全局 norm 会被 4.47e9 个 prefix 参数完全主导，于是 adapter 那 3.3e6 个参数的有效 LR 被静默地按 prefix 的梯度大小缩放——这不是保守，是把 LR 交给了一个不相关的量。
+
+### 10.5 必须读的 tripwire，不只是 loss
+
+`s1_monitor.instruction_probe`：**只**把 VLM prefix 换成另一个 task 的指令重跑一遍，其他全部固定——同样的噪声、同样的 timestep，而且 Star 自己那条冻结 T5 context **仍然带着真的指令**。所以 delta 可以完全归因于 VLM payload 里的语言内容，不是已知的 `t5_empty` 敏感度（5.38× seed jitter）的重述。
+
+`swapped_instruction_action_loss_delta` 必须明显为正。它一边向 0 衰减、而 `action_loss` 一边变好，就是 anchor 赢了、语言接地被丢掉了——这个失败在 `star_action_deviation_mean` 和 `paired_vlm_loss_deltas` 里都是**静默的**。任务数 < 2 时它报 `None` 而不是 `0.0`，所以"没测"永远不会读成"测了且塌了"。
+
+### 10.6 B300 资源、snapshot 变成两个文件、以及预检
+
+单节点 8 × B300（288 GiB HBM3e）。microbatch 1 的 per-rank 预算：
+
+| 项 | GiB |
+| --- | --- |
+| forward/backward 峰值（实测，prefix 冻结时） | 71.4 |
+| prefix 梯度 bf16 | 8.9 |
+| FP32 master | 17.9 |
+| FP32 master 梯度 | 17.9 |
+| Adam m/v | 35.8 |
+| **合计** | **≈152** |
+
+`s1_train.py`（4 卡 A100 pilot 路径）**拒绝** `prefix_trainable`，走 `s1_elastic_train.py`。
+
+其余前置条件：checkpoint 约 54 GB/个（不是 342 MB），所以 `checkpoint_every` 从 5 调到 25，磁盘峰值约 540 GB；host RAM ≥ 128 GB；wall-clock 按 world 8 × 128 样本/rank × 实测 ~2.0 s/样本 ≈ 256 s/update，600 updates ≈ **43 h**（上节点先跑一次 microbatch benchmark 再定；在 `checkpoint_every` 的任意整数倍处停都是合法的）。
+
+**eval snapshot 变成两个文件。** v3 的 masters 不再只有 adapter：4.47e9 个参数在 `prefix.` 命名空间下。它们导出到 `prefix_finetuned.pt`（≈17.9 GiB），并在 provenance 里显式声明；`prefix_finetune_included` 与 config 的 `prefix_trainable` 互相交叉校验，prefix 文件里还存了 `adapter_model_sha256` 把两个文件绑在一起。于是"把一个 v3 adapter 配上**发布版** prefix 去评测"这种静默跑错另一个模型的情况在构造上不可能发生。
+
+**还没做的预检**：`s1_elastic_train.py` 设了 `torch.use_deterministic_algorithms(True)`，而冻结的 prefix 从来没跑过 backward，某些 Qwen3-VL 的 backward kernel 可能没有确定性实现。上节点后**先跑一个 microbatch 的 forward+backward**再开 run。
+
+**不要把 v3 铺到正在跑 v2 的节点上。** `CheckpointStore.set_base` 会把每一个 `s1_*.py` 的 hash 写进 run 的 immutable base，所以哪怕只是**新增**一个 `s1_*.py` 文件，都会让在跑的 v2 run 无法 resume。v3 要部署到独立目录。
+
+### 10.7 代码改动
+
+| 文件 | 改动 |
+| --- | --- |
+| `s1_port.py` | `resolve_segment_bounds` / `segment_count` / `normalized_layout` / `segment_residual` / `residual_parameters` / `v3_trainable_names`；`scheduled_gain` 增 `initial`；`anchor_action_scale`；v3 的 topology 与 on-disk format 常量 |
+| `s1_logic.py` | 7 个新字段（`segment_rank` / `prefix_trainable` / `prefix_lr_scale` / `prefix_weight_decay` / `anchor_action_final` / `anchor_hold_updates` / `gate_initial` / `checkpoint_every`）+ 校验 + `anchor_action_for_update` / `prefix_lr_for_update`；全部 keyed out of `as_dict`，v2 的 provenance 字节不变 |
+| `adapter.py` | `SegmentResidual`；`DepthAdapter` 在 `payload()` 里于 `projection` 之后、`img_emb` 之前插入残差；v3 的 `save`/`load`（含段布局比对） |
+| `prefix.py` | `FrozenPrefix(trainable=...)`、`trainable_named()`、`PREFIX_TRAINABLE_PARAMETERS`（含四组直接挂在 flow module 上的 `*_align_embs` `nn.Parameter`）、`_unfreeze` 的 meta-tensor 保护 |
+| `s1_optim.py` | `PREFIX_NAMESPACE`；两个参数组；**逐组** `clip_grad_norm_`；允许名单接受 `prefix.` 下的名字 |
+| `s1_elastic_train.py` | prefix 进 optimizer；跨 update 的 visual cache 加 no-grad 校验；`trainable_digest` 钉住 4.47e9 的起点 |
+| `s1_train.py` | 显式**拒绝** `prefix_trainable`（4 卡 A100 装不下），而不是半支持 |
+| `s1_regraft.py` | `--target segment_residual_v3`：v2 的可训练集整体搬运，残差零初始化，报 `introduced_zero_init` |
+| `s1_monitor.py` | `swapped_instructions` / `instruction_probe` 与 4 个 `swapped_instruction_*` 指标（第 10.5 节） |
+| `s1_export_snapshot.py` | masters 按 `prefix.` 拆分；prefix 单独写 `prefix_finetuned.pt` 并绑定 adapter 文件的 sha256；provenance 增 `prefix_finetune_included` / `prefix_tensors` / `prefix_parameters` |
+| `evaluation/{,c2r500_gt/}verify_snapshot.py` | v2/v3 合并分派，v3 的段数从张量**读出**再做自洽校验、参数总数**算出**而不是写死（该文件刻意不 import 任何 `s1_*`）；prefix 文件的格式/绑定/身份/有限性/计数校验；`committed` 的 master 比对按命名空间拆成两半；新增 `load_into_prefix` |
+| `evaluation/{,c2r500_gt/}s1_eval_policy.py` | snapshot 带 prefix 时以 `trainable=True` 构造 `FrozenPrefix` 只为声明可加载集，加载后立刻钉回 `False` 走完全冻结的 `no_grad` 路径；v3 才传 `segment_rank`/`segment_layout`（其他 topology 传了会被 `DepthAdapter` 拒绝） |
+| `s1_supervisor.py` | `require_pidfd()`：没有 pidfd 的解释器**拒绝**监管，而不是退化成 `os.kill`（见下） |
+
+单测：`test_s1_port_v3.py`（41，新增）、`test_s1_port.py`、`test_s1_regraft.py`、`test_s1_elastic.py`、`test_s1_export_snapshot.py`（14，v3 的两文件导出 5 条新增）、`test_s1_monitor.py`（6，指令探针 2 条新增）、`test_stage_clean.py`，在 `AntiDataGen` 下 CPU **122 passed / 1 skipped**，无失败。
+
+顺带修掉了第 8 节末尾记的那两个"本机环境既有失败"：
+
+* `test_s1_monitor.py` 的假 dataset 早于 `swapped_instructions`，缺 `'instruction'` 键（真实的 `CleanWindows.records` 一直都有）。
+* 本机 python 没有 `os.pidfd_open`（CPython 在编译期按 `HAVE_PIDFD_OPEN` 开关，针对旧 glibc 构建的 conda 包即使在 5.15 内核上也会缺）。`signal_owned` 原来会在**拆运行现场的时候**抛 `AttributeError`。不加 `os.kill` 回退：pidfd 的全部意义就是"在**已经持有 fd** 的情况下复查 ownership"，从而让信号不可能落到一个被回收的 PID 上，而共享节点上那个被回收的 PID 可能是别人的作业。所以改成启动时 `require_pidfd()` 硬拒绝，测试里对应 skip。
+
+### 10.8 这一阶段仍然没做的事
+
+* **`lambda_depth` 还是 0**，理由与第 9 节相同；v3 没有偷偷改这一项。
+* **没有 name-sharded checkpointing**：54 GB 的 `state.pt` 整体写出，靠 `checkpoint_every = 25` 控制代价。
+* **没有 L2-SP**（第 10.3 节）。
+* **214 vs 286 token 的 payload 切分实验**仍在等门真的连上。

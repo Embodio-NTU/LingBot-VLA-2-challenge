@@ -4,11 +4,28 @@ Uses the frozen formal-10500-utils training source, not generic HF forward.
 The reference keeps unused parameters on meta and aborts sample_actions exactly
 after its prefix fill. It never executes an incompletely loaded action expert.
 """
-import copy, hashlib, json, sys, types
+import contextlib, copy, hashlib, json, sys, types
 from pathlib import Path
 import torch
 from torch import nn
 from safetensors.torch import load_file
+
+# Submodules the `segment_residual_v3` stage makes trainable. `input_perturbation`
+# is deliberately absent: `FrozenPrefix.train` pins this module in eval mode so the
+# perturbation stays the deployed identity, and a parameter that only ever sees an
+# identity path would be fitted to a transform inference never applies.
+PREFIX_TRAINABLE_MODULES = ('qwenvl_with_expert', 'current_shared_task_proj', 'future_shared_task_proj')
+# Learned task-query embeddings. They are bare `nn.Parameter`s hung directly on
+# the flow module rather than submodules, so the module sweep above cannot reach
+# them -- and they are precisely the depth/video query tokens this stage exists
+# to adapt, since they ARE the 16 tail positions the per-segment residual
+# corrects downstream. Leaving them frozen would mean finetuning everything that
+# reads those queries while pinning the queries themselves.
+PREFIX_TRAINABLE_PARAMETERS = ('depth_align_embs', 'current_video_align_embs',
+                               'future_depth_align_embs', 'future_video_align_embs')
+# Grid-derived tensors cached on the VLM wrapper and only invalidated when the
+# image grid changes, i.e. they outlive an optimizer update.
+VISUAL_CACHE = ('pos_embeds', 'position_embeddings', 'cu_seqlens', 'visual_split_sizes', 'visual_max_seqlen')
 
 
 def import_source(package):
@@ -75,8 +92,34 @@ def load_reference(package,export,device):
     return reference,manifest
 
 
+def prefix_segment_layout(flow):
+    """(language_tokens, ordered (name,count) query tail) read off the frozen source.
+
+    Calls the source's own `prefix_query_token_spans`, so the 72/8/8 layout is
+    never restated here; a configuration change shows up as a different residual
+    shape rather than as a silently mismatched segment map. The probe
+    `prefix_len` is arbitrary because that helper anchors the tail at
+    `prefix_len - sum(counts)`: segment SIZES and their order are independent of
+    it, and sizes are all that shape a per-segment parameter row.
+    """
+    from lingbotvla.models.vla.lingbot_vla.utils import prefix_query_token_spans
+    if not getattr(flow,'use_depth_align',False):
+        raise ValueError('The frozen source has no depth-align task queries to segment')
+    probe=1<<20
+    spans=prefix_query_token_spans(prefix_len=probe,num_task_tokens=flow.num_task_tokens,
+        use_depth_align=True,use_future_depth=getattr(flow,'use_future_depth',False),
+        use_future_video=getattr(flow,'use_future_video',False),
+        use_future_video_cls=getattr(flow,'use_future_video_cls',False),
+        use_future_video_patch=getattr(flow,'use_future_video_patch',True),
+        future_video_share_future_depth_query=getattr(flow,'future_video_share_future_depth_query',False))
+    ordered=sorted(spans.items(),key=lambda item:item[1][0])
+    if not ordered or ordered[-1][1][1]!=probe:
+        raise ValueError('Frozen source task queries are not the prefix tail')
+    return int(flow.config.tokenizer_max_length),tuple((name,int(end-start)) for name,(start,end) in ordered)
+
+
 class FrozenPrefix(nn.Module):
-    def __init__(self,reference,*,optimize_patch=False):
+    def __init__(self,reference,*,optimize_patch=False,trainable=False):
         super().__init__()
         flow=copy.copy(reference)
         flow._modules=dict(reference._modules)
@@ -99,24 +142,103 @@ class FrozenPrefix(nn.Module):
         self.flow=flow
         self._image_grid=None
         self.eval().requires_grad_(False)
+        # `trainable` is the segment_residual_v3 stage: the 4.47e9-parameter prefix
+        # becomes part of the optimized model. The name is kept because every
+        # earlier topology still constructs this with trainable=False, and because
+        # even here the module stays frozen in the two senses that matter for
+        # reproducibility -- eval mode, and an unchanged computation graph shape.
+        self.trainable=bool(trainable)
+        self._positions_checked=False
+        if self.trainable:
+            self._unfreeze()
+        self.segment_layout=prefix_segment_layout(flow)
+
+    def _unfreeze(self):
+        """Make exactly the declared modules and task-query parameters trainable.
+
+        requires_grad is independent of train/eval, so the eval pin below costs
+        no gradient on the modules that are in the set. What the pin does buy is
+        that the trainable prefix runs the same deterministic computation the
+        frozen one did, with only its weights free.
+        """
+        wanted=[]
+        for name in PREFIX_TRAINABLE_MODULES:
+            module=getattr(self.flow,name,None)
+            if not isinstance(module,nn.Module):
+                raise ValueError('Prefix is missing a declared trainable module: '+name)
+            module.requires_grad_(True)
+            wanted.extend(module.parameters())
+        # The align embeddings are optional: which of the four exist is decided by
+        # the frozen config's use_depth_align/use_future_* flags, and
+        # share_future_depth_query can make two names the same tensor. Absent is
+        # fine; present-but-unmaterialized is not, because the reference leaves
+        # genuinely unused parameters on `meta` and an FP32 master cloned off a
+        # meta tensor is not a weight.
+        for name in PREFIX_TRAINABLE_PARAMETERS:
+            parameter=getattr(self.flow,name,None)
+            if parameter is None:
+                continue
+            if not isinstance(parameter,nn.Parameter):
+                raise ValueError('Declared trainable task query is not a parameter: '+name)
+            parameter.requires_grad_(True)
+            wanted.append(parameter)
+        if any(p.is_meta for p in wanted):
+            raise ValueError('Cannot finetune an unmaterialized prefix parameter')
+        # Compared by identity, not by name: named_parameters() deduplicates
+        # shared tensors and would report a tied weight under one module path only.
+        wanted={id(p) for p in wanted}
+        actual={id(p) for p in self.parameters() if p.requires_grad}
+        if not wanted or actual!=wanted:
+            raise ValueError('Prefix unfreeze did not match its declared parameter set')
+
+    def trainable_named(self):
+        """Deduplicated name->parameter map for the FP32 master optimizer."""
+        return {n:p for n,p in self.named_parameters() if p.requires_grad} if self.trainable else {}
 
     def train(self,mode=True):
-        # Frozen input perturbation must remain identity even during adapter training.
+        # Frozen input perturbation must remain identity even during adapter
+        # training, and must stay identity when the rest of the prefix is being
+        # finetuned -- otherwise the run optimizes a train-only input transform.
         return super().train(False)
 
-    @torch.no_grad()
+    def _check_visual_cache(self):
+        """The cross-update visual cache must never hold a graph.
+
+        `clear_visual_cache` only fires when the image grid changes, so whatever
+        is cached on the wrapper survives optimizer updates. Those tensors are
+        functions of the integer grid alone; with the VLM trainable, one
+        parameter leaking into any of them would retain a freed graph and
+        surface as a second-backward error later instead of here.
+        """
+        if not self.trainable or self._positions_checked:
+            return
+        wrapper=self.flow.qwenvl_with_expert
+        for name in VISUAL_CACHE:
+            value=getattr(wrapper,name,None)
+            for item in (value if isinstance(value,(tuple,list)) else (value,)):
+                if torch.is_tensor(item) and item.requires_grad:
+                    raise ValueError('Cross-update visual cache carries a graph: '+name)
+        self._positions_checked=True
+
     def forward(self,*,images,img_masks,lang_tokens,lang_masks,image_grid_thw):
         from lingbotvla.models.vla.lingbot_vla.utils import make_att_2d_masks
-        # The released fixed-grid cache has no invalidation. Clear derived
-        # positions when batch/grid changes; preserve its exact computation.
-        if self._image_grid is None or not torch.equal(self._image_grid,image_grid_thw):
-            clear_visual_cache(self.flow)
-            self._image_grid=image_grid_thw.detach().clone()
-        embs,pad,att,pos,visual,deepstack=self.flow.embed_prefix(images,img_masks,lang_tokens,lang_masks,image_grid_thw=image_grid_thw)
-        outputs,cache,_=self.flow.qwenvl_with_expert.forward(attention_mask=make_att_2d_masks(pad,att),
-            position_ids=pos,vlm_position_ids=pos,past_key_values=None,inputs_embeds=[embs,None],
-            use_cache=self.flow.config.use_cache,fill_kv_cache=True,visual_pos_masks=visual,deepstack_visual_embeds=deepstack)
-        return outputs[0].detach(),pad,cache
+        # Frozen: never build a graph, exactly as before. Trainable: inherit the
+        # caller's grad mode, so the Star-anchor and validation paths can still
+        # wrap this in no_grad without a second, divergent code path here.
+        with contextlib.nullcontext() if self.trainable else torch.no_grad():
+            # The released fixed-grid cache has no invalidation. Clear derived
+            # positions when batch/grid changes; preserve its exact computation.
+            if self._image_grid is None or not torch.equal(self._image_grid,image_grid_thw):
+                clear_visual_cache(self.flow)
+                self._positions_checked=False
+                self._image_grid=image_grid_thw.detach().clone()
+            embs,pad,att,pos,visual,deepstack=self.flow.embed_prefix(images,img_masks,lang_tokens,lang_masks,image_grid_thw=image_grid_thw)
+            outputs,cache,_=self.flow.qwenvl_with_expert.forward(attention_mask=make_att_2d_masks(pad,att),
+                position_ids=pos,vlm_position_ids=pos,past_key_values=None,inputs_embeds=[embs,None],
+                use_cache=self.flow.config.use_cache,fill_kv_cache=True,visual_pos_masks=visual,deepstack_visual_embeds=deepstack)
+            self._check_visual_cache()
+            hidden=outputs[0]
+            return (hidden if self.trainable else hidden.detach()),pad,cache
 
 
 def clear_visual_cache(flow):

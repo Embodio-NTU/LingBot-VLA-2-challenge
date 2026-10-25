@@ -76,10 +76,12 @@ def main():
     p.add_argument('--validate-every', type=int, default=100)
     p.add_argument('--resume', action='store_true')
     p.add_argument('--smoke', action='store_true')
-    # Warm-start the 2560->1280 projection from a regrafted v1 checkpoint. This is
-    # a NEW run's initial condition, not a resume: Adam moments, the sampler and
-    # the gate schedule all start at zero, and the provenance differs, so the old
-    # checkpoint store can never be confused with this one.
+    # Warm-start from a regrafted earlier-topology checkpoint (v1->v2 transfers the
+    # projection alone; v2->v3 transfers the whole v2 trainable set -- see
+    # s1_regraft.py). This is a NEW run's initial condition, not a resume: Adam
+    # moments, the sampler and the gate schedule all start at zero, and the
+    # provenance differs, so the old checkpoint store can never be confused with
+    # this one.
     p.add_argument('--init-from')
     a = p.parse_args()
     if not os.environ.get('S1_ATTEMPT_TOKEN'):
@@ -102,8 +104,12 @@ def main():
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     config = S1Config(**json.loads(Path(a.config).read_text()))
-    if not 5 <= a.updates <= config.total_updates or a.updates % 5:
-        raise ValueError('Explicit stopping update must be a multiple of five within schedule')
+    # A multiple of the checkpoint cadence, so the stopping update is itself a
+    # committed checkpoint rather than up to `checkpoint_every-1` updates of
+    # unsaved work. At the default cadence of five this is the original rule.
+    if not (config.checkpoint_every <= a.updates <= config.total_updates
+            and a.updates % config.checkpoint_every == 0):
+        raise ValueError('Explicit stopping update must be a multiple of the checkpoint cadence within schedule')
     torch.manual_seed(config.seed)
     store = CheckpointStore(a.out)
     control = WorkerControl(a.attempt) if rank == 0 else None
@@ -120,7 +126,7 @@ def main():
         os.environ['PRISMWAM_WEIGHTS_ROOT'] = str(root / 'weights')
         from s1_data import CleanWindows
         from s1_runtime import S1Runtime
-        from s1_optim import checked_trainables, frozen_digest
+        from s1_optim import checked_trainables, frozen_digest, trainable_digest
         verify_full_manifest(a.manifest)
         # Full-file hashing on every rank would re-read the shared cache once per
         # rank; rank0 verifies it, all ranks keep the embedded provenance checks.
@@ -155,6 +161,14 @@ def main():
         # provenance bytes and stays resumable from its existing checkpoints.
         if init_from is not None:
             provenance['init_from'] = init_from
+        if config.prefix_trainable:
+            # `frozen_loaded_weights_sha256` above deliberately skips anything
+            # trainable, so once the 4.47e9-parameter prefix is being finetuned it
+            # no longer certifies most of what the run loaded. This pins the
+            # starting point instead -- the run will not end there, but what it
+            # departed from stays checkable. Rank 0 only: ~18GiB of hashing.
+            provenance['initial_trainable_weights_sha256'] = broadcast(
+                trainable_digest(named) if rank == 0 else None)
     if rank == 0:
         store.set_base(provenance)
     if dist.is_initialized():
@@ -165,18 +179,25 @@ def main():
         receipt = load_distributed(store, optim, sampler)
         atomic_json(Path(a.attempt) / f'resume_rank{rank}.json', receipt)
 
-    def apply_gain():
-        """Force the scheduled CLIP->VLM replacement fraction for the NEXT update.
+    def apply_schedules():
+        """Force the gain and the action-anchor weight for the NEXT update.
 
         The gain is a deterministic function of the optimizer update, so it is
         reconstructed on resume and on any world-size change rather than stored.
         It is deliberately not learned: under lambda_depth=0/anchor_action>0 the
         objective's global minimum is "the adapter does nothing", which is why
         the v1 learned gate sat at |0.5*tanh(theta)| <= 0.0012 after 100 updates.
+
+        The action-anchor multiplier is reconstructed the same way and for the
+        same reason. It is 1.0 for every run without `anchor_action_final`, so
+        every pre-v3 run's arithmetic is unchanged; see s1_port.anchor_action_scale
+        for why a trainable prefix needs it to come down.
         """
         if runtime is None:
-            return 0.
-        return runtime.adapter.set_gain(config.gain_for_update(min(optim.update, config.total_updates-1)))
+            return 0., 1.
+        update = min(optim.update, config.total_updates - 1)
+        return (runtime.adapter.set_gain(config.gain_for_update(update)),
+                runtime.set_anchor_scale(config.anchor_action_for_update(update)))
 
     def phase(name):
         permitted = broadcast(control.phase(name, optim.update) if rank == 0 else None)
@@ -195,7 +216,7 @@ def main():
 
     def validate():
         phase('evaluation')
-        apply_gain()
+        apply_schedules()
         # Evaluation is deterministic/explicit-generator based and preserves
         # incidental global RNG; rank state is identical before/after it.
         from s1_elastic import local_rng, restore_local_rng
@@ -225,7 +246,7 @@ def main():
     while optim.update < a.updates:
         phase('training')
         start = time.monotonic()
-        gain = apply_gain()
+        gain, anchor = apply_schedules()
         positions = sampler.next_update()
         plan = list(partition_update(positions, rank, world, config.microbatch))
         local_loss = 0.
@@ -254,13 +275,18 @@ def main():
         row = {'step': optim.update, 'world': world, 'rank': rank, 'global_cursor': sampler.cursor,
                'local_samples': sum(map(len, plan)), 'microbatch_sizes': list(map(len, plan)),
                'global_batch': 1024, 'local_loss_sum': float(local_loss), 'scheduled_gain': gain,
+               'anchor_action_scale': anchor,
                'effective_gain_min_max': None if gains is None else [min(gains), max(gains)],
                'seconds': time.monotonic() - start, **stats}
         with (Path(a.attempt) / f'updates_rank{rank}.jsonl').open('a') as f:
             f.write(json.dumps(row) + '\n')
         if rank == 0:
             print(json.dumps(row), flush=True)
-        if optim.update % 5 == 0 and not checkpoint():
+        # Cadence is configurable because a v3 `state.pt` holds 4.47e9 FP32
+        # masters plus two Adam moments (~54GB, against 342MB for the adapter
+        # alone), so writing one every five updates is no longer free. Validated
+        # to a multiple of five, which is what CheckpointStore.begin accepts.
+        if optim.update % config.checkpoint_every == 0 and not checkpoint():
             break
         if optim.update % a.validate_every == 0:
             validate()

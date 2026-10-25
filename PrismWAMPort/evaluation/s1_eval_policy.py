@@ -75,7 +75,7 @@ class S1EvalPolicy:
         free,total=torch.cuda.mem_get_info(self.device)
         if free < 72*1024**3: raise RuntimeError(f'All-resident smoke requires >=72 GiB free, found {free/1024**3:.2f}; no implicit offload/quantization')
         os.environ['PRISMWAM_WEIGHTS_ROOT']=str(root/'weights')
-        from verify_snapshot import verify_snapshot,load_into_adapter,digest
+        from verify_snapshot import verify_snapshot,load_into_adapter,load_into_prefix,digest
         payload,self.receipt=verify_snapshot(snapshot,root/'PrismWAMPort')
         from prefix import import_source,load_reference,FrozenPrefix
         from adapter import DepthAdapter
@@ -95,7 +95,18 @@ class S1EvalPolicy:
         self.transform=FeatureTransform(str(package/'run/robot_configs/robotwin.yaml'),data,cfg,build_processor(str(package/'model_assets')),chunk_size=cfg.chunk_size,norm_stats_path=str(norm))
         self.resize=Resize((data.img_size,data.img_size))
         reference,_=load_reference(package,root/'prefix10500',str(device))
-        self.prefix=FrozenPrefix(reference,optimize_patch=True);del reference
+        # A segment_residual_v3 snapshot finetuned the VLM, so the released prefix
+        # weights are no longer the trained function. It is constructed trainable
+        # only long enough to declare which tensors the snapshot may overwrite,
+        # then pinned straight back to the frozen path: same no_grad, same detach,
+        # different weights. Leaving `trainable` set would make this inference
+        # build a graph the eval harness never frees.
+        finetuned='prefix' in payload
+        self.prefix=FrozenPrefix(reference,optimize_patch=True,trainable=finetuned);del reference
+        if finetuned:
+            self.receipt['prefix_finetune_load']=load_into_prefix(self.prefix,payload)
+            self.prefix.trainable=False
+        self.prefix.eval().requires_grad_(False)
         release=root/'weights/THUSI-Lab/PrismWAM-Star/robotwin'
         if digest(release/'action_stats.pt')!='2a4ca0120519bea8d03d5c0495640e40daa40e7dac48e0c00abc8bc074cf0546': raise ValueError('Changed Star statistics')
         self.stats=ActionStatistics.load(release/'action_stats.pt',14)
@@ -107,9 +118,15 @@ class S1EvalPolicy:
         self.receipt['vae_layout']=install_vae_channels_last(self.model.vae,enabled=True)
         # Topology and injection bound are part of the trained function; legacy
         # v1 configs declare neither, so their defaults are the v1 declaration.
+        topology=payload['config'].get('topology','lora_residual_v1')
+        # The per-segment residual's rows are bound to a prefix split. The split
+        # is read off the LIVE frozen source rather than taken from the snapshot,
+        # so `adapter.load`'s layout check compares the trained layout against the
+        # one actually being evaluated instead of against a restatement of itself.
+        segment=dict(segment_rank=payload['config'].get('segment_rank',0),
+                     segment_layout=self.prefix.segment_layout) if topology=='segment_residual_v3' else {}
         self.adapter=DepthAdapter(self.model,lora_bound=payload['config'].get('lora_bound'),
-            topology=payload['config'].get('topology','lora_residual_v1'),
-            gate_offset=payload['config'].get('gate_offset',0.))
+            topology=topology,gate_offset=payload['config'].get('gate_offset',0.),**segment)
         self.receipt['adapter_load']=load_into_adapter(self.adapter,payload)
         self.adapter.eval().requires_grad_(False); self.model.eval().requires_grad_(False)
         self.model.mot.mot_checkpoint_mixed_attn=False

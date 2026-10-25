@@ -9,8 +9,10 @@ from torch import nn
 from prismwam.models.prismwam_star.dit import ImageTextCrossAttention
 from prismwam.models.wan22.wan_video_dit import flash_attention
 from prismwam.models.wan22.rgb_depth_action import build_rgb_depth_action_attention_mask
-from s1_port import (ADAPTER_FORMATS, REGRAFT_FORMAT, TOPOLOGY_V1, TOPOLOGY_V2, GateControl,
-                     effective_gain, mix_image_ports, rms_scale, trainable_names)
+from s1_port import (ADAPTER_FORMATS, REGRAFT_FORMATS, TOPOLOGY_V1, TOPOLOGY_V3,
+                     GateControl, effective_gain, mix_image_ports, normalized_layout,
+                     resolve_segment_bounds, rms_scale, segment_count, segment_residual,
+                     trainable_names)
 
 
 class BranchLoRA(nn.Module):
@@ -120,19 +122,59 @@ class MixedImageCrossAttention(ImageTextCrossAttention):
         return self.o(out)
 
 
+class SegmentResidual(nn.Module):
+    """Per-segment correction on the shared projection, identity at init.
+
+    One parameter row per prefix segment, not per token: the language block is
+    right-padded to a fixed `tokenizer_max_length`, so the segment boundaries are
+    the same on every sample. See s1_port.segment_residual for the arithmetic and
+    for why this is per-channel rather than one scale per segment.
+    """
+    def __init__(self, segments, width, rank, like):
+        super().__init__()
+        if segments < 2 or width < 1 or rank < 0:
+            raise ValueError('Invalid segment residual shape')
+        self.segments, self.width, self.rank = int(segments), int(width), int(rank)
+        self.scale = nn.Parameter(torch.zeros(segments, width).to(like))
+        self.shift = nn.Parameter(torch.zeros(segments, width).to(like))
+        if rank:
+            # `down` must be nonzero or `up` has no gradient path, exactly as in
+            # BranchLoRA; `up` is zero so the delta starts at identity.
+            down = torch.empty(segments, width, rank)
+            nn.init.kaiming_uniform_(down, a=5**.5)
+            self.down = nn.Parameter(down.to(like))
+            self.up = nn.Parameter(torch.zeros(segments, rank, width).to(like))
+
+    def forward(self, projected, bounds):
+        return segment_residual(projected, bounds, self.scale, self.shift,
+                                getattr(self, 'down', None), getattr(self, 'up', None))
+
+
 class DepthAdapter(GateControl, nn.Module):
-    def __init__(self, model, rank=32, lora_bound=None, topology=TOPOLOGY_V1, gate_offset=0.):
+    def __init__(self, model, rank=32, lora_bound=None, topology=TOPOLOGY_V1, gate_offset=0.,
+                 segment_rank=0, segment_layout=None, prefix_trainable=False):
         super().__init__()
         if topology not in ADAPTER_FORMATS:
             raise ValueError('Unknown adapter topology: ' + repr(topology))
-        if topology == TOPOLOGY_V2 and lora_bound is not None:
+        if topology != TOPOLOGY_V1 and lora_bound is not None:
             raise ValueError('The convex replacement port has no LoRA to bound')
         if lora_bound is not None and not lora_bound > 0:
             raise ValueError('LoRA bound must be positive or None')
+        if topology != TOPOLOGY_V3 and (segment_rank or segment_layout is not None):
+            raise ValueError('The per-segment residual belongs to the segment_residual_v3 port')
+        if topology != TOPOLOGY_V3 and prefix_trainable:
+            raise ValueError('Training the LingBot prefix requires the segment_residual_v3 port')
+        if topology == TOPOLOGY_V3 and not segment_layout:
+            raise ValueError('The per-segment residual needs the frozen prefix layout')
         self.topology = topology
         self.lora_bound = lora_bound
         self.gate_offset = float(gate_offset)
         self.gain = 0.
+        # When the prefix is trainable the payload legitimately carries a graph;
+        # the frozen-prefix assertion in payload() would otherwise fire on it.
+        self.prefix_trainable = bool(prefix_trainable)
+        self.segment_layout = normalized_layout(segment_layout)
+        self._bounds = None
         model.requires_grad_(False)
         if model.rgb_expert.blocks is not model.video_expert.blocks:
             raise ValueError('RGB/depth shared block identity lost')
@@ -140,6 +182,10 @@ class DepthAdapter(GateControl, nn.Module):
             raise ValueError('Expected the released 40-layer Star backbone')
         weight = model.video_expert.img_emb.proj[1].weight
         self.projection = nn.Linear(2560, 1280).to(weight)
+        self.segment_rank = int(segment_rank)
+        if topology == TOPOLOGY_V3:
+            self.residual = SegmentResidual(segment_count(self.segment_layout[1]),
+                                            self.projection.out_features, self.segment_rank, weight)
         for block in model.video_expert.blocks:
             if isinstance(block.cross_attn, (GatedCrossAttention, MixedImageCrossAttention)):
                 raise ValueError('Adapter already installed')
@@ -149,7 +195,7 @@ class DepthAdapter(GateControl, nn.Module):
         # Reference without registering the frozen model as adapter state.
         object.__setattr__(self, '_model', model)
         self.layers = nn.ModuleList([b.cross_attn for b in model.video_expert.blocks])
-        expected = trainable_names(topology, len(self.layers))
+        expected = trainable_names(topology, len(self.layers), self.segment_rank)
         actual = {n for n, p in self.named_parameters() if p.requires_grad}
         if actual != expected:
             raise ValueError('Installed topology does not match its declared trainable set')
@@ -157,11 +203,29 @@ class DepthAdapter(GateControl, nn.Module):
     def trainable_parameters(self):
         return [p for p in self.parameters() if p.requires_grad]
 
+    def segment_bounds(self, prefix_len):
+        """Resolve and pin the segment map from the live prefix length.
+
+        Done on first use rather than in __init__ because the prefix length is a
+        property of the frozen source's forward, not of its config; the number of
+        segments is known up front and is what the parameters are sized by.
+        """
+        if self._bounds is None:
+            lang_len, query_sizes = self.segment_layout
+            self._bounds = resolve_segment_bounds(prefix_len, lang_len, query_sizes)
+            if len(self._bounds) != self.residual.segments:
+                raise ValueError('Resolved prefix segments differ from the installed residual')
+        elif self._bounds[-1][2] != prefix_len:
+            raise ValueError('LingBot prefix length changed between payloads')
+        return self._bounds
+
     def payload(self, hidden, mask=None):
-        if hidden.requires_grad:
+        if hidden.requires_grad and not self.prefix_trainable:
             raise ValueError('LingBot prefix must be frozen/detached')
         w = self.projection.weight
         projected = self.projection(hidden.to(w))
+        if self.topology == TOPOLOGY_V3:
+            projected = self.residual(projected, self.segment_bounds(int(hidden.shape[1])))
         context = self._model.video_expert.img_emb(projected)
         if mask is not None:
             mask = mask[:, None, None, :].to(device=w.device, dtype=torch.bool)
@@ -169,9 +233,16 @@ class DepthAdapter(GateControl, nn.Module):
 
     def save(self, path, provenance):
         state = {n: p.detach().cpu() for n, p in self.named_parameters() if p.requires_grad}
-        torch.save({'format': ADAPTER_FORMATS[self.topology], 'state': state, 'provenance': provenance,
-                    'topology': self.topology, 'lora_bound': self.lora_bound,
-                    'gate_offset': self.gate_offset, 'gain': self.gain}, path)
+        payload = {'format': ADAPTER_FORMATS[self.topology], 'state': state, 'provenance': provenance,
+                   'topology': self.topology, 'lora_bound': self.lora_bound,
+                   'gate_offset': self.gate_offset, 'gain': self.gain}
+        if self.topology == TOPOLOGY_V3:
+            # A residual row is bound to the prefix segment it was trained on, so
+            # the layout travels with it: a reload under a different split is then
+            # refused instead of silently permuting the rows.
+            payload.update(segment_rank=self.segment_rank, segment_layout=self.segment_layout,
+                           prefix_trainable=self.prefix_trainable)
+        torch.save(payload, path)
 
     def load(self, path):
         saved = torch.load(Path(path), map_location='cpu', weights_only=True)
@@ -182,8 +253,13 @@ class DepthAdapter(GateControl, nn.Module):
         # Weights trained under one injection bound are not valid under another.
         if saved.get('lora_bound') != self.lora_bound:
             raise ValueError('Adapter LoRA bound differs')
-        if self.topology == TOPOLOGY_V2 and saved.get('gate_offset') != self.gate_offset:
+        if self.topology != TOPOLOGY_V1 and saved.get('gate_offset') != self.gate_offset:
             raise ValueError('Adapter gate offset cap differs')
+        if self.topology == TOPOLOGY_V3:
+            if saved.get('segment_rank') != self.segment_rank:
+                raise ValueError('Adapter segment residual rank differs')
+            if normalized_layout(saved.get('segment_layout')) != self.segment_layout:
+                raise ValueError('Adapter prefix segment layout differs')
         expected = {n: p for n, p in self.named_parameters() if p.requires_grad}
         if expected.keys() != saved['state'].keys():
             raise ValueError('Adapter keys differ')
@@ -192,37 +268,48 @@ class DepthAdapter(GateControl, nn.Module):
                 if p.shape != saved['state'][n].shape:
                     raise ValueError(f'Adapter shape differs: {n}')
                 p.copy_(saved['state'][n])
-        if self.topology == TOPOLOGY_V2:
+        if self.topology != TOPOLOGY_V1:
             self.set_gain(saved['gain'])
         return saved['provenance']
 
     def load_projection(self, path):
-        """Graft a regrafted v1 `projection` into a fresh v2 adapter.
+        """Graft an earlier topology's regrafted tensors into a fresh adapter.
 
-        The v1 500-update checkpoint's per-block LoRA and `theta` have no v2
+        v1 -> v2: the v1 checkpoint's per-block LoRA and `theta` have no v2
         counterpart and are dropped by `s1_regraft.py`; only the 2560->1280
         projection transfers, and it transfers unchanged because `projection` is
-        applied per token with no positional parameters. Call this BEFORE the
-        optimizer is built so the FP32 masters are initialised from it; Adam
-        moments and the sampler deliberately start empty.
+        applied per token with no positional parameters.
+
+        v2 -> v3: the ENTIRE v2 trainable set transfers -- projection and the 40
+        per-layer gates -- because v3 is v2 plus a residual that is exact identity
+        at initialisation. Whatever is not in the payload is therefore the newly
+        introduced surface and is reported as such.
+
+        Call this BEFORE the optimizer is built so the FP32 masters are
+        initialised from it; Adam moments and the sampler deliberately start
+        empty, so this is a new run's initial condition and not a resume.
         """
-        if self.topology != TOPOLOGY_V2:
-            raise ValueError('Projection regraft targets the convex replacement port')
+        if self.topology not in REGRAFT_FORMATS:
+            raise ValueError('The warm start targets the convex replacement ports')
         saved = torch.load(Path(path), map_location='cpu', weights_only=True)
-        if saved['format'] != REGRAFT_FORMAT:
+        if saved['format'] != REGRAFT_FORMATS[self.topology]:
             raise ValueError('Unexpected regraft format')
-        live = {n: p for n, p in self.named_parameters() if n.startswith('projection.')}
-        if live.keys() != saved['projection'].keys():
-            raise ValueError('Regraft projection keys differ')
+        # 'projection' is the original v1->v2 key; 'tensors' is the general one.
+        values = saved['tensors'] if 'tensors' in saved else saved['projection']
+        trainable = {n: p for n, p in self.named_parameters() if p.requires_grad}
+        live = {n: p for n, p in trainable.items() if n in values}
+        if live.keys() != values.keys():
+            raise ValueError('Regraft tensor keys differ')
         with torch.no_grad():
             for name, p in live.items():
-                value = saved['projection'][name]
+                value = values[name]
                 if p.shape != value.shape:
-                    raise ValueError(f'Regraft projection shape differs: {name}')
+                    raise ValueError(f'Regraft tensor shape differs: {name}')
                 if not torch.isfinite(value).all():
                     raise ValueError(f'Nonfinite regraft tensor: {name}')
                 p.copy_(value)
         return {'regrafted': sorted(live), 'parameters': sum(p.numel() for p in live.values()),
+                'fresh': sorted(set(trainable) - set(live)),
                 'source': saved['source'], 'dropped': saved['dropped']}
 
 

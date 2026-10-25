@@ -7,7 +7,16 @@ import torch
 import torch.distributed as dist
 from s1_logic import capture_rng, restore_rng
 
-ALLOWED = re.compile(r'projection\.(weight|bias)|layers\.(\d+)\.(theta|gate|vlm_[kv]\.[ab]\.weight)')
+ALLOWED = re.compile(r'projection\.(weight|bias)|residual\.(scale|shift|down|up)'
+                     r'|layers\.(\d+)\.(theta|gate|vlm_[kv]\.[ab]\.weight)')
+# Name prefix separating the LingBot prefix's parameters from the adapter's in the
+# single master dict. It is also how MasterOptimizer splits its two param groups,
+# so it must not collide with anything ALLOWED matches.
+PREFIX_NAMESPACE = 'prefix.'
+# One all_reduce per this many FP32 elements (256MiB per collective). At or below
+# the bucket size the behaviour is exactly the old single flat `torch.cat`, which
+# is why every pre-v3 topology (3.28e6 parameters) keeps its existing arithmetic.
+ALL_REDUCE_BUCKET = 64 * 1024 * 1024
 
 
 def checked_trainables(adapter, backbone=None, prefix=None, expected_layers=40):
@@ -17,18 +26,45 @@ def checked_trainables(adapter, backbone=None, prefix=None, expected_layers=40):
     v2 `convex_replace_v2`:  42 tensors /  3,278,120 parameters (the 26,214,440
     LoRA parameters have no counterpart once both sources share the frozen
     `k_img`/`v_img`).
+    v3 `segment_residual_v3`: v2 plus the per-segment residual (46 tensors /
+    3,370,280 at rank 8), and -- when `prefix_trainable` -- the LingBot prefix's
+    4,466,667,063 parameters under the `prefix.` namespace.
+
+    A trainable prefix is accepted only if the prefix itself declares it, via the
+    module set `prefix._unfreeze` already validated. Nothing here infers
+    trainability from `requires_grad` alone: that is the flag this function
+    exists to police.
     """
     from s1_port import TOPOLOGY_V1, trainable_names
     named = {n: p for n, p in adapter.named_parameters() if p.requires_grad}
-    expected = trainable_names(getattr(adapter, 'topology', TOPOLOGY_V1), expected_layers)
+    expected = trainable_names(getattr(adapter, 'topology', TOPOLOGY_V1), expected_layers,
+                               getattr(adapter, 'segment_rank', 0))
     if set(named) != expected or not all(ALLOWED.fullmatch(n) for n in named):
         raise ValueError('Trainable adapter allowlist differs')
     allowed_ids = {id(p) for p in named.values()}
     if backbone is not None and any(p.requires_grad and id(p) not in allowed_ids for p in backbone.parameters()):
         raise ValueError('Backbone/proprio unexpectedly trainable')
-    if prefix is not None and any(p.requires_grad for p in prefix.parameters()):
-        raise ValueError('LingBot prefix unexpectedly trainable')
+    if prefix is None:
+        return named
+    declared = prefix.trainable_named() if hasattr(prefix, 'trainable_named') else {}
+    if any(p.requires_grad for p in prefix.parameters()) != bool(declared):
+        raise ValueError('LingBot prefix trainability disagrees with its declared set')
+    if declared and not getattr(adapter, 'prefix_trainable', False):
+        raise ValueError('LingBot prefix is trainable but the adapter was not built for it')
+    for name, parameter in declared.items():
+        if id(parameter) in allowed_ids:
+            raise ValueError('Prefix and adapter share a trainable parameter: ' + name)
+        named[PREFIX_NAMESPACE + name] = parameter
     return named
+
+
+def _hash_tensors(h, items):
+    for name, value in items:
+        h.update(name.encode())
+        # Avoid a full host copy of a multi-billion-parameter module.
+        for piece in value.detach().reshape(-1).split(4*1024*1024):
+            h.update(piece.cpu().contiguous().view(torch.uint8).numpy().tobytes())
+    return h
 
 
 def frozen_digest(*modules):
@@ -36,32 +72,82 @@ def frozen_digest(*modules):
     h = hashlib.sha256()
     seen = set()
     for module in modules:
+        items = []
         for name, value in module.named_parameters():
             if value.requires_grad or id(value) in seen:
                 continue
-            seen.add(id(value)); h.update(name.encode())
-            # Avoid a full frozen-model host copy.
-            for piece in value.detach().reshape(-1).split(4*1024*1024):
-                h.update(piece.cpu().contiguous().view(torch.uint8).numpy().tobytes())
+            seen.add(id(value)); items.append((name, value))
+        _hash_tensors(h, items)
     return h.hexdigest()
 
 
+def trainable_digest(named):
+    """sha256 over a name->tensor map, in sorted name order.
+
+    `frozen_digest` deliberately skips anything trainable, so once the LingBot
+    prefix is being finetuned it no longer certifies 4.47e9 of the parameters the
+    run starts from. This pins them instead: called once at step 0, it records
+    what the run departed from even though it will not end there.
+    """
+    import hashlib
+    return _hash_tensors(hashlib.sha256(), sorted(named.items())).hexdigest()
+
+
 class MasterOptimizer:
+    """FP32 masters for the adapter and, under v3, for the LingBot prefix.
+
+    The two live in ONE master dict but in two AdamW param groups, split on the
+    `prefix.` namespace, because they need different learning rates, different
+    weight decay, and -- critically -- separate gradient clipping. A single
+    global `clip_grad_norm_` over both would compute one norm dominated by the
+    prefix's 4.47e9 parameters and rescale the adapter's 3.37e6 by the prefix's
+    factor, silently changing the adapter's effective learning rate by a number
+    nobody chose. With one group (every pre-v3 run) the construction, the param
+    group list and the resulting state_dict are unchanged.
+    """
     def __init__(self, named, config):
         self.named, self.config = named, config
         self.master = {n: torch.nn.Parameter(p.detach().float().clone()) for n, p in named.items()}
-        self.optimizer = torch.optim.AdamW(list(self.master.values()), lr=config.lr_for_update(0),
+        adapter = [n for n in self.master if not n.startswith(PREFIX_NAMESPACE)]
+        prefix = [n for n in self.master if n.startswith(PREFIX_NAMESPACE)]
+        if not adapter:
+            raise ValueError('The adapter parameter group must not be empty')
+        self.groups = [adapter] + ([prefix] if prefix else [])
+        groups = [{'params': [self.master[n] for n in adapter],
+                   'lr': config.lr_for_update(0), 'weight_decay': config.weight_decay}]
+        if prefix:
+            groups.append({'params': [self.master[n] for n in prefix],
+                           'lr': config.prefix_lr_for_update(0),
+                           'weight_decay': config.prefix_weight_decay})
+        self.optimizer = torch.optim.AdamW(groups, lr=config.lr_for_update(0),
             betas=(config.beta1, config.beta2), weight_decay=config.weight_decay)
         self.update = 0
         self.microstep = 0
+        # Pinned on the first microstep; see backward().
+        self.unused = None
+
+    def group_parameters(self, index):
+        return [self.master[n] for n in self.groups[index]]
 
     def backward(self, loss):
         if not torch.isfinite(loss):
             raise RuntimeError('Nonfinite training loss')
         (loss/self.config.accumulation).backward()
+        missing = []
         for name, parameter in self.named.items():
-            if parameter.grad is None or not torch.isfinite(parameter.grad).all():
-                raise RuntimeError('Missing/nonfinite gradient: '+name)
+            if parameter.grad is None:
+                # Every adapter parameter is on the gradient path by construction,
+                # so a missing one there is a bug. Inside a trainable LingBot
+                # prefix a parameter can legitimately be unused by a prefix-only
+                # forward -- the policy constructor drops the LM heads and this
+                # forward stops after the prefix fill -- so those are pinned and
+                # reported rather than fatal. A CHANGE in that set is fatal.
+                if not name.startswith(PREFIX_NAMESPACE):
+                    raise RuntimeError('Missing gradient: '+name)
+                missing.append(name)
+                continue
+            if not torch.isfinite(parameter.grad).all():
+                raise RuntimeError('Nonfinite gradient: '+name)
             master = self.master[name]
             gradient = parameter.grad.detach().float()
             if master.grad is None:
@@ -69,29 +155,67 @@ class MasterOptimizer:
             else:
                 master.grad.add_(gradient)
             parameter.grad = None
+        if self.unused is None:
+            self.unused = missing
+        elif self.unused != missing:
+            raise RuntimeError('Trainable gradient coverage changed between microsteps')
         self.microstep += 1
+
+    def _all_reduce_grads(self):
+        """Bucketed gradient mean over ranks.
+
+        A single flat `torch.cat` of every master gradient needs a contiguous
+        temporary as large as the whole gradient set -- 17.9GiB once the prefix is
+        in the optimizer, on top of masters, their gradients and Adam's two
+        moments. Buckets cap that at 256MiB. Iteration order is the master dict's,
+        which is identical on every rank.
+        """
+        world = dist.get_world_size()
+
+        def flush(bucket):
+            if not bucket:
+                return
+            flat = torch.cat([p.grad.flatten() for p in bucket])
+            dist.all_reduce(flat); flat.div_(world)
+            start = 0
+            for p in bucket:
+                p.grad.copy_(flat[start:start+p.numel()].view_as(p)); start += p.numel()
+
+        bucket, numel = [], 0
+        for p in self.master.values():
+            if p.grad is None:  # Unused trainable prefix parameter; see backward().
+                continue
+            bucket.append(p); numel += p.numel()
+            if numel >= ALL_REDUCE_BUCKET:
+                flush(bucket); bucket, numel = [], 0
+        flush(bucket)
 
     def step(self):
         if self.microstep != self.config.accumulation:
             raise ValueError('Must complete exactly configured accumulation')
         if dist.is_initialized():
-            flat = torch.cat([p.grad.flatten() for p in self.master.values()])
-            dist.all_reduce(flat); flat.div_(dist.get_world_size())
-            start = 0
-            for p in self.master.values():
-                p.grad.copy_(flat[start:start+p.numel()].view_as(p)); start += p.numel()
-        norm = torch.nn.utils.clip_grad_norm_(list(self.master.values()), self.config.max_grad_norm,
-                                             error_if_nonfinite=True)
+            self._all_reduce_grads()
+        # Per GROUP, never globally: see the class docstring.
+        norms = [float(torch.nn.utils.clip_grad_norm_(self.group_parameters(i), self.config.max_grad_norm,
+                                                      error_if_nonfinite=True))
+                 for i in range(len(self.groups))]
         lr = self.config.lr_for_update(self.update)
-        for group in self.optimizer.param_groups:
-            group['lr'] = lr
+        self.optimizer.param_groups[0]['lr'] = lr
+        prefix_lr = None
+        if len(self.groups) > 1:
+            prefix_lr = self.config.prefix_lr_for_update(self.update)
+            self.optimizer.param_groups[1]['lr'] = prefix_lr
         self.optimizer.step()
         with torch.no_grad():
             for name, p in self.named.items():
                 p.copy_(self.master[name])
         self.optimizer.zero_grad(set_to_none=True)
         self.update += 1; self.microstep = 0
-        return {'lr': lr, 'grad_norm': float(norm)}
+        stats = {'lr': lr, 'grad_norm': norms[0]}
+        if prefix_lr is not None:
+            stats.update(prefix_lr=prefix_lr, prefix_grad_norm=norms[1],
+                         unused_prefix_tensors=len(self.unused or ()))
+        return stats
 
     def state_dict(self):
         if self.microstep:

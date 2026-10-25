@@ -116,9 +116,23 @@ class S1Config:
     gate_ramp_updates: int = 1   # updates spent going from 0 to gate_target
     gate_start_updates: int = 0  # updates held at 0 before the ramp begins
     gate_offset: float = 0.      # per-layer learned deviation cap around the schedule
+    gate_initial: float = 0.     # gain the ramp departs from; nonzero continues a finished ramp
+    # segment_residual_v3: a zero-init per-segment correction on the shared
+    # projection, plus the full LingBot prefix as a second optimized parameter
+    # group. See s1_port.segment_residual / anchor_action_scale.
+    segment_rank: int = 0            # per-segment low-rank delta; 0 = affine only
+    prefix_trainable: bool = False   # finetune the 4.47e9-parameter LingBot prefix
+    prefix_lr_scale: float = .1      # prefix peak LR as a fraction of `lr`
+    prefix_weight_decay: float = 0.  # decay-to-zero is wrong for a pretrained backbone
+    # No L2-SP knob: the frozen-Star anchor is already a trust region, and it
+    # constrains the thing that matters (predicted velocity) rather than the
+    # weights. An FP32 copy of the loaded prefix would also cost 17.9GiB.
+    anchor_action_final: float | None = None  # None: constant. Else the decay floor.
+    anchor_hold_updates: int = 0     # updates at full action-anchor weight first
+    checkpoint_every: int = 5        # a 4.47e9-parameter state.pt is ~54GB, not 342MB
 
     def __post_init__(self):
-        from s1_port import TOPOLOGIES, TOPOLOGY_V2
+        from s1_port import TOPOLOGIES, TOPOLOGY_V2, TOPOLOGY_V3
         weights = (self.lambda_depth, self.lambda_action, self.anchor_depth, self.anchor_action)
         if any(not isinstance(w, (int, float)) or not math.isfinite(w) or w < 0 for w in weights):
             raise ValueError('Objective weights must be finite and nonnegative')
@@ -132,9 +146,14 @@ class S1Config:
             raise ValueError('Invalid gate schedule')
         if not 0. <= self.gate_offset <= .5:
             raise ValueError('Gate offset cap must lie in [0,0.5]')
+        # A ramp may only open the port further. `gate_initial == gate_target` is
+        # the "continue an already-finished replacement" case the v3 warm start
+        # needs; see s1_port.scheduled_gain.
+        if not 0. <= self.gate_initial <= self.gate_target:
+            raise ValueError('Initial gain must lie in [0, gate_target]')
         if self.gate_target and self.gate_offset and self.gate_target + self.gate_offset > 1.:
             raise ValueError('Schedule plus offset must stay inside the convex range')
-        if self.topology == TOPOLOGY_V2:
+        if self.topology in (TOPOLOGY_V2, TOPOLOGY_V3):
             if self.lora_bound is not None:
                 raise ValueError('The convex replacement port has no LoRA to bound')
             if not self.gate_target > 0:
@@ -143,6 +162,29 @@ class S1Config:
                 raise ValueError('Gate schedule must complete inside the horizon')
         elif self.gate_target or self.gate_offset:
             raise ValueError('The LoRA-residual topology has no scheduled gain')
+        if self.topology == TOPOLOGY_V3:
+            # The point of the residual is that it is an order of magnitude
+            # smaller than the 3,278,080-parameter projection it corrects. At
+            # four segments and width 1280, rank 64 is already 1/5 of it.
+            if not 0 <= self.segment_rank <= 64:
+                raise ValueError('Segment residual rank must lie in [0,64]')
+        elif self.segment_rank or self.prefix_trainable:
+            raise ValueError('The per-segment residual and the prefix finetune need segment_residual_v3')
+        if not isinstance(self.prefix_trainable, bool):
+            raise TypeError('Prefix trainability must be an explicit bool')
+        if not 0. < self.prefix_lr_scale <= 1.:
+            raise ValueError('Prefix LR scale must lie in (0,1]')
+        if self.prefix_weight_decay < 0:
+            raise ValueError('Prefix weight decay must be nonnegative')
+        if self.anchor_action_final is not None:
+            if not self.anchor_action > 0:
+                raise ValueError('An action-anchor decay needs a positive anchor to decay from')
+            if not 0. <= self.anchor_action_final <= self.anchor_action:
+                raise ValueError('The action anchor may only decay, and only to a nonnegative floor')
+        if not 0 <= self.anchor_hold_updates < self.total_updates:
+            raise ValueError('Anchor hold must lie inside the horizon')
+        if self.checkpoint_every < 1 or self.checkpoint_every % 5:
+            raise ValueError('Checkpoint cadence must be a positive multiple of five')
         if not isinstance(self.vae_channels_last, bool):
             raise TypeError('VAE execution mode must be an explicit bool')
         if self.microbatch not in (1, 4, 8, 16):
@@ -166,7 +208,19 @@ class S1Config:
 
     def gain_for_update(self, update):
         from s1_port import scheduled_gain
-        return scheduled_gain(update, self.gate_start_updates, self.gate_ramp_updates, self.gate_target)
+        return scheduled_gain(update, self.gate_start_updates, self.gate_ramp_updates,
+                              self.gate_target, self.gate_initial)
+
+    def anchor_action_for_update(self, update):
+        """Multiplier in [0,1] on `anchor_action`; 1.0 unless a decay is configured."""
+        from s1_port import anchor_action_scale
+        if not 0 <= update < self.total_updates:
+            raise ValueError('Update outside configured horizon')
+        return anchor_action_scale(update, self.anchor_hold_updates, self.total_updates,
+                                   self.anchor_action, self.anchor_action_final)
+
+    def prefix_lr_for_update(self, update):
+        return self.lr_for_update(update) * self.prefix_lr_scale
 
     def decisions(self, update, gen, batch=1):
         ramp = self.ramp(update)
@@ -188,7 +242,13 @@ class S1Config:
 
 OBJECTIVE_DEFAULTS = {'lambda_depth': 1., 'lambda_action': 1., 'anchor_depth': 0., 'anchor_action': 0.,
                       'lora_bound': None, 'topology': 'lora_residual_v1', 'gate_target': 0.,
-                      'gate_ramp_updates': 1, 'gate_start_updates': 0, 'gate_offset': 0.}
+                      'gate_ramp_updates': 1, 'gate_start_updates': 0, 'gate_offset': 0.,
+                      # v3 fields. Keyed out at their defaults so an in-flight v2
+                      # run's as_dict() bytes -- and therefore its immutable
+                      # base.json and its resumability -- are unchanged.
+                      'segment_rank': 0, 'prefix_trainable': False, 'prefix_lr_scale': .1,
+                      'prefix_weight_decay': 0., 'anchor_action_final': None,
+                      'anchor_hold_updates': 0, 'checkpoint_every': 5, 'gate_initial': 0.}
 
 
 class SampleStream:

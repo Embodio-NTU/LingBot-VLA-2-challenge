@@ -38,7 +38,10 @@ class MonitorTests(unittest.TestCase):
 
     def test_validation_restores_rng_gates_and_pairs_noise(self):
         class Data:
-            records=[dict(task='a',length=1)];index=[(0,0)]
+            # One task, so the instruction probe has nothing to swap with. Real
+            # records always carry 'instruction' (s1_data.CleanWindows), and
+            # swapped_instructions reads it off every record before pairing.
+            records=[dict(task='a',length=1,instruction='pick up the block')];index=[(0,0)]
             def get(self,i,gen,photo,style):return dict(identity=['a',0,0])
         class Adapter(GateControl):
             # The real gate surface, not a stub of it: only the 40 prismwam
@@ -70,6 +73,64 @@ class MonitorTests(unittest.TestCase):
         # Selection metric uses the deployed case only: gate on, CLIP kept.
         self.assertAlmostEqual(result['star_action_deviation_mean'],.6,places=6)
         self.assertFalse(result['scientific_auto_stop'])
+        # A single-task split cannot swap instructions. Reported as None, never
+        # as 0.0, so "not measured" does not read as "measured and collapsed".
+        self.assertEqual(result['swapped_instruction_windows'],0)
+        self.assertIsNone(result['swapped_instruction_action_loss_delta'])
+        self.assertIsNone(result['swapped_instruction_depth_loss_delta'])
+
+    def test_instruction_pairing_is_cyclic_and_world_independent(self):
+        from s1_monitor import swapped_instructions
+        data=SimpleNamespace(records=[dict(task='b',instruction='B'),dict(task='a',instruction='A'),
+                                      dict(task='c',instruction='C'),dict(task='a',instruction='A')])
+        # Sorted task order, each task paired with the NEXT one's instruction.
+        self.assertEqual(swapped_instructions(data),{'a':'B','b':'C','c':'A'})
+        # No task is ever paired with its own instruction.
+        self.assertFalse(any(swapped_instructions(data)[r['task']]==r['instruction'] for r in data.records))
+        self.assertEqual(swapped_instructions(SimpleNamespace(records=data.records[:1])),{})
+
+    def test_instruction_probe_reports_the_language_grounding_delta(self):
+        """The v3 tripwire: swap only the VLM payload's instruction, keep everything else.
+
+        The fake `encoded` mirrors the real one -- (hidden, mask, targets) built
+        from the TRUE instruction -- so the probe's substitution of hidden/mask
+        alone is exactly what instruction_probe does to the live runtime.
+        """
+        class Data:
+            records=[dict(task='a',length=1,instruction='pick the cube'),
+                     dict(task='b',length=1,instruction='open the drawer')]
+            index=[(0,0),(1,0)]
+            def get(self,i,gen,photo,style):
+                record=self.records[i];return dict(identity=[record['task'],i,0],instruction=record['instruction'])
+        class Adapter(GateControl):
+            topology=TOPOLOGY_V1;gain=0.
+            def __init__(self):
+                self.layers=[SimpleNamespace(theta=torch.nn.Parameter(torch.zeros(())),
+                    effective_gain=lambda:torch.zeros(()))]
+        class Runtime:
+            adapter=Adapter()
+            def prefix_inputs(self,sample):return dict(instruction=sample['instruction'])
+            def prefix(self,instruction):
+                # Stand-in payload whose only varying content is the language.
+                return torch.tensor(float(len(instruction))),torch.ones(1),None
+            def encode(self,sample,gen,decisions,config):
+                hidden,mask,_=self.prefix(sample['instruction'])
+                return hidden,mask,hidden.clone()
+            def loss(self,encoded,report_anchor=False):
+                hidden,_,target=encoded
+                error=(hidden-target).abs()
+                anchor=[error*0.,error*.02] if report_anchor else []
+                return error*.11,[error*.01,error*.1,*anchor]
+        result=evaluate(Runtime(),Data(),S1Config())
+        self.assertEqual(result['swapped_instruction_windows'],2)
+        self.assertEqual([c['identity'][0] for c in result['swapped_instruction_cases']],['a','b'])
+        # |len('open the drawer')-len('pick the cube')| == 2 either way round.
+        self.assertAlmostEqual(result['swapped_instruction_action_loss_delta'],.2,places=6)
+        self.assertAlmostEqual(result['swapped_instruction_depth_loss_delta'],.02,places=6)
+        self.assertAlmostEqual(result['swapped_instruction_action_deviation_delta'],.04,places=6)
+        # The probe must not leak into the reported held-out cases.
+        self.assertEqual(len(result['cases']),8)
+        self.assertTrue(all(c['losses']==[0.,0.] for c in result['cases']))
 
 
 if __name__=='__main__':unittest.main()

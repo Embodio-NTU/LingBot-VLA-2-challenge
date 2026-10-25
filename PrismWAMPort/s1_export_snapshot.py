@@ -1,10 +1,17 @@
-"""Export an immutable, adapter-only evaluation snapshot from a committed checkpoint.
+"""Export an immutable evaluation snapshot from a committed checkpoint.
 
 `evaluation/verify_snapshot.py` is the consumer and the specification; this is
 its in-repo producer, so a new run is evaluable end to end without the external
 operations copy. Nothing frozen and no optimizer state is exported: the snapshot
 is the FP32 masters plus enough identity to prove which run and update they came
 from.
+
+Through `convex_replace_v2` those masters are the adapter alone and the snapshot
+is one 13MiB file. `segment_residual_v3` finetunes the LingBot prefix, so its
+masters also carry 4.47e9 parameters under the `prefix.` namespace; those go to a
+second file (`prefix_finetuned.pt`, ~17.9GiB) and are declared in the provenance,
+because a reader that treated such a snapshot as adapter-only would evaluate a
+different model than the one that was trained.
 
 The masters are copied verbatim, so `verify_snapshot --committed <checkpoint>`
 can assert bitwise equality against the source. Existing snapshot directories
@@ -19,9 +26,16 @@ import torch
 
 from s1_elastic import GLOBAL_BATCH, CheckpointStore, atomic_json
 from s1_logic import sha256
-from s1_port import TOPOLOGY_V1, TOPOLOGY_V2, trainable_names
+from s1_optim import PREFIX_NAMESPACE
+from s1_port import TOPOLOGY_V1, TOPOLOGY_V3, trainable_names
 
 EXPORT_FORMAT = 'lingbot_s1_eval_adapter_fp32_v1'
+# The finetuned LingBot prefix, when there is one. It is a SEPARATE file because
+# it is ~17.9GiB of FP32 masters against the adapter's 13MiB: bundling them would
+# make every reader of the adapter pay for the prefix, and `verify_snapshot`
+# hashes whole files.
+PREFIX_EXPORT_FORMAT = 'lingbot_s1_eval_prefix_fp32_v1'
+PREFIX_FILE = 'prefix_finetuned.pt'
 
 
 def export(store, checkpoint, out):
@@ -38,9 +52,19 @@ def export(store, checkpoint, out):
         raise ValueError('Checkpoint config differs from the run base')
     if state['sampler']['cursor'] != manifest['step'] * GLOBAL_BATCH:
         raise ValueError('Sampler/update disagreement')
-    adapter = {n: v.detach().cpu().float().clone() for n, v in optim['master'].items()}
-    if set(adapter) != trainable_names(topology, 40):
+    master = optim['master']
+    # Under `segment_residual_v3` with the prefix unfrozen the masters are no
+    # longer only the adapter: 4.47e9 of them live under the `prefix.` namespace.
+    # They are split here rather than refused, because they are the larger half of
+    # the trained function and an export that silently dropped them would produce
+    # a snapshot that loads and evaluates as something else.
+    prefix = {n[len(PREFIX_NAMESPACE):]: v for n, v in master.items() if n.startswith(PREFIX_NAMESPACE)}
+    adapter = {n: v.detach().cpu().float().clone() for n, v in master.items()
+               if not n.startswith(PREFIX_NAMESPACE)}
+    if set(adapter) != trainable_names(topology, 40, config.get('segment_rank', 0)):
         raise ValueError('Masters are not the declared trainable set for ' + topology)
+    if bool(prefix) != bool(config.get('prefix_trainable')):
+        raise ValueError('Prefix masters disagree with the run config')
     for name, value in adapter.items():
         if value.dtype != torch.float32 or not torch.isfinite(value).all():
             raise ValueError('Invalid master tensor: ' + name)
@@ -53,12 +77,23 @@ def export(store, checkpoint, out):
                   'parameters': sum(v.numel() for v in adapter.values()),
                   'tensors': len(adapter), 'optimizer_included': False,
                   'frozen_weights_included': False,
+                  # Literally true in both cases: nothing FROZEN is ever copied.
+                  # What a v3 export adds is a finetuned -- and therefore no longer
+                  # frozen -- prefix, declared separately so a reader can tell an
+                  # adapter-only snapshot from one that also replaces the VLM.
+                  'prefix_finetune_included': bool(prefix),
+                  'prefix_tensors': len(prefix),
+                  'prefix_parameters': sum(v.numel() for v in prefix.values()),
                   'note': 'Adapter-only snapshot; the frozen Star release and LingBot '
-                          'prefix are referenced by base.json hashes, never copied.'}
+                          'prefix are referenced by base.json hashes, never copied.'
+                          if not prefix else
+                          'Adapter plus finetuned LingBot prefix; the frozen Star release '
+                          'and the prefix\'s untrained weights are referenced by base.json '
+                          'hashes, never copied.'}
     payload = {'format': EXPORT_FORMAT, 'adapter': adapter, 'config': config,
                'provenance': provenance, 'optimizer_step': manifest['step'],
                'topology': topology}
-    if topology == TOPOLOGY_V2:
+    if topology != TOPOLOGY_V1:
         # The end-of-schedule replacement fraction is part of the trained
         # function: an exported adapter evaluated at gain 0 is a different model.
         payload['gain'] = float(config['gate_target'])
@@ -75,9 +110,28 @@ def export(store, checkpoint, out):
         os.fsync(f.fileno())
     files = ['adapter_model.pt', 'provenance.json', 'config_snapshot.json', 'base.json',
              'source_checkpoint_manifest.json', 'source_checkpoint_COMPLETE.json']
+    if prefix:
+        # Not cloned: these masters are already FP32 CPU tensors and there are
+        # ~17.9GiB of them, so a defensive copy would double the peak host
+        # footprint of the export for no gain -- `state` is discarded right after.
+        for name, value in prefix.items():
+            if value.dtype != torch.float32 or not torch.isfinite(value).all():
+                raise ValueError('Invalid prefix master tensor: ' + name)
+        with (out / PREFIX_FILE).open('xb') as f:
+            torch.save({'format': PREFIX_EXPORT_FORMAT,
+                        # Stored WITHOUT the `prefix.` namespace, so the keys load
+                        # straight into FrozenPrefix.trainable_named() at eval.
+                        'prefix': {n: v.detach().cpu() for n, v in prefix.items()},
+                        'config': config, 'provenance': provenance,
+                        'optimizer_step': manifest['step'], 'topology': topology,
+                        'adapter_model_sha256': sha256(out / 'adapter_model.pt')}, f)
+            f.flush()
+            os.fsync(f.fileno())
+        files.append(PREFIX_FILE)
     atomic_json(out / 'snapshot_manifest.json',
                 {'format': EXPORT_FORMAT, 'run_id': store.run_id, 'optimizer_step': manifest['step'],
-                 'topology': topology,
+                 'topology': topology, 'prefix_finetune_included': bool(prefix),
+                 'prefix_format': PREFIX_EXPORT_FORMAT if prefix else None,
                  'files': {name: {'bytes': (out / name).stat().st_size, 'sha256': sha256(out / name)}
                            for name in files}})
     atomic_json(out / 'COMPLETE.json',

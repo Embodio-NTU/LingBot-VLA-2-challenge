@@ -17,8 +17,9 @@ from s1_elastic import (CheckpointStore, ElasticOptimizer, GlobalSampler, atomic
                         load_distributed, partition_update, save_distributed)
 from s1_logic import S1Config, generator
 from s1_elastic_train import iter_batches
-from s1_supervisor import (WorkerControl, acquire_gpus, foreign_devices, idle_devices,
-                           is_owned, proc_identity, release, request_stop, signal_owned)
+from s1_supervisor import (PIDFD, WorkerControl, acquire_gpus, foreign_devices, idle_devices,
+                           is_owned, proc_identity, release, request_stop, require_pidfd,
+                           signal_owned)
 
 
 class SamplingTests(unittest.TestCase):
@@ -297,6 +298,10 @@ class SupervisorTests(unittest.TestCase):
             self.assertTrue(is_owned(owned.pid, token, os.getpid()))
             self.assertFalse(is_owned(peer.pid, token, owned.pid))
             self.assertFalse(is_owned(owned.pid, 'wrong', owned.pid))
+            # The ownership predicate above is pure /proc and runs anywhere. Only
+            # the delivery below needs pidfds, and some CPython builds lack them.
+            if not PIDFD:
+                self.skipTest('interpreter built without pidfd support')
             self.assertEqual(signal_owned(token, owned.pid, signal.SIGTERM), [owned.pid])
             owned.wait(timeout=10)
             self.assertIsNone(peer.poll())
@@ -307,6 +312,20 @@ class SupervisorTests(unittest.TestCase):
                 owned.wait(timeout=10)
             peer.terminate()
             peer.wait(timeout=10)
+
+    def test_missing_pidfd_support_refuses_rather_than_falling_back_to_kill(self):
+        """No os.kill fallback: it would make signalling a recycled PID possible.
+
+        `signal_owned` re-checks ownership while holding the pidfd, so the PID it
+        signals cannot have been recycled in between. On a shared node that
+        recycled PID can be another user's job, so an interpreter without pidfds
+        is a refusal to supervise, raised at startup.
+        """
+        with patch('s1_supervisor.PIDFD', False):
+            with self.assertRaisesRegex(RuntimeError, 'not be PID-reuse safe'):
+                require_pidfd()
+            with self.assertRaisesRegex(RuntimeError, 'not be PID-reuse safe'):
+                signal_owned('any-token', os.getpid(), signal.SIGTERM)
 
 
 if __name__ == '__main__':
