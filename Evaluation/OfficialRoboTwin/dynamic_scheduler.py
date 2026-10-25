@@ -313,9 +313,11 @@ class DynamicScheduler:
             return node, collect_remote(node)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(self.config["nodes"]))) as pool:
-            snapshots = dict(pool.map(get, self.config["nodes"]))
-        self.last_snapshot = {n["host"]: d for n, d in snapshots.values()}
-        for node, data in snapshots.values():
+            # ``node`` is a dict and cannot be used as a dictionary key. Keep
+            # the paired results as a list, then index snapshots by host.
+            snapshots = list(pool.map(get, self.config["nodes"]))
+        self.last_snapshot = {n["host"]: d for n, d in snapshots}
+        for node, data in snapshots:
             if not data.get("reachable"):
                 continue
             self._finish_results(data)

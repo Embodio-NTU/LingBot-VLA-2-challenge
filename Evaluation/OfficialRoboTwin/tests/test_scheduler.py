@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 from Evaluation.OfficialRoboTwin.dynamic_scheduler import DynamicScheduler
@@ -38,6 +39,27 @@ class SchedulerTests(unittest.TestCase):
             finally:
                 first.ledger.close()
                 second.ledger.close()
+
+    def test_poll_once_keeps_node_dicts_out_of_snapshot_keys(self):
+        with tempfile.TemporaryDirectory() as td:
+            config = {
+                "campaign_id": "poll-test",
+                "ledger": str(Path(td) / "ledger.sqlite"),
+                "state_file": str(Path(td) / "state.json"),
+                "nodes": [{"host": "node-a", "root": "/tmp/poll-test", "gpus": []}],
+                "jobs": [],
+            }
+            scheduler = DynamicScheduler(config)
+            try:
+                with mock.patch.object(scheduler, "launch_idle_slots"), \
+                     mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.collect_remote",
+                                return_value={"reachable": True, "slots": [], "results": []}), \
+                     mock.patch.object(scheduler, "assign_idle"):
+                    snapshot = scheduler.poll_once()
+                self.assertEqual(snapshot["completed"], 0)
+                self.assertEqual(scheduler.last_snapshot["node-a"]["reachable"], True)
+            finally:
+                scheduler.ledger.close()
 
 
 if __name__ == "__main__":
