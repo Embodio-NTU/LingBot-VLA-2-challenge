@@ -40,15 +40,24 @@ PREFIX_FILE = 'prefix_finetuned.pt'
 
 def export(store, checkpoint, out):
     manifest = store.verify(checkpoint)
-    base = json.loads((store.root / 'base.json').read_text())
-    config = base['provenance']['config']
-    topology = config.get('topology', TOPOLOGY_V1)
-    # Locally produced, owner-verified training checkpoint with a checked sha256.
     if manifest['format']=='port_v3_split_resume_v1':
         from s1_split_v3 import read_state
         state=read_state(checkpoint,manifest,model_only=True)
     else:
-        state = store.read_state(checkpoint)
+        state=store.read_state(checkpoint)
+    return export_verified_state(store.root/'base.json',checkpoint/'manifest.json',
+                                 checkpoint/'COMPLETE.json',state,out,checkpoint.name)
+
+
+def export_verified_state(base_path,manifest_path,marker_path,state,out,checkpoint_name):
+    """Shared producer after local checkpoint or transport verification."""
+    base_path,manifest_path,marker_path=map(Path,(base_path,manifest_path,marker_path))
+    base=json.loads(base_path.read_text());manifest=json.loads(manifest_path.read_text())
+    marker=json.loads(marker_path.read_text());out=Path(out)
+    if (marker['manifest_sha256']!=sha256(manifest_path) or manifest['base_sha256']!=sha256(base_path)
+            or manifest['run_id']!=base['run_id']):
+        raise ValueError('Verified export metadata binding differs')
+    config=base['provenance']['config'];topology=config.get('topology',TOPOLOGY_V1)
     optim = state['optim']
     if optim['microstep'] or optim['update'] != manifest['step']:
         raise ValueError('Checkpoint is not the committed update boundary')
@@ -72,10 +81,10 @@ def export(store, checkpoint, out):
     for name, value in adapter.items():
         if value.dtype != torch.float32 or not torch.isfinite(value).all():
             raise ValueError('Invalid master tensor: ' + name)
-    provenance = {'run_id': store.run_id, 'optimizer_step': manifest['step'],
+    provenance = {'run_id': base['run_id'], 'optimizer_step': manifest['step'],
                   'global_cursor': manifest['step'] * GLOBAL_BATCH,
                   'world_at_checkpoint': manifest['world'],
-                  'source_checkpoint': checkpoint.name,
+                  'source_checkpoint': checkpoint_name,
                   'source_state_sha256': manifest['files'].get('state.pt', {}).get('sha256'),
                   'source_payload_sha256': {n: v['sha256'] for n, v in manifest['files'].items()},
                   'base_sha256': manifest['base_sha256'], 'topology': topology,
@@ -107,9 +116,9 @@ def export(store, checkpoint, out):
     out.mkdir(parents=True, exist_ok=False)
     atomic_json(out / 'provenance.json', provenance)
     atomic_json(out / 'config_snapshot.json', config)
-    shutil.copyfile(store.root / 'base.json', out / 'base.json')
-    shutil.copyfile(checkpoint / 'manifest.json', out / 'source_checkpoint_manifest.json')
-    shutil.copyfile(checkpoint / 'COMPLETE.json', out / 'source_checkpoint_COMPLETE.json')
+    shutil.copyfile(base_path, out / 'base.json')
+    shutil.copyfile(manifest_path, out / 'source_checkpoint_manifest.json')
+    shutil.copyfile(marker_path, out / 'source_checkpoint_COMPLETE.json')
     with (out / 'adapter_model.pt').open('xb') as f:
         torch.save(payload, f)
         f.flush()
@@ -135,7 +144,7 @@ def export(store, checkpoint, out):
             os.fsync(f.fileno())
         files.append(PREFIX_FILE)
     atomic_json(out / 'snapshot_manifest.json',
-                {'format': EXPORT_FORMAT, 'run_id': store.run_id, 'optimizer_step': manifest['step'],
+                {'format': EXPORT_FORMAT, 'run_id': base['run_id'], 'optimizer_step': manifest['step'],
                  'topology': topology, 'prefix_finetune_included': bool(prefix),
                  'prefix_format': PREFIX_EXPORT_FORMAT if prefix else None,
                  'files': {name: {'bytes': (out / name).stat().st_size, 'sha256': sha256(out / name)}

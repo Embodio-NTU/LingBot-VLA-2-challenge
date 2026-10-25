@@ -415,6 +415,8 @@ def main():
                 request_stop(attempt, 'worker-exited', failed=True)
                 terminate_attempt(attempt, record)
             child.wait(timeout=20)
+            if child.returncode==0 and reason=='worker-failure':
+                reason='completed'
             atomic_json(attempt / 'exit.json', {'returncode': child.returncode, 'reason': reason})
             event(root, 'worker_exit', returncode=child.returncode)
         except BaseException:

@@ -86,6 +86,8 @@ def test_v3_schedule_and_identity_residual(tmp_path):
     assert all(c.gain_for_update(i)==.9 for i in (0,1,150,599,600))
     assert c.anchor_action_for_update(0)==1. and c.anchor_action_for_update(149)==1.
     assert abs(c.anchor_action_for_update(599)-.2)<1e-12
+    from s1_split import inference_state
+    assert abs(inference_state(c.as_dict(),600)['anchor_action_scale']-.2)<1e-12
     x=torch.randn(1,8,4,requires_grad=True)
     scale=torch.zeros(4,4,requires_grad=True);shift=torch.zeros_like(scale,requires_grad=True)
     down=torch.randn(4,4,2,requires_grad=True);up=torch.zeros(4,2,4,requires_grad=True)

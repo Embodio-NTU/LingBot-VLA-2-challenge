@@ -40,7 +40,8 @@ def inference_state(config, step):
             'gain_semantics': 'checkpoint_boundary_next_update'}
     if config['topology']==TOPOLOGY_V3:
         from s1_logic import S1Config
-        result['anchor_action_scale']=S1Config(**config).anchor_action_for_update(step)
+        c=S1Config(**config)
+        result['anchor_action_scale']=c.anchor_action_for_update(min(step,c.total_updates-1))
         result['segment_rank']=config['segment_rank']
     return result
 

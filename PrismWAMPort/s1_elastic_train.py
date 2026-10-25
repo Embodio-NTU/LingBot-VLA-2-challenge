@@ -220,7 +220,7 @@ def main():
         if runtime is None:
             return 0., 1.
         return (runtime.adapter.set_gain(config.gain_for_update(optim.update)),
-                runtime.set_anchor_scale(config.anchor_action_for_update(optim.update)))
+                runtime.set_anchor_scale(config.anchor_action_for_update(min(optim.update,config.total_updates-1))))
 
     def phase(name):
         permitted = broadcast(control.phase(name, optim.update) if rank == 0 else None)
@@ -321,7 +321,9 @@ def main():
             f.write(json.dumps(row) + '\n')
         if rank == 0:
             print(json.dumps(row), flush=True)
-        if optim.update % config.checkpoint_every == 0:
+        # One early committed startup state/metrics receipt; thereafter use the
+        # requested25-update cadence for the much larger full-prefix state.
+        if optim.update % config.checkpoint_every == 0 or (config.topology=='segment_residual_v3' and optim.update==5):
             if not checkpoint(validate_after=optim.update % a.validate_every == 0):
                 break
         elif optim.update % a.validate_every == 0:
