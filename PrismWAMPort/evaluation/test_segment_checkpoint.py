@@ -13,7 +13,8 @@ from s1_split import inference_state
 from s1_logic import S1Config
 from s1_port import resolve_segment_bounds, segment_residual
 from segment_checkpoint import (FORMAT, adapter_shapes, check_inference, output_dtype,
-                                tensors_from_shards, validate_index, verify_cast_reload)
+                                tensors_from_shards, validate_index, verify_cast_reload,
+                                check_execution, SOURCE_HASHES)
 from full_checkpoint import tensor_spec, write_weights
 
 
@@ -93,6 +94,25 @@ class SegmentTests(unittest.TestCase):
         x = torch.randn(1,286,1280,generator=gen).bfloat16()
         def apply(values):return segment_residual(x,bounds,*(values['residual.'+k].bfloat16() for k in ('scale','shift','down','up')))
         self.assertTrue(torch.equal(apply(masters),apply(restored)))
+
+    def test_execution_transition_preserves_inference_source(self):
+        original = dict(SOURCE_HASHES, **{'s1_optim.py': '0' * 64})
+        candidate = dict(original, **{'s1_optim.py': '1' * 64})
+        base = dict(run_id='run', provenance=dict(run_policy=dict(source_sha256=original)))
+        source = dict(base_sha256='2' * 64, files={'runtime.pt': {'sha256': '3' * 64}})
+        record = dict(runtime_sha256='3' * 64, plan=dict(format='s1_execution_transition_v1', purpose='formal',
+            run_id='run', base_sha256='2' * 64, start_step=25, microbatch=6,
+            candidate_source_sha256=candidate, changed_files=['s1_optim.py'], plan_sha256='4' * 64,
+            parent_manifest_sha256='5' * 64, acceptance_sha256='6' * 64))
+        check_execution(record, base, source, 30)
+        for mode in ('run', 'source', 'runtime', 'missing_acceptance', 'future'):
+            bad = copy.deepcopy(record)
+            if mode == 'run': bad['plan']['run_id'] = 'other'
+            if mode == 'source': bad['plan']['candidate_source_sha256']['adapter.py'] = '7' * 64
+            if mode == 'runtime': bad['runtime_sha256'] = '8' * 64
+            if mode == 'missing_acceptance': bad['plan']['acceptance_sha256'] = ''
+            if mode == 'future': bad['plan']['start_step'] = 31
+            with self.assertRaises(ValueError): check_execution(bad, base, source, 30)
 
 
 if __name__ == '__main__':unittest.main()

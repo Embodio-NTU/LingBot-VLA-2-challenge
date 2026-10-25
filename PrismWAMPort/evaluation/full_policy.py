@@ -258,8 +258,9 @@ def load_policy(checkpoint, *, expected_run_id, expected_step, depth_mode, devic
     policy.transform, policy.resize, policy.stats = preprocessing(bundle)
     policy.history = module.ObservationHistory()
     policy._prefix_inputs = S1Runtime.prefix_inputs.__get__(policy)
+    storage = getattr(bundle, 'standalone_manifest', bundle.manifest)
     policy.receipt = dict(status='FULL_LOADED_NOT_ROLLOUT_VERIFIED', run_id=expected_run_id, step=expected_step,
-                          depth_source=depth_source, weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'],
+                          depth_source=depth_source, weights_sha256=storage['files']['model.safetensors']['sha256'],
                           gpu_total_bytes=total, shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
                           expert_attempts=0, policy_episodes=0, package_format=bundle.manifest['format'],
                           frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'))
@@ -304,13 +305,14 @@ def main():
     prefix, model, adapter = load_components(bundle, 'cpu')
     preprocessing(bundle)
     from full_checkpoint import write_json
+    storage = getattr(bundle, 'standalone_manifest', bundle.manifest)
     receipt = dict(status='PASS_CPU_STRICT_ARCHITECTURE_RELOAD', run_id=a.expected_run_id, step=a.expected_step,
                    shared_rgb_depth_blocks=model.rgb_expert.blocks is model.video_expert.blocks,
-                   tensor_count=len(bundle.manifest['tensors']), gpu_inference=False,
+                   tensor_count=len(storage['tensors']), gpu_inference=False,
                    package_format=bundle.manifest['format'],
                    frozen_base_manifest_sha256=bundle.manifest.get('frozen_base_manifest_sha256'),
                    policy_episodes=0, expert_attempts=0, infrastructure_errors=0,
-                   weights_sha256=bundle.manifest['files']['model.safetensors']['sha256'])
+                   weights_sha256=storage['files']['model.safetensors']['sha256'])
     if hasattr(bundle, 'convex_manifest') or hasattr(bundle, 'segment_manifest'):
         receipt.update(saved_inference=bundle.manifest['inference'], effective_gains=adapter.effective_gains(),
                        prefix_source='trained_v3' if hasattr(bundle, 'segment_manifest') else 'original_frozen_10500',

@@ -137,6 +137,29 @@ def check_lineage(base, dependency):
     require(all(p['source'][n] == h for n, h in SOURCE_HASHES.items()), 'Unsupported v3 runtime source')
 
 
+def check_execution(record, base, source, step):
+    """Retain execution-only transition provenance without opening audit paths."""
+    if record is None: return
+    plan = record['plan']
+    require(record['runtime_sha256'] == source['files']['runtime.pt']['sha256'], 'Execution runtime binding differs')
+    require(plan['format'] == 's1_execution_transition_v1' and plan['purpose'] == 'formal' and
+            plan['run_id'] == base['run_id'] and plan['base_sha256'] == source['base_sha256'] and
+            0 <= plan['start_step'] <= step and 1 <= plan['microbatch'] <= 32, 'Wrong execution transition')
+    candidate = plan['candidate_source_sha256']; original = base['provenance']['run_policy']['source_sha256']
+    require(set(original) <= set(candidate) and
+            set(plan['changed_files']) == {n for n, h in candidate.items() if original.get(n) != h},
+            'Execution source inventory differs')
+    allowed = {'s1_batched.py', 's1_elastic.py', 's1_logic.py', 's1_optim.py',
+               's1_elastic_train.py', 's1_supervisor.py', 's1_execution.py'}
+    require(all(n in allowed or n.startswith(('test_', 'benchmark_v3_')) for n in plan['changed_files']),
+            'Execution transition changes inference architecture')
+    require(all(candidate[n] == h for n, h in SOURCE_HASHES.items()), 'Execution changed V3 inference source')
+    for key in ('plan_sha256', 'parent_manifest_sha256', 'acceptance_sha256'):
+        value = plan[key]
+        require(isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value),
+                'Missing execution provenance digest')
+
+
 def install_runtime(code, dependency):
     for name in ('s1_port', 'prefix', 'adapter'):
         path = Path(code) / (name + '.py')
@@ -207,6 +230,9 @@ def export(shared_base, package, out, base_root, source_root, run_id, step, prec
             meta['microstep'] == 0 and runtime['sampler']['cursor'] == step * 1024 and
             runtime['augmentation'] == 'per-global-ordinal-v1' and not meta.get('unused'), 'Incomplete update/runtime mismatch')
     check_inference(runtime['inference'], config, step)
+    execution = None if meta.get('execution_plan') is None else dict(
+        plan=meta['execution_plan'], runtime_sha256=source['files']['runtime.pt']['sha256'])
+    check_execution(execution, base, source, step)
     dependency = frozen_base(base_root)
     check_lineage(base, dependency)
     require(original_prefix_digest(dependency) == base['provenance']['initial_prefix_weights_sha256'],
@@ -250,6 +276,9 @@ def export(shared_base, package, out, base_root, source_root, run_id, step, prec
         exact_source_cast_verified=True, size_plan=plan,
         tensors={n: dict(specs[n], sha256=hashes[n]) for n in names},
         files={str(p.relative_to(out)): dict(bytes=p.stat().st_size, sha256=digest(p)) for p in out.rglob('*') if p.is_file()})
+    if execution is not None:
+        m['execution_provenance'] = execution
+        m['training_commit_semantics'] = 'immutable_run_origin; later execution source hashes in execution_provenance'
     write_json(out / 'manifest.json', m)
     write_json(out / 'COMPLETE.json', dict(manifest_sha256=digest(out / 'manifest.json')))
     SegmentCheckpoint(out, expected_run_id=run_id, expected_step=step, base=dependency)
@@ -259,47 +288,62 @@ def export(shared_base, package, out, base_root, source_root, run_id, step, prec
         segment_layout=layout, gpu_forward_verified=False)
 
 
+def validate_provenance(root, m, dependency):
+    """Shared compact/standalone lineage validation, independent of weight storage."""
+    source = read_json(root / 'provenance/checkpoint_manifest.json')
+    original = read_json(root / 'provenance/base.json')
+    require(digest(root / 'provenance/checkpoint_manifest.json') == m['source_checkpoint_manifest_sha256'] ==
+            read_json(root / 'provenance/checkpoint_COMPLETE.json')['manifest_sha256'] and
+            digest(root / 'provenance/base.json') == source['base_sha256'] and
+            original['run_id'] == source['run_id'] == m['run_id'] and source['step'] == m['step'] and
+            source['format'] == original['format'] == SCHEMA, 'Original checkpoint binding differs')
+    require(m['config'] == original['provenance']['config'], 'Original configuration changed')
+    check_execution(m.get('execution_provenance'), original, source, m['step'])
+    check_inference(m['inference'], m['config'], m['step'], root / 'code/s1_port.py')
+    transport = read_json(root / 'provenance/inference_manifest.json')
+    require(digest(root / 'provenance/inference_manifest.json') ==
+            read_json(root / 'provenance/INFERENCE_COMPLETE.json')['manifest_sha256'] and
+            (transport['run_id'], transport['step'], transport['base_sha256']) ==
+            (m['run_id'], m['step'], source['base_sha256']), 'Transport binding differs')
+    require(digest(root / 'provenance/state_index.json') == source['files']['state_index.json']['sha256'], 'Original index differs')
+    require(digest(dependency.root / 'manifest.json') == BASE_HASH, 'Wrong frozen dependency')
+    check_lineage(original, dependency)
+    expected = inventory(read_json(dependency.root / 'provenance/prefix_manifest.json'))
+    validate_index(read_json(root / 'provenance/state_index.json')['model'], expected)
+    require(set(m['tensors']) == set(expected), 'Missing trained VLM or bridge tensors')
+    return expected
+
+
+def compact_metadata(root, expected_run_id, expected_step, *, embedded=False, verify_weights=True):
+    require(not Path(root).is_symlink(), 'Symlink inference root')
+    root = Path(root).absolute()
+    m = read_json(relative_file(root, 'manifest.json')); marker = read_json(relative_file(root, 'COMPLETE.json'))
+    require(marker['manifest_sha256'] == digest(root / 'manifest.json') and m['format'] == FORMAT and
+            m['source_schema'] == SCHEMA and (m['run_id'], m['step']) == (expected_run_id, expected_step), 'Wrong/partial inference identity')
+    require(m['training_commit'] == TRAINING_COMMIT and m['architecture_commit'] == ARCHITECTURE and
+            m['frozen_base_manifest_sha256'] == BASE_HASH and not any(m[k] for k in
+            ('optimizer_included', 'rng_included', 'exact_training_resume', 'standalone')), 'Wrong inference contract')
+    expected_files = {'model.safetensors', *('code/' + n for n in SOURCE_HASHES),
+        *('provenance/' + n for n in ('base.json', 'checkpoint_manifest.json', 'checkpoint_COMPLETE.json',
+            'inference_manifest.json', 'INFERENCE_COMPLETE.json', 'state_index.json'))}
+    require(set(m['files']) == expected_files and
+            {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()} == (expected_files if not embedded else expected_files - {'model.safetensors'}) | {'manifest.json', 'COMPLETE.json'},
+            'Unexpected/missing package files')
+    present = expected_files if not embedded else expected_files - {'model.safetensors'}
+    for name, item in m['files'].items():
+        if name not in present or (name == 'model.safetensors' and not verify_weights): continue
+        p = relative_file(root, name)
+        require(p.stat().st_size == item['bytes'] and digest(p) == item['sha256'], 'Corrupt package file: ' + name)
+    for name, h in SOURCE_HASHES.items(): require(m['files']['code/' + name]['sha256'] == h, 'Foreign executable source')
+    return m
+
+
 class SegmentCheckpoint:
     def __init__(self, root, *, expected_run_id, expected_step, frozen_base_root=None, base=None):
-        require(not Path(root).is_symlink(), 'Symlink inference root')
         self.pack_root = root = Path(root).absolute()
-        m = read_json(relative_file(root, 'manifest.json')); marker = read_json(relative_file(root, 'COMPLETE.json'))
-        require(marker['manifest_sha256'] == digest(root / 'manifest.json') and m['format'] == FORMAT and
-                m['source_schema'] == SCHEMA and (m['run_id'], m['step']) == (expected_run_id, expected_step), 'Wrong/partial inference identity')
-        require(m['training_commit'] == TRAINING_COMMIT and m['architecture_commit'] == ARCHITECTURE and
-                m['frozen_base_manifest_sha256'] == BASE_HASH and not any(m[k] for k in
-                ('optimizer_included', 'rng_included', 'exact_training_resume', 'standalone')), 'Wrong inference contract')
-        expected_files = {'model.safetensors', *('code/' + n for n in SOURCE_HASHES),
-            *('provenance/' + n for n in ('base.json', 'checkpoint_manifest.json', 'checkpoint_COMPLETE.json',
-                'inference_manifest.json', 'INFERENCE_COMPLETE.json', 'state_index.json'))}
-        require(set(m['files']) == expected_files and
-                {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()} == expected_files | {'manifest.json', 'COMPLETE.json'},
-                'Unexpected/missing package files')
-        for name, item in m['files'].items():
-            p = relative_file(root, name)
-            require(p.stat().st_size == item['bytes'] and digest(p) == item['sha256'], 'Corrupt package file: ' + name)
-        for name, h in SOURCE_HASHES.items(): require(m['files']['code/' + name]['sha256'] == h, 'Foreign executable source')
-        source = read_json(root / 'provenance/checkpoint_manifest.json')
-        original = read_json(root / 'provenance/base.json')
-        require(digest(root / 'provenance/checkpoint_manifest.json') == m['source_checkpoint_manifest_sha256'] ==
-                read_json(root / 'provenance/checkpoint_COMPLETE.json')['manifest_sha256'] and
-                digest(root / 'provenance/base.json') == source['base_sha256'] and
-                original['run_id'] == source['run_id'] == m['run_id'] and source['step'] == m['step'] and
-                source['format'] == original['format'] == SCHEMA, 'Original checkpoint binding differs')
-        require(m['config'] == original['provenance']['config'], 'Original configuration changed')
-        check_inference(m['inference'], m['config'], m['step'], root / 'code/s1_port.py')
-        transport = read_json(root / 'provenance/inference_manifest.json')
-        require(digest(root / 'provenance/inference_manifest.json') ==
-                read_json(root / 'provenance/INFERENCE_COMPLETE.json')['manifest_sha256'] and
-                (transport['run_id'], transport['step'], transport['base_sha256']) ==
-                (m['run_id'], m['step'], source['base_sha256']), 'Transport binding differs')
-        require(digest(root / 'provenance/state_index.json') == source['files']['state_index.json']['sha256'], 'Original index differs')
+        m = compact_metadata(root, expected_run_id, expected_step)
         self.base = base if base is not None else frozen_base(frozen_base_root)
-        require(digest(self.base.root / 'manifest.json') == BASE_HASH, 'Wrong frozen dependency')
-        check_lineage(original, self.base)
-        expected = inventory(read_json(self.base.root / 'provenance/prefix_manifest.json'))
-        validate_index(read_json(root / 'provenance/state_index.json')['model'], expected)
-        require(set(m['tensors']) == set(expected), 'Missing trained VLM or bridge tensors')
+        expected = validate_provenance(root, m, self.base)
         self.path = root / 'model.safetensors'
         with self.path.open('rb') as raw, safe_open(self.path, framework='pt', device='cpu') as reader:
             size = struct.unpack('<Q', raw.read(8))[0]; header = json.loads(raw.read(size))
@@ -341,7 +385,7 @@ def load_bridge(bundle, model, prefix):
     # Recreate the training frozen_digest without re-enabling gradients. Training
     # excludes the 721 active VLM parameters and bridge parameters, deduplicates
     # shared objects, then hashes model followed by prefix in registration order.
-    active_prefix = {n.removeprefix('prefix.') for n in bundle.manifest['tensors'] if n.startswith('prefix.')}
+    active_prefix = {n.removeprefix('prefix.') for n in bundle.segment_manifest['tensors'] if n.startswith('prefix.')}
     exclude = {id(p) for p in live.values()} | {id(p) for n, p in prefix.named_parameters() if n in active_prefix}
     h, seen = hashlib.sha256(), set()
     for module in (model, prefix):

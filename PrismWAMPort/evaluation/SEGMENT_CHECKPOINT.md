@@ -5,6 +5,10 @@ This evaluation path matches architecture
 `6ded3eb1d34eadcf41d822ebccbda815c0639e25`. Read the training contract in
 [`b300_port_v3.md`](../docs/b300_port_v3.md).
 
+For a one-file standalone weights merge and the small relocatable evaluation
+kit, see [V3_MERGE_AND_EVAL.md](V3_MERGE_AND_EVAL.md). The compact-plus-cached-base
+path below remains supported and avoids duplicating frozen weights per checkpoint.
+
 The model includes **both trained VLM and bridge**: 721 VLM tensors plus 46
 bridge tensors, totaling 4,470,027,048 parameters. The bridge includes the
 shared projection, forty FP32 gate offsets, and rank-8 per-segment scale, shift,

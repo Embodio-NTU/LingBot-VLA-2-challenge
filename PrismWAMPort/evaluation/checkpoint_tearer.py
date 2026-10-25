@@ -156,6 +156,10 @@ class TornOverlay(FullCheckpoint):
 
 def open_inference_checkpoint(path, *, expected_run_id, expected_step, frozen_base=None):
     fmt = read_json(Path(path) / 'manifest.json')['format']
+    if fmt == 'lingbot_prism_segment_standalone_v1':
+        from merge_segment_checkpoint import StandaloneCheckpoint
+        require(frozen_base is None, 'Standalone V3 must not use an external base')
+        return StandaloneCheckpoint(path, expected_run_id=expected_run_id, expected_step=expected_step)
     if fmt == 'lingbot_prism_segment_inference_v1':
         from segment_checkpoint import SegmentCheckpoint
         require(frozen_base is not None, 'V3 checkpoint requires explicit frozen base')
