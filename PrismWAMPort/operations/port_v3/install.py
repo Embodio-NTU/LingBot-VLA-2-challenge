@@ -34,7 +34,9 @@ for kind in a.services:
  content='\n'.join(['[Unit]','Description=Port v3 '+kind+' '+store.run_id,'After=network-online.target',
   '[Service]','Type=simple','Environment=CUDA_VISIBLE_DEVICES=','Environment=OMP_NUM_THREADS=2',
   'Environment=PYTHONUNBUFFERED=1','Environment=PYTHONPATH='+str(code),
-  'ExecStart='+' '.join('"'+arg+'"' for arg in command),'Restart=on-failure','RestartSec=30','KillMode=control-group','TimeoutStopSec=30',
+  'ExecStart='+' '.join('"'+arg+'"' for arg in command),'Restart=on-failure','RestartSec=30',
+  'KillMode=mixed' if kind=='wandb' else 'KillMode=control-group',
+  'TimeoutStopSec=90' if kind=='wandb' else 'TimeoutStopSec=30',
   'StandardOutput=append:'+str(run/'monitor'/(kind+'.service.log')),
   'StandardError=append:'+str(run/'monitor'/(kind+'.service.log')),'[Install]','WantedBy=default.target',''])
  fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
