@@ -26,7 +26,7 @@ def main():
     os.environ['PRISMWAM_WEIGHTS_ROOT']=str(Path(a.root)/'weights')
     import torch
     from dataclasses import replace
-    from s1_elastic import CheckpointStore,GlobalSampler,atomic_json
+    from s1_elastic import CheckpointStore,GlobalSampler,atomic_json,restore_local_rng
     from s1_logic import S1Config,sha256
     from s1_runtime import S1Runtime
     from s1_data import CleanWindows
@@ -64,6 +64,7 @@ def main():
     runtime=S1Runtime(a.root,base['prefix_manifest']['path'],'cuda:0',config=config,optimize_vae_channels_last=config.vae_channels_last)
     named=checked_trainables(runtime.adapter,runtime.model,runtime.prefix)
     state=store.read_state(Path(a.checkpoint))
+    saved_rng=torch.load(Path(a.checkpoint)/'rng_0.pt',map_location='cpu',weights_only=False)
     sampler=GlobalSampler(len(dataset),config.seed);sampler.load_state_dict(state['sampler'])
     positions=sampler.next_update()[:32]
     report.update(checkpoint_step=meta['step'],sample_positions=positions,trainable_tensors=len(named),
@@ -80,6 +81,7 @@ def main():
     deadline=time.monotonic()+1800
     def restore():
         optim.load_state_dict(state['optim'])
+        restore_local_rng(saved_rng)
         runtime.adapter.set_gain(config.gain_for_update(optim.update))
         runtime.set_anchor_scale(config.anchor_action_for_update(optim.update))
         assert optim.update==meta['step']
@@ -113,6 +115,8 @@ def main():
         optim.backward=(baseline_backward if mode=='per_parameter' else new_backward).__get__(optim)
         # First repetition checks semantics; remaining two are warmed timings.
         for rep in range(3):
+            report['active_case']=dict(batch=batch,mode=mode,repetition=rep);save()
+            print(json.dumps({'event':'case_started',**report['active_case']}),flush=True)
             restore();torch.cuda.empty_cache();torch.cuda.reset_peak_memory_stats()
             plan=[positions[i:i+batch] for i in range(0,32,batch)]
             total=0.;traces=[];stages={};active_profile=stages if rep==0 else None;start=stamp()
@@ -127,6 +131,13 @@ def main():
                     prof.__enter__()
                 encoded=encode_microbatch(runtime,samples,gens,decisions,replace(config,microbatch=len(rows)),profile=active_profile)
                 t2=stamp() if rep==0 else 0
+                if rep==0 and micro_index==0:
+                    args=encoded[2]
+                    report.setdefault('shape_inventory',{})[str(batch)]={
+                        'prefix_hidden':list(encoded[0].shape),'prefix_mask':list(encoded[1].shape),
+                        'context':list(args['context'].shape),'rgb_tokens':list(args['rgb_pre']['tokens'].shape),
+                        'depth':list(args['depth'].shape),'depth_condition':list(args['depth_condition'].shape),
+                        'action':list(args['action'].shape)}
                 loss,parts=runtime.loss(encoded)
                 t3=stamp() if rep==0 else 0
                 optim.backward(loss*(config.accumulation*len(rows)/32))
@@ -185,13 +196,20 @@ def main():
     try:
         import gc
         baseline=run_case(1,'per_parameter');passed=[];lo=0;hi=None
+        total_GiB=torch.cuda.get_device_properties(0).total_memory/2**30
         queue=[1,2,4,8,16,32]
         while queue:
             if time.monotonic()>deadline:raise TimeoutError('Bounded sweep time exhausted')
             batch=queue.pop(0);mode='batched'
             try:
-                result=run_case(batch,mode);passed.append(result);lo=max(lo,batch)
+                result=run_case(batch,mode);passed.append(result)
                 report.setdefault('passed_candidates',[]).append(result)
+                if result['peak_reserved_GiB']<=total_GiB*.90:
+                    lo=max(lo,batch)
+                else:
+                    hi=batch if hi is None else min(hi,batch)
+                    report.setdefault('failed_candidates',[]).append(dict(batch=batch,reason='LESS_THAN_TEN_PERCENT_RESERVED_MEMORY_HEADROOM'))
+                    report['first_failed_batch']=report.get('first_failed_batch',batch)
             except torch.cuda.OutOfMemoryError as exc:
                 report.setdefault('failed_candidates',[]).append(dict(batch=batch,reason='CUDA_OOM',error=str(exc)))
                 hi=batch if hi is None else min(hi,batch)
@@ -207,8 +225,8 @@ def main():
         if not safe:raise RuntimeError('No candidate with ten-percent reserved-memory headroom')
         best=min(safe,key=lambda r:r['elapsed_s'])
         report.update(status='PASS_SINGLE_GPU_SWEEP',max_tested=max([r['batch'] for r in passed]+[r['batch'] for r in report.get('failed_candidates',[])]),
-            maximum_no_oom_batch=lo,maximum_stable_with_headroom=max(r['batch'] for r in safe),
-            maximum_is_lower_bound=hi is None,best_candidate=dict(best,single_gpu_speedup=baseline['elapsed_s']/best['elapsed_s']))
+            maximum_no_oom_batch=max(r['batch'] for r in passed),maximum_stable_with_headroom=max(r['batch'] for r in safe),
+            maximum_is_lower_bound=not any(r['reason']=='CUDA_OOM' for r in report.get('failed_candidates',[])),best_candidate=dict(best,single_gpu_speedup=baseline['elapsed_s']/best['elapsed_s']))
     except Exception as exc:
         report.update(status='FAIL',error=repr(exc));raise
     finally:
