@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import signal
@@ -199,9 +200,12 @@ class Daemon:
                 self.stop.wait(5)
         raise RuntimeError("stopped while waiting for GPU lock")
 
-    def _group_process(self, assignment: dict, active_path: Path) -> tuple[subprocess.Popen, object]:
+    def _group_process(self, assignment: dict, active_path: Path) -> tuple[subprocess.Popen, object, Path]:
         out = Path(assignment["output"])
         out.mkdir(parents=True, exist_ok=True)
+        short_tmp = Path("/tmp") / ("rw" + hashlib.blake2s(
+            assignment["attempt_id"].encode(), digest_size=6
+        ).hexdigest())
         cmd = [self.cfg["model_env"] + "/bin/python", "-B", "-u", self.cfg["group_script"],
                "--task", assignment["task"], "--setting", assignment["setting"],
                "--output", str(out), "--port", str(self.cfg["port"]),
@@ -218,12 +222,22 @@ class Daemon:
                    RTC_JOB=str(out), RTC_INSTALL=self.cfg["sim_install"],
                    RTC_CHECKPOINT=self.cfg["checkpoint"],
                    RTC_CHECKPOINT_LABEL=self.cfg.get("checkpoint_label", self.cfg["checkpoint"]),
+                   RTC_SHORT_TMPDIR=str(short_tmp),
                    PYTHONPATH=self.cfg["code"] + ":" + self.cfg["source"] + ":" + self.cfg["deployment"] + "/scripts")
         log = (out / "daemon.log").open("a")
         import shlex
-        shell = 'source "$RTC_CODE/RTC/sim_env.sh"; exec "$CONDA_PREFIX/bin/python" -B -u ' + shlex.join(cmd[3:])
+        shell = (
+            'source "$RTC_CODE/RTC/sim_env.sh"; '
+            'export TMPDIR="$RTC_SHORT_TMPDIR"; '
+            'export XDG_CACHE_HOME="$RTC_SHORT_TMPDIR" HF_HOME="$RTC_SHORT_TMPDIR/huggingface"; '
+            'export FONTCONFIG_FILE="$RTC_SHORT_TMPDIR/fonts.conf" MPLCONFIGDIR="$RTC_SHORT_TMPDIR/matplotlib"; '
+            'export WARP_CACHE_PATH="$RTC_SHORT_TMPDIR/warp"; '
+            'export TORCH_EXTENSIONS_DIR="$RTC_SHORT_TMPDIR/torch_extensions"; '
+            'mkdir -p "$TMPDIR" "$WARP_CACHE_PATH" "$TORCH_EXTENSIONS_DIR"; '
+            'exec "$CONDA_PREFIX/bin/python" -B -u ' + shlex.join(cmd[3:])
+        )
         proc = subprocess.Popen(["bash", "-lc", shell], env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-        return proc, log
+        return proc, log, short_tmp
 
     def start_assignment(self, path: Path) -> None:
         active_path = self.mailbox / ("active-" + path.name)
@@ -234,11 +248,12 @@ class Daemon:
         try:
             assignment = json.loads(active_path.read_text())
             attempt_id = assignment["attempt_id"]
-            proc, log = self._group_process(assignment, active_path)
+            proc, log, short_tmp = self._group_process(assignment, active_path)
             with self.lock:
                 self.active[attempt_id] = dict(attempt_id=attempt_id, job_id=assignment["job_id"],
                                                output=assignment["output"], started=time.time(), pid=proc.pid,
-                                               proc=proc, log=log, assignment=assignment, active_path=active_path)
+                                               proc=proc, log=log, assignment=assignment, active_path=active_path,
+                                               short_tmp=short_tmp)
         except Exception as exc:
             attempt_id = assignment.get("attempt_id", path.stem) if "assignment" in locals() else path.stem
             atomic_json(self.results / f"{attempt_id}.json", dict(attempt_id=attempt_id, status="failed", valid=0,
@@ -278,6 +293,8 @@ class Daemon:
             atomic_json(self.results / f"{attempt_id}.json", result)
             info["log"].close()
             info["active_path"].unlink(missing_ok=True)
+            import shutil
+            shutil.rmtree(info["short_tmp"], ignore_errors=True)
             with self.lock:
                 self.active.pop(attempt_id, None)
 
@@ -318,6 +335,11 @@ class Daemon:
                             pass
                 try:
                     info["log"].close()
+                except Exception:
+                    pass
+                try:
+                    import shutil
+                    shutil.rmtree(info["short_tmp"], ignore_errors=True)
                 except Exception:
                     pass
             if self.server is not None and self.server.poll() is None:

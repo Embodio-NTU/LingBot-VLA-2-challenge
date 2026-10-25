@@ -55,9 +55,13 @@ def scene(env):
 def setup_config(root, task, setting, output):
     cfgname = {'clean': 'demo_clean', 'randomized': 'demo_randomized'}[setting]
     cfg = yaml.safe_load((root / 'env_cfg/task_config' / f'{cfgname}.yml').read_text())
+    short_scratch = Path('/tmp') / ('rw' + hashlib.blake2s(
+        str(output).encode(), digest_size=6
+    ).hexdigest())
+    short_scratch.mkdir(parents=True, exist_ok=True)
     cfg.update(task_name=task, task_config=cfgname, embodiment_name='aloha-agilex',
                render_freq=0, save_data=False, collect_data=False, eval_video_log=False,
-               need_plan=True, eval_mode=True, save_path=str(output / 'scratch'))
+               need_plan=True, eval_mode=True, save_path=str(short_scratch))
     robot = root / 'assets/embodiments/aloha-agilex'
     rc = yaml.safe_load((robot / 'config.yml').read_text())
     cfg.update(left_robot_file=str(robot), right_robot_file=str(robot),
