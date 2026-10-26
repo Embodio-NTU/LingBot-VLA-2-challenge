@@ -72,6 +72,7 @@ def collect_remote(node: dict, pending_results: dict[str, list[str]] | None = No
 import json, pathlib, sys
 root=pathlib.Path(%r)
 requested=json.loads(sys.argv[1])
+requested_by_slot={slot:set(ids) for slot,ids in requested.items()}
 out={'reachable':True,'slots':[],'results':[],'assignment_ids':[]}
 out['assignment_ids_by_slot']={}
 out['pending_ids_by_slot']={}
@@ -93,6 +94,11 @@ for pattern,prefix in (('assign-*.json','assign-'),('active-assign-*.json','acti
  for p in root.glob('slots/gpu*-w*/mailbox/'+pattern):
   attempt_id=p.name[len(prefix):-5]
   slot_rel=str(p.parent.parent.relative_to(root))
+  # A daemon can leave an active mailbox file behind after a crash.  Only
+  # expose files for attempts that are still leased in the local ledger;
+  # otherwise they would permanently consume a worker slot during refill.
+  if attempt_id not in requested_by_slot.get(slot_rel,set()):
+   continue
   out['assignment_ids'].append(attempt_id)
   out['assignment_ids_by_slot'].setdefault(slot_rel,[]).append(attempt_id)
   target=out['pending_ids_by_slot'] if prefix == 'assign-' else out['active_ids_by_slot']
@@ -579,6 +585,10 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
 
     def assign_idle(self) -> None:
         pending_uploads: list[tuple[Slot, str, dict]] = []
+        live_attempts_by_slot = {
+            slot.slot_id: {a["attempt_id"] for a in self.ledger.attempts_for_slot(slot.slot_id)}
+            for slot in self.slots
+        }
         for slot in self.slots:
             # A drained slot finishes already-claimed work but receives no new
             # leases. This permits safe rolling daemon upgrades without
@@ -594,9 +604,14 @@ print(json.dumps({'hostname':host,'usage':usage,'units':units}))'''
             # threads. Use the file inventory as the lower-level source of
             # truth so a stale status snapshot cannot over-claim leases while
             # an assignment is still being atomically renamed.
-            active_ids = data.get("active_ids_by_slot", {}).get(slot_rel, [])
-            pending_ids = data.get("pending_ids_by_slot", {}).get(slot_rel, [])
-            active = max(len(status.get("active", [])), len(active_ids)) + len(pending_ids)
+            live_ids = live_attempts_by_slot[slot.slot_id]
+            active_status_ids = {
+                item.get("attempt_id") for item in status.get("active", [])
+                if item.get("attempt_id") in live_ids
+            }
+            active_ids = set(data.get("active_ids_by_slot", {}).get(slot_rel, [])) & live_ids
+            pending_ids = set(data.get("pending_ids_by_slot", {}).get(slot_rel, [])) & live_ids
+            active = max(len(active_status_ids), len(active_ids)) + len(pending_ids)
             capacity = min(slot.max_workers, max(0, int(status.get("capacity", slot.max_workers))))
             while active < capacity:
                 assignment = self.ledger.claim_next(slot.slot_id)

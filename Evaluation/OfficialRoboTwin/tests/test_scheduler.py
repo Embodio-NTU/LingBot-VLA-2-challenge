@@ -78,13 +78,15 @@ class SchedulerTests(unittest.TestCase):
                 "nodes": [{"host": "node-a", "root": "/tmp/refill-test",
                            "gpus": [{"gpu": 1, "sim_workers": 5}]}],
                 "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
-                          "target": 20, "chunk_size": 10, "seed_window": 256}],
+                          "target": 50, "chunk_size": 10, "seed_window": 256}],
             }
             scheduler = DynamicScheduler(cfg)
             slot = scheduler.slots[0]
+            live = [scheduler.ledger.claim_next(slot.slot_id) for _ in range(4)]
+            live_ids = [item["attempt_id"] for item in live]
             scheduler.last_snapshot = {"node-a": {"slots": [{
                 "slot_id": slot.slot_id, "server_ready": True, "state": "running",
-                "active": [{"attempt_id": f"existing-{i}"} for i in range(4)],
+                "active": [{"attempt_id": attempt_id} for attempt_id in live_ids],
                 "pending": 0, "capacity": 5,
             }]}}
             try:
@@ -93,7 +95,7 @@ class SchedulerTests(unittest.TestCase):
                 self.assertEqual(upload.call_count, 1)
                 assignment = upload.call_args.args[2]
                 self.assertEqual(assignment["target"], 10)
-                self.assertEqual(len(scheduler.ledger.status()["attempts"]), 1)
+                self.assertEqual(len(scheduler.ledger.status()["attempts"]), 5)
             finally:
                 scheduler.ledger.close()
 
@@ -107,29 +109,89 @@ class SchedulerTests(unittest.TestCase):
                 "nodes": [{"host": "node-a", "root": "/tmp/mailbox-race-test",
                            "gpus": [{"gpu": 1, "sim_workers": 5}]}],
                 "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
-                          "target": 20, "chunk_size": 10, "seed_window": 256}],
+                          "target": 60, "chunk_size": 10, "seed_window": 256}],
             }
             scheduler = DynamicScheduler(cfg)
             slot = scheduler.slots[0]
+            live = [scheduler.ledger.claim_next(slot.slot_id) for _ in range(5)]
+            live_ids = [item["attempt_id"] for item in live]
             scheduler.last_snapshot = {"node-a": {
                 "slots": [{
                     "slot_id": slot.slot_id, "server_ready": True, "state": "running",
                     # The daemon has renamed one assignment but has not yet
                     # registered its child in status.json.
-                    "active": [{"attempt_id": f"active-{i}"} for i in range(4)],
+                    "active": [{"attempt_id": attempt_id} for attempt_id in live_ids[:4]],
                     "pending": 0, "capacity": 5,
                 }],
-                "active_ids_by_slot": {"slots/gpu1-w0": [f"active-{i}" for i in range(4)]
-                                        + ["renamed-not-yet-registered"]},
+                "active_ids_by_slot": {"slots/gpu1-w0": live_ids},
                 "pending_ids_by_slot": {},
             }}
             try:
                 with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json") as upload:
                     scheduler.assign_idle()
                 upload.assert_not_called()
-                self.assertEqual(scheduler.ledger.status()["attempts"], [])
+                self.assertEqual(len(scheduler.ledger.status()["attempts"]), 5)
             finally:
                 scheduler.ledger.close()
+
+    def test_stale_active_mailbox_does_not_block_refill(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "stale-mailbox-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "nodes": [{"host": "node-a", "root": "/tmp/stale-mailbox-test",
+                           "gpus": [{"gpu": 1, "sim_workers": 5}]}],
+                "jobs": [{"job_id": "job-a", "task": "adjust_bottle", "setting": "clean",
+                          "target": 20, "chunk_size": 10, "seed_window": 256}],
+            }
+            scheduler = DynamicScheduler(cfg)
+            slot = scheduler.slots[0]
+            live = scheduler.ledger.claim_next(slot.slot_id)
+            stale_ids = [f"stale-{i}" for i in range(4)]
+            scheduler.last_snapshot = {"node-a": {
+                "slots": [{
+                    "slot_id": slot.slot_id, "server_ready": True, "state": "running",
+                    "active": [{"attempt_id": live["attempt_id"]}]
+                              + [{"attempt_id": attempt_id} for attempt_id in stale_ids],
+                    "pending": 0, "capacity": 5,
+                }],
+                "active_ids_by_slot": {"slots/gpu1-w0": [live["attempt_id"]] + stale_ids},
+                "pending_ids_by_slot": {},
+            }}
+            try:
+                with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json") as upload:
+                    scheduler.assign_idle()
+                self.assertEqual(upload.call_count, 1)
+                self.assertEqual(len(scheduler.ledger.status()["attempts"]), 2)
+            finally:
+                scheduler.ledger.close()
+
+    def test_collect_remote_ignores_orphaned_mailbox_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "campaign"
+            mailbox = root / "slots" / "gpu1-w0" / "mailbox"
+            mailbox.mkdir(parents=True)
+            (mailbox / "active-assign-live.json").write_text("{}")
+            (mailbox / "active-assign-orphan.json").write_text("{}")
+
+            def local_ssh(host, args, *, input_text=None, timeout=30):
+                self.assertEqual(host, "node-a")
+                proc = subprocess.run(
+                    ["python3", "-c", args[2], args[3]],
+                    capture_output=True, text=True, check=True,
+                )
+                return subprocess.CompletedProcess(args, 0, proc.stdout, proc.stderr)
+
+            with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.run_ssh",
+                            side_effect=local_ssh):
+                data = collect_remote(
+                    {"host": "node-a", "root": str(root)},
+                    {"slots/gpu1-w0": ["live"]},
+                )
+            self.assertEqual(data["active_ids_by_slot"], {"slots/gpu1-w0": ["live"]})
+            self.assertEqual(data["assignment_ids"], ["live"])
 
     def test_drain_control_file_can_pause_and_resume_a_slot_live(self):
         with tempfile.TemporaryDirectory() as td:
@@ -206,7 +268,8 @@ class SchedulerTests(unittest.TestCase):
                 return subprocess.CompletedProcess(args, 0, completed.stdout, completed.stderr)
 
             with mock.patch("Evaluation.OfficialRoboTwin.dynamic_scheduler.run_ssh", side_effect=local_ssh):
-                data = collect_remote({"host": "local", "root": str(root)}, {"slots/gpu1-w0": ["a"]})
+                data = collect_remote({"host": "local", "root": str(root)},
+                                      {"slots/gpu1-w0": ["a", "b"]})
                 write_remote_json("local", str(slot / "mailbox" / "assign-x.json"), {"x": 1})
 
             self.assertEqual([r["attempt_id"] for r in data["results"]], ["a"])
