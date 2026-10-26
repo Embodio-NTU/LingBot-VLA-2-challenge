@@ -80,7 +80,8 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
                 "checkpoint_label": label,
                 "base_weights": "/media/home/chenyuhong/lingbot/models/lingbot-vla-v2-6b",
                 "model_env": spec["model_env"], "sim_install": spec["sim_install"],
-                "tokenizer": spec["tokenizer"], "cuda": spec["cuda"],
+                "tokenizer": spec.get("tokenizer", "/media/home/chenyuhong/lingbot/models/Qwen3-VL-4B-Instruct-config"),
+                "cuda": spec.get("cuda", "/media/home/chenyuhong/lingbot/envs/cuda128-build"),
                 "gpu_lock_dir": f"/var/tmp/lingbot-official-gpu-locks-{user}",
                 "port_base": 42000 + CHECKPOINTS.index((label, step, arm, model_alias)) * 1000,
                 "idle_memory_mb": 100, "idle_utilization": 10,
@@ -102,8 +103,11 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
             # the checkpoint export runs; existing remote source paths remain
             # supported when these fields are omitted.
             for field in ("source_tree", "base_deployment_tree"):
-                if spec.get(field):
-                    node[field] = spec[field]
+                value = spec.get(field)
+                if value is None:
+                    value = getattr(args, field, None)
+                if value:
+                    node[field] = value
             nodes.append(node)
 
         jobs = [dict(job_id=f"{label}.{task}.{setting}", task=task, setting=setting,
@@ -138,6 +142,10 @@ def main() -> None:
     p.add_argument("--task-list", default="Training/data/train_clean.txt")
     p.add_argument("--output-dir", required=True)
     p.add_argument("--stamp", required=True)
+    p.add_argument("--source-tree", dest="source_tree",
+                   help="local reviewed inference source snapshot to stage on each node")
+    p.add_argument("--base-deployment-tree", dest="base_deployment_tree",
+                   help="local reviewed deployment snapshot to stage on each node")
     args = p.parse_args()
     output_dir = pathlib.Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
