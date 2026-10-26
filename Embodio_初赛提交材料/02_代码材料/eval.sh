@@ -23,6 +23,6 @@ exec "$MODEL_ENV/bin/python" -B "$here/src/evaluation/run_official.py" \
   --output "$EVAL_OUTPUT" \
   --gpu "${GPU_ID:-0}" \
   --port "${EVAL_PORT:-29101}" \
-  --checkpoint "${CHECKPOINT_LABEL:-paired_control_16000}" \
+  --checkpoint "${CHECKPOINT_LABEL:-depth_d_16250}" \
   --target "${EPISODES_PER_CELL:-100}" \
   "$@"

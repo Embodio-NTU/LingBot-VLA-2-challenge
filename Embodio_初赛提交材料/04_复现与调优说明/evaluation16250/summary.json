@@ -1,26 +1,26 @@
 {
   "format": "embodio_evaluation_summary_v1",
-  "official_template_validated": true,
   "team": "Embodio",
-  "checkpoint": "paired_control_16000",
-  "global_step": 16000,
+  "team_id": "1385359",
+  "checkpoint": "depth_d_16250",
+  "global_step": 16250,
   "complete": true,
   "scope": "50 tasks x 2 settings x 100 valid episodes",
   "summary": {
     "clean": {
       "episodes": 5000,
-      "successes": 4407,
-      "success_rate": 0.8814
+      "successes": 4177,
+      "success_rate": 0.8354
     },
     "randomized": {
       "episodes": 5000,
-      "successes": 2418,
-      "success_rate": 0.4836
+      "successes": 2611,
+      "success_rate": 0.5222
     },
     "overall": {
       "episodes": 10000,
-      "successes": 6825,
-      "success_rate": 0.6825
+      "successes": 6788,
+      "success_rate": 0.6788
     }
   },
   "tasks": [
@@ -28,8 +28,8 @@
       "task": "adjust_bottle",
       "setting": "clean",
       "episodes": 100,
-      "successes": 99,
-      "success_rate": 0.99
+      "successes": 100,
+      "success_rate": 1.0
     },
     {
       "task": "adjust_bottle",
@@ -42,414 +42,414 @@
       "task": "beat_block_hammer",
       "setting": "clean",
       "episodes": 100,
-      "successes": 91,
-      "success_rate": 0.91
+      "successes": 94,
+      "success_rate": 0.94
     },
     {
       "task": "beat_block_hammer",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 51,
-      "success_rate": 0.51
+      "successes": 60,
+      "success_rate": 0.6
     },
     {
       "task": "blocks_ranking_rgb",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 98,
-      "success_rate": 0.98
-    },
-    {
-      "task": "blocks_ranking_rgb",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 70,
-      "success_rate": 0.7
-    },
-    {
-      "task": "blocks_ranking_size",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 83,
-      "success_rate": 0.83
-    },
-    {
-      "task": "blocks_ranking_size",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 37,
-      "success_rate": 0.37
-    },
-    {
-      "task": "click_alarmclock",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 99,
-      "success_rate": 0.99
-    },
-    {
-      "task": "click_alarmclock",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 68,
-      "success_rate": 0.68
-    },
-    {
-      "task": "click_bell",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 100,
-      "success_rate": 1.0
-    },
-    {
-      "task": "click_bell",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 81,
-      "success_rate": 0.81
-    },
-    {
-      "task": "dump_bin_bigbin",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 96,
-      "success_rate": 0.96
-    },
-    {
-      "task": "dump_bin_bigbin",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 37,
-      "success_rate": 0.37
-    },
-    {
-      "task": "grab_roller",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 100,
-      "success_rate": 1.0
-    },
-    {
-      "task": "grab_roller",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 88,
-      "success_rate": 0.88
-    },
-    {
-      "task": "handover_block",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 81,
-      "success_rate": 0.81
-    },
-    {
-      "task": "handover_block",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 17,
-      "success_rate": 0.17
-    },
-    {
-      "task": "handover_mic",
       "setting": "clean",
       "episodes": 100,
       "successes": 95,
       "success_rate": 0.95
     },
     {
-      "task": "handover_mic",
+      "task": "blocks_ranking_rgb",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 23,
-      "success_rate": 0.23
+      "successes": 82,
+      "success_rate": 0.82
     },
     {
-      "task": "hanging_mug",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 54,
-      "success_rate": 0.54
-    },
-    {
-      "task": "hanging_mug",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 18,
-      "success_rate": 0.18
-    },
-    {
-      "task": "lift_pot",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 100,
-      "success_rate": 1.0
-    },
-    {
-      "task": "lift_pot",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 5,
-      "success_rate": 0.05
-    },
-    {
-      "task": "move_can_pot",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 85,
-      "success_rate": 0.85
-    },
-    {
-      "task": "move_can_pot",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 23,
-      "success_rate": 0.23
-    },
-    {
-      "task": "move_pillbottle_pad",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 95,
-      "success_rate": 0.95
-    },
-    {
-      "task": "move_pillbottle_pad",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 37,
-      "success_rate": 0.37
-    },
-    {
-      "task": "move_playingcard_away",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 99,
-      "success_rate": 0.99
-    },
-    {
-      "task": "move_playingcard_away",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 77,
-      "success_rate": 0.77
-    },
-    {
-      "task": "move_stapler_pad",
+      "task": "blocks_ranking_size",
       "setting": "clean",
       "episodes": 100,
       "successes": 52,
       "success_rate": 0.52
     },
     {
-      "task": "move_stapler_pad",
+      "task": "blocks_ranking_size",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 9,
-      "success_rate": 0.09
+      "successes": 38,
+      "success_rate": 0.38
     },
     {
-      "task": "open_laptop",
+      "task": "click_alarmclock",
       "setting": "clean",
       "episodes": 100,
-      "successes": 98,
-      "success_rate": 0.98
+      "successes": 99,
+      "success_rate": 0.99
     },
     {
-      "task": "open_laptop",
+      "task": "click_alarmclock",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 18,
-      "success_rate": 0.18
+      "successes": 70,
+      "success_rate": 0.7
     },
     {
-      "task": "open_microwave",
+      "task": "click_bell",
       "setting": "clean",
       "episodes": 100,
-      "successes": 82,
-      "success_rate": 0.82
+      "successes": 100,
+      "success_rate": 1.0
     },
     {
-      "task": "open_microwave",
+      "task": "click_bell",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 6,
-      "success_rate": 0.06
+      "successes": 74,
+      "success_rate": 0.74
     },
     {
-      "task": "pick_diverse_bottles",
+      "task": "dump_bin_bigbin",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 91,
+      "success_rate": 0.91
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 55,
+      "success_rate": 0.55
+    },
+    {
+      "task": "grab_roller",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 100,
+      "success_rate": 1.0
+    },
+    {
+      "task": "grab_roller",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 88,
+      "success_rate": 0.88
+    },
+    {
+      "task": "handover_block",
       "setting": "clean",
       "episodes": 100,
       "successes": 80,
       "success_rate": 0.8
     },
     {
-      "task": "pick_diverse_bottles",
+      "task": "handover_block",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 33,
-      "success_rate": 0.33
+      "successes": 19,
+      "success_rate": 0.19
     },
     {
-      "task": "pick_dual_bottles",
+      "task": "handover_mic",
       "setting": "clean",
       "episodes": 100,
-      "successes": 90,
-      "success_rate": 0.9
+      "successes": 98,
+      "success_rate": 0.98
     },
     {
-      "task": "pick_dual_bottles",
+      "task": "handover_mic",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 59,
-      "success_rate": 0.59
+      "successes": 31,
+      "success_rate": 0.31
     },
     {
-      "task": "place_a2b_left",
+      "task": "hanging_mug",
       "setting": "clean",
       "episodes": 100,
-      "successes": 83,
-      "success_rate": 0.83
+      "successes": 28,
+      "success_rate": 0.28
     },
     {
-      "task": "place_a2b_left",
+      "task": "hanging_mug",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 43,
-      "success_rate": 0.43
+      "successes": 25,
+      "success_rate": 0.25
     },
     {
-      "task": "place_a2b_right",
+      "task": "lift_pot",
       "setting": "clean",
       "episodes": 100,
-      "successes": 90,
-      "success_rate": 0.9
+      "successes": 98,
+      "success_rate": 0.98
     },
     {
-      "task": "place_a2b_right",
+      "task": "lift_pot",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 49,
-      "success_rate": 0.49
+      "successes": 4,
+      "success_rate": 0.04
     },
     {
-      "task": "place_bread_basket",
+      "task": "move_can_pot",
       "setting": "clean",
       "episodes": 100,
-      "successes": 91,
-      "success_rate": 0.91
+      "successes": 79,
+      "success_rate": 0.79
     },
     {
-      "task": "place_bread_basket",
+      "task": "move_can_pot",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 76,
-      "success_rate": 0.76
+      "successes": 23,
+      "success_rate": 0.23
     },
     {
-      "task": "place_bread_skillet",
+      "task": "move_pillbottle_pad",
       "setting": "clean",
       "episodes": 100,
-      "successes": 95,
-      "success_rate": 0.95
+      "successes": 92,
+      "success_rate": 0.92
     },
     {
-      "task": "place_bread_skillet",
+      "task": "move_pillbottle_pad",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 64,
-      "success_rate": 0.64
+      "successes": 53,
+      "success_rate": 0.53
     },
     {
-      "task": "place_burger_fries",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 96,
-      "success_rate": 0.96
-    },
-    {
-      "task": "place_burger_fries",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 85,
-      "success_rate": 0.85
-    },
-    {
-      "task": "place_can_basket",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 76,
-      "success_rate": 0.76
-    },
-    {
-      "task": "place_can_basket",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 56,
-      "success_rate": 0.56
-    },
-    {
-      "task": "place_cans_plasticbox",
+      "task": "move_playingcard_away",
       "setting": "clean",
       "episodes": 100,
       "successes": 99,
       "success_rate": 0.99
     },
     {
-      "task": "place_cans_plasticbox",
+      "task": "move_playingcard_away",
       "setting": "randomized",
+      "episodes": 100,
+      "successes": 85,
+      "success_rate": 0.85
+    },
+    {
+      "task": "move_stapler_pad",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 55,
+      "success_rate": 0.55
+    },
+    {
+      "task": "move_stapler_pad",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 11,
+      "success_rate": 0.11
+    },
+    {
+      "task": "open_laptop",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 93,
+      "success_rate": 0.93
+    },
+    {
+      "task": "open_laptop",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 29,
+      "success_rate": 0.29
+    },
+    {
+      "task": "open_microwave",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 69,
+      "success_rate": 0.69
+    },
+    {
+      "task": "open_microwave",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 9,
+      "success_rate": 0.09
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 70,
+      "success_rate": 0.7
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 42,
+      "success_rate": 0.42
+    },
+    {
+      "task": "pick_dual_bottles",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 82,
+      "success_rate": 0.82
+    },
+    {
+      "task": "pick_dual_bottles",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 67,
+      "success_rate": 0.67
+    },
+    {
+      "task": "place_a2b_left",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 68,
+      "success_rate": 0.68
+    },
+    {
+      "task": "place_a2b_left",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 52,
+      "success_rate": 0.52
+    },
+    {
+      "task": "place_a2b_right",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 74,
+      "success_rate": 0.74
+    },
+    {
+      "task": "place_a2b_right",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 50,
+      "success_rate": 0.5
+    },
+    {
+      "task": "place_bread_basket",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 85,
+      "success_rate": 0.85
+    },
+    {
+      "task": "place_bread_basket",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 68,
+      "success_rate": 0.68
+    },
+    {
+      "task": "place_bread_skillet",
+      "setting": "clean",
       "episodes": 100,
       "successes": 91,
       "success_rate": 0.91
     },
     {
-      "task": "place_container_plate",
+      "task": "place_bread_skillet",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 60,
+      "success_rate": 0.6
+    },
+    {
+      "task": "place_burger_fries",
       "setting": "clean",
       "episodes": 100,
       "successes": 97,
       "success_rate": 0.97
     },
     {
+      "task": "place_burger_fries",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 89,
+      "success_rate": 0.89
+    },
+    {
+      "task": "place_can_basket",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 73,
+      "success_rate": 0.73
+    },
+    {
+      "task": "place_can_basket",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 57,
+      "success_rate": 0.57
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 100,
+      "success_rate": 1.0
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 93,
+      "success_rate": 0.93
+    },
+    {
+      "task": "place_container_plate",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 98,
+      "success_rate": 0.98
+    },
+    {
       "task": "place_container_plate",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 63,
-      "success_rate": 0.63
+      "successes": 61,
+      "success_rate": 0.61
     },
     {
       "task": "place_dual_shoes",
       "setting": "clean",
       "episodes": 100,
-      "successes": 88,
-      "success_rate": 0.88
+      "successes": 91,
+      "success_rate": 0.91
     },
     {
       "task": "place_dual_shoes",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 49,
-      "success_rate": 0.49
+      "successes": 56,
+      "success_rate": 0.56
     },
     {
       "task": "place_empty_cup",
       "setting": "clean",
       "episodes": 100,
-      "successes": 99,
-      "success_rate": 0.99
+      "successes": 98,
+      "success_rate": 0.98
     },
     {
       "task": "place_empty_cup",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 48,
-      "success_rate": 0.48
+      "successes": 60,
+      "success_rate": 0.6
     },
     {
       "task": "place_fan",
       "setting": "clean",
       "episodes": 100,
-      "successes": 85,
-      "success_rate": 0.85
+      "successes": 79,
+      "success_rate": 0.79
     },
     {
       "task": "place_fan",
@@ -462,211 +462,211 @@
       "task": "place_mouse_pad",
       "setting": "clean",
       "episodes": 100,
-      "successes": 76,
-      "success_rate": 0.76
+      "successes": 57,
+      "success_rate": 0.57
     },
     {
       "task": "place_mouse_pad",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 21,
-      "success_rate": 0.21
+      "successes": 27,
+      "success_rate": 0.27
     },
     {
       "task": "place_object_basket",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 88,
+      "success_rate": 0.88
+    },
+    {
+      "task": "place_object_basket",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 54,
+      "success_rate": 0.54
+    },
+    {
+      "task": "place_object_scale",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 87,
+      "success_rate": 0.87
+    },
+    {
+      "task": "place_object_scale",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 59,
+      "success_rate": 0.59
+    },
+    {
+      "task": "place_object_stand",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 93,
+      "success_rate": 0.93
+    },
+    {
+      "task": "place_object_stand",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 74,
+      "success_rate": 0.74
+    },
+    {
+      "task": "place_phone_stand",
       "setting": "clean",
       "episodes": 100,
       "successes": 91,
       "success_rate": 0.91
     },
     {
-      "task": "place_object_basket",
+      "task": "place_phone_stand",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 51,
-      "success_rate": 0.51
+      "successes": 55,
+      "success_rate": 0.55
     },
     {
-      "task": "place_object_scale",
+      "task": "place_shoe",
       "setting": "clean",
       "episodes": 100,
-      "successes": 87,
-      "success_rate": 0.87
+      "successes": 95,
+      "success_rate": 0.95
     },
     {
-      "task": "place_object_scale",
+      "task": "place_shoe",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 48,
-      "success_rate": 0.48
+      "successes": 63,
+      "success_rate": 0.63
     },
     {
-      "task": "place_object_stand",
+      "task": "press_stapler",
       "setting": "clean",
       "episodes": 100,
       "successes": 92,
       "success_rate": 0.92
     },
     {
-      "task": "place_object_stand",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 83,
-      "success_rate": 0.83
-    },
-    {
-      "task": "place_phone_stand",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 93,
-      "success_rate": 0.93
-    },
-    {
-      "task": "place_phone_stand",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 48,
-      "success_rate": 0.48
-    },
-    {
-      "task": "place_shoe",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 96,
-      "success_rate": 0.96
-    },
-    {
-      "task": "place_shoe",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 51,
-      "success_rate": 0.51
-    },
-    {
       "task": "press_stapler",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 90,
-      "success_rate": 0.9
-    },
-    {
-      "task": "press_stapler",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 53,
-      "success_rate": 0.53
-    },
-    {
-      "task": "put_bottles_dustbin",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 88,
-      "success_rate": 0.88
-    },
-    {
-      "task": "put_bottles_dustbin",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 15,
-      "success_rate": 0.15
-    },
-    {
-      "task": "put_object_cabinet",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 45,
-      "success_rate": 0.45
-    },
-    {
-      "task": "put_object_cabinet",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 26,
-      "success_rate": 0.26
-    },
-    {
-      "task": "rotate_qrcode",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 86,
-      "success_rate": 0.86
-    },
-    {
-      "task": "rotate_qrcode",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 13,
-      "success_rate": 0.13
-    },
-    {
-      "task": "scan_object",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 87,
-      "success_rate": 0.87
-    },
-    {
-      "task": "scan_object",
       "setting": "randomized",
       "episodes": 100,
       "successes": 60,
       "success_rate": 0.6
     },
     {
+      "task": "put_bottles_dustbin",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 72,
+      "success_rate": 0.72
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 19,
+      "success_rate": 0.19
+    },
+    {
+      "task": "put_object_cabinet",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 48,
+      "success_rate": 0.48
+    },
+    {
+      "task": "put_object_cabinet",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 25,
+      "success_rate": 0.25
+    },
+    {
+      "task": "rotate_qrcode",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 83,
+      "success_rate": 0.83
+    },
+    {
+      "task": "rotate_qrcode",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 16,
+      "success_rate": 0.16
+    },
+    {
+      "task": "scan_object",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 82,
+      "success_rate": 0.82
+    },
+    {
+      "task": "scan_object",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 56,
+      "success_rate": 0.56
+    },
+    {
       "task": "shake_bottle",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 96,
-      "success_rate": 0.96
-    },
-    {
-      "task": "shake_bottle",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 92,
-      "success_rate": 0.92
-    },
-    {
-      "task": "shake_bottle_horizontally",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 98,
-      "success_rate": 0.98
-    },
-    {
-      "task": "shake_bottle_horizontally",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 93,
-      "success_rate": 0.93
-    },
-    {
-      "task": "stack_blocks_three",
-      "setting": "clean",
-      "episodes": 100,
-      "successes": 88,
-      "success_rate": 0.88
-    },
-    {
-      "task": "stack_blocks_three",
-      "setting": "randomized",
-      "episodes": 100,
-      "successes": 51,
-      "success_rate": 0.51
-    },
-    {
-      "task": "stack_blocks_two",
       "setting": "clean",
       "episodes": 100,
       "successes": 100,
       "success_rate": 1.0
     },
     {
+      "task": "shake_bottle",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 94,
+      "success_rate": 0.94
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 100,
+      "success_rate": 1.0
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 94,
+      "success_rate": 0.94
+    },
+    {
+      "task": "stack_blocks_three",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 81,
+      "success_rate": 0.81
+    },
+    {
+      "task": "stack_blocks_three",
+      "setting": "randomized",
+      "episodes": 100,
+      "successes": 43,
+      "success_rate": 0.43
+    },
+    {
+      "task": "stack_blocks_two",
+      "setting": "clean",
+      "episodes": 100,
+      "successes": 99,
+      "success_rate": 0.99
+    },
+    {
       "task": "stack_blocks_two",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 86,
-      "success_rate": 0.86
+      "successes": 89,
+      "success_rate": 0.89
     },
     {
       "task": "stack_bowls_three",
@@ -679,74 +679,73 @@
       "task": "stack_bowls_three",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 53,
-      "success_rate": 0.53
+      "successes": 52,
+      "success_rate": 0.52
     },
     {
       "task": "stack_bowls_two",
       "setting": "clean",
       "episodes": 100,
-      "successes": 95,
-      "success_rate": 0.95
+      "successes": 94,
+      "success_rate": 0.94
     },
     {
       "task": "stack_bowls_two",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 50,
-      "success_rate": 0.5
+      "successes": 65,
+      "success_rate": 0.65
     },
     {
       "task": "stamp_seal",
       "setting": "clean",
       "episodes": 100,
-      "successes": 74,
-      "success_rate": 0.74
+      "successes": 54,
+      "success_rate": 0.54
     },
     {
       "task": "stamp_seal",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 16,
-      "success_rate": 0.16
+      "successes": 24,
+      "success_rate": 0.24
     },
     {
       "task": "turn_switch",
       "setting": "clean",
       "episodes": 100,
-      "successes": 71,
-      "success_rate": 0.71
+      "successes": 55,
+      "success_rate": 0.55
     },
     {
       "task": "turn_switch",
       "setting": "randomized",
       "episodes": 100,
-      "successes": 14,
-      "success_rate": 0.14
+      "successes": 18,
+      "success_rate": 0.18
     }
   ],
   "protocol": {
+    "tasks": 50,
+    "settings": [
+      "clean",
+      "randomized"
+    ],
+    "episodes_per_task_setting": 100,
+    "target_episodes": 10000,
     "mode": "combined",
     "k": 35,
     "H": 50,
     "flow_steps": 10,
     "precision": "bf16",
-    "vision_attention": "flash_attention_2",
-    "beta": 10.0,
-    "alpha": 1.0,
-    "d": 0,
-    "policy_seed": 0,
-    "history": false
+    "vision_attention": "flash_attention_2"
   },
   "audit": {
-    "duplicate_task_setting_seed": 0,
-    "error_files": {
-      "invalid_env": 7221,
-      "runtime_error": 592
+    "attempt_status_counts": {
+      "failed": 116,
+      "done": 1015,
+      "stale": 12
     },
-    "runtime_error_files_with_valid_same_seed": 564,
-    "runtime_error_files_without_valid_same_seed": 28,
-    "note": "Error-file counts are retained records, not a complete count of every attempt. Errors/invalid scenes are excluded from the 10000 valid-episode denominator. The JSON shape matches the supplied official template; organizer acceptance of the evaluation protocol is not implied by format validation."
-  },
-  "team_id": "1385359"
+    "duplicate_task_setting_seed": 0
+  }
 }

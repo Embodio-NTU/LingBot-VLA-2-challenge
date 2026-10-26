@@ -1,4 +1,4 @@
-# Final selected submission stage: control branch with strong visual augmentation, 13500 -> 16000.
+# Parent submission stage: control branch with strong visual augmentation, 13500 -> 16000.
 model:
   model_path: ${MODEL_PATH}
   tokenizer_path: ${TOKENIZER_PATH}

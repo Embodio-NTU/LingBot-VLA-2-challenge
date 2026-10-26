@@ -49,7 +49,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     for k in ('deployment', 'source', 'output'):
         p.add_argument('--'+k, required=True)
-    p.add_argument('--checkpoint', choices=CHECKPOINTS, default='paired_control_16000')
+    p.add_argument('--checkpoint', choices=CHECKPOINTS, default='depth_d_16250')
     p.add_argument('--port', type=int, required=True)
     p.add_argument('--mode', choices=MODES, default=DEFAULT_MODE)
     p.add_argument('--beta', type=float, default=DEFAULT_BETA)

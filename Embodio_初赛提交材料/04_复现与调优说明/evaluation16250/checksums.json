@@ -1,0 +1,13 @@
+{
+  "01_评测结果/results.json": "11295564fcaf2e9f07e40c93c41b16c2ea4a084441e66f334fae5ef33d4b0b1d",
+  "03_模型权重/checkpoint/VERIFIED.json": "a2f33ef8796762e3804daf8d6d22e5303ce52f10b5b0308a7f80d8441e11660d",
+  "04_复现与调优说明/evaluation16250/README.md": "27c299f6433413472901be7d783ac9fb5cee426e6713a729410665604fb15216",
+  "04_复现与调优说明/evaluation16250/attempt_audit.json": "6734177fa9d2bcf899fc1346f2eabd4ac49303397c264f63d4c868eea92c9a81",
+  "04_复现与调优说明/evaluation16250/episodes.csv": "5b78907d8ac8d886955da759bec6364dc2c4c24f5bcb89db72241d979ab1ecc9",
+  "04_复现与调优说明/evaluation16250/official_results_template.json": "f3c2a028fc2d65001a4157f367de1e887cce3ec6efe863bdcdb7f16641511fa8",
+  "04_复现与调优说明/evaluation16250/provenance.json": "d7fd86767c1c32124fb3188304bbdcbab72c246769388918cdcb3ce877d3260c",
+  "04_复现与调优说明/evaluation16250/summary.json": "ceb98649e7c9818a087ecff2d0f83536d395942e81b68d98c1de46056f0cd585",
+  "04_复现与调优说明/evaluation16250/tasks.csv": "7c1ca3f893ac53ba43da4120644fdecc5fb84a01f84d8422c3eef448f4b16495",
+  "04_复现与调优说明/evaluation16250/verify_results.py": "7bb2e1da5c61b7caca1c7a4788446bbf4b091f7d293470cf17901ace05761507",
+  "04_复现与调优说明/evaluation_environment.md": "e6e2fcbb93d5b72ffe9345e965bc169a7dda80524c9177a6c018cf7cc9797ce0"
+}

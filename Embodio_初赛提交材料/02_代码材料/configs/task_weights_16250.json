@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "stage_start_step": 16000,
+  "stage_end_step": 16250,
+  "weight_source": {
+    "dataset": "RoboTwin 2.0 Aloha-AgileX official clean release",
+    "basis": [
+      "manual task-priority adjustment based on release clean task semantics"
+    ],
+    "application": "fixed offline clean-data sampling priorities",
+    "supervision": "original clean demonstration actions"
+  },
+  "policy": "task_tier_then_conditional_frame",
+  "tier_counts": {
+    "normal": 6,
+    "P2": 36,
+    "P1": 8
+  },
+  "total_weight": 66.39125,
+  "tasks": [
+    {
+      "task": "adjust_bottle",
+      "tier": "normal",
+      "weight": 0.875,
+      "probability": 0.013179447592868036,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.6589723796434018
+    },
+    {
+      "task": "beat_block_hammer",
+      "tier": "P2",
+      "weight": 1.25,
+      "probability": 0.018827782275525767,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.9413891137762883
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "tier": "normal",
+      "weight": 0.595,
+      "probability": 0.008962024363150264,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.4481012181575132
+    },
+    {
+      "task": "blocks_ranking_size",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "click_alarmclock",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "click_bell",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "grab_roller",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "handover_block",
+      "tier": "P1",
+      "weight": 2.2,
+      "probability": 0.03313689680492535,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 1.6568448402462674
+    },
+    {
+      "task": "handover_mic",
+      "tier": "P2",
+      "weight": 1.25,
+      "probability": 0.018827782275525767,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.9413891137762883
+    },
+    {
+      "task": "hanging_mug",
+      "tier": "P1",
+      "weight": 4.6875,
+      "probability": 0.07060418353322162,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 3.530209176661081
+    },
+    {
+      "task": "lift_pot",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "move_can_pot",
+      "tier": "P1",
+      "weight": 3.125,
+      "probability": 0.04706945568881442,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 2.353472784440721
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "move_playingcard_away",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "move_stapler_pad",
+      "tier": "P1",
+      "weight": 3.75,
+      "probability": 0.056483346826577296,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 2.824167341328865
+    },
+    {
+      "task": "open_laptop",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "open_microwave",
+      "tier": "P2",
+      "weight": 1.5625,
+      "probability": 0.02353472784440721,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 1.1767363922203604
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "tier": "P1",
+      "weight": 2.75,
+      "probability": 0.041421121006156685,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 2.0710560503078344
+    },
+    {
+      "task": "pick_dual_bottles",
+      "tier": "P2",
+      "weight": 1.25,
+      "probability": 0.018827782275525767,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.9413891137762883
+    },
+    {
+      "task": "place_a2b_left",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "place_a2b_right",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "place_bread_basket",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "place_bread_skillet",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "place_burger_fries",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "place_can_basket",
+      "tier": "P1",
+      "weight": 2.5,
+      "probability": 0.03765556455105153,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 1.8827782275525766
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "place_container_plate",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "place_dual_shoes",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "place_empty_cup",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "place_fan",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "place_mouse_pad",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "place_object_basket",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "place_object_scale",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "place_object_stand",
+      "tier": "normal",
+      "weight": 0.49,
+      "probability": 0.0073804906520061,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.369024532600305
+    },
+    {
+      "task": "place_phone_stand",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "place_shoe",
+      "tier": "P2",
+      "weight": 1.25,
+      "probability": 0.018827782275525767,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.9413891137762883
+    },
+    {
+      "task": "press_stapler",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "tier": "P2",
+      "weight": 1.375,
+      "probability": 0.020710560503078342,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 1.0355280251539172
+    },
+    {
+      "task": "put_object_cabinet",
+      "tier": "P1",
+      "weight": 4.6875,
+      "probability": 0.07060418353322162,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 3.530209176661081
+    },
+    {
+      "task": "rotate_qrcode",
+      "tier": "P2",
+      "weight": 1.25,
+      "probability": 0.018827782275525767,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.9413891137762883
+    },
+    {
+      "task": "scan_object",
+      "tier": "P2",
+      "weight": 0.7,
+      "probability": 0.010543558074294428,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.5271779037147214
+    },
+    {
+      "task": "shake_bottle",
+      "tier": "normal",
+      "weight": 0.49,
+      "probability": 0.0073804906520061,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.369024532600305
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "tier": "normal",
+      "weight": 0.49,
+      "probability": 0.0073804906520061,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.369024532600305
+    },
+    {
+      "task": "stack_blocks_three",
+      "tier": "P2",
+      "weight": 1.1,
+      "probability": 0.016568448402462674,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.8284224201231337
+    },
+    {
+      "task": "stack_blocks_two",
+      "tier": "normal",
+      "weight": 0.595,
+      "probability": 0.008962024363150264,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.4481012181575132
+    },
+    {
+      "task": "stack_bowls_three",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "stack_bowls_two",
+      "tier": "P2",
+      "weight": 0.85,
+      "probability": 0.01280289194735752,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 0.640144597367876
+    },
+    {
+      "task": "stamp_seal",
+      "tier": "P1",
+      "weight": 3.0,
+      "probability": 0.045186677461261836,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 2.259333873063092
+    },
+    {
+      "task": "turn_switch",
+      "tier": "P2",
+      "weight": 1.71875,
+      "probability": 0.02588820062884793,
+      "uniform_task_probability": 0.02,
+      "relative_to_uniform_tasks": 1.2944100314423965
+    }
+  ]
+}

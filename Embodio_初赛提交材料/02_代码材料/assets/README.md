@@ -39,7 +39,7 @@ done < src/Training/data/train_clean.txt
 
 ## 10500 之后的 clean sidecar
 
-control 配方使用 clean sidecar 维持 paired sampler 的一致随机流，但不启用历史编码器或 residual。用官方 Aloha-AgileX URDF 和 config，在全新输出目录生成一次，供后两阶段共用：
+control 配方使用 clean sidecar 维持 paired sampler 的一致随机流，但不启用历史编码器或 residual。用官方 Aloha-AgileX URDF 和 config，在全新输出目录生成一次，供 10500 之后各阶段共用：
 
 ```bash
 export HISTORY_SIDECARS=/absolute/data/clean-sidecars-v2

@@ -228,7 +228,7 @@ if __name__ == '__main__':
     p.add_argument('--setting', choices=['clean', 'randomized'], required=True)
     p.add_argument('--output', required=True)
     p.add_argument('--port', required=True, type=int)
-    p.add_argument('--checkpoint', default='paired_control_16000')
+    p.add_argument('--checkpoint', default='depth_d_16250')
     p.add_argument('--episode-offset', type=int, default=0)
     p.add_argument('--target', type=int, default=100)
     p.add_argument('--max-seed', type=int, default=2000)

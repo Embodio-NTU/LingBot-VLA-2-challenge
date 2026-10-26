@@ -8,14 +8,14 @@ DEFAULT_MODE = 'combined'
 DEFAULT_K = 35
 DEFAULT_BETA = 10.0
 # This submission contains one selected deployment checkpoint, stored outside Git.
-CHECKPOINTS = ('paired_control_16000',)
+CHECKPOINTS = ('depth_d_16250',)
 
 
 @dataclass(frozen=True)
 class InferenceOptions:
     mode: str = DEFAULT_MODE
     k: int = DEFAULT_K
-    checkpoint: str = 'paired_control_16000'
+    checkpoint: str = 'depth_d_16250'
     beta: float = DEFAULT_BETA
     alpha: float = 1.0
     d: int = 0

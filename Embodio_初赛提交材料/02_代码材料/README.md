@@ -1,6 +1,6 @@
 # Embodio 初赛代码材料
 
-本目录保存 Embodio 正式提交模型（16000 步）的可复现训练入口、配置和评测适配器。模型权重、RoboTwin 原始/处理后数据、历史 sidecar、仿真安装和运行输出均不随 Git 提交；通过本地 `paths.env` 或评测节点配置文件接入。模型权重目录保留占位文件，待按提交通道放入实际 `paired_control_16000` 导出。
+本目录保存 Embodio 正式提交模型（D 组 16250 步）的可复现训练入口、配置和评测适配器。模型权重、RoboTwin 原始/处理后数据、历史 sidecar、仿真安装和运行输出均不随 Git 提交；通过本地 `paths.env` 或评测节点配置文件接入。模型权重目录已提供校验记录，待按提交通道放入实际 `depth_d_16250` 导出。
 
 ## 正式训练链路
 
@@ -11,7 +11,8 @@
 3. `finetune_v6.yaml`：8000 → 9500，按规则边界实现的 V6 图像 overlay/退化增强，每 500 步保存。
 4. `finetune_hard_p1p2_v6.yaml`：9500 → 10500，按固定 P1/P2 clean 任务/episode manifest 采样，并启用训练期 A/B/C 输入扰动。
 5. `control_10500.yaml`：10500 → 13500，恢复 model、optimizer、scheduler 和各 rank RNG；由于任务采样权重改变，dataloader cursor 按配置有意重新开始，采样 manifest 固定且可核对。
-6. `visual_control_16000.yaml`：13500 → **16000**，沿用 control 配方并加入强视觉对照增强；每 500 步保存。16000 是本提交选择的停止点。
+6. `visual_control_16000.yaml`：13500 → 16000，沿用 control 配方并加入强视觉对照增强；每 500 步保存。
+7. `depth_d_16250.yaml`：16000 → **16250**，从完整 16000 DCP 恢复，使用 D 组固定人工语义任务权重并重置 dataloader；沿用增强和输入扰动，每 250 步保存。当前/未来深度辅助损失由 0.004 向 0.03/0.04 线性爬坡，保留原定 500 步周期；不启用 action RGB cut。
 
 全部训练数据来自上述 clean release；其中 9500→10500 阶段使用固定 48 任务子集（2400 episodes），其余阶段使用 50 个任务。各阶段有效任务集合与采样比例由对应 manifest 明确限定。
 
@@ -21,7 +22,7 @@
 
 ## 环境安装与训练
 
-训练/模型服务与仿真 worker 使用独立环境。固定依赖清单、FlashAttention wheel 校验、CUDA 扩展编译、Vulkan/FFmpeg 与官方仿真资产的完整步骤见 [环境构建](env/README.md)。训练前按 [模型及 clean 数据准备](assets/README.md) 下载、核验和转换 2500 clean episodes，并为后两阶段生成 sidecar。所有命令仅依赖本提交目录和列明的外部资产，无需取得整个开发 branch。
+训练/模型服务与仿真 worker 使用独立环境。固定依赖清单、FlashAttention wheel 校验、CUDA 扩展编译、Vulkan/FFmpeg 与官方仿真资产的完整步骤见 [环境构建](env/README.md)。训练前按 [模型及 clean 数据准备](assets/README.md) 下载、核验和转换 2500 clean episodes，并为 10500 之后的阶段生成 sidecar。所有命令仅依赖本提交目录和列明的外部资产，无需取得整个开发 branch。
 
 ```bash
 cp src/Training/paths.env.example /path/to/private/paths.env
@@ -35,6 +36,7 @@ bash train.sh --profile finetune_v6 --run-dir /local/runs/embodio-v6-8000-9500
 bash train.sh --profile finetune_hard_p1p2_v6 --run-dir /local/runs/embodio-hard-9500-10500
 bash train.sh --profile control_10500 --run-dir /local/runs/embodio-control-10500-13500
 bash train.sh --profile visual_control_16000 --run-dir /local/runs/embodio-visual-13500-16000
+bash train.sh --profile depth_d_16250 --run-dir /local/runs/embodio-depth-d-16000-16250
 ```
 
 把前一阶段的完整 DCP（包含 `model/`、`optimizer/`、`.metadata`、8 个 `extra_state`）填入 `RESUME_CHECKPOINT`；`paths.env.example` 中的 `HISTORY_SIDECARS` 仅供 10500 之后的 paired profile 使用。续训入口会严格核对 global step、scheduler horizon、optimizer、采样 contract 和随机状态，不会静默接受不完整 checkpoint。每次运行都会复制官方源码到独立 run directory、应用补丁、写出解析后的 `config.yaml` 和 `provenance.json`。
@@ -43,18 +45,18 @@ bash train.sh --profile visual_control_16000 --run-dir /local/runs/embodio-visua
 
 ## 评测入口
 
-**评测环境披露：**实际结果在 BlockElite 平台以 CUDA + cuRobo 路径产生；系统为 Ubuntu 22.04.4 LTS，NVIDIA 驱动 570.158.01、CUDA 12.8、PyTorch 2.8.0+cu128。调度涉及 A100-SXM4-80GB（59 个 GPU 槽位）、A100-SXM4-40GB（7 个）和 A800-SXM4-40GB（14 个），数量按全程不同节点/GPU 索引去重；每个模型服务使用单卡，当前默认入口也使用单卡。基本环境信息与 Dockerfile 说明见 [评测环境披露](../04_复现与调优说明/evaluation_environment.md)。
+**评测环境披露：**实际结果在 BlockElite 平台以 CUDA + cuRobo 路径产生；系统为 Ubuntu 22.04.4 LTS，NVIDIA 驱动 570.158.01、CUDA 12.8、PyTorch 2.8.0+cu128。D 组本次评测使用 A100-SXM4-80GB × 13，数量按两个节点的分配 GPU 索引去重；每个模型服务使用单卡，当前默认入口也使用单卡。基本环境信息与 Dockerfile 说明见 [评测环境披露](../04_复现与调优说明/evaluation_environment.md)。
 
 当前正式入口是 `eval.sh -> src/evaluation/run_official.py -> RTC/run_server.sh -> official_group.py`。它启动一个模型服务，并在仿真环境中依次运行 50 个任务的 clean/randomized 两个 setting。`official_worker.py` 是历史远端多 GPU worker 的兼容记录，不是当前提交入口；历史调度使用的外部 coordinator、node manifest 和远端路径不属于本提交包。
 
-评测节点需准备模型/仿真两个环境、CUDA toolkit、Qwen tokenizer/config 和实际 step-16000 导出。`deployment/` 已包含经审阅的 wrapper、推理配置、robot config 和归一化统计。默认读取 `../03_模型权重/checkpoint/`；入口先校验 `VERIFIED.json`、step、1708 个 tensor 的 index 和分片大小/SHA256，再从包内源码自动组装模型 source，并在输出目录内复制 deployment、链接外部权重。不会向提交目录写运行数据。
+评测节点需准备模型/仿真两个环境、CUDA toolkit、Qwen tokenizer/config 和实际 step-16250 导出。`deployment/` 已包含经审阅的 wrapper、推理配置、robot config 和归一化统计。默认读取 `../03_模型权重/checkpoint/`；入口先校验 `VERIFIED.json`、step、1708 个 tensor 的 index 和分片大小/SHA256，再从包内源码自动组装模型 source，并在输出目录内复制 deployment、链接外部权重。不会向提交目录写运行数据。
 
 ```bash
 export ROBOTWIN_INSTALL=/absolute/work/robotwin-install
 export MODEL_ENV=/absolute/work/envs/model
 export QWEN3VL_PATH=/absolute/models/Qwen3-VL-4B-Instruct-config
 export CUDA_HOME=/absolute/cuda-12.8
-export EVAL_OUTPUT=/absolute/eval/paired-control-16000
+export EVAL_OUTPUT=/absolute/eval/depth-d-16250
 bash eval.sh
 ```
 
@@ -68,10 +70,10 @@ bash eval.sh
 
 ```bash
 export EXPORT_SOURCE=/absolute/work/export-source
-export EXPORT_DIR=/absolute/exports/paired_control_16000
+export EXPORT_DIR=/absolute/exports/depth_d_16250
 "$MODEL_ENV/bin/python" -B src/evaluation/prepare_source.py --output "$EXPORT_SOURCE"
 PYTHONPATH="$EXPORT_SOURCE" "$MODEL_ENV/bin/python" -B -m History.export \
-  --checkpoint /absolute/runs/visual/output/checkpoints/global_step_16000 \
+  --checkpoint /absolute/runs/depth-d/output/checkpoints/global_step_16250 \
   --base-weights /absolute/models/lingbot-vla-v2-6b --output "$EXPORT_DIR"
 "$MODEL_ENV/bin/python" -B src/evaluation/RTC/verify_checkpoint.py "$EXPORT_DIR"
 ```
@@ -86,6 +88,6 @@ PYTHONPATH="$EXPORT_SOURCE" "$MODEL_ENV/bin/python" -B -m History.export \
 
 本包没有修改 RoboTwin 任务的 `check_success()` 或任务定义；`official_group.py` 只负责官方环境的初始化、专家可行性筛选、策略调用和结果归档。LingBot 主干改动集中在 `src/Augmentation/`、`src/History/` 及对应 integration patches，训练配置中有明确引用。
 
-16000 的 10000 个有效评测回合已归档，`../01_评测结果/results.json` 已按官方模板填写（team_id `1385359`）。总成功率 68.25%，clean 88.14%，randomized 48.36%；详见 [评测归档](../04_复现与调优说明/evaluation16000/README.md)。
+D 组 16250 的 10000 个有效评测回合已归档，`../01_评测结果/results.json` 已按官方模板填写（team_id `1385359`）。总成功率 67.88%，clean 83.54%，randomized 52.22%；详见 [评测归档](../04_复现与调优说明/evaluation16250/README.md)。
 
-提交包当前不包含权重实体；`../03_模型权重/checkpoint/VERIFIED.json` 已提供实际 control step-16000 导出的校验记录（源路径已脱敏）。提交前按官方通道放入对应的 7 个 safetensors 分片和 index，并使用上述校验入口复核文件大小及 SHA-256。
+提交包当前不包含权重实体；`../03_模型权重/checkpoint/VERIFIED.json` 已提供实际 D 组 control step-16250 导出的校验记录（源路径已脱敏）。提交前按官方通道放入对应的 7 个 safetensors 分片和 index，并使用上述校验入口复核文件大小及 SHA-256。

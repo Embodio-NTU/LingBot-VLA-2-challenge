@@ -67,7 +67,7 @@ def parser():
     result.add_argument('--output', required=True, help='New, never-used private run directory')
     result.add_argument('--tasks', nargs='+', required=True)
     result.add_argument('--mode', choices=MODES, default=DEFAULT_MODE)
-    result.add_argument('--checkpoint', choices=CHECKPOINTS, default='paired_control_16000')
+    result.add_argument('--checkpoint', choices=CHECKPOINTS, default='depth_d_16250')
     result.add_argument('--k', type=int, default=DEFAULT_K)
     result.add_argument('--beta', type=float, default=DEFAULT_BETA)
     result.add_argument('--alpha', type=float, default=1.)

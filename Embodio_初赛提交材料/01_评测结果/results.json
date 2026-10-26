@@ -3,117 +3,137 @@
   "team_id": "1385359",
   "results": {
     "clean": {
-      "lift_pot": {
-        "attempts": 100,
-        "successes": 100
-      },
-      "hanging_mug": {
-        "attempts": 100,
-        "successes": 54
-      },
-      "stack_bowls_three": {
-        "attempts": 100,
-        "successes": 78
-      },
-      "scan_object": {
-        "attempts": 100,
-        "successes": 87
-      },
-      "handover_block": {
-        "attempts": 100,
-        "successes": 81
-      },
-      "click_bell": {
-        "attempts": 100,
-        "successes": 100
-      },
-      "put_object_cabinet": {
-        "attempts": 100,
-        "successes": 45
-      },
-      "open_microwave": {
-        "attempts": 100,
-        "successes": 82
-      },
-      "stack_blocks_three": {
-        "attempts": 100,
-        "successes": 88
-      },
-      "place_shoe": {
-        "attempts": 100,
-        "successes": 96
-      },
       "adjust_bottle": {
         "attempts": 100,
-        "successes": 99
+        "successes": 100
       },
       "beat_block_hammer": {
         "attempts": 100,
-        "successes": 91
+        "successes": 94
       },
       "blocks_ranking_rgb": {
         "attempts": 100,
-        "successes": 98
+        "successes": 95
       },
       "blocks_ranking_size": {
         "attempts": 100,
-        "successes": 83
+        "successes": 52
       },
       "click_alarmclock": {
         "attempts": 100,
         "successes": 99
       },
+      "click_bell": {
+        "attempts": 100,
+        "successes": 100
+      },
       "dump_bin_bigbin": {
         "attempts": 100,
-        "successes": 96
+        "successes": 91
       },
       "grab_roller": {
         "attempts": 100,
         "successes": 100
       },
+      "handover_block": {
+        "attempts": 100,
+        "successes": 80
+      },
       "handover_mic": {
         "attempts": 100,
-        "successes": 95
+        "successes": 98
+      },
+      "hanging_mug": {
+        "attempts": 100,
+        "successes": 28
+      },
+      "lift_pot": {
+        "attempts": 100,
+        "successes": 98
       },
       "move_can_pot": {
         "attempts": 100,
-        "successes": 85
+        "successes": 79
       },
       "move_pillbottle_pad": {
         "attempts": 100,
-        "successes": 95
+        "successes": 92
       },
       "move_playingcard_away": {
         "attempts": 100,
         "successes": 99
       },
-      "place_cans_plasticbox": {
+      "move_stapler_pad": {
         "attempts": 100,
-        "successes": 99
+        "successes": 55
       },
-      "place_container_plate": {
+      "open_laptop": {
         "attempts": 100,
-        "successes": 97
+        "successes": 93
       },
-      "place_dual_shoes": {
+      "open_microwave": {
         "attempts": 100,
-        "successes": 88
+        "successes": 69
       },
-      "place_empty_cup": {
+      "pick_diverse_bottles": {
         "attempts": 100,
-        "successes": 99
+        "successes": 70
       },
-      "place_fan": {
+      "pick_dual_bottles": {
+        "attempts": 100,
+        "successes": 82
+      },
+      "place_a2b_left": {
+        "attempts": 100,
+        "successes": 68
+      },
+      "place_a2b_right": {
+        "attempts": 100,
+        "successes": 74
+      },
+      "place_bread_basket": {
         "attempts": 100,
         "successes": 85
       },
+      "place_bread_skillet": {
+        "attempts": 100,
+        "successes": 91
+      },
+      "place_burger_fries": {
+        "attempts": 100,
+        "successes": 97
+      },
+      "place_can_basket": {
+        "attempts": 100,
+        "successes": 73
+      },
+      "place_cans_plasticbox": {
+        "attempts": 100,
+        "successes": 100
+      },
+      "place_container_plate": {
+        "attempts": 100,
+        "successes": 98
+      },
+      "place_dual_shoes": {
+        "attempts": 100,
+        "successes": 91
+      },
+      "place_empty_cup": {
+        "attempts": 100,
+        "successes": 98
+      },
+      "place_fan": {
+        "attempts": 100,
+        "successes": 79
+      },
       "place_mouse_pad": {
         "attempts": 100,
-        "successes": 76
+        "successes": 57
       },
       "place_object_basket": {
         "attempts": 100,
-        "successes": 91
+        "successes": 88
       },
       "place_object_scale": {
         "attempts": 100,
@@ -121,161 +141,117 @@
       },
       "place_object_stand": {
         "attempts": 100,
-        "successes": 92
+        "successes": 93
       },
       "place_phone_stand": {
         "attempts": 100,
-        "successes": 93
-      },
-      "move_stapler_pad": {
-        "attempts": 100,
-        "successes": 52
-      },
-      "open_laptop": {
-        "attempts": 100,
-        "successes": 98
-      },
-      "pick_diverse_bottles": {
-        "attempts": 100,
-        "successes": 80
-      },
-      "pick_dual_bottles": {
-        "attempts": 100,
-        "successes": 90
-      },
-      "place_a2b_left": {
-        "attempts": 100,
-        "successes": 83
-      },
-      "place_a2b_right": {
-        "attempts": 100,
-        "successes": 90
-      },
-      "place_bread_basket": {
-        "attempts": 100,
         "successes": 91
-      },
-      "place_bread_skillet": {
-        "attempts": 100,
-        "successes": 95
-      },
-      "place_burger_fries": {
-        "attempts": 100,
-        "successes": 96
-      },
-      "place_can_basket": {
-        "attempts": 100,
-        "successes": 76
-      },
-      "press_stapler": {
-        "attempts": 100,
-        "successes": 90
-      },
-      "rotate_qrcode": {
-        "attempts": 100,
-        "successes": 86
-      },
-      "shake_bottle_horizontally": {
-        "attempts": 100,
-        "successes": 98
-      },
-      "shake_bottle": {
-        "attempts": 100,
-        "successes": 96
-      },
-      "stack_blocks_two": {
-        "attempts": 100,
-        "successes": 100
-      },
-      "stack_bowls_two": {
-        "attempts": 100,
-        "successes": 95
-      },
-      "stamp_seal": {
-        "attempts": 100,
-        "successes": 74
-      },
-      "turn_switch": {
-        "attempts": 100,
-        "successes": 71
-      },
-      "put_bottles_dustbin": {
-        "attempts": 100,
-        "successes": 88
-      }
-    },
-    "randomized": {
-      "lift_pot": {
-        "attempts": 100,
-        "successes": 5
-      },
-      "hanging_mug": {
-        "attempts": 100,
-        "successes": 18
-      },
-      "stack_bowls_three": {
-        "attempts": 100,
-        "successes": 53
-      },
-      "scan_object": {
-        "attempts": 100,
-        "successes": 60
-      },
-      "handover_block": {
-        "attempts": 100,
-        "successes": 17
-      },
-      "click_bell": {
-        "attempts": 100,
-        "successes": 81
-      },
-      "put_object_cabinet": {
-        "attempts": 100,
-        "successes": 26
-      },
-      "open_microwave": {
-        "attempts": 100,
-        "successes": 6
-      },
-      "stack_blocks_three": {
-        "attempts": 100,
-        "successes": 51
       },
       "place_shoe": {
         "attempts": 100,
-        "successes": 51
+        "successes": 95
       },
+      "press_stapler": {
+        "attempts": 100,
+        "successes": 92
+      },
+      "put_bottles_dustbin": {
+        "attempts": 100,
+        "successes": 72
+      },
+      "put_object_cabinet": {
+        "attempts": 100,
+        "successes": 48
+      },
+      "rotate_qrcode": {
+        "attempts": 100,
+        "successes": 83
+      },
+      "scan_object": {
+        "attempts": 100,
+        "successes": 82
+      },
+      "shake_bottle": {
+        "attempts": 100,
+        "successes": 100
+      },
+      "shake_bottle_horizontally": {
+        "attempts": 100,
+        "successes": 100
+      },
+      "stack_blocks_three": {
+        "attempts": 100,
+        "successes": 81
+      },
+      "stack_blocks_two": {
+        "attempts": 100,
+        "successes": 99
+      },
+      "stack_bowls_three": {
+        "attempts": 100,
+        "successes": 78
+      },
+      "stack_bowls_two": {
+        "attempts": 100,
+        "successes": 94
+      },
+      "stamp_seal": {
+        "attempts": 100,
+        "successes": 54
+      },
+      "turn_switch": {
+        "attempts": 100,
+        "successes": 55
+      }
+    },
+    "randomized": {
       "adjust_bottle": {
         "attempts": 100,
         "successes": 81
       },
       "beat_block_hammer": {
         "attempts": 100,
-        "successes": 51
+        "successes": 60
       },
       "blocks_ranking_rgb": {
         "attempts": 100,
-        "successes": 70
+        "successes": 82
       },
       "blocks_ranking_size": {
         "attempts": 100,
-        "successes": 37
+        "successes": 38
       },
       "click_alarmclock": {
         "attempts": 100,
-        "successes": 68
+        "successes": 70
+      },
+      "click_bell": {
+        "attempts": 100,
+        "successes": 74
       },
       "dump_bin_bigbin": {
         "attempts": 100,
-        "successes": 37
+        "successes": 55
       },
       "grab_roller": {
         "attempts": 100,
         "successes": 88
       },
+      "handover_block": {
+        "attempts": 100,
+        "successes": 19
+      },
       "handover_mic": {
         "attempts": 100,
-        "successes": 23
+        "successes": 31
+      },
+      "hanging_mug": {
+        "attempts": 100,
+        "successes": 25
+      },
+      "lift_pot": {
+        "attempts": 100,
+        "successes": 4
       },
       "move_can_pot": {
         "attempts": 100,
@@ -283,27 +259,71 @@
       },
       "move_pillbottle_pad": {
         "attempts": 100,
-        "successes": 37
+        "successes": 53
       },
       "move_playingcard_away": {
         "attempts": 100,
-        "successes": 77
+        "successes": 85
+      },
+      "move_stapler_pad": {
+        "attempts": 100,
+        "successes": 11
+      },
+      "open_laptop": {
+        "attempts": 100,
+        "successes": 29
+      },
+      "open_microwave": {
+        "attempts": 100,
+        "successes": 9
+      },
+      "pick_diverse_bottles": {
+        "attempts": 100,
+        "successes": 42
+      },
+      "pick_dual_bottles": {
+        "attempts": 100,
+        "successes": 67
+      },
+      "place_a2b_left": {
+        "attempts": 100,
+        "successes": 52
+      },
+      "place_a2b_right": {
+        "attempts": 100,
+        "successes": 50
+      },
+      "place_bread_basket": {
+        "attempts": 100,
+        "successes": 68
+      },
+      "place_bread_skillet": {
+        "attempts": 100,
+        "successes": 60
+      },
+      "place_burger_fries": {
+        "attempts": 100,
+        "successes": 89
+      },
+      "place_can_basket": {
+        "attempts": 100,
+        "successes": 57
       },
       "place_cans_plasticbox": {
         "attempts": 100,
-        "successes": 91
+        "successes": 93
       },
       "place_container_plate": {
         "attempts": 100,
-        "successes": 63
+        "successes": 61
       },
       "place_dual_shoes": {
         "attempts": 100,
-        "successes": 49
+        "successes": 56
       },
       "place_empty_cup": {
         "attempts": 100,
-        "successes": 48
+        "successes": 60
       },
       "place_fan": {
         "attempts": 100,
@@ -311,99 +331,79 @@
       },
       "place_mouse_pad": {
         "attempts": 100,
-        "successes": 21
+        "successes": 27
       },
       "place_object_basket": {
         "attempts": 100,
-        "successes": 51
+        "successes": 54
       },
       "place_object_scale": {
         "attempts": 100,
-        "successes": 48
+        "successes": 59
       },
       "place_object_stand": {
         "attempts": 100,
-        "successes": 83
+        "successes": 74
       },
       "place_phone_stand": {
         "attempts": 100,
-        "successes": 48
+        "successes": 55
       },
-      "move_stapler_pad": {
+      "place_shoe": {
         "attempts": 100,
-        "successes": 9
-      },
-      "open_laptop": {
-        "attempts": 100,
-        "successes": 18
-      },
-      "pick_diverse_bottles": {
-        "attempts": 100,
-        "successes": 33
-      },
-      "pick_dual_bottles": {
-        "attempts": 100,
-        "successes": 59
-      },
-      "place_a2b_left": {
-        "attempts": 100,
-        "successes": 43
-      },
-      "place_a2b_right": {
-        "attempts": 100,
-        "successes": 49
-      },
-      "place_bread_basket": {
-        "attempts": 100,
-        "successes": 76
-      },
-      "place_bread_skillet": {
-        "attempts": 100,
-        "successes": 64
-      },
-      "place_burger_fries": {
-        "attempts": 100,
-        "successes": 85
-      },
-      "place_can_basket": {
-        "attempts": 100,
-        "successes": 56
+        "successes": 63
       },
       "press_stapler": {
         "attempts": 100,
-        "successes": 53
-      },
-      "rotate_qrcode": {
-        "attempts": 100,
-        "successes": 13
-      },
-      "shake_bottle_horizontally": {
-        "attempts": 100,
-        "successes": 93
-      },
-      "shake_bottle": {
-        "attempts": 100,
-        "successes": 92
-      },
-      "stack_blocks_two": {
-        "attempts": 100,
-        "successes": 86
-      },
-      "stack_bowls_two": {
-        "attempts": 100,
-        "successes": 50
-      },
-      "stamp_seal": {
-        "attempts": 100,
-        "successes": 16
-      },
-      "turn_switch": {
-        "attempts": 100,
-        "successes": 14
+        "successes": 60
       },
       "put_bottles_dustbin": {
         "attempts": 100,
-        "successes": 15
+        "successes": 19
+      },
+      "put_object_cabinet": {
+        "attempts": 100,
+        "successes": 25
+      },
+      "rotate_qrcode": {
+        "attempts": 100,
+        "successes": 16
+      },
+      "scan_object": {
+        "attempts": 100,
+        "successes": 56
+      },
+      "shake_bottle": {
+        "attempts": 100,
+        "successes": 94
+      },
+      "shake_bottle_horizontally": {
+        "attempts": 100,
+        "successes": 94
+      },
+      "stack_blocks_three": {
+        "attempts": 100,
+        "successes": 43
+      },
+      "stack_blocks_two": {
+        "attempts": 100,
+        "successes": 89
+      },
+      "stack_bowls_three": {
+        "attempts": 100,
+        "successes": 52
+      },
+      "stack_bowls_two": {
+        "attempts": 100,
+        "successes": 65
+      },
+      "stamp_seal": {
+        "attempts": 100,
+        "successes": 24
+      },
+      "turn_switch": {
+        "attempts": 100,
+        "successes": 18
       }
     }
   }

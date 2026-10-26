@@ -207,7 +207,7 @@ if __name__ == "__main__":
     parser.add_argument("--gpu", default="0")
     parser.add_argument("--port", type=int, default=29101)
     parser.add_argument("--server-timeout", type=float, default=1200)
-    parser.add_argument("--checkpoint", default="paired_control_16000")
+    parser.add_argument("--checkpoint", default="depth_d_16250")
     parser.add_argument("--target", type=int, default=100)
     parser.add_argument("--max-seed", type=int, default=2000)
     parser.add_argument("--tasks", nargs="+")

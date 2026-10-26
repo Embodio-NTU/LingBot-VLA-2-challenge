@@ -1,58 +1,58 @@
 {
-  "source": "checkpoint/global_step_16000",
-  "step": 16000,
+  "source": "checkpoint/D/global_step_16250",
+  "step": 16250,
   "parts": {
     "model": {
       "shards": 128,
       "bytes": 25524884588,
-      "metadata_sha256": "201c5cefc5fa22811744a9ed073b9ab4d8beb7241f263a678c757704bbafac6f"
+      "metadata_sha256": "aa5094696c7929abfdb5ebcc3a2e612adaea5b1318e7aaf80d3fd196838baf8a"
     },
     "optimizer": {
       "shards": 128,
       "bytes": 27111318263,
-      "metadata_sha256": "f826c13e17f024f8f94ad96d4d6d0c723eaa3d639dd9e3b68066a54fb96af4e9"
+      "metadata_sha256": "945a4114f3e8379ac95d804078519e00d948dd58cb4e7773a13d0066b0ffc116"
     }
   },
   "extra_state": [
     {
       "file": "extra_state_rank_0.pt",
-      "sha256": "6f1e925a17a025d65d1074854d5698bc68588721f4eff89b2ba6dc55234f869d",
-      "step": 16000
+      "sha256": "997782bfe7769608ee64304a01d2da2e8f602275d9032ed2c4c7a314553058e6",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_1.pt",
-      "sha256": "31e862d50db96648582ac3ad97cab22116bdc17c7270910a1433c6c3d4db5c5b",
-      "step": 16000
+      "sha256": "6b3b07b2603c7377b598cab2f5f164d6e158577753756fc4b85faa2c644e0aa8",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_2.pt",
-      "sha256": "3ed259659eb3f5932e9e0c76004becc1c1913a925411273a2645ce735727567c",
-      "step": 16000
+      "sha256": "d161074c74368f468ceb750964efdf9d71cb9ef06d90b242d7f0d193f5490189",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_3.pt",
-      "sha256": "c118567b88265662bedff8b0eeba25e50fb4cd4612185e226ba669b501e97858",
-      "step": 16000
+      "sha256": "1b47be61350431ef1d6c8ee8a7df470f3b3c9e3bf5728bd211726a26cafcf7ec",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_4.pt",
-      "sha256": "968ec5bb5e8165507402ba984e284a97bfbb87cc24e754b9520b8c7e6c65f5b7",
-      "step": 16000
+      "sha256": "e34478d4f81c77620516dee14b13d79c3df5a2e913db457776071374ce7b3f71",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_5.pt",
-      "sha256": "dc114f40069ff6e3a37a864ccc3a6bd1a3855ad379058d8194c4aa87dc320b1c",
-      "step": 16000
+      "sha256": "c2afd5f15d0313c9921d6e1e3e6ed3ec26d9493d5201aaf2b4d17e73c21f8716",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_6.pt",
-      "sha256": "6e2e5ecd30a67ec247139fd4ae287f0ffd65122377dde6e243ccbb31d4bb62fe",
-      "step": 16000
+      "sha256": "f8f42767862de8385e2ae1f5159963450f76acafc292fbc1b9d3388c1b869498",
+      "step": 16250
     },
     {
       "file": "extra_state_rank_7.pt",
-      "sha256": "65f466d59fe4c5a1ba5420c92b000b12ca5191c6223d43e4f28ef24f7c1faf21",
-      "step": 16000
+      "sha256": "18f84028110fc9b3e0b083a97e3ff760f083a5c6a49c12aac17a5f348e0272f2",
+      "step": 16250
     }
   ],
   "excluded_training_only_input_embeddings": {
@@ -76,40 +76,40 @@
   "shards": [
     {
       "file": "model-00001-of-00007.safetensors",
-      "sha256": "1896e1173c2a1da3b40dcec7c93148c88df8f155ea9ad83457e25a9f8a201f24",
+      "sha256": "686608bb4c1eac8bb2798c6d551a7ed8e81fe7f93f133beb404d427f374398b2",
       "bytes": 3985138092
     },
     {
       "file": "model-00002-of-00007.safetensors",
-      "sha256": "6e0b2d646a98b9dca999e0350622a218f4c22be53a4d4e4b1a31d2c1b0a9dee8",
+      "sha256": "c92fd7e117b7e33ee14c9971f23224655b504415f8cb9693f423ef5a55f697f8",
       "bytes": 3767206584
     },
     {
       "file": "model-00003-of-00007.safetensors",
-      "sha256": "f2efafad7ac9c263f4ee8527c62544568c6034a3d468f8359934c52d116ce5bb",
+      "sha256": "ec097cd3e10f03186cbc42597babe1c5a4ba5a14b21fc3f6998741db04bbbb97",
       "bytes": 3978185456
     },
     {
       "file": "model-00004-of-00007.safetensors",
-      "sha256": "7c83b64d20b2ca728b33ed9c2dd421bf464070d24cdd223fcb66d5a117753229",
+      "sha256": "8389d5bec62744762354a034b3249d5ac6bceb35814ae7d979ba4ddb7f89fd6a",
       "bytes": 3984810872
     },
     {
       "file": "model-00005-of-00007.safetensors",
-      "sha256": "868aabb1c2a4eca67c7a3b994887ef4dce150031a1497beaa1171602c7c3741e",
+      "sha256": "be20863fc02b7647e20790cc2841d40348322f829b9856b9970bde3b91d154cb",
       "bytes": 3995306512
     },
     {
       "file": "model-00006-of-00007.safetensors",
-      "sha256": "e63297e2d0ac02a681583fcdb235a1a573d6f3ccb47f882b70b2e706dabad0ab",
+      "sha256": "d52f81cacea9e8abf80276d10fc45e71025afc6e7e4efc277a2b4ebc6923bb11",
       "bytes": 3927138456
     },
     {
       "file": "model-00007-of-00007.safetensors",
-      "sha256": "a7ee8c0cb15942bcf3886af99523862c04e97c4cb4a83f35547dc10476ee8662",
+      "sha256": "592f1946f375ac3d4250f8c6110832a3a14dc9787d58850a65237ca0dd91d55f",
       "bytes": 1866103664
     }
   ],
   "export_tensor_exact_match": true,
-  "seconds": 119.71190571784973
+  "seconds": 148.0025053024292
 }

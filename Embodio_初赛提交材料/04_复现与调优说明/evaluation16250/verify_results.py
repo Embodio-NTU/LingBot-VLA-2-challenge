@@ -30,7 +30,7 @@ def main():
         key = r['task'], r['setting'], int(r['seed'])
         assert key not in seen, key
         seen.add(key)
-        assert r['checkpoint'] == 'paired_control_16000' and r['status'] == 'valid'
+        assert r['checkpoint'] == 'depth_d_16250' and r['status'] == 'valid'
         assert int(r['success']) in (0, 1)
         assert len(r['source_record_sha256']) == 64
         m = provenance['metadata'][r['metadata_id']]
@@ -38,6 +38,14 @@ def main():
         assert (m['H'], m['flow_steps'], m['precision'], m['vision_attention']) == (50, 10, 'bf16', 'flash_attention_2')
         assert m['default_condition'] == 'combined' and m['history_kind'] is None
         by[key[:2]].append(r)
+    ledger_jobs = {j['job_id']: j for j in provenance['ledger_jobs']}
+    assert len(ledger_jobs) == 100
+    for r in episodes:
+        job = ledger_jobs[r['source_job']]
+        assert (r['task'], r['setting']) == (job['task'], job['setting'])
+        assert int(r['success']) == job['accepted_outcomes'][r['seed']]
+        record = dict(job_id=r['source_job'], task=r['task'], setting=r['setting'], seed=int(r['seed']), success=int(r['success']))
+        assert hashlib.sha256(json.dumps(record, sort_keys=True, ensure_ascii=False).encode()).hexdigest() == r['source_record_sha256']
     expected_tasks = {line.split()[1] for line in (BUNDLE / '02_代码材料/src/Training/data/train_clean.txt').read_text().splitlines()}
     assert len(expected_tasks) == 50
     assert set(by) == {(t, s) for t in expected_tasks for s in result['results']}
@@ -62,14 +70,14 @@ def main():
         assert int(r['episodes']) == cell['attempts'] and int(r['successes']) == cell['successes']
     for proofs in provenance['export_proofs'].values():
         p = proofs['VERIFIED.json']
-        assert p['step'] == 16000 and p['export_tensor_exact_match'] and p['tensors'] == 1708
+        assert p['step'] == 16250 and p['export_tensor_exact_match'] and p['tensors'] == 1708
         assert [s['sha256'] for s in p['shards']] == provenance['weight_shards']
-    errors = json.loads((HERE / 'attempt_audit.json').read_text())['errors']
-    assert dict(collections.Counter(e['status'] for e in errors)) == summary['audit']['error_files']
-    for e in errors:
-        assert e['has_valid_result_for_same_seed'] == ((e['task'], e['setting'], e['seed']) in seen)
+    attempts = json.loads((HERE / 'attempt_audit.json').read_text())['attempts']
+    assert dict(collections.Counter(a['status'] for a in attempts)) == summary['audit']['attempt_status_counts']
+    submitted = json.loads((BUNDLE / '03_模型权重/checkpoint/VERIFIED.json').read_text())
+    assert submitted == provenance['export_proofs']['worker-01']['VERIFIED.json']
     assert hashlib.sha256((HERE / 'official_results_template.json').read_bytes()).hexdigest() == provenance['official_template']['json_sha256']
-    print('PASS: official template, team_id=1385359, 100 cells x 100 unique seeds; 6825/10000; checksums and export receipts agree.')
+    print('PASS: official template, team_id=1385359, 100 cells x 100 unique seeds; 6788/10000; checksums and export receipts agree.')
 
 if __name__ == '__main__':
     main()

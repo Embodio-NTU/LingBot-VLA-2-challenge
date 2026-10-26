@@ -8,13 +8,13 @@ from pathlib import Path
 def verify_checkpoint(directory):
     root = Path(directory).resolve()
     if not (root / "VERIFIED.json").is_file():
-        raise FileNotFoundError("Missing VERIFIED.json: place the actual step-16000 inference export "
+        raise FileNotFoundError("Missing VERIFIED.json: place the actual step-16250 inference export "
                                 "in the checkpoint directory or set EVAL_CHECKPOINT_DIR. "
                                 "The submission working copy intentionally contains no weights.")
     proof = json.loads((root / "VERIFIED.json").read_text())
-    if (proof.get("step") != 16000 or proof.get("tensors") != 1708
+    if (proof.get("step") != 16250 or proof.get("tensors") != 1708
             or proof.get("export_tensor_exact_match") is not True):
-        raise ValueError("Expected an exact, verified 1708-tensor step-16000 export")
+        raise ValueError("Expected an exact, verified 1708-tensor step-16250 export")
     if "history" in proof or (root / "history.pt").exists():
         raise ValueError("The submitted control model must not include history weights")
     index = json.loads((root / "model.safetensors.index.json").read_text())["weight_map"]

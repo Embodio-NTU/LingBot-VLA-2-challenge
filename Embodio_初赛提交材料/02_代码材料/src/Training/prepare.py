@@ -11,9 +11,9 @@ import subprocess
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
-PAIRED_PROFILES = ('control_10500', 'visual_control_16000')
+PAIRED_PROFILES = ('control_10500', 'visual_control_16000', 'depth_d_16250')
 # First step of each paired continuation; later restarts must resume the data cursor.
-PAIRED_START = {'control_10500': 10500, 'visual_control_16000': 13500}
+PAIRED_START = {'control_10500': 10500, 'visual_control_16000': 13500, 'depth_d_16250': 16000}
 HISTORY_PROFILES = PAIRED_PROFILES
 MEMORY_PROFILES = PAIRED_PROFILES
 V2_PROFILES = ()
@@ -151,6 +151,8 @@ def prepare(a):
         raise ValueError('Stop step must exceed resume step')
     from input_perturbation.config import validate_training_config
     validate_training_config(cfg)
+    from depth_priority.config import validate as validate_depth_priority
+    validate_depth_priority(cfg['train'])
     run.mkdir(parents=True, exist_ok=False)
     if task_weights:
         shutil.copy2(weights, run/'task_weights.json')
@@ -168,6 +170,9 @@ def prepare(a):
         from input_perturbation.install import install as install_input_perturbation, install_dataset_gates
         install_input_perturbation(source)
         install_dataset_gates(source)
+        if cfg['train'].get('depth_priority'):
+            from depth_priority.install import install as install_depth_priority
+            install_depth_priority(source)
     elif cfg['train'].get('input_perturbation'):
         raise ValueError('Input perturbation requires a hard or paired profile')
     # Keep the baseline implementation bitwise separate from the V6 profile;

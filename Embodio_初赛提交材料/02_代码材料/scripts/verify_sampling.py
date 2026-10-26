@@ -122,11 +122,30 @@ def verify_paired(stage, previous=None):
     return dict(tasks=len(tasks), tier_counts=manifest['tier_counts'], total_weight=total), tasks
 
 
+def verify_depth_d():
+    manifest = load('configs/task_weights_16250.json')
+    tasks = manifest['tasks']
+    require([t['task'] for t in tasks] == task_list('src/Training/data/train_clean.txt'),
+            'D stage clean task order')
+    require(manifest['policy'] == 'task_tier_then_conditional_frame', 'D stage policy')
+    require(Counter(t['tier'] for t in tasks) == manifest['tier_counts'], 'D stage tiers')
+    total = sum(t['weight'] for t in tasks)
+    close(total, manifest['total_weight'], 'D stage total weight')
+    close(total, 66.39125, 'D stage weight budget')
+    for task in tasks:
+        require(task['weight'] > 0, 'D stage positive task weight')
+        close(task['probability'], task['weight'] / total, task['task'] + ' probability')
+        close(task['uniform_task_probability'], 1 / 50, 'Uniform task probability')
+        close(task['relative_to_uniform_tasks'], task['probability'] * 50, 'Relative task probability')
+    return dict(tasks=len(tasks), total_weight=total)
+
+
 def main():
     hard = verify_hard()
     paired, tasks = verify_paired(10500)
     final, _ = verify_paired(16000, [(t['task'], t['tier']) for t in tasks])
-    print(json.dumps(dict(hard=hard, control=paired, visual_control=final, verified=True), indent=2))
+    depth_d = verify_depth_d()
+    print(json.dumps(dict(hard=hard, control=paired, visual_control=final, depth_d=depth_d, verified=True), indent=2))
 
 
 if __name__ == '__main__':
