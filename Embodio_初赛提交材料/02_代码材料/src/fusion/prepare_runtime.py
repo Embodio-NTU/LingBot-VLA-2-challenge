@@ -5,9 +5,14 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import importlib.util
 
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parent.parent
+
+spec = importlib.util.spec_from_file_location('fusion_training_identity', HERE/'training_identity.py')
+identity = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(identity)
 
 
 def digest(path):
@@ -32,6 +37,7 @@ def prepare(output, weights, prefix, decoder=None, clean=None, verify=False):
         if verify and digest(p) != spec['sha256']:
             raise ValueError('Frozen asset SHA256 mismatch: ' + rel)
     manifest = json.loads((prefix/'manifest.json').read_text())
+    identity.check_prefix(manifest)
     if manifest.get('format') != 'lingbot10500_prefix_bf16_v1' or len(manifest['retained']) != 726:
         raise ValueError('Expected the full 726-tensor LingBot step-10500 prefix export')
     for record in manifest['retained']:

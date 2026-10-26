@@ -1,5 +1,6 @@
 # Embodio 初赛代码材料
 
+融合训练完整说明：[10500基础资产 → V2 → ORIGINAL V3 checkpoint500](../04_复现与调优说明/fusion500_training.md)。主方法仅包含 `v2`、`v3`；V2必须显式选择历史投影或随机初始化，来源记录独立保留。
 ## Embodio 微调实现与融合方案声明
 
 本方案是 Embodio 的微调实现 **PrismLingBot**。V2 融合阶段将团队正式微调的 LingBot-VLA step-10500 视觉语言 prefix 与 `PrismWAM*` 集成，仅训练 adapter（投影及40层 gate offsets），共405步；此后统一称为 PrismLingBot。该策略集成显式未来深度预测与动作生成，深度及动作基础模块继承自 PrismWAM-Star。

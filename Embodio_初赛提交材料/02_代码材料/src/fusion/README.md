@@ -2,18 +2,20 @@
 
 PrismLingBot 是提交包的**默认方案**，实现标识保持 `prism_fusion`。PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star` 的 `robotwin`，固定revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`；团队以此与LingBot10500进行V2融合训练，之后的集成策略统一称为PrismLingBot。独立 LingBot D16250 作为fallback供赛方选择，入口为 `bash eval.sh --variant lingbot_d16250`。融合是否符合指定基座的参赛边界，由赛方判定；如不接受，请采用 D16250 及其配套结果。两套结果、权重和入口不混用。本文中的 V2/V3 是融合端口版本，不是历史图像增强实验的同名版本。
 
+V2/V3主方法、训练环境、独立的历史初始化来源及复现限制见 [fusion500训练披露](../../../04_复现与调优说明/fusion500_training.md)。
+
 ## 结构和训练记录
 
 V2为adapter融合阶段：以团队正式微调 LingBot step-10500 的视觉语言 prefix 为输入，经投影接入 PrismWAM-Star 的深度 image port。405步中仅训练adapter的投影和40层gate offsets，prefix及Star基础模块冻结。形成的PrismLingBot统一包含视觉语言prefix、RGB、深度和动作模块；其RGB、深度及动作基础模块继承自Star，动作由集成策略的动作模块输出。
 
 | 阶段 | 初始化 | 训练步数 | 可训练部分 |
 | --- | --- | --- | --- |
-| V2 adapter融合 `convex_replace_v2` | LingBot10500 + 冻结 Star；投影沿用历史 V1 的 regraft 初始化 | 405 updates | 仅adapter：prefix投影、40层gate offsets |
+| V2 adapter融合 `convex_replace_v2` | LingBot10500 + 冻结 Star；本次投影初值来自早期实验，随后继续训练 | 405 updates | 仅adapter：prefix投影、40层gate offsets |
 | V3 PrismLingBot策略微调 `segment_residual_v3` | PrismLingBot V2 `checkpoint_00000405`，新建 optimizer/sampler/scheduler | 500 updates | 保留V2参数，新增rank-8分段residual，并训练视觉语言prefix；基础RGB/深度/动作模块冻结 |
 
 **V2/V3 累计 905 updates**。此数不含 LingBot 的10500步或此前初始化实验。V3 是参数继承后新建训练 run，不是恢复 V2 的优化器/采样器。V2→V3 保留投影及全部40个gate offsets，新增 residual 初始函数为 identity。V3 保存 721 个 prefix 张量及46个adapter张量。
 
-两阶段各自的 cosine horizon 均为 **600**，warmup50，停止点分别405、500，不能把 horizon 改成停止点。AdamW：adapter lr1e-4→1e-5、betas(0.9,0.95)、weight decay0.01、clip norm1；V3 prefix lr为adapter的0.1倍，prefix weight decay0。global batch1024；历史V2 microbatch4、8卡时累积32，V3 microbatch1、8卡时累积128。弹性入口以1024样本划分每次更新，实际卡数变化时保持有效batch。seed分别20261024、20261026。配置见 `../../configs/prism_fusion/`。
+两阶段各自的 cosine horizon 均为 **600**，warmup50，停止点分别405、500，不能把 horizon 改成停止点。AdamW：adapter lr1e-4→1e-5、betas(0.9,0.95)、weight decay0.01、clip norm1；V3 prefix lr为adapter的0.1倍，prefix weight decay0。global batch1024；历史V2 microbatch4、8卡时累积32，V3前25步microbatch1、8卡时每卡128批，完整恢复后26–500步microbatch6、每卡21×6+2样本。弹性入口以1024样本划分每次更新，实际卡数变化时保持有效batch。seed分别20261024、20261026。配置见 `../../configs/prism_fusion/`。
 
 ## 训练目标与内部策略参考分支
 
@@ -102,27 +104,36 @@ mkdir -p /absolute/work/gpu-locks
 
 ## V2融合405步 → PrismLingBot V3微调500步入口
 
+完整训练步骤见[训练披露第6节](../../../04_复现与调优说明/fusion500_training.md#6-v2v3训练步骤与显式初始化选择)。
+新建V2必须二选一；以下是互斥示例，不应在同一输出目录依次执行：
+
 ```bash
-export FUSION_MANIFEST=/absolute/data/calibrated-depth/s1_manifest.json
-export FUSION_CALIBRATION=/absolute/data/calibrated-depth/completion.json
-export FUSION_LOCK_ROOT=/absolute/work/gpu-locks
-export FUSION_MAX_SECONDS=86400
-# 历史V2复现需该初始化资产；不可用随机投影冒充原始初始化。
-export FUSION_V2_INIT=/absolute/initialization/v1-to-v2.pt
-export FUSION_OUT=/absolute/runs/fusion-v2
-bash train.sh v2
-export FUSION_V2_RUN="$FUSION_OUT"
-export FUSION_OUT=/absolute/runs/fusion-v3
-bash train.sh v3
+# 已设置FUSION_ENV/RUNTIME/MANIFEST/CALIBRATION/OUT/LOCK_ROOT/MAX_SECONDS。
+# A：使用原提交的历史投影初值（默认严格历史身份校验）。
+export FUSION_V2_INIT=/absolute/initialization/historical-projection.pt
+bash train.sh v2 --init historical-projection
+
+# B：随机初始化投影，不改变10500/Star基础资产；不声称与A等效。
+# unset FUSION_V2_INIT FUSION_LINEAGE_MODE FUSION_INIT_SOURCE_RUN FUSION_V2_RUN
+# bash train.sh v2 --init random
 ```
 
-V2沿用历史V1投影warm-start；已有源V1 run时，可用 `s1_regraft.py --run <V1-run> --checkpoint checkpoint_00000190 --target convex_replace_v2 --out <new-init.pt>` 生成。V1 run或对应warm-start属于另行准备的初始化权重，当前Git包不包含；仅复现V3时可直接提供真实V2 step405完整run。`s1_regraft.py`读取源run的base、manifest及训练状态，不能拿单纯推理权重代替完整训练run。
+本次提交投影weight/bias来自早期实验checkpoint500，在V2、V3均继续训练；早期LoRA/theta未继承。
+团队报告早期实现存在bug、整体方案未达到预期；这不是随机等价或零收益的实验结论。
+主方法不要求重训该早期实验，必要历史资产身份见[来源附录](../../../04_复现与调优说明/historical_initialization.md)。
+直接加载提交checkpoint500推理无需早期训练；历史初始化的收益和必要性尚无受控消融证明。
 
-V3入口固定读取 `checkpoint_00000405` 并生成新的regraft文件，再训练至500。每阶段中断重启用相同 `FUSION_OUT` 加 `--resume`；此时恢复本阶段状态，不重新regraft。监督器只管理本次run拥有的进程，按原实现保存校验checkpoint并保留最近两个有效提交点；需要保存V2来源时，应在启动其他续训前另外备份step405。
+V3固定从FUSION_V2_RUN的checkpoint_00000405继承投影和gate，新增residual并训练prefix。
+新训练的V2有新run ID，连接到V3时unset FUSION_V2_INIT，显式设置FUSION_LINEAGE_MODE=method和
+FUSION_INIT_SOURCE_RUN；原始V2资产保留默认historical校验。不能把新run冒充原始评测权重。
+
+恢复同一阶段时使用相同输出加--resume，先unset初始化路径、source run和lineage覆盖项并省略--init。
+FUSION_EXECUTION_PLAN仅限V3 --resume；仍需原源码／父checkpoint／验收收据绑定，不能只复制JSON。
+默认不重演原始资源变卡或microbatch切换。源码支持随机投影不等于该训练变体已完成GPU验证。
 
 ## 评测入口与待补权重
 
-本轮评测使用的格式是训练张量单文件safetensors及同目录 `SINGLE_COMPLETE.json`，仍需上述冻结资产和prefix基础张量。loader核对外层SHA256、内嵌tensor清单、721个prefix及46个adapter张量和关键源码，随后严格加载。**后续整合权重文件的格式及 `VERIFIED.json` 尚待提供**，本包不虚构它们，也不声明现有loader已适配未来不同格式。
+本轮评测使用的格式是训练张量单文件safetensors及同目录 `SINGLE_COMPLETE.json`，仍需上述冻结资产和prefix基础张量。loader核对外层SHA256、内嵌tensor清单、721个prefix及46个adapter张量和关键源码，随后严格加载。本包已提供 `export_checkpoint.py` 与从工具分支精简移植的compact转换工具，写入并复核 `SINGLE_COMPLETE.json`；完整命令、外部冻结bundle前提及历史lineage限制见训练披露第7节。真实权重文件仍须另行提供，CPU合成测试不代表真实大权重已导出。
 
 ```bash
 export FUSION_CHECKPOINT=/absolute/exports/fusion-v3-step500/model.safetensors

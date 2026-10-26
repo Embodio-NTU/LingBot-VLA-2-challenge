@@ -1,12 +1,13 @@
 # Embodio PrismLingBot 复现与调优说明
 
+融合500完整训练方法、环境、来源与复现边界见 [fusion500_training.md](fusion500_training.md)；该文说明基于团队10500的V2融合、V3联合训练，并单独披露历史投影来源。
 团队：Embodio，team_id `1385359`。模型名称 **PrismLingBot**，方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。默认采用本方案；V2融合阶段使用的PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）。独立D16250是fallback，入口为 `bash eval.sh --variant lingbot_d16250`；融合的参赛适用性由赛方判断。
 
 ## 实现与配置
 
 **V2是405步adapter融合阶段**：LingBot正式微调step10500的视觉语言prefix，经投影接入公开PrismWAM-Star的深度image port。V2使用convex replacement，仅训练adapter投影及40层gate offsets，prefix和基础模块冻结。融合后的集成策略统一称为 **PrismLingBot**，包括视觉语言prefix、RGB、深度及动作模块，后三者的基础权重继承自Star。V3增加rank-8分段residual并微调视觉语言prefix；基础模块保持冻结，可训练部分包括721个prefix张量和46个adapter张量。推理不按任务切换模型。
 
-训练链路以实际checkpoint来源为准：**V2融合405步，PrismLingBot V3从该checkpoint参数初始化，再训练500步，V2/V3累计905步**。V3重新建立优化器、采样器和调度，不继承V2 optimizer state。各阶段cosine horizon均保留600、warmup50、global batch1024；V2/V3 seed分别20261024/20261026。原有V1投影warm-start是V2初始化依赖，不计入这905步，也不等于从随机投影开始训练。
+训练链路以实际checkpoint来源为准：**V2融合405步，PrismLingBot V3从该checkpoint参数初始化，再训练500步，V2/V3累计905步**。V3重新建立优化器、采样器和调度，不继承V2 optimizer state。各阶段cosine horizon均保留600、warmup50、global batch1024；V2/V3 seed分别20261024/20261026。本次权重使用早期实验checkpoint500的投影初值，并在V2/V3继续优化；LoRA/theta未继承。团队报告早期实现存在bug、整体方案未达预期；初始化相对随机值的收益和必要性未经受控消融验证，不作为必需算法阶段。
 
 ### PrismLingBot内部策略自蒸馏
 
@@ -28,7 +29,7 @@ V3在clean动作flow主监督之外，使用 **PrismLingBot内部冻结策略参
 
 1. 按 `src/fusion/README.md` 创建独立融合环境，准备公开冻结权重、LingBot10500 prefix和clean数据；固定版本及哈希在 `assets/prism_fusion.manifest.json`、`assets/prism_fusion/`。
 2. `prepare_runtime.py`在包外新目录组装本包源码和外部资产。`launch_depth.py`使用MoGe2→LingBot-Depth生成原始估计深度；`finalize_data.py`完成校准、manifest与校验收据。
-3. `bash train.sh v2`执行405步adapter融合，形成PrismLingBot；V2初始投影资产须单独提供，或由历史V1完整run通过随包regraft脚本生成。
+3. 显式选择 `bash train.sh v2 --init historical-projection`（需已校验投影资产）或 `--init random`（不接受初始化路径），执行405步融合。两种初始化的性能差异未验证；后者不代表原提交权重轨迹。
 4. `bash train.sh v3`固定从PrismLingBot V2 `checkpoint_00000405`初始化，在clean动作监督及上述内部策略自蒸馏正则下训练500步。阶段内部的中断恢复使用`--resume`。
 5. `bash eval.sh`启动单卡模型服务，依次运行50任务×两setting；参数、环境变量、路径和异常处理见代码README。融合默认target10，设置100并运行新输出目录才对应官方预算。
 

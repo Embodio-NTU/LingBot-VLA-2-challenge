@@ -99,7 +99,8 @@ class EntryTests(unittest.TestCase):
             prefix=root/'prefix';prefix.mkdir();(prefix/'tensor').write_bytes(b'tensor')
             (prefix/'manifest.json').write_text(json.dumps(dict(format='lingbot10500_prefix_bf16_v1',
                 retained=[dict(file='tensor') for _ in range(726)])))
-            with patch.object(prepare,'HERE',src),patch.object(prepare,'CODE',code):
+            with patch.object(prepare,'HERE',src),patch.object(prepare,'CODE',code), \
+                    patch.object(prepare.identity, 'check_prefix'):
                 receipt=prepare.prepare(root/'runtime',weights,prefix,verify=True)
                 self.assertTrue(receipt['frozen_assets_sha256_checked'])
                 self.assertEqual((root/'runtime/weights/frozen').read_bytes(),b'weight')

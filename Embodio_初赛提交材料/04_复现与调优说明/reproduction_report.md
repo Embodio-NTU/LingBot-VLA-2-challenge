@@ -1,5 +1,6 @@
 # Embodio 双方案复现与调优说明
 
+融合500完整训练方法、环境、来源与复现边界见 [fusion500_training.md](fusion500_training.md)；该文说明基于团队10500的V2融合、V3联合训练，并单独披露历史投影来源。
 本包并列保留独立 LingBot D16250 与 PrismLingBot，供赛方选择。**默认入口与顶层results.json采用PrismLingBot**，其V2融合阶段集成团队LingBot10500与Hugging Face `THUSI-Lab/PrismWAM-Star`基础权重，仅训练adapter；此后统一称为PrismLingBot。V3以clean动作监督和内部冻结策略参考分支的自蒸馏正则继续训练，参考分支定义及规则适用边界见 [融合复现报告](prism_fusion_report.md)。本页“独立D16250 fallback”之后的详细章节专门说明备用方案；默认实现的结构、训练和入口见 [融合代码说明](../02_代码材料/src/fusion/README.md)。若融合方案未被赛方接受，则仅评审独立D16250及其配套材料。
 
 | 方案 | 训练终点 | clean | randomized | 总体 |

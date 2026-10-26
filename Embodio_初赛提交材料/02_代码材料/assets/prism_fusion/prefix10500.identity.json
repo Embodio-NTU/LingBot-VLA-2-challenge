@@ -1,0 +1,13 @@
+{
+  "source_manifest_sha256": "16eed99038b4f75bb65f66f7126a9424d53c4721bc07871c6f1f18f001c1bc20",
+  "tensor_identity_fields": [
+    "key",
+    "shape",
+    "source_dtype",
+    "source_sha256",
+    "runtime_dtype",
+    "runtime_sha256"
+  ],
+  "retained_count": 726,
+  "tensor_identity_sha256": "67663c4d8f0a40e49222dc5c19883f256ac142044d2c6f97ffbbd5b7c53e5398"
+}

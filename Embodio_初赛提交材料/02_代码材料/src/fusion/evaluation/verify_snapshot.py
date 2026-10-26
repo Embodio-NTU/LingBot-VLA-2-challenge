@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 
 def digest(path):
@@ -21,6 +22,12 @@ def verify_snapshot(root, source=None, committed=None):
     import torch
     from safetensors import safe_open
     root = Path(root)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from export_checkpoint import verify_export
+    # Validate the tool branch's full embedded provenance and exact source bytes
+    # before allocating tensors. The optional caller identity cannot be ignored.
+    expected = committed or {}
+    verify_export(root, expected.get('run_id'), expected.get('step'))
     completion = json.loads((root.parent / 'SINGLE_COMPLETE.json').read_text())
     require(root.name == completion['model'] and root.stat().st_size == completion['bytes'], 'Wrong single export')
     require(digest(root) == completion['sha256'], 'Single checkpoint SHA256 mismatch')
