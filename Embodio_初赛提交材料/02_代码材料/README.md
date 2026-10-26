@@ -1,8 +1,14 @@
 # Embodio 初赛代码材料
 
-本目录保存 Embodio 正式提交模型（D 组 16250 步）的可复现训练入口、配置和评测适配器。模型权重、RoboTwin 原始/处理后数据、历史 sidecar、仿真安装和运行输出均不随 Git 提交；通过本地 `paths.env` 或评测节点配置文件接入。模型权重目录已提供校验记录，待按提交通道放入实际 `depth_d_16250` 导出。
+## Embodio 微调实现与融合方案声明
 
-## 正式训练链路
+本方案是 Embodio 的微调实现。我们尝试将团队微调的 LingBot-VLA 模型（正式微调基线的 step-10500 版本）与 `PrismWAM*` 融合，由 `PrismWAM*` 为 LingBot-VLA 补充显式的未来深度预测。
+
+考虑到 PrismWAM 本身是一个很强的基线，我们计划同时提交融合方案 checkpoint 和独立的 D 组 step-16250 checkpoint（`depth_d_16250`）。若赛方认为融合方案不符合比赛从 LingBot-VLA 出发进行微调的初衷或相关规则，请将本次提交视为仅提交独立的 step-16250 checkpoint，并以该版本配套的结果和复现材料进行评审；融合方案不参与成绩认定。最终是否接受融合方案，以赛方判定为准。
+
+本目录当前的训练配置、可复现入口和评测材料对应独立的 D 组 step-16250 版本。模型权重、RoboTwin 原始/处理后数据、历史 sidecar、仿真安装和运行输出均不随 Git 提交；通过本地 `paths.env` 或评测节点配置文件接入。模型权重目录已提供校验记录，待按提交通道放入实际 `depth_d_16250` 导出。
+
+## D 组 step-16250 训练链路
 
 只使用 RoboTwin 2.0 Aloha-AgileX 的 50 个任务、每任务 50 个 clean episodes（共 2500 episodes）。训练阶段依次为：
 
