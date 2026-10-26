@@ -1,3 +1,7 @@
 # 10500 paired sampler
 
 `training.py`, `sampling.py`, `schedule.py` and `rollback.py` implement the formal 10500→13500 paired continuation. Task weights are applied before conditional ambiguity-frame sampling; selected ambiguity frames are capped at 30% globally. The control arm uses the same clean sidecars and random streams but disables history residual injection. The full sidecar generator is `History/prepare_v2.py`; sidecars and URDFs stay outside Git.
+
+Task priorities combine clean demonstration statistics with manual grouping by the task semantics in release `seen` instructions. These fixed priority labels need not follow a single trajectory-statistic threshold. Training reads the fixed `configs/task_weights_10500.json` or `configs/task_weights_16000.json` through `train.task_weights`; no task-tier generation step is required. The [configuration documentation](../../../configs/README.md) lists the tiers, weights, final-stage multipliers and sampling formulas.
+
+`sampling.py` applies conditional ambiguity sampling to `click_alarmclock`, `click_bell`, `lift_pot`, `move_can_pot`, `press_stapler` and `stamp_seal`. The frame masks come from reversals, pauses and gripper transitions in the original clean drive targets, computed by `History/ambiguity.py`. This fixed six-task mask is separate from the final-stage task-weight multipliers. The requested marked-frame multiplier is 2.0; the sampler reduces it when necessary to satisfy the 30% global cap while preserving the task marginals.

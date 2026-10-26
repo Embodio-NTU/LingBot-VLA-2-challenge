@@ -23,6 +23,6 @@ export TORCH_EXTENSIONS_DIR="$cache_root/torch_extensions" XDG_CACHE_HOME="$cach
 mkdir -p "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "$TORCH_EXTENSIONS_DIR" "$XDG_CACHE_HOME/torch/kernels"
 export TMPDIR=$(mktemp -d /tmp/lingbot.XXXXXXXX)
 unset LINGBOT_UNSEEN_TEXTURE_ORACLE
-ulimit -Sn 1048576
+if [[ $(ulimit -Hn) == unlimited ]] || (( $(ulimit -Hn) >= 65536 )); then ulimit -Sn 65536; fi
 cd "$run_dir/source"
 exec "$LINGBOT_ENV/bin/python" -m torch.distributed.run --standalone --nproc_per_node="${NPROC_PER_NODE:-8}" "$here/train.py" "$run_dir/config.yaml"

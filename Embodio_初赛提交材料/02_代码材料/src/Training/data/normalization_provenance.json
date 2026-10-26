@@ -3,6 +3,6 @@
   "train_list_sha256": "5b7a010f8a88d53e3b4166965bb1bcd4ad88957125282ba8f406f52af83ac20f",
   "source": "TianxingChen/RoboTwin2.0",
   "revision": "3dc3b798668feb99ac61cc9086d84cbcc3d79186",
-  "script": "official compute_norm_stats.py with import-only CPU adapter; see docs/patches/cpu-norm-imports.patch",
+  "script": "official compute_norm_stats.py with import-only CPU adapter; statistics generated from all official clean episodes",
   "data_ratio": 1.0
 }

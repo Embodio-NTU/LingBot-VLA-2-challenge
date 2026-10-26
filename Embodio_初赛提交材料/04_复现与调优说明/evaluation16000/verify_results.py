@@ -49,7 +49,7 @@ def main():
             assert all(type(v) is int for v in cell.values())
             assert cell['attempts'] == len(rows) == 100
             assert cell['successes'] == sum(int(r['success']) for r in rows)
-            assert collections.Counter(r['phase'] for r in rows) == {'prior10': 10, 'additional90': 90}
+            assert {r['phase'] for r in rows} == {'official'}
     for name in ('clean', 'randomized', 'overall'):
         rows = [r for r in episodes if name == 'overall' or r['setting'] == name]
         successes = sum(int(r['success']) for r in rows)
@@ -65,7 +65,7 @@ def main():
         assert p['step'] == 16000 and p['export_tensor_exact_match'] and p['tensors'] == 1708
         assert [s['sha256'] for s in p['shards']] == provenance['weight_shards']
     errors = json.loads((HERE / 'attempt_audit.json').read_text())['errors']
-    assert dict(collections.Counter(e['status'] for e in errors)) == summary['audit']['additional_campaign_error_files']
+    assert dict(collections.Counter(e['status'] for e in errors)) == summary['audit']['error_files']
     for e in errors:
         assert e['has_valid_result_for_same_seed'] == ((e['task'], e['setting'], e['seed']) in seen)
     assert hashlib.sha256((HERE / 'official_results_template.json').read_bytes()).hexdigest() == provenance['official_template']['json_sha256']

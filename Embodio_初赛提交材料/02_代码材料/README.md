@@ -1,6 +1,6 @@
 # Embodio 初赛代码材料
 
-本目录保存 Embodio 正式提交模型（16000 步）的可复现训练入口、配置和评测适配器。模型权重、RoboTwin 原始/处理后数据、历史 sidecar、仿真安装和运行输出均不随 Git 提交；通过本地 `paths.env` 或评测节点配置文件接入。
+本目录保存 Embodio 正式提交模型（16000 步）的可复现训练入口、配置和评测适配器。模型权重、RoboTwin 原始/处理后数据、历史 sidecar、仿真安装和运行输出均不随 Git 提交；通过本地 `paths.env` 或评测节点配置文件接入。模型权重目录保留占位文件，待按提交通道放入实际 `paired_control_16000` 导出。
 
 ## 正式训练链路
 
@@ -10,12 +10,18 @@
 2. `baseline_resume1k.yaml`：1000 → 8000，单卡 micro-batch 16、累积 8。
 3. `finetune_v6.yaml`：8000 → 9500，按规则边界实现的 V6 图像 overlay/退化增强，每 500 步保存。
 4. `finetune_hard_p1p2_v6.yaml`：9500 → 10500，按固定 P1/P2 clean 任务/episode manifest 采样，并启用训练期 A/B/C 输入扰动。
-5. `control_10500.yaml`：10500 → 13500，完整优化器、scheduler、dataloader 和 RNG 恢复；任务权重和歧义帧采样来自 `task_weights_10500.json`。
+5. `control_10500.yaml`：10500 → 13500，恢复 model、optimizer、scheduler 和各 rank RNG；由于任务采样权重改变，dataloader cursor 按配置有意重新开始，采样 manifest 固定且可核对。
 6. `visual_control_16000.yaml`：13500 → **16000**，沿用 control 配方并加入强视觉对照增强；每 500 步保存。16000 是本提交选择的停止点。
+
+全部训练数据来自上述 clean release；其中 9500→10500 阶段使用固定 48 任务子集（2400 episodes），其余阶段使用 50 个任务。各阶段有效任务集合与采样比例由对应 manifest 明确限定。
+
+任务分档与采样权重结合 clean 演示自身统计量及人工对 release 中已有任务语义的分类，训练直接应用随包提供的固定配置。人工分档依据 clean `seen` 指令描述的操作内容，不要求由单一轨迹统计阈值推导。任务级优先级、任务内语义平衡和帧级歧义采样分别生效，具体数值、公式与实现入口见 [采样配置说明](configs/README.md)。
 
 主干学习率沿用基座配方（1e-4、最低 5e-5、cosine horizon 50000），seed 42、BF16、Muon、8 GPU、global batch 1024。`teacher_uses_clean: true` 保证深度/DINO teacher 使用增广前图像；几何变换只对 teacher 同步应用以保持像素位置对齐，光照、噪声、模糊、压缩和遮挡不传给 teacher。
 
-## 环境与训练
+## 环境安装与训练
+
+训练/模型服务与仿真 worker 使用独立环境。固定依赖清单、FlashAttention wheel 校验、CUDA 扩展编译、Vulkan/FFmpeg 与官方仿真资产的完整步骤见 [环境构建](env/README.md)。训练前按 [模型及 clean 数据准备](assets/README.md) 下载、核验和转换 2500 clean episodes，并为后两阶段生成 sidecar。所有命令仅依赖本提交目录和列明的外部资产，无需取得整个开发 branch。
 
 ```bash
 cp src/Training/paths.env.example /path/to/private/paths.env
@@ -35,22 +41,49 @@ bash train.sh --profile visual_control_16000 --run-dir /local/runs/embodio-visua
 
 依赖基线为 Python 3.12、PyTorch 2.8.0+cu128、CUDA 12.8。启动脚本不安装或修改共享环境。
 
-## 评测
+## 评测入口
 
-`eval.sh` 使用 `src/evaluation/run_official.py` 启动已审阅的 combined k=35 评测 adapter，并顺序运行 50 个任务的 clean/randomized 两个 setting。评测节点必须在仓库外准备 RoboTwin 安装、模型部署目录、推理环境和 `paired_control_16000` 模型导出。示例：
+当前正式入口是 `eval.sh -> src/evaluation/run_official.py -> RTC/run_server.sh -> official_group.py`。它启动一个模型服务，并在仿真环境中依次运行 50 个任务的 clean/randomized 两个 setting。`official_worker.py` 是历史远端多 GPU worker 的兼容记录，不是当前提交入口；历史调度使用的外部 coordinator、node manifest 和远端路径不属于本提交包。
+
+评测节点需准备模型/仿真两个环境、CUDA toolkit、Qwen tokenizer/config 和实际 step-16000 导出。`deployment/` 已包含经审阅的 wrapper、推理配置、robot config 和归一化统计。默认读取 `../03_模型权重/checkpoint/`；入口先校验 `VERIFIED.json`、step、1708 个 tensor 的 index 和分片大小/SHA256，再从包内源码自动组装模型 source，并在输出目录内复制 deployment、链接外部权重。不会向提交目录写运行数据。
 
 ```bash
-export ROBOTWIN_ROOT=/private/RoboTwin
-export ROBOTWIN_INSTALL=/private/robotwin-install
-export EVAL_DEPLOYMENT=/private/deployment
-export EVAL_SOURCE=/private/lingbot-vla-v2
-export MODEL_ENV=/private/envs/lingbotvla
-export QWEN3VL_PATH=/private/models/Qwen3-VL-4B-Instruct-config
-export CUDA_HOME=/usr/local/cuda
-export EVAL_OUTPUT=/private/eval/paired-control-16000
+export ROBOTWIN_INSTALL=/absolute/work/robotwin-install
+export MODEL_ENV=/absolute/work/envs/model
+export QWEN3VL_PATH=/absolute/models/Qwen3-VL-4B-Instruct-config
+export CUDA_HOME=/absolute/cuda-12.8
+export EVAL_OUTPUT=/absolute/eval/paired-control-16000
 bash eval.sh
 ```
 
-16000 的 10000 个有效评测回合已归档，`../01_评测结果/results.json` 已按提供的官方模板填写（team_id `1385359`）。总成功率 68.25%，clean 88.14%，randomized 48.36%。回合由每任务/设置此前 10 回合与新增 90 回合组成；详见 [评测归档与口径](../04_复现与调优说明/evaluation16000/README.md)。
+可选覆盖项：`EVAL_CHECKPOINT_DIR` 指向实际导出，`EVAL_DEPLOYMENT` 指向兼容的部署副本，`EVAL_SOURCE` 指向已组装源码；通常不需设置后两项。`ROBOTWIN_ROOT` 默认且必须等于 `$ROBOTWIN_INSTALL/RoboTwin`。模型服务使用 `MODEL_ENV`，仿真 worker 使用 `$ROBOTWIN_INSTALL/env`；入口显式初始化 Python 路径、Vulkan、动态库和隔离缓存。评测固定 combined、k=35、H=50、flow steps=10、BF16、vision FlashAttention2、beta=10、alpha=1、d=0、policy seed=0。
 
-提交时不上传 checkpoint；`../03_模型权重/checkpoint/` 只保留占位文件。
+正式运行前可用 `EPISODES_PER_CELL=1 bash eval.sh --tasks adjust_bottle --settings clean` 做真实闭环烟测；下一次必须使用新的 `EVAL_OUTPUT`。少量任务/回合只写 `summary.json`，仅 50 tasks × 两个 setting × 100 时生成官方格式 `results.json`。已有输出或端口占用会拒绝启动；失败保留日志及部分结果，正常/异常退出清理本次模型服务。此入口是单 GPU 顺序执行，不需要历史集群 coordinator。
+
+## 从完整 DCP 导出推理权重
+
+在模型环境执行，`EXPORT_SOURCE` 和 `EXPORT_DIR` 都使用新的包外目录。下例生成真实权重后才可将其放入官方 checkpoint 目录；当前工作副本有意不包含权重实体。
+
+```bash
+export EXPORT_SOURCE=/absolute/work/export-source
+export EXPORT_DIR=/absolute/exports/paired_control_16000
+"$MODEL_ENV/bin/python" -B src/evaluation/prepare_source.py --output "$EXPORT_SOURCE"
+PYTHONPATH="$EXPORT_SOURCE" "$MODEL_ENV/bin/python" -B -m History.export \
+  --checkpoint /absolute/runs/visual/output/checkpoints/global_step_16000 \
+  --base-weights /absolute/models/lingbot-vla-v2-6b --output "$EXPORT_DIR"
+"$MODEL_ENV/bin/python" -B src/evaluation/RTC/verify_checkpoint.py "$EXPORT_DIR"
+```
+
+导出读取可信完整 DCP：model/optimizer 各 128 个 `.distcp` 和各自 `.metadata`、8 个 rank extra_state，核对 global step/scheduler。训练专用 input embeddings 不进入推理导出；control 不得带 `history.pt`。导出逐张量核对官方 schema、有限值和读回等值，生成 safetensors、index、`SOURCE_STRUCTURE.json`、`VERIFIED.json`。CPU 导出需要容纳完整 6B state dict 的内存，不加载到 GPU。推理导出不能替代训练续训 checkpoint。
+
+## 历史实现与当前入口
+
+历史训练使用当时的阶段配置、run directory 中已应用的补丁及分布式启动入口；前两阶段保存的旧 checkpoint 只提供 Torch CPU RNG。当前训练入口额外记录 CUDA/Python/NumPy RNG 并严格检查恢复状态，但不能为旧 checkpoint 补出不存在的随机状态，故不承诺历史全过程逐位回放。停止点与 cosine horizon 50000 分离，1000→8000 使用原 baseline 在 8000 的保存点。
+
+历史评测由外部 coordinator 生成每 GPU 的 `groups/<gpu>.json` 和 `config.json`，再执行 `official_worker.py --run <run> --gpu <id>`；该 worker 在各 GPU 启动一个常驻 combined server，按 task/setting、target、max_seed、skip_seeds 和 episode_offset 派发 `official_group.py`。旧 worker 依赖外部目录布置和节点环境，没有独立的源码/deployment 组装及完整汇总入口，保留它仅用于解释历史记录。提交包统一使用本页的 `eval.sh` 完整链路，推理算法和单组任务执行协议沿用已记录实现。
+
+本包没有修改 RoboTwin 任务的 `check_success()` 或任务定义；`official_group.py` 只负责官方环境的初始化、专家可行性筛选、策略调用和结果归档。LingBot 主干改动集中在 `src/Augmentation/`、`src/History/` 及对应 integration patches，训练配置中有明确引用。
+
+16000 的 10000 个有效评测回合已归档，`../01_评测结果/results.json` 已按官方模板填写（team_id `1385359`）。总成功率 68.25%，clean 88.14%，randomized 48.36%；详见 [评测归档](../04_复现与调优说明/evaluation16000/README.md)。
+
+提交包当前不包含 checkpoint 实体；`../03_模型权重/checkpoint/` 只保留占位文件，提交前按官方通道放入实际导出并复核 `VERIFIED.json`。

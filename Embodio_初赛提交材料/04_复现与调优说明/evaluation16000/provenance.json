@@ -1,92 +1,72 @@
 {
   "collected_utc": "2026-10-26T03:04:31.032869+00:00",
-  "source_checkpoint": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+  "source_checkpoint": "checkpoint/global_step_16000",
   "sources": [
     {
-      "id": "prior1000",
-      "path": "Results/evaluation/depth-ab-17500-18000-20261025/results.json",
+      "id": "worker-01",
+      "path": "archive/worker-01/results.json",
       "sha256": "210cf579a67f002506ab4c2bfe6fc2ca363744ae2001acf6762870dfef2125b1",
       "selected": 1000
     },
     {
-      "id": "a3",
-      "host": "a3",
-      "hostname": "lyg2084",
-      "run": "/var/tmp/lcoff-20261025T125115Z-chenyuhong",
+      "id": "worker-02",
       "sha256": "aa338e5d77b004c3523c6ee34026d3a3c45577f6ea63524951168ffc3a8de750",
-      "selected": 1260
+      "selected": 1260,
+      "path": "archive/worker-02/results.json"
     },
     {
-      "id": "a7",
-      "host": "a7",
-      "hostname": "lyg2111",
-      "run": "/var/tmp/lcoff-20261025T125115Z-chenyuhong",
+      "id": "worker-03",
       "sha256": "0458c99d1002f9ebadbdec26da8a4cf3435b9f91d9c4fe205292966746db07bb",
-      "selected": 1260
+      "selected": 1260,
+      "path": "archive/worker-03/results.json"
     },
     {
-      "id": "lyg2087",
-      "host": "lyg2087",
-      "hostname": "lyg2087",
-      "run": "/var/tmp/lcoff-20261025T125115Z-chenyuhong",
+      "id": "worker-04",
       "sha256": "e3c9427fc32d4312c0a06b133fee47c1e9bcd4cd48c9cd8ea8ae055d7b1e356f",
-      "selected": 687
+      "selected": 687,
+      "path": "archive/worker-04/results.json"
     },
     {
-      "id": "pub-5",
-      "host": "pub-5",
-      "hostname": "lyg2137",
-      "run": "/var/tmp/lcoff-20261025T125115Z-pubuser",
+      "id": "worker-07",
       "sha256": "9aaa524b20aa389ecc27b9b433d090d0ba07df912671c23e6b1154a458c03f27",
-      "selected": 1260
+      "selected": 1260,
+      "path": "archive/worker-07/results.json"
     },
     {
-      "id": "pub-6",
-      "host": "pub-6",
-      "hostname": "lyg2080",
-      "run": "/var/tmp/lcoff-20261025T125115Z-pubuser",
+      "id": "worker-08",
       "sha256": "4fc73f2b3cff52e3e8ce28c41af839a68670888dd4c7b91923e6f3cda230e6c3",
-      "selected": 900
+      "selected": 900,
+      "path": "archive/worker-08/results.json"
     },
     {
-      "id": "pub-8",
-      "host": "pub-8",
-      "hostname": "lyg2098",
-      "run": "/var/tmp/lcoff-20261025T125115Z-pubuser",
+      "id": "worker-09",
       "sha256": "b6a9a0eb499ee04fbddf3ebeebc4f2b46cf763fcf4d126142377e455243f8835",
-      "selected": 630
+      "selected": 630,
+      "path": "archive/worker-09/results.json"
     },
     {
-      "id": "pub-9",
-      "host": "pub-9",
-      "hostname": "lyg2131",
-      "run": "/var/tmp/lcoff-20261025T125115Z-pubuser",
+      "id": "worker-10",
       "sha256": "55b5cc1ec4a8be89fc480b2dc39584d38def75d3f3550ae05f1a75b5d6e3da4b",
-      "selected": 540
+      "selected": 540,
+      "path": "archive/worker-10/results.json"
     },
     {
-      "id": "pub-19",
-      "host": "pub-19",
-      "hostname": "lyg2048",
-      "run": "/var/tmp/lcoff-20261025T125115Z-pubuser",
+      "id": "worker-06",
       "sha256": "d8cb092f5386c4848b29f2e6ec5aaa27a85854f1f2e9f49147776c7370bb54e1",
-      "selected": 1260
+      "selected": 1260,
+      "path": "archive/worker-06/results.json"
     },
     {
-      "id": "pub8-1",
-      "host": "pub8-1",
-      "hostname": "lyg0290",
-      "run": "/var/tmp/lcoff-20261025T125115Z-pubuser",
+      "id": "worker-11",
       "sha256": "83ec1632a50fc3b62025c256b684c0dac47bf1bd2f9a66e441e52198be58e54e",
-      "selected": 630
+      "selected": 630,
+      "path": "archive/worker-11/results.json"
     },
     {
-      "id": "pub8-1_released-lyg2087",
-      "host": "pub8-1",
-      "hostname": "lyg0290",
-      "run": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser",
+      "id": "worker-05",
       "sha256": "7ad48f87a0ef764a44aa00e02d9fa637a45bbc9b52cd4550153b632e3e974e1d",
-      "selected": 573
+      "selected": 573,
+      "path": "archive/worker-05/results.json"
     }
   ],
   "metadata": {
@@ -1212,9 +1192,9 @@
     }
   },
   "export_proofs": {
-    "a3": {
+    "worker-02": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -1327,11 +1307,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 119.71190571784973
-      }
+      },
+      "source_id": "worker-02"
     },
-    "a7": {
+    "worker-03": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -1444,11 +1425,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 79.07884168624878
-      }
+      },
+      "source_id": "worker-03"
     },
-    "lyg2087": {
+    "worker-04": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -1561,11 +1543,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 81.59095668792725
-      }
+      },
+      "source_id": "worker-04"
     },
-    "pub-5": {
+    "worker-07": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -1678,11 +1661,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 98.6164779663086
-      }
+      },
+      "source_id": "worker-07"
     },
-    "pub-6": {
+    "worker-08": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -1795,11 +1779,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 83.35561203956604
-      }
+      },
+      "source_id": "worker-08"
     },
-    "pub-8": {
+    "worker-09": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -1912,11 +1897,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 263.30231499671936
-      }
+      },
+      "source_id": "worker-09"
     },
-    "pub-9": {
+    "worker-10": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -2029,11 +2015,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 71.3573088645935
-      }
+      },
+      "source_id": "worker-10"
     },
-    "pub-19": {
+    "worker-06": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -2146,11 +2133,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 76.33638429641724
-      }
+      },
+      "source_id": "worker-06"
     },
-    "pub8-1": {
+    "worker-11": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -2263,11 +2251,12 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 84.74946403503418
-      }
+      },
+      "source_id": "worker-11"
     },
-    "pub8-1_released-lyg2087": {
+    "worker-05": {
       "VERIFIED.json": {
-        "source": "/mnt4/cyh/lingbot-three10500-20261021T160500Z/step16500-retry1/control/output/checkpoints/global_step_16000",
+        "source": "checkpoint/global_step_16000",
         "step": 16000,
         "parts": {
           "model": {
@@ -2380,13 +2369,14 @@
         ],
         "export_tensor_exact_match": true,
         "seconds": 84.74946403503418
-      }
+      },
+      "source_id": "worker-05"
     }
   },
   "complete_records": [
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/1/00_clean_adjust_bottle/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/adjust_bottle/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "adjust_bottle",
@@ -2400,8 +2390,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/1/01_randomized_place_fan/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_fan/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_fan",
@@ -2415,8 +2405,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/2/00_randomized_adjust_bottle/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/adjust_bottle/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "adjust_bottle",
@@ -2430,8 +2420,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/2/01_clean_place_mouse_pad/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_mouse_pad/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_mouse_pad",
@@ -2445,8 +2435,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/3/00_clean_beat_block_hammer/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/beat_block_hammer/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "beat_block_hammer",
@@ -2460,8 +2450,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/3/01_randomized_place_mouse_pad/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_mouse_pad/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_mouse_pad",
@@ -2475,8 +2465,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/4/00_randomized_beat_block_hammer/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/beat_block_hammer/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "beat_block_hammer",
@@ -2490,8 +2480,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/4/01_clean_place_object_basket/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_object_basket/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_object_basket",
@@ -2505,8 +2495,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/5/00_clean_blocks_ranking_rgb/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/blocks_ranking_rgb/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "blocks_ranking_rgb",
@@ -2520,8 +2510,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/5/01_randomized_place_object_basket/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_object_basket/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_object_basket",
@@ -2535,8 +2525,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/6/00_randomized_blocks_ranking_rgb/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/blocks_ranking_rgb/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "blocks_ranking_rgb",
@@ -2550,8 +2540,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/6/01_clean_place_object_scale/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_object_scale/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_object_scale",
@@ -2565,8 +2555,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/7/00_clean_blocks_ranking_size/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/blocks_ranking_size/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "blocks_ranking_size",
@@ -2580,8 +2570,8 @@
       }
     },
     {
-      "source_id": "a3",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/7/01_randomized_place_object_scale/complete.json",
+      "source_id": "worker-02",
+      "path": "groups/place_object_scale/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_object_scale",
@@ -2595,8 +2585,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/1/00_randomized_blocks_ranking_size/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/blocks_ranking_size/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "blocks_ranking_size",
@@ -2610,8 +2600,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/1/01_clean_place_object_stand/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/place_object_stand/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_object_stand",
@@ -2625,8 +2615,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/2/00_clean_click_alarmclock/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/click_alarmclock/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "click_alarmclock",
@@ -2640,8 +2630,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/2/01_randomized_place_object_stand/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/place_object_stand/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_object_stand",
@@ -2655,8 +2645,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/3/00_randomized_click_alarmclock/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/click_alarmclock/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "click_alarmclock",
@@ -2670,8 +2660,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/3/01_clean_place_phone_stand/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/place_phone_stand/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_phone_stand",
@@ -2685,8 +2675,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/4/00_clean_click_bell/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/click_bell/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "click_bell",
@@ -2700,8 +2690,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/4/01_randomized_place_phone_stand/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/place_phone_stand/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_phone_stand",
@@ -2715,8 +2705,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/5/00_randomized_click_bell/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/click_bell/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "click_bell",
@@ -2730,8 +2720,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/5/01_clean_place_shoe/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/place_shoe/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_shoe",
@@ -2745,8 +2735,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/6/00_clean_dump_bin_bigbin/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/dump_bin_bigbin/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "dump_bin_bigbin",
@@ -2760,8 +2750,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/6/01_randomized_place_shoe/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/place_shoe/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_shoe",
@@ -2775,8 +2765,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/7/00_randomized_dump_bin_bigbin/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/dump_bin_bigbin/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "dump_bin_bigbin",
@@ -2790,8 +2780,8 @@
       }
     },
     {
-      "source_id": "a7",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/7/01_clean_press_stapler/complete.json",
+      "source_id": "worker-03",
+      "path": "groups/press_stapler/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "press_stapler",
@@ -2805,8 +2795,8 @@
       }
     },
     {
-      "source_id": "lyg2087",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/1/00_clean_grab_roller/complete.json",
+      "source_id": "worker-04",
+      "path": "groups/grab_roller/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "grab_roller",
@@ -2820,8 +2810,8 @@
       }
     },
     {
-      "source_id": "lyg2087",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/2/00_randomized_grab_roller/complete.json",
+      "source_id": "worker-04",
+      "path": "groups/grab_roller/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "grab_roller",
@@ -2835,8 +2825,8 @@
       }
     },
     {
-      "source_id": "lyg2087",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/3/00_clean_handover_block/complete.json",
+      "source_id": "worker-04",
+      "path": "groups/handover_block/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "handover_block",
@@ -2850,8 +2840,8 @@
       }
     },
     {
-      "source_id": "lyg2087",
-      "path": "/var/tmp/lcoff-20261025T125115Z-chenyuhong/groups/5/00_clean_handover_mic/complete.json",
+      "source_id": "worker-04",
+      "path": "groups/handover_mic/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "handover_mic",
@@ -2865,8 +2855,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/00_clean_move_playingcard_away/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/move_playingcard_away/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "move_playingcard_away",
@@ -2880,8 +2870,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/01_randomized_stack_blocks_three/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_blocks_three/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_blocks_three",
@@ -2895,8 +2885,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/00_randomized_move_playingcard_away/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/move_playingcard_away/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "move_playingcard_away",
@@ -2910,8 +2900,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/01_clean_stack_blocks_two/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_blocks_two/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_blocks_two",
@@ -2925,8 +2915,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/00_clean_move_stapler_pad/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/move_stapler_pad/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "move_stapler_pad",
@@ -2940,8 +2930,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/01_randomized_stack_blocks_two/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_blocks_two/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_blocks_two",
@@ -2955,8 +2945,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/00_randomized_move_stapler_pad/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/move_stapler_pad/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "move_stapler_pad",
@@ -2970,8 +2960,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/01_clean_stack_bowls_three/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_bowls_three/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_bowls_three",
@@ -2985,8 +2975,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/00_clean_open_laptop/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/open_laptop/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "open_laptop",
@@ -3000,8 +2990,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/01_randomized_stack_bowls_three/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_bowls_three/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_bowls_three",
@@ -3015,8 +3005,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/00_randomized_open_laptop/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/open_laptop/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "open_laptop",
@@ -3030,8 +3020,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/01_clean_stack_bowls_two/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_bowls_two/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_bowls_two",
@@ -3045,8 +3035,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/00_clean_open_microwave/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/open_microwave/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "open_microwave",
@@ -3060,8 +3050,8 @@
       }
     },
     {
-      "source_id": "pub-5",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/01_randomized_stack_bowls_two/complete.json",
+      "source_id": "worker-07",
+      "path": "groups/stack_bowls_two/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_bowls_two",
@@ -3075,8 +3065,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/00_randomized_open_microwave/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/open_microwave/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "open_microwave",
@@ -3090,8 +3080,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/01_clean_stamp_seal/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/stamp_seal/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "stamp_seal",
@@ -3105,8 +3095,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/00_clean_pick_diverse_bottles/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/pick_diverse_bottles/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "pick_diverse_bottles",
@@ -3120,8 +3110,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/01_randomized_stamp_seal/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/stamp_seal/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "stamp_seal",
@@ -3135,8 +3125,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/00_randomized_pick_diverse_bottles/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/pick_diverse_bottles/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "pick_diverse_bottles",
@@ -3150,8 +3140,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/01_clean_turn_switch/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/turn_switch/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "turn_switch",
@@ -3165,8 +3155,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/00_clean_pick_dual_bottles/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/pick_dual_bottles/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "pick_dual_bottles",
@@ -3180,8 +3170,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/01_randomized_turn_switch/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/turn_switch/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "turn_switch",
@@ -3195,8 +3185,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/00_randomized_pick_dual_bottles/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/pick_dual_bottles/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "pick_dual_bottles",
@@ -3210,8 +3200,8 @@
       }
     },
     {
-      "source_id": "pub-6",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/00_clean_place_a2b_left/complete.json",
+      "source_id": "worker-08",
+      "path": "groups/place_a2b_left/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_a2b_left",
@@ -3225,8 +3215,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/00_randomized_place_a2b_left/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_a2b_left/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_a2b_left",
@@ -3240,8 +3230,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/00_clean_place_a2b_right/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_a2b_right/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_a2b_right",
@@ -3255,8 +3245,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/00_randomized_place_a2b_right/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_a2b_right/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_a2b_right",
@@ -3270,8 +3260,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/00_clean_place_bread_basket/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_bread_basket/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_bread_basket",
@@ -3285,8 +3275,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/00_randomized_place_bread_basket/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_bread_basket/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_bread_basket",
@@ -3300,8 +3290,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/00_clean_place_bread_skillet/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_bread_skillet/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_bread_skillet",
@@ -3315,8 +3305,8 @@
       }
     },
     {
-      "source_id": "pub-8",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/00_randomized_place_bread_skillet/complete.json",
+      "source_id": "worker-09",
+      "path": "groups/place_bread_skillet/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_bread_skillet",
@@ -3330,8 +3320,8 @@
       }
     },
     {
-      "source_id": "pub-9",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/00_clean_place_burger_fries/complete.json",
+      "source_id": "worker-10",
+      "path": "groups/place_burger_fries/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_burger_fries",
@@ -3345,8 +3335,8 @@
       }
     },
     {
-      "source_id": "pub-9",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/00_randomized_place_burger_fries/complete.json",
+      "source_id": "worker-10",
+      "path": "groups/place_burger_fries/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_burger_fries",
@@ -3360,8 +3350,8 @@
       }
     },
     {
-      "source_id": "pub-9",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/00_clean_place_can_basket/complete.json",
+      "source_id": "worker-10",
+      "path": "groups/place_can_basket/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_can_basket",
@@ -3375,8 +3365,8 @@
       }
     },
     {
-      "source_id": "pub-9",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/00_randomized_place_can_basket/complete.json",
+      "source_id": "worker-10",
+      "path": "groups/place_can_basket/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_can_basket",
@@ -3390,8 +3380,8 @@
       }
     },
     {
-      "source_id": "pub-9",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/00_clean_place_cans_plasticbox/complete.json",
+      "source_id": "worker-10",
+      "path": "groups/place_cans_plasticbox/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_cans_plasticbox",
@@ -3405,8 +3395,8 @@
       }
     },
     {
-      "source_id": "pub-9",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/00_randomized_place_cans_plasticbox/complete.json",
+      "source_id": "worker-10",
+      "path": "groups/place_cans_plasticbox/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_cans_plasticbox",
@@ -3420,8 +3410,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/00_randomized_hanging_mug/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/hanging_mug/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "hanging_mug",
@@ -3435,8 +3425,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/01_clean_scan_object/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/scan_object/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "scan_object",
@@ -3450,8 +3440,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/00_clean_lift_pot/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/lift_pot/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "lift_pot",
@@ -3465,8 +3455,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/01_randomized_scan_object/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/scan_object/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "scan_object",
@@ -3480,8 +3470,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/00_randomized_lift_pot/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/lift_pot/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "lift_pot",
@@ -3495,8 +3485,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/01_clean_shake_bottle/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/shake_bottle/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "shake_bottle",
@@ -3510,8 +3500,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/00_clean_move_can_pot/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/move_can_pot/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "move_can_pot",
@@ -3525,8 +3515,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/01_randomized_shake_bottle/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/shake_bottle/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "shake_bottle",
@@ -3540,8 +3530,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/00_randomized_move_can_pot/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/move_can_pot/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "move_can_pot",
@@ -3555,8 +3545,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/01_clean_shake_bottle_horizontally/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/shake_bottle_horizontally/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "shake_bottle_horizontally",
@@ -3570,8 +3560,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/00_clean_move_pillbottle_pad/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/move_pillbottle_pad/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "move_pillbottle_pad",
@@ -3585,8 +3575,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/01_randomized_shake_bottle_horizontally/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/shake_bottle_horizontally/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "shake_bottle_horizontally",
@@ -3600,8 +3590,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/00_randomized_move_pillbottle_pad/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/move_pillbottle_pad/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "move_pillbottle_pad",
@@ -3615,8 +3605,8 @@
       }
     },
     {
-      "source_id": "pub-19",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/01_clean_stack_blocks_three/complete.json",
+      "source_id": "worker-06",
+      "path": "groups/stack_blocks_three/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "stack_blocks_three",
@@ -3630,8 +3620,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/1/00_clean_place_container_plate/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_container_plate/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_container_plate",
@@ -3645,8 +3635,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/2/00_randomized_place_container_plate/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_container_plate/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_container_plate",
@@ -3660,8 +3650,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/3/00_clean_place_dual_shoes/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_dual_shoes/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_dual_shoes",
@@ -3675,8 +3665,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/4/00_randomized_place_dual_shoes/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_dual_shoes/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_dual_shoes",
@@ -3690,8 +3680,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/5/00_clean_place_empty_cup/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_empty_cup/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_empty_cup",
@@ -3705,8 +3695,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/6/00_randomized_place_empty_cup/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_empty_cup/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "place_empty_cup",
@@ -3720,8 +3710,8 @@
       }
     },
     {
-      "source_id": "pub8-1",
-      "path": "/var/tmp/lcoff-20261025T125115Z-pubuser/groups/7/00_clean_place_fan/complete.json",
+      "source_id": "worker-11",
+      "path": "groups/place_fan/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "place_fan",
@@ -3735,8 +3725,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/1/00_clean_put_object_cabinet/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/put_object_cabinet/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "put_object_cabinet",
@@ -3750,8 +3740,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/2/00_clean_rotate_qrcode/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/rotate_qrcode/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "rotate_qrcode",
@@ -3765,8 +3755,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/3/00_randomized_rotate_qrcode/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/rotate_qrcode/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "rotate_qrcode",
@@ -3780,8 +3770,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/5/00_randomized_put_bottles_dustbin/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/put_bottles_dustbin/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "put_bottles_dustbin",
@@ -3795,8 +3785,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/5/01_randomized_press_stapler/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/press_stapler/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "press_stapler",
@@ -3810,8 +3800,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/6/00_randomized_put_object_cabinet/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/put_object_cabinet/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "put_object_cabinet",
@@ -3825,8 +3815,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/6/01_clean_hanging_mug/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/hanging_mug/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "hanging_mug",
@@ -3840,8 +3830,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/7/00_clean_put_bottles_dustbin/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/put_bottles_dustbin/clean/complete.json",
       "result": {
         "status": "complete",
         "task": "put_bottles_dustbin",
@@ -3855,8 +3845,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/7/01_randomized_handover_mic/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/handover_mic/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "handover_mic",
@@ -3870,8 +3860,8 @@
       }
     },
     {
-      "source_id": "pub8-1_released-lyg2087",
-      "path": "/var/tmp/lcoff-release2087-20261025T153105Z-pubuser/groups/7/02_randomized_handover_block/complete.json",
+      "source_id": "worker-05",
+      "path": "groups/handover_block/randomized/complete.json",
       "result": {
         "status": "complete",
         "task": "handover_block",

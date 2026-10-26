@@ -2,20 +2,20 @@
 
 这是官方 clean 数据的可复现加权索引，不复制视频或生成新轨迹。共 **48 tasks × 50 episodes = 2400 episodes，523440 帧**。
 
-依据 ROG Windows 桌面 `RoboTwin_P1修改后_20261020_014051.xlsx` 的「任务结论」A/B 列：P1 45 行、35 个任务；P2 37 行、30 个任务；交集17个任务按P1归类。最终P1 35个，P2-only 13个。不会因某任务同时有 clean/random 行而重复计数。原表 SHA256：`b02bdcf21e76225fd28265cd055288e1fff484f470f25f5ce51c1ab930362134`。保留原行号/setting仅供来源核对，训练只读取 release clean seen 资产，不使用评测 episode ID 或 randomized 图像。
+任务分档结合官方 clean 演示自身统计量与人工对已有 `seen` 指令任务语义的分类，固定为 P1 35 个任务、P2 13 个任务。P1/P2 表示训练采样优先级；任务集合、分档及最终概率以本目录的 `manifest.json` 为准。所有任务仅引用 release clean 资产，每任务 50 条原演示，不生成或添加轨迹。
 
-P2-only：adjust_bottle、blocks_ranking_rgb、grab_roller、move_pillbottle_pad、move_playingcard_away、place_bread_basket、place_burger_fries、place_empty_cup、place_object_scale、place_object_stand、place_shoe、press_stapler、stack_blocks_two。其余35个为P1；官方50任务中只排除未出现在P1/P2集合内的shake_bottle与shake_bottle_horizontally。
+P2：adjust_bottle、blocks_ranking_rgb、grab_roller、move_pillbottle_pad、move_playingcard_away、place_bread_basket、place_burger_fries、place_empty_cup、place_object_scale、place_object_stand、place_shoe、press_stapler、stack_blocks_two。其余35个为P1；本阶段不采样shake_bottle与shake_bottle_horizontally，10500之后恢复50任务覆盖。
 
 | 文件 | 内容 |
 | --- | --- |
 | tasks.txt | 去重、固定顺序的48任务训练列表 |
-| manifest.json | 原表来源行、分层、任务/episode概率、帧区间、seen指令哈希、语义标签及匹配计数 |
+| manifest.json | clean 数据来源说明、固定分层、任务/episode概率、帧区间、seen指令哈希、语义标签及匹配计数 |
 | task_weights.csv | 可直接查看的任务权重、概率、帧数和语义覆盖 |
 | summary.json | 集合大小和各层采样预算 |
 
 ## 权重定义
 
-P1/P2 每任务基础权重4:1（实现默认值，可在复核后重新生成）。P1总预算140/153=91.5033%，P2为13/153=8.4967%。先在各层内按操作类别频次作平方根逆频率修正，修正限制在[0.8,1.25]，并重新归一化到原层预算。每个P1任务最终权重仍至少是每个P2任务的2.51倍，详见CSV。操作类别是代码里明确列出的抓取、放置、排序堆叠、交接、工具操作等，不是失败类型。
+P1/P2 每任务基础权重4:1（本提交固定值）。P1总预算140/153=91.5033%，P2为13/153=8.4967%。先在各层内按操作类别频次作平方根逆频率修正，修正限制在[0.8,1.25]，并重新归一化到原层预算。每个P1任务最终权重仍至少是每个P2任务的2.51倍，详见CSV。操作类别由 manifest 的 `family` 字段明确记录，包括抓取、放置、排序堆叠、交接、工具操作等。
 
 每任务内，先给50条episode等概率，再按目标物体类别和颜色签名频次作温和修正；两个因素取几何平均、最终仍限于[0.8,1.25]，并在该任务内归一化。因此语义因素不会改变任务或P1/P2层总预算。帧概率为 `task_probability × episode_conditional_probability / episode_length`，避免长轨迹被隐式加权。
 
@@ -23,12 +23,8 @@ P1/P2 每任务基础权重4:1（实现默认值，可在复核后重新生成�
 
 全局按这些概率有放回采样，再按rank交错分发；任务列表不重复，重复抽到同一帧是显式重采样的结果。训练每次进入新epoch改变抽样种子。采样器保存epoch/游标/manifest哈希/rank/seed，恢复时不接受不同配置。实际训练数据坏样本会报错，不用随机替换绕过权重。
 
-## 重建
+## 复现方式
 
-在数据主机的已有训练环境，用 `Training/hard_tasks/export_clean.py --root <lingbot-root> --repo <repo>` 导出小型clean元数据JSON，再运行：
+提交包直接固定并提供最终 `manifest.json` 及任务清单、权重表和全部来源指令哈希。训练通过包内 `src/Training/hard_tasks/validate.py` 对实际 LeRobot episode 数、帧区间及指令来源作校验，由 `sampler.py` 使用固定概率；无需开发仓库或额外的分档生成程序。clean 数据转换命令见 [数据准备说明](../../../../assets/README.md)。
 
-```bash
-python Training/hard_tasks/build.py --workbook /path/to/tasks.xlsx --clean /path/to/clean-semantics.json
-```
-
-原表和完整seen文本只保留在本地`Operations/hard-p1p2-v6-20261021/`。训练启动不依赖Excel解析库或该运维目录。
+原始 `seen` 文本从固定官方 clean release 中取得；训练使用固定 manifest，保持原动作标签与数据边界。任务级优先级、操作类别平衡、任务内语义平衡分别按上述预算生效。

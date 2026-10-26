@@ -1,5 +1,12 @@
 # Embodio 16000 复现与调优说明
 
+## 基础信息
+
+- 团队名称：Embodio（team_id `1385359`）
+- 使用模型版本：`robbyant/lingbot-vla-v2-6b`，提交导出标签 `paired_control_16000`
+- 代码版本：包内 `02_代码材料/SOURCE_MANIFEST.sha256` 固定源码与配置内容；上游 revision 见 `02_代码材料/env/README.md`
+- 提交 checkpoint 名称：`paired_control_16000`（模型实体按提交通道另行放入）
+
 ## 复现边界
 
 训练只读取 RoboTwin 2.0 Aloha-AgileX 的官方 clean demonstrations：50 tasks × 50 clean episodes = 2500 episodes。随机化评测场景只用于评测，不进入训练。请从官方发布的指定基座 `robbyant/lingbot-vla-v2-6b`、对应 tokenizer、MoGe/DINO teacher 和固定版本 clean 数据开始；上游源码和训练参数说明随 `02_代码材料/src/lingbot-vla-v2/` 提供，权重和数据在外部准备。
@@ -8,7 +15,21 @@
 
 按 `02_代码材料/README.md` 的六个配置顺序运行。续训阶段必须从上一步的**完整 DCP**开始，且 `RESUME_CHECKPOINT` 的 global step 与配置一致：1000、8000、9500、10500、13500。最后配置的 `max_steps: 16000` 是正式选定的停止点，`save_steps: 500`。
 
-10500 以后使用统一的 clean 采样流：任务先按三层权重抽样，再在指定任务内按歧义帧条件概率抽样，歧义帧全局占比受 30% 上限约束。`configs/task_weights_10500.json` 与 `configs/task_weights_16000.json` 是由评测快照导出的可审计权重清单。所有新增输入扰动和历史注入只在训练模式启用，推理 `.eval()` 不启用。
+## clean 数据采样与权重来源
+
+任务分档与采样权重结合官方 clean release 演示数据自身的统计量，以及人工对已有 `seen` 指令所描述任务语义的分类，在训练前固定为任务优先级配置。部分任务分档来自人工语义判断，因此分档不等同于某个轨迹统计量的统一阈值。P1、P2、normal 表示 clean 数据的训练采样优先级。重采样只改变原有 clean 样本的抽取频次，动作监督仍使用原演示标签；权重设定不使用评测轨迹、环境评分、randomized 数据、unseen 指令或教师输出。
+
+| 阶段 | 固定任务分档与权重 | 配置文件（相对代码目录） |
+| --- | --- | --- |
+| 9500→10500 | 48 任务：35 个 P1、13 个 P2；基础权重 4:1，在层内平衡操作类别，任务内平衡 clean 指令的目标类别与颜色 | `src/Training/data/hard_p1p2_v6/manifest.json` |
+| 10500→13500 | 50 任务：8 个 P1、36 个 P2、6 个 normal；基础权重 2.0、1.0、0.7，总权重 56.2 | `configs/task_weights_10500.json` |
+| 13500→16000 | 沿用三层分档，对固定六个 clean 任务的基础权重乘 1.25，再归一化；总权重 58.7 | `configs/task_weights_16000.json` |
+
+最后阶段的六个任务是 `hanging_mug`、`move_can_pot`、`pick_diverse_bottles`、`put_bottles_dustbin`、`put_object_cabinet`、`turn_switch`。逐任务分档、最终权重和概率直接随包提供；复现读取这些固定配置，无需运行额外的任务分档生成程序。各阶段任务清单和采样公式见 [配置说明](../02_代码材料/configs/README.md)。
+
+9500→10500 的语义平衡仅解析 clean `seen` 指令中已有的目标类别和颜色描述，匹配计数与指令哈希随 manifest 提供。10500 以后的帧级歧义标记由 clean 演示的 `joint_action/vector` 计算，包含关节反转、停顿与夹爪切换；`History/prepare_v2.py` 和 `History/ambiguity.py` 提供对应实现。任务先按固定权重抽样，再在指定任务内按歧义帧条件概率抽样，歧义帧全局占比受 30% 上限约束。帧级标记、任务级分档与最后阶段的六任务乘数是三个独立配置层。
+
+提交 control 模型的输入扰动只在训练模式启用，推理 `.eval()` 不启用；该提交不包含历史注入分支。
 
 ## V6 与强视觉增强
 
@@ -16,16 +37,39 @@ V6 保留 regular noise 的浅色 procedural overlay，并叠加颜色/几何/�
 
 ## 输入扰动和历史注入
 
-9500→10500 配置中的 A/B/C 分别是归一化关节噪声和可学习空状态、保持 mRoPE/DeepStack 长度不变的视觉 patch mask、按特征 RMS 的相对高斯噪声。三类 gate 由同一 clean/augmentation 分支产生，互相独立。10500 后 control 分支保留历史 sidecar 的 FK 驱动目标表示、门控 residual、独立历史 AdamW；对照组不注入历史，视觉和主干设置相同。
+9500→10500 配置中的 A/B/C 分别是归一化关节噪声和可学习空状态、保持 mRoPE/DeepStack 长度不变的视觉 patch mask、按特征 RMS 的相对高斯噪声。三类 gate 由同一 clean/augmentation 分支产生，互相独立。10500 后的 control 分支只保留与 paired sampler 对齐所需的 clean sidecar 读取和随机流；不启用历史 FK residual、历史编码器或独立历史 AdamW。历史注入仅属于对照实验分支，16000 提交模型和评测均为 control。
 
 ## 评测
 
-官方评测应覆盖 50 tasks × {clean, randomized} × 100 valid episodes = 10000 episodes，并保留每任务分母、成功数、invalid_env/runtime_error、checkpoint、seed、场景版本和推理版本。`eval.sh` 启动单个 GPU worker；8 个 GPU 各自使用独立 `EVAL_RUN` 子目录和 `GPU_ID`，由外部调度器写入 `node.json`/`groups.json`。评测 adapter 默认 combined、H=50、flow=10、k=35，服务器会核对模型和部署元数据。训练探索的 10 回合/任务结果不得直接填入正式结果。
+官方评测应覆盖 50 tasks × {clean, randomized} × 100 valid episodes = 10000 episodes，并保留每任务分母、成功数、invalid_env/runtime_error、checkpoint、seed、场景版本和推理版本。当前提交入口为 `02_代码材料/eval.sh`，它调用包内 `src/evaluation/run_official.py`，由 `RTC/sim_env.sh` 初始化仿真 worker；历史远端多 GPU 调度器只作为历史实现记录，不是提交入口。评测 adapter 固定 combined、H=50、flow=10、k=35，服务器会核对模型和部署元数据。
+
+clean 单 setting 命令为 `bash eval.sh --settings clean`，randomized 为 `bash eval.sh --settings randomized`（从代码目录执行并分别使用新的 `EVAL_OUTPUT`）；正式完整结果使用默认 `bash eval.sh` 一次运行两个 setting。模型和仿真环境、RoboTwin revision 及所有外部资源见代码目录的 `env/README.md` 和 `assets/README.md`。
 
 ## 运行记录
 
-每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。不要把数据、模型、sidecar、仿真缓存或运行输出复制进 Git；提交 branch 的模型权重目录保持空置。`01_评测结果/results.json` 已按用户提供的官方 JSON 模板填写，team_id 为 `1385359`。
+每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。数据、sidecar、仿真缓存和运行输出均在包外；当前工作副本的 checkpoint 目录有意空置，正式提交时需放入与评测结果对应的真实导出。`01_评测结果/results.json` 已按官方 JSON 模板填写，team_id 为 `1385359`。
 
 ## 16000 最终评测记录
 
-50 个任务 × clean/randomized × 每单元 100 个有效回合已收齐，6825/10000（68.25%）；clean 4407/5000（88.14%），randomized 2418/5000（48.36%）。每单元由此前 10 个有效回合和新补 90 个组成，seed 不重复。无效环境、运行错误、复用数据范围以及实际服务和权重核验收据见 [评测报告](evaluation16000/README.md)，逐任务结果与逐回合明细均可离线复核。
+50 个任务 × clean/randomized × 每单元 100 个有效回合已收齐，6825/10000（68.25%）；clean 4407/5000（88.14%），randomized 2418/5000（48.36%）。无效环境和运行错误不计入有效策略回合分母；逐任务结果、逐回合明细、服务 metadata 和权重核验收据见 [评测归档](evaluation16000/README.md)。
+
+## 一键复现入口
+
+- 训练：`02_代码材料/train.sh`，按 `02_代码材料/README.md` 中的六个 profile 顺序执行。
+- 评测：`02_代码材料/eval.sh`，默认加载 `03_模型权重/checkpoint/` 的真实导出并映射为 `paired_control_16000`，分别运行 clean 和 randomized。
+- 训练配置：`02_代码材料/configs/`；robot config：官方 RoboTwin 安装中的 `assets/embodiments/aloha-agilex/config.yml`，以及 deployment 中的 `configs/robot_configs/robotwin.yaml`。
+- 依赖安装与完整构建：见 `02_代码材料/env/README.md` 和分开的 model/sim 固定安装列表；clean 数据转换及 sidecar 生成见 `02_代码材料/assets/README.md`；DCP 导出命令见代码 README。
+
+## 代码改动说明
+
+- LingBot-VLA 2.0：使用 `src/Augmentation/integration.patch`、`src/Training/checkpoint.patch`、`src/History/integration.patch` 及 `src/History/` 的 paired control 适配；训练配置和 README 对输入增强、采样和历史分支有说明。
+- RoboTwin 官方评测代码：不修改任务定义和 `check_success()`。本包新增的 `src/evaluation/official_group.py` 只负责调用官方环境并记录结果；`run_official.py` 和 `RTC/` 是模型服务与动作协议适配器。
+- 调度入口：提交使用 `run_official.py` 的单机完整链路；历史远端多 GPU worker 仅保留在 `official_worker.py` 作为实现记录，不作为提交命令。
+
+## 调优说明
+
+- 训练参数：seed 42、BF16、Muon、8 GPU、global batch 1024、cosine horizon 50000，停止步数 16000。
+- 数据处理：仅使用官方 Aloha-AgileX clean demonstrations；随机化数据只用于评测。任务级采样优先级依据 clean 演示自身统计量与人工对已有 `seen` 指令任务语义的分类离线固定，训练期间不调用环境。
+- 模型结构：保留 LingBot-VLA 2.0 主干，训练期使用 V6 像素退化和 paired control 采样适配。
+- 推理策略：单一 `paired_control_16000` 权重，combined、H=50、flow steps=10、k=35，并进行归一化空间动作 crossfade。
+- 主要改进方向：通过 clean 任务优先级采样、指令语义平衡与轨迹歧义帧采样分配训练预算，通过像素/状态/特征扰动提升鲁棒性，通过固定动作块执行和 crossfade 改善动作连续性；最终整体成功率为 68.25%。本报告不将这些单项的独立因果增益写成未经配对消融验证的数值。

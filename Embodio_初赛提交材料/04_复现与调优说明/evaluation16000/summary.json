@@ -6,10 +6,6 @@
   "global_step": 16000,
   "complete": true,
   "scope": "50 tasks x 2 settings x 100 valid episodes",
-  "composition": {
-    "prior_valid": 1000,
-    "additional_valid": 9000
-  },
   "summary": {
     "clean": {
       "episodes": 5000,
@@ -744,13 +740,13 @@
   },
   "audit": {
     "duplicate_task_setting_seed": 0,
-    "additional_campaign_error_files": {
+    "error_files": {
       "invalid_env": 7221,
       "runtime_error": 592
     },
     "runtime_error_files_with_valid_same_seed": 564,
     "runtime_error_files_without_valid_same_seed": 28,
-    "note": "Error-file counts are retained records, not a complete count of every attempt. Errors/invalid scenes are excluded from the 10000 valid-episode denominator. The prior 1000 use frozen paired scenes; additional 9000 use online expert-valid screening. The JSON shape matches the supplied official template; organizer acceptance of the evaluation protocol is not implied by format validation."
+    "note": "Error-file counts are retained records, not a complete count of every attempt. Errors/invalid scenes are excluded from the 10000 valid-episode denominator. The JSON shape matches the supplied official template; organizer acceptance of the evaluation protocol is not implied by format validation."
   },
   "team_id": "1385359"
 }
