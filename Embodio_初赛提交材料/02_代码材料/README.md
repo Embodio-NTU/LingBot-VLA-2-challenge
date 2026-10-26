@@ -51,6 +51,6 @@ export EVAL_OUTPUT=/private/eval/paired-control-16000
 bash eval.sh
 ```
 
-评测结果文件仍为空，待 16000 的正式 10000 回合完成后按主办方模板填入 `../01_评测结果/results.json`。
+16000 的 10000 个有效评测回合已归档，`../01_评测结果/results.json` 已按提供的官方模板填写（team_id `1385359`）。总成功率 68.25%，clean 88.14%，randomized 48.36%。回合由每任务/设置此前 10 回合与新增 90 回合组成；详见 [评测归档与口径](../04_复现与调优说明/evaluation16000/README.md)。
 
 提交时不上传 checkpoint；`../03_模型权重/checkpoint/` 只保留占位文件。

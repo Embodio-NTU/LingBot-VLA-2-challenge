@@ -24,4 +24,8 @@ V6 保留 regular noise 的浅色 procedural overlay，并叠加颜色/几何/�
 
 ## 运行记录
 
-每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。不要把数据、模型、sidecar、仿真缓存或运行输出复制进 Git；提交 branch 的模型权重目录保持空置。正式 `results.json` 在 16000 评测结束后按主办方下载的模板补齐。
+每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。不要把数据、模型、sidecar、仿真缓存或运行输出复制进 Git；提交 branch 的模型权重目录保持空置。`01_评测结果/results.json` 已按用户提供的官方 JSON 模板填写，team_id 为 `1385359`。
+
+## 16000 最终评测记录
+
+50 个任务 × clean/randomized × 每单元 100 个有效回合已收齐，6825/10000（68.25%）；clean 4407/5000（88.14%），randomized 2418/5000（48.36%）。每单元由此前 10 个有效回合和新补 90 个组成，seed 不重复。无效环境、运行错误、复用数据范围以及实际服务和权重核验收据见 [评测报告](evaluation16000/README.md)，逐任务结果与逐回合明细均可离线复核。
