@@ -1,0 +1,115 @@
+{
+  "source": "checkpoint/global_step_16000",
+  "step": 16000,
+  "parts": {
+    "model": {
+      "shards": 128,
+      "bytes": 25524884588,
+      "metadata_sha256": "201c5cefc5fa22811744a9ed073b9ab4d8beb7241f263a678c757704bbafac6f"
+    },
+    "optimizer": {
+      "shards": 128,
+      "bytes": 27111318263,
+      "metadata_sha256": "f826c13e17f024f8f94ad96d4d6d0c723eaa3d639dd9e3b68066a54fb96af4e9"
+    }
+  },
+  "extra_state": [
+    {
+      "file": "extra_state_rank_0.pt",
+      "sha256": "6f1e925a17a025d65d1074854d5698bc68588721f4eff89b2ba6dc55234f869d",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_1.pt",
+      "sha256": "31e862d50db96648582ac3ad97cab22116bdc17c7270910a1433c6c3d4db5c5b",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_2.pt",
+      "sha256": "3ed259659eb3f5932e9e0c76004becc1c1913a925411273a2645ce735727567c",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_3.pt",
+      "sha256": "c118567b88265662bedff8b0eeba25e50fb4cd4612185e226ba669b501e97858",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_4.pt",
+      "sha256": "968ec5bb5e8165507402ba984e284a97bfbb87cc24e754b9520b8c7e6c65f5b7",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_5.pt",
+      "sha256": "dc114f40069ff6e3a37a864ccc3a6bd1a3855ad379058d8194c4aa87dc320b1c",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_6.pt",
+      "sha256": "6e2e5ecd30a67ec247139fd4ae287f0ffd65122377dde6e243ccbb31d4bb62fe",
+      "step": 16000
+    },
+    {
+      "file": "extra_state_rank_7.pt",
+      "sha256": "65f466d59fe4c5a1ba5420c92b000b12ca5191c6223d43e4f28ef24f7c1faf21",
+      "step": 16000
+    }
+  ],
+  "excluded_training_only_input_embeddings": {
+    "model.input_perturbation.null_state": [
+      55
+    ],
+    "model.input_perturbation.mask_embedding": [
+      2560
+    ],
+    "model.input_perturbation.deepstack_masks.0": [
+      2560
+    ],
+    "model.input_perturbation.deepstack_masks.1": [
+      2560
+    ],
+    "model.input_perturbation.deepstack_masks.2": [
+      2560
+    ]
+  },
+  "tensors": 1708,
+  "shards": [
+    {
+      "file": "model-00001-of-00007.safetensors",
+      "sha256": "1896e1173c2a1da3b40dcec7c93148c88df8f155ea9ad83457e25a9f8a201f24",
+      "bytes": 3985138092
+    },
+    {
+      "file": "model-00002-of-00007.safetensors",
+      "sha256": "6e0b2d646a98b9dca999e0350622a218f4c22be53a4d4e4b1a31d2c1b0a9dee8",
+      "bytes": 3767206584
+    },
+    {
+      "file": "model-00003-of-00007.safetensors",
+      "sha256": "f2efafad7ac9c263f4ee8527c62544568c6034a3d468f8359934c52d116ce5bb",
+      "bytes": 3978185456
+    },
+    {
+      "file": "model-00004-of-00007.safetensors",
+      "sha256": "7c83b64d20b2ca728b33ed9c2dd421bf464070d24cdd223fcb66d5a117753229",
+      "bytes": 3984810872
+    },
+    {
+      "file": "model-00005-of-00007.safetensors",
+      "sha256": "868aabb1c2a4eca67c7a3b994887ef4dce150031a1497beaa1171602c7c3741e",
+      "bytes": 3995306512
+    },
+    {
+      "file": "model-00006-of-00007.safetensors",
+      "sha256": "e63297e2d0ac02a681583fcdb235a1a573d6f3ccb47f882b70b2e706dabad0ab",
+      "bytes": 3927138456
+    },
+    {
+      "file": "model-00007-of-00007.safetensors",
+      "sha256": "a7ee8c0cb15942bcf3886af99523862c04e97c4cb4a83f35547dc10476ee8662",
+      "bytes": 1866103664
+    }
+  ],
+  "export_tensor_exact_match": true,
+  "seconds": 119.71190571784973
+}

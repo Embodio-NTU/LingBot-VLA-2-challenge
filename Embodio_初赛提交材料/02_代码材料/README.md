@@ -88,4 +88,4 @@ PYTHONPATH="$EXPORT_SOURCE" "$MODEL_ENV/bin/python" -B -m History.export \
 
 16000 的 10000 个有效评测回合已归档，`../01_评测结果/results.json` 已按官方模板填写（team_id `1385359`）。总成功率 68.25%，clean 88.14%，randomized 48.36%；详见 [评测归档](../04_复现与调优说明/evaluation16000/README.md)。
 
-提交包当前不包含 checkpoint 实体；`../03_模型权重/checkpoint/` 只保留占位文件，提交前按官方通道放入实际导出并复核 `VERIFIED.json`。
+提交包当前不包含权重实体；`../03_模型权重/checkpoint/VERIFIED.json` 已提供实际 control step-16000 导出的校验记录（源路径已脱敏）。提交前按官方通道放入对应的 7 个 safetensors 分片和 index，并使用上述校验入口复核文件大小及 SHA-256。
