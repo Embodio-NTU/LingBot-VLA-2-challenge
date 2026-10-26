@@ -16,4 +16,6 @@
 
 系统、驱动和软件版本于 2026-10-26 核对。完整依赖及安装步骤见 [环境安装与构建](../02_代码材料/env/README.md)，评测运行方式见 [代码 README](../02_代码材料/README.md)。
 
+默认融合方案（`prism_fusion`）的环境摘要：评测侧同为 BlockElite A100-SXM4-80GB，每模型服务 1 卡，模型环境 Python 3.12.15、PyTorch 2.10.0+cu128、Transformers 4.57.3、FlashAttention 2.8.3；**V2/V3 训练平台与评测平台不同**，为单机 8 卡 NVIDIA B300 SXM6 AC（单卡报告 275040MiB），驱动 595.91.07、Ubuntu 24.04.5，训练侧 Python 3.10.21、PyTorch 2.9.1+cu130、Transformers 4.57.3、FlashAttention 2.8.3.post2。训练侧版本取自现存环境检查记录，不是训练启动时的完整 pip/系统锁文件；本包未在该平台重跑 905 步训练。完整内容见 [融合复现报告](prism_fusion_report.md#评测环境披露)。
+
 本次评测没有对应的 Dockerfile，使用原生 Conda 环境。包内已提交的 [上游 Dockerfile](../02_代码材料/src/lingbot-vla-v2/docker/Dockerfile) 是上游参考配方，其 PyTorch 2.5.1 环境与本次实际评测不同。

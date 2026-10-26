@@ -43,3 +43,5 @@ V3在clean动作flow主监督之外，使用 **PrismLingBot内部冻结策略参
 ## 评测环境披露
 
 BlockElite云GPU平台，A100-SXM4-80GB，每模型服务1卡，本轮调度配置共38个GPU槽位。模型环境Python3.12.15、PyTorch2.10.0+cu128、Transformers4.57.3、FlashAttention2.8.3；CUDA12.8。仿真采用独立Python3.10环境和cuRobo0.7.8，原生RoboTwin动作执行与check_success。节点系统/驱动基线为Ubuntu22.04.4 LTS和NVIDIA570.158.01。依赖安装清单及构建方式见代码说明；没有单独维护本轮实测Dockerfile。
+
+V2/V3训练平台与上述评测平台不同：单机8卡NVIDIA B300 SXM6 AC，单卡报告275040MiB，驱动595.91.07，Ubuntu24.04.5。训练侧现存环境检查记录为Python3.10.21、PyTorch2.9.1+cu130、Transformers4.57.3、FlashAttention2.8.3.post2。这组版本取自该检查记录，不是训练启动时的完整pip/系统锁文件；本包未在该平台重跑905步训练。

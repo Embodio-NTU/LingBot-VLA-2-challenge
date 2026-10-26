@@ -1,7 +1,7 @@
 {
   "01_评测结果/lingbot_d16250/results.json": "11295564fcaf2e9f07e40c93c41b16c2ea4a084441e66f334fae5ef33d4b0b1d",
   "03_模型权重/checkpoint/VERIFIED.json": "a2f33ef8796762e3804daf8d6d22e5303ce52f10b5b0308a7f80d8441e11660d",
-  "04_复现与调优说明/evaluation16250/README.md": "358ca8ae3bed55776bf0245d7104850323433c27720d4851f2e491d6f43dfc0f",
+  "04_复现与调优说明/evaluation16250/README.md": "8659fdab1e9ae1991edb2a0a683b874b02608002427b70c7ebfde7977209bb7a",
   "04_复现与调优说明/evaluation16250/attempt_audit.json": "6734177fa9d2bcf899fc1346f2eabd4ac49303397c264f63d4c868eea92c9a81",
   "04_复现与调优说明/evaluation16250/episodes.csv": "5b78907d8ac8d886955da759bec6364dc2c4c24f5bcb89db72241d979ab1ecc9",
   "04_复现与调优说明/evaluation16250/official_results_template.json": "f3c2a028fc2d65001a4157f367de1e887cce3ec6efe863bdcdb7f16641511fa8",
@@ -9,5 +9,5 @@
   "04_复现与调优说明/evaluation16250/summary.json": "ceb98649e7c9818a087ecff2d0f83536d395942e81b68d98c1de46056f0cd585",
   "04_复现与调优说明/evaluation16250/tasks.csv": "7c1ca3f893ac53ba43da4120644fdecc5fb84a01f84d8422c3eef448f4b16495",
   "04_复现与调优说明/evaluation16250/verify_results.py": "8d7fb4b52421c6220d1e685286d1bb60d4fe3aabd0f9e6089d60075ce949ee62",
-  "04_复现与调优说明/evaluation_environment.md": "8ae04ad4bf6b60c8f29d2a578fd9d28db54de7d6a59175b14356db761aee4626"
+  "04_复现与调优说明/evaluation_environment.md": "8f56fdfbce77c7eb542abdd41696493db93ec1a5ffcc3be125e650ebaf718dfa"
 }
