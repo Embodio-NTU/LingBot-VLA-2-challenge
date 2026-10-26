@@ -260,7 +260,7 @@ class Daemon:
         cmd = [self.cfg["model_env"] + "/bin/python", "-B", "-u", self.cfg["group_script"],
                "--task", assignment["task"], "--setting", assignment["setting"],
                "--output", str(out), "--port", str(self.cfg["port"]),
-               "--target", str(assignment["target"]), "--max-seed", str(assignment.get("max_seed", 2000)),
+               "--target", str(assignment["target"]), "--max-seed", str(assignment.get("max_seed", 100000)),
                "--episode-offset", str(assignment.get("episode_offset", 10)),
                "--seed-start", str(assignment.get("seed_start", 0)),
                "--seed-end", str(assignment["seed_end"])]

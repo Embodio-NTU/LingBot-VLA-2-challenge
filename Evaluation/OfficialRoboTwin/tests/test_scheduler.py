@@ -14,6 +14,7 @@ from Evaluation.OfficialRoboTwin.dynamic_daemon import (
     atomic_json, estimate_worker_capacity, pending_launch_count, resolve_worker_cap,
 )
 from Evaluation.OfficialRoboTwin.make_campaigns import build
+from Evaluation.OfficialRoboTwin.extend_seed_limit import extend_campaign
 
 
 class SchedulerTests(unittest.TestCase):
@@ -299,6 +300,30 @@ class SchedulerTests(unittest.TestCase):
             finally:
                 first.ledger.close()
                 second.ledger.close()
+
+    def test_extend_seed_limit_reopens_incomplete_exhausted_jobs(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ledger = root / "ledger.sqlite"
+            config_path = root / "campaign.json"
+            config_path.write_text(json.dumps({
+                "ledger": str(ledger),
+                "jobs": [{"job_id": "job-a", "max_seed": 2000}],
+            }))
+            from Evaluation.OfficialRoboTwin.ledger import Ledger
+            db = Ledger(ledger)
+            db.add_job({"job_id": "job-a", "task": "task", "setting": "clean",
+                        "target": 100, "completed": 80, "max_seed": 2000})
+            db._conn.execute("UPDATE jobs SET status='exhausted', next_seed=2001")
+            db._conn.commit()
+            db.close()
+            result = extend_campaign(config_path, 100000)
+            self.assertEqual(result["ledger_jobs_changed"], 1)
+            reopened = Ledger(ledger)
+            row = reopened._conn.execute("SELECT max_seed,status,next_seed FROM jobs").fetchone()
+            self.assertEqual(tuple(row), (100000, "queued", 2001))
+            reopened.close()
+            self.assertEqual(json.loads(config_path.read_text())["jobs"][0]["max_seed"], 100000)
 
     def test_poll_once_keeps_node_dicts_out_of_snapshot_keys(self):
         with tempfile.TemporaryDirectory() as td:

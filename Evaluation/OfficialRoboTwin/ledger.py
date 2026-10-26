@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     next_episode_index INTEGER NOT NULL DEFAULT 10,
     chunk_size INTEGER NOT NULL DEFAULT 10,
     seed_window INTEGER NOT NULL DEFAULT 256,
-    max_seed INTEGER NOT NULL DEFAULT 2000,
+    max_seed INTEGER NOT NULL DEFAULT 100000,
     status TEXT NOT NULL DEFAULT 'queued',
     created_at REAL NOT NULL
 );
@@ -100,7 +100,7 @@ class Ledger:
                 "next_seed": "INTEGER NOT NULL DEFAULT 0",
                 "next_episode_index": "INTEGER NOT NULL DEFAULT 10",
                 "seed_window": "INTEGER NOT NULL DEFAULT 256",
-                "max_seed": "INTEGER NOT NULL DEFAULT 2000",
+                "max_seed": "INTEGER NOT NULL DEFAULT 100000",
             },
             "attempts": {
                 "seed_start": "INTEGER NOT NULL DEFAULT 0",
@@ -160,7 +160,7 @@ class Ledger:
                 (job["job_id"], job["task"], job["setting"], target, completed,
                  json.dumps(accepted), json.dumps(tried), int(job.get("seed_start", 0)),
                  int(job.get("episode_offset", 10)), int(job.get("chunk_size", 10)),
-                 int(job.get("seed_window", 256)), int(job.get("max_seed", 2000)), status, _now()),
+                 int(job.get("seed_window", 256)), int(job.get("max_seed", 100000)), status, _now()),
             )
             self._conn.commit()
 

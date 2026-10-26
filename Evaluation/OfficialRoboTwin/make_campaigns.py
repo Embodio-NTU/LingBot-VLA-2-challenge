@@ -111,7 +111,7 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
             nodes.append(node)
 
         jobs = [dict(job_id=f"{label}.{task}.{setting}", task=task, setting=setting,
-                     target=100, chunk_size=10, seed_window=256, max_seed=2000,
+                     target=100, chunk_size=10, seed_window=256, max_seed=100000,
                      episode_offset=0)
                 for task in tasks for setting in SETTINGS]
         output[label] = {
