@@ -133,6 +133,11 @@ python -m Evaluation.OfficialRoboTwin.dynamic_scheduler \
   --config path/to/campaign.json
 ~~~
 
+On resume, the coordinator verifies each remote `prepared.json` proof against
+the configured checkpoint before it is allowed to relaunch an idle or failed
+daemon. Hosts that do not have a matching proof remain untouched until an
+explicit `--launch` stages them.
+
 --once performs one poll/assignment pass. --stop stops only units named by
 the supplied campaign configuration. Never reuse a remote root from another
 campaign; each attempt has its own output directory.

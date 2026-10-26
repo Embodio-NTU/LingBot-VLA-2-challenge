@@ -237,6 +237,7 @@ class DynamicScheduler:
         self._slot_by_id = {s.slot_id: s for s in self.slots}
         self.last_snapshot = {}
         self._staged_hosts: set[str] = set()
+        self._resume_stage_checks: set[str] = set()
         self._slot_launch_attempts: dict[str, int] = {}
         self._last_launch_check = 0.0
 
@@ -360,6 +361,47 @@ class DynamicScheduler:
         self.launch_idle_slots()
         self._last_launch_check = time.monotonic()
 
+    def _discover_staged_hosts(self) -> None:
+        """Allow a coordinator restart to resume already-prepared hosts.
+
+        ``_staged_hosts`` is process-local, so a resumed scheduler must verify
+        the campaign proof remotely before it can relaunch a missing daemon.
+        The check is read-only and is performed once per host; a host staged
+        by ``stage_code`` is already trusted for this process.
+        """
+        candidates = [
+            node for node in self.config["nodes"]
+            if node["host"] not in self._staged_hosts
+            and node["host"] not in self._resume_stage_checks
+        ]
+        if not candidates:
+            return
+
+        def check(node: dict) -> tuple[str, bool, str | None]:
+            host = node["host"]
+            self._resume_stage_checks.add(host)
+            try:
+                proof_check = shlex.join([
+                    node["model_env"] + "/bin/python", "-c",
+                    "import json,sys; d=json.load(open(sys.argv[1])); "
+                    "print('ready' if d.get('verified') is True "
+                    "and d.get('checkpoint_alias') == sys.argv[2] "
+                    "and int(d.get('checkpoint_step', -1)) == int(sys.argv[3]) else 'mismatch')",
+                    f"{node['root']}/prepared.json", node["checkpoint"],
+                    str(node["checkpoint_step"]),
+                ])
+                ready = remote_shell(node["host"], proof_check).strip()
+                return host, ready == "ready", None if ready == "ready" else ready
+            except Exception as exc:
+                return host, False, repr(exc)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(candidates))) as pool:
+            for host, ready, error in pool.map(check, candidates):
+                if ready:
+                    self._staged_hosts.add(host)
+                elif error:
+                    print(f"skip resume on {host}: prepared proof {error}", flush=True)
+
     def unit_name(self, slot: Slot) -> str:
         safe = slot.node["host"].replace("_", "-").replace(".", "-")
         return f"lingbot-official-dynamic-{self.campaign_id}-{safe}-g{slot.gpu}-w{slot.worker_index}"
@@ -367,6 +409,7 @@ class DynamicScheduler:
     def launch_idle_slots(self) -> None:
         """Start missing daemons after one batched, per-node resource probe."""
         self._refresh_draining_slots()
+        self._discover_staged_hosts()
         probe_script = r'''import concurrent.futures,json,subprocess,sys
 d=json.load(sys.stdin)
 host=subprocess.run(['hostname'],capture_output=True,text=True,check=True).stdout.strip()

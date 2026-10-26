@@ -342,6 +342,39 @@ class SchedulerTests(unittest.TestCase):
             finally:
                 scheduler.ledger.close()
 
+    def test_resume_discovers_matching_prepared_hosts_before_relaunch(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "resume-stage-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "nodes": [{
+                    "host": "node-a", "root": "/var/tmp/resume-stage-test",
+                    "model_env": "/env", "checkpoint": "ckpt", "checkpoint_step": 16000,
+                    "gpus": [],
+                }],
+                "jobs": [],
+            }
+            scheduler = DynamicScheduler(cfg)
+            try:
+                with mock.patch(
+                    "Evaluation.OfficialRoboTwin.dynamic_scheduler.remote_shell",
+                    return_value="ready\n",
+                ) as remote:
+                    scheduler._discover_staged_hosts()
+                self.assertEqual(scheduler._staged_hosts, {"node-a"})
+                remote.assert_called_once()
+
+                # The proof is checked once per host during a process lifetime.
+                with mock.patch(
+                    "Evaluation.OfficialRoboTwin.dynamic_scheduler.remote_shell",
+                    side_effect=AssertionError("resume proof was rechecked"),
+                ):
+                    scheduler._discover_staged_hosts()
+            finally:
+                scheduler.ledger.close()
+
     def test_campaigns_isolate_remote_roots_and_units(self):
         with tempfile.TemporaryDirectory() as td:
             base = {
