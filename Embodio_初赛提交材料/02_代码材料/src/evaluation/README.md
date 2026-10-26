@@ -1,6 +1,6 @@
 # Official evaluation adapter
 
-This is a read-only adapter around the RoboTwin simulator and the verified LingBot deployment loader. The simulator, deployment model directory, tokenizer and evaluation environment are external. The submission entry is `../../eval.sh` -> `run_official.py`; it starts the policy server in `MODEL_ENV`, sources `RTC/sim_env.sh` for each simulator worker, and records 100 valid episodes per task/setting. `official_worker.py` is retained as a historical multi-GPU worker record and is not the submission entry.
+This is a read-only adapter around the RoboTwin simulator and the verified LingBot deployment loader. The simulator, deployment model directory, tokenizer and evaluation environment are external. The explicit D16250 fallback entry is `bash ../../eval.sh --variant lingbot_d16250` -> `run_official.py`; it starts the policy server in `MODEL_ENV`, sources `RTC/sim_env.sh` for each simulator worker, and records 100 valid episodes per task/setting. `official_worker.py` is retained as a historical multi-GPU worker record and is not the submission entry.
 
 The D step-16250 model is referenced by the external deployment label `depth_d_16250`; the checkpoint directory contains VERIFIED.json; the matching weight shards and index are supplied separately.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-variant=lingbot_d16250
+variant=prism_fusion
 if [[ "${1:-}" == --variant ]]; then
   variant=${2:?Missing variant}; shift 2
 fi

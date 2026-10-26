@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 BUNDLE = HERE.parent.parent
 
 def main():
-    result = json.loads((BUNDLE / '01_评测结果/results.json').read_text())
+    result = json.loads((BUNDLE / '01_评测结果/lingbot_d16250/results.json').read_text())
     template = json.loads((HERE / 'official_results_template.json').read_text())
     summary = json.loads((HERE / 'summary.json').read_text())
     provenance = json.loads((HERE / 'provenance.json').read_text())

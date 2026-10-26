@@ -46,6 +46,29 @@ class EntryTests(unittest.TestCase):
         self.assertIn('--checkpoint', p.stdout)
         p = subprocess.run(['bash', str(CODE/'eval.sh'), '--variant', 'unknown'], capture_output=True)
         self.assertEqual(p.returncode, 2)
+        for entry in ('train.sh', 'eval.sh'):
+            implicit = subprocess.run(['bash', str(CODE/entry), '--help'], capture_output=True, text=True)
+            explicit = subprocess.run(['bash', str(CODE/entry), '--variant', 'prism_fusion', '--help'], capture_output=True, text=True)
+            self.assertEqual(implicit.returncode, 0, implicit.stderr)
+            self.assertEqual(implicit.stdout, explicit.stdout)
+
+    def test_explicit_fallback_keeps_d16250_evaluation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); model=root/'model'; (model/'bin').mkdir(parents=True)
+            python=model/'bin/python'
+            python.write_text('#!'+sys.executable+'\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n')
+            python.chmod(0o755)
+            env=dict(os.environ, MODEL_ENV=str(model), ROBOTWIN_INSTALL=str(root/'sim'),
+                     QWEN3VL_PATH=str(root/'tokenizer'), CUDA_HOME=str(root/'cuda'), EVAL_OUTPUT=str(root/'output'))
+            for key in ('EVAL_CHECKPOINT_DIR', 'EPISODES_PER_CELL', 'CHECKPOINT_LABEL', 'EVAL_SOURCE'):
+                env.pop(key, None)
+            p=subprocess.run(['bash', str(CODE/'eval.sh'), '--variant', 'lingbot_d16250'],
+                             env=env, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            args=json.loads(p.stdout)
+            self.assertIn(str(CODE/'src/evaluation/run_official.py'), args)
+            self.assertEqual(args[args.index('--checkpoint')+1], 'depth_d_16250')
+            self.assertEqual(args[args.index('--target')+1], '100')
 
     def test_summary_rejects_duplicate_seeds_and_wrong_model(self):
         with tempfile.TemporaryDirectory() as folder:

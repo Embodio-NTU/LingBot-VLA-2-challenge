@@ -1,6 +1,6 @@
 # Embodio LingBot-VLA + PrismWAM-Star 复现与调优说明
 
-团队：Embodio，team_id `1385359`。方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。独立D16250仍是可单独采用的备选方案；融合的参赛适用性由赛方判断。
+团队：Embodio，team_id `1385359`。方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。默认采用本融合方案；PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）。独立D16250是fallback，入口为 `bash eval.sh --variant lingbot_d16250`；融合的参赛适用性由赛方判断。
 
 ## 实现与配置
 
@@ -22,9 +22,9 @@ LingBot正式微调step10500的视觉语言prefix，经可训练投影接入公�
 
 1. 按 `src/fusion/README.md` 创建独立融合环境，准备公开冻结权重、LingBot10500 prefix和clean数据；固定版本及哈希在 `assets/prism_fusion.manifest.json`、`assets/prism_fusion/`。
 2. `prepare_runtime.py`在包外新目录组装本包源码和外部资产。`launch_depth.py`生成原始teacher深度；`finalize_data.py`完成校准、manifest与校验收据。
-3. `bash train.sh --variant prism_fusion v2`训练到405；V2初始投影资产须单独提供，或由历史V1完整run通过随包regraft脚本生成。
-4. `bash train.sh --variant prism_fusion v3`固定从V2 `checkpoint_00000405`初始化，训练500步。阶段内部的中断恢复使用`--resume`。
-5. `bash eval.sh --variant prism_fusion`启动单卡模型服务，依次运行50任务×两setting；参数、环境变量、路径和异常处理见代码README。融合默认target10，设置100并运行新输出目录才对应官方预算。
+3. `bash train.sh v2`训练到405；V2初始投影资产须单独提供，或由历史V1完整run通过随包regraft脚本生成。
+4. `bash train.sh v3`固定从V2 `checkpoint_00000405`初始化，训练500步。阶段内部的中断恢复使用`--resume`。
+5. `bash eval.sh`启动单卡模型服务，依次运行50任务×两setting；参数、环境变量、路径和异常处理见代码README。融合默认target10，设置100并运行新输出目录才对应官方预算。
 
 代码来自融合实现分支和本轮实际评测runtime快照；后者含加载/执行适配修正。确切revision及导入源码哈希见 `src/fusion/SOURCE_ORIGIN.json`，随包完整源码哈希见 `SOURCE_MANIFEST.sha256`。包内训练与评测入口不依赖开发branch的Operations目录或远端集群调度器。
 

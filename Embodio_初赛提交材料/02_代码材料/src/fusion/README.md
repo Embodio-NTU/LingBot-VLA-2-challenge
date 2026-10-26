@@ -1,6 +1,6 @@
 # LingBot-VLA + PrismWAM-Star 融合方案
 
-本实现与独立 LingBot D16250 并列供赛方选择。融合是否符合指定基座的参赛边界，由赛方判定；如不接受，请采用 D16250 及其配套结果。两套结果、权重和入口不混用。本文中的 V2/V3 是融合端口版本，不是历史图像增强实验的同名版本。
+本实现是提交包的**默认方案**。PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star` 的 `robotwin`，固定revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`；团队以此与LingBot10500进行融合训练。独立 LingBot D16250 作为fallback供赛方选择，入口为 `bash eval.sh --variant lingbot_d16250`。融合是否符合指定基座的参赛边界，由赛方判定；如不接受，请采用 D16250 及其配套结果。两套结果、权重和入口不混用。本文中的 V2/V3 是融合端口版本，不是历史图像增强实验的同名版本。
 
 ## 结构和训练记录
 
@@ -102,10 +102,10 @@ export FUSION_MAX_SECONDS=86400
 # 历史V2复现需该初始化资产；不可用随机投影冒充原始初始化。
 export FUSION_V2_INIT=/absolute/initialization/v1-to-v2.pt
 export FUSION_OUT=/absolute/runs/fusion-v2
-bash train.sh --variant prism_fusion v2
+bash train.sh v2
 export FUSION_V2_RUN="$FUSION_OUT"
 export FUSION_OUT=/absolute/runs/fusion-v3
-bash train.sh --variant prism_fusion v3
+bash train.sh v3
 ```
 
 V2沿用历史V1投影warm-start；已有源V1 run时，可用 `s1_regraft.py --run <V1-run> --checkpoint checkpoint_00000190 --target convex_replace_v2 --out <new-init.pt>` 生成。V1 run或对应warm-start属于另行准备的初始化权重，当前Git包不包含；仅复现V3时可直接提供真实V2 step405完整run。`s1_regraft.py`读取源run的base、manifest及训练状态，不能拿单纯推理权重代替完整训练run。
@@ -121,7 +121,7 @@ export FUSION_CHECKPOINT=/absolute/exports/fusion-v3-step500/model.safetensors
 export FUSION_SIM_RUNTIME=/absolute/robotwin-install
 export FUSION_SIM_ROOT="$FUSION_SIM_RUNTIME/RoboTwin"
 export EVAL_OUTPUT=/absolute/eval/fusion-v3-step500
-bash eval.sh --variant prism_fusion
+bash eval.sh
 # 可选正式100/单元预算：使用新EVAL_OUTPUT，再设置 EPISODES_PER_CELL=100。
 ```
 

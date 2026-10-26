@@ -1,6 +1,6 @@
 # Embodio 双方案复现与调优说明
 
-本包并列保留独立 LingBot D16250 与 LingBot + PrismWAM-Star 融合方案，供赛方选择。默认入口、顶层results.json和本页后续详细章节对应D16250；融合的结构、训练和入口见 [融合复现报告](prism_fusion_report.md) 与 [融合代码说明](../02_代码材料/src/fusion/README.md)。若融合方案未被赛方接受，则仅评审独立D16250及其配套材料。
+本包并列保留独立 LingBot D16250 与 LingBot + PrismWAM-Star 融合方案，供赛方选择。**默认入口与顶层results.json采用LingBot + PrismWAM-Star融合方案**，其基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`。本页“独立D16250 fallback”之后的详细章节专门说明备用方案；融合的结构、训练和入口见 [融合复现报告](prism_fusion_report.md) 与 [融合代码说明](../02_代码材料/src/fusion/README.md)。若融合方案未被赛方接受，则仅评审独立D16250及其配套材料。
 
 | 方案 | 训练终点 | clean | randomized | 总体 |
 | --- | --- | --- | --- | --- |
@@ -9,7 +9,7 @@
 
 两个评测预算不同：D16250每任务/setting为100回合，融合为10回合。融合1000回合不能标记为官方10000回合预算已完成。融合权重整合和相应VERIFIED.json按交付安排另行补充。
 
-## 独立D16250
+## 独立D16250 fallback
 
 ## 基础信息
 
@@ -53,15 +53,15 @@ V6 保留 regular noise 的浅色 procedural overlay，并叠加颜色/几何/�
 
 ## 评测
 
-官方评测应覆盖 50 tasks × {clean, randomized} × 100 valid episodes = 10000 episodes，并保留每任务分母、成功数、invalid_env/runtime_error、checkpoint、seed、场景版本和推理版本。当前提交入口为 `02_代码材料/eval.sh`，它调用包内 `src/evaluation/run_official.py`，由 `RTC/sim_env.sh` 初始化仿真 worker；历史远端多 GPU 调度器只作为历史实现记录，不是提交入口。评测 adapter 固定 combined、H=50、flow=10、k=35，服务器会核对模型和部署元数据。
+官方评测应覆盖 50 tasks × {clean, randomized} × 100 valid episodes = 10000 episodes，并保留每任务分母、成功数、invalid_env/runtime_error、checkpoint、seed、场景版本和推理版本。D16250入口为 `bash 02_代码材料/eval.sh --variant lingbot_d16250`，它调用包内 `src/evaluation/run_official.py`，由 `RTC/sim_env.sh` 初始化仿真 worker；历史远端多 GPU 调度器只作为历史实现记录，不是提交入口。评测 adapter 固定 combined、H=50、flow=10、k=35，服务器会核对模型和部署元数据。
 
-clean 单 setting 命令为 `bash eval.sh --settings clean`，randomized 为 `bash eval.sh --settings randomized`（从代码目录执行并分别使用新的 `EVAL_OUTPUT`）；正式完整结果使用默认 `bash eval.sh` 一次运行两个 setting。模型和仿真环境、RoboTwin revision 及所有外部资源见代码目录的 `env/README.md` 和 `assets/README.md`。
+clean 单 setting 命令为 `bash eval.sh --variant lingbot_d16250 --settings clean`，randomized 为 `bash eval.sh --variant lingbot_d16250 --settings randomized`（从代码目录执行并分别使用新的 `EVAL_OUTPUT`）；D16250完整结果使用 `bash eval.sh --variant lingbot_d16250` 一次运行两个 setting。模型和仿真环境、RoboTwin revision 及所有外部资源见代码目录的 `env/README.md` 和 `assets/README.md`。
 
 **评测环境：**BlockElite 云 GPU 平台，Ubuntu 22.04.4 LTS，NVIDIA 驱动 570.158.01，CUDA 12.8、PyTorch 2.8.0+cu128；模型/仿真 Python 分别为 3.12.15/3.10.22，运动规划器为 cuRobo 0.7.8。D 组本次评测在两个节点共分配 13 个 A100-SXM4-80GB GPU 槽位；单模型服务使用 1 卡。基本环境信息与 Dockerfile 说明见 [评测环境披露](evaluation_environment.md)。
 
 ## 运行记录
 
-每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。数据、sidecar、仿真缓存和运行输出均在包外；当前 checkpoint 目录只提供实际导出对应的 `VERIFIED.json`，正式提交时需放入与评测结果对应的真实导出。`01_评测结果/results.json` 已按官方 JSON 模板填写，team_id 为 `1385359`。
+每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。数据、sidecar、仿真缓存和运行输出均在包外；当前 checkpoint 目录只提供实际导出对应的 `VERIFIED.json`，正式提交时需放入与评测结果对应的真实导出。`01_评测结果/lingbot_d16250/results.json` 已按官方 JSON 模板填写，team_id 为 `1385359`。
 
 ## D 组 16250 最终评测记录
 
@@ -69,8 +69,8 @@ clean 单 setting 命令为 `bash eval.sh --settings clean`，randomized 为 `ba
 
 ## 一键复现入口
 
-- 训练：`02_代码材料/train.sh`，按 `02_代码材料/README.md` 中的七个 profile 顺序执行。
-- 评测：`02_代码材料/eval.sh`，默认加载 `03_模型权重/checkpoint/` 的真实导出并映射为 `depth_d_16250`，分别运行 clean 和 randomized。
+- 训练：`bash 02_代码材料/train.sh --variant lingbot_d16250`，按 `02_代码材料/README.md` 中的七个 profile 顺序执行。
+- 评测：`bash 02_代码材料/eval.sh --variant lingbot_d16250`，加载 `03_模型权重/checkpoint/` 的真实导出并映射为 `depth_d_16250`，分别运行 clean 和 randomized。
 - 训练配置：`02_代码材料/configs/`；robot config：官方 RoboTwin 安装中的 `assets/embodiments/aloha-agilex/config.yml`，以及 deployment 中的 `configs/robot_configs/robotwin.yaml`。
 - 依赖安装与完整构建：见 `02_代码材料/env/README.md` 和分开的 model/sim 固定安装列表；clean 数据转换及 sidecar 生成见 `02_代码材料/assets/README.md`；DCP 导出命令见代码 README。
 

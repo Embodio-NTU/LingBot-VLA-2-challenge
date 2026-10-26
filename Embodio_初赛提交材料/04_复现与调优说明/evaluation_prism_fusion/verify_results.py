@@ -11,6 +11,7 @@ BUNDLE = HERE.parent.parent
 
 
 def main():
+    assert (BUNDLE/'01_评测结果/results.json').read_bytes() == (BUNDLE/'01_评测结果/prism_fusion/results.json').read_bytes()
     result = json.loads((BUNDLE/'01_评测结果/prism_fusion/results.json').read_text())
     template = json.loads((HERE.parent/'evaluation16250/official_results_template.json').read_text())
     summary = json.loads((HERE/'summary.json').read_text())

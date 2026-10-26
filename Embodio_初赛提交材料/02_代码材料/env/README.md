@@ -1,4 +1,6 @@
-# 环境安装与构建
+# D16250 fallback 环境安装与构建
+
+默认PrismWAM-Star融合模型使用独立依赖，见 [融合环境安装](../src/fusion/README.md#环境安装)。本页的模型环境仅用于D16250 fallback；仿真环境的构建由两方案共享。
 
 实际评测平台、GPU 型号与数量、系统/驱动、PyTorch、运动规划器及 Dockerfile 状态汇总在 [评测环境披露](../../04_复现与调优说明/evaluation_environment.md)。本页提供原生 Conda 双环境的固定构建步骤；包内上游 Dockerfile 的版本组合不对应本次评测。
 

@@ -1,12 +1,12 @@
 # 评测环境披露
 
-团队：Embodio（team_id `1385359`）；提交模型：`depth_d_16250`。
+团队：Embodio（team_id `1385359`）。默认融合方案的环境披露见 [融合复现报告](prism_fusion_report.md#评测环境披露)；下表仅对应 **D16250 fallback**（`depth_d_16250`）。
 
 | 项目 | 基本信息 |
 | --- | --- |
 | 评测平台 | BlockElite 云 GPU 平台，原生 Linux + Conda 双环境 |
 | GPU 型号与数量 | A100-SXM4-80GB × 13（两个节点） |
-| GPU 使用方式 | 上述数量为 D 组本次评测按节点和 GPU 索引去重后的分配数量；单模型推理及提交的 `eval.sh` 均使用 1 张 GPU |
+| GPU 使用方式 | 上述数量为 D 组本次评测按节点和 GPU 索引去重后的分配数量；单模型推理及fallback入口 `eval.sh --variant lingbot_d16250` 均使用 1 张 GPU |
 | 操作系统 | Ubuntu 22.04.4 LTS，x86_64 |
 | NVIDIA 驱动 | 570.158.01 |
 | CUDA / PyTorch | CUDA 12.8，PyTorch 2.8.0+cu128 |
