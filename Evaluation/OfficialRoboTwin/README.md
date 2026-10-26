@@ -47,7 +47,10 @@ exist on the selected host (including the exported model and RoboTwin install).
       "sim_install": "/var/tmp/lingbot-eval67-20261016-pubuser",
       "deployment": "/var/tmp/lcoff-20261025T125115Z-pubuser/deployment",
       "code": "/var/tmp/lcoff-20261025T125115Z-pubuser/code",
-      "source": "/var/tmp/lcoff-20261025T125115Z-pubuser/code",
+      "source": "/var/tmp/lcoff-20261025T125115Z-pubuser/source",
+      "source_tree": "Operations/eval-depth-ab-17500-18000-20261025/code",
+      "base_deployment": "/var/tmp/lcoff-20261025T125115Z-pubuser/base-deployment",
+      "base_deployment_tree": "Operations/eval-depth-ab-17500-18000-20261025/deployment",
       "tokenizer": "/media/home/chenyuhong/lingbot/models/Qwen3-VL-4B-Instruct-config",
       "cuda": "/media/home/chenyuhong/lingbot/envs/cuda128-build",
       "checkpoint": "paired_control_16000",
@@ -79,6 +82,13 @@ unique for every campaign that may overlap in time; this prevents a later
 campaign from reading another campaign's mailbox or stopping its daemons.
 The configured `root` is therefore a parent directory; the scheduler creates
 `root/campaign-<campaign_id>/` for its own slots.
+
+When a host does not already have a reviewed inference source, set
+`source_tree` and `base_deployment_tree` to local read-only snapshots.  Launch
+staging copies those trees into the configured remote `source` and
+`base_deployment` paths before export verification.  The campaign RTC wrapper
+remains isolated under `code`, so a checkpoint alias cannot modify a shared
+source checkout.
 
 `server_workers` controls the number of policy servers on one physical GPU and
 must remain one. `sim_workers` is the per-GPU upper bound for independent

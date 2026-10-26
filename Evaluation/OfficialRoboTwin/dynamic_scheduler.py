@@ -304,9 +304,29 @@ class DynamicScheduler:
                 return host
             if exists != "absent":
                 raise RuntimeError(f"could not determine campaign root state on {host}: {node['root']}")
-            remote_shell(host, f"mkdir -p {shlex.quote(node['root'])} {shlex.quote(node['code'])}")
+            # ``code`` contains the small campaign RTC wrapper.  The model
+            # exporter and the deployment snapshot are separate trees because
+            # they are immutable inputs and may be shared by all GPU slots on
+            # this host.  Keeping them explicit also lets a campaign use a
+            # reviewed source snapshot when the host has no old /var/tmp copy.
+            directories = [node["root"], node["code"]]
+            for key in ("source", "base_deployment"):
+                value = node.get(key)
+                if value:
+                    directories.extend([str(pathlib.PurePosixPath(value).parent), value])
+            remote_shell(host, "mkdir -p " + " ".join(shlex.quote(x) for x in directories))
             subprocess.run(["scp", "-qr", str(HERE.parents[1] / "RTC"),
                             f"{host}:{node['code']}/"], check=True)
+            source_tree = node.get("source_tree")
+            if source_tree:
+                source_target = node["source"]
+                subprocess.run(["scp", "-qr", str(source_tree) + "/.",
+                                f"{host}:{source_target}/"], check=True)
+            deployment_tree = node.get("base_deployment_tree")
+            if deployment_tree:
+                deployment_target = node["base_deployment"]
+                subprocess.run(["scp", "-qr", str(deployment_tree) + "/.",
+                                f"{host}:{deployment_target}/"], check=True)
             subprocess.run(["scp", "-q", local_prepare,
                             f"{host}:{node['root']}/prepare_node.py"], check=True)
             bootstrap = dict(node)

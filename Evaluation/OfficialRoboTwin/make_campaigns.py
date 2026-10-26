@@ -96,6 +96,14 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
                           "memory_reserve_mb": int(spec.get("memory_reserve_mb", 8192))}
                          for gpu in sorted(gpus)],
             }
+            # Optional local snapshots make campaign preparation reproducible
+            # on a host that does not retain an older inference deployment.
+            # The scheduler stages these trees into the campaign root before
+            # the checkpoint export runs; existing remote source paths remain
+            # supported when these fields are omitted.
+            for field in ("source_tree", "base_deployment_tree"):
+                if spec.get(field):
+                    node[field] = spec[field]
             nodes.append(node)
 
         jobs = [dict(job_id=f"{label}.{task}.{setting}", task=task, setting=setting,

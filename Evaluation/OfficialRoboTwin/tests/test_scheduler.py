@@ -237,6 +237,47 @@ class SchedulerTests(unittest.TestCase):
             self.assertEqual(configs["C-16250"]["launch_check_seconds"], 15)
             self.assertEqual(configs["C-16250"]["assignment_concurrency"], 32)
 
+    def test_stage_code_can_install_local_source_and_deployment_snapshots(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cfg = {
+                "campaign_id": "stage-source-test",
+                "ledger": str(root / "ledger.sqlite"),
+                "state_file": str(root / "state.json"),
+                "nodes": [{
+                    "host": "node-a", "hostname": "node-a",
+                    "root": "/var/tmp/stage-source-test",
+                    "code": "/var/tmp/stage-source-test/code",
+                    "source": "/var/tmp/stage-source-test/source",
+                    "base_deployment": "/var/tmp/stage-source-test/base-deployment",
+                    "source_tree": str(root / "source-tree"),
+                    "base_deployment_tree": str(root / "deployment-tree"),
+                    "model_env": "/env", "gpus": [],
+                }],
+                "jobs": [],
+            }
+            scheduler = DynamicScheduler(cfg)
+            calls = []
+            try:
+                with mock.patch(
+                    "Evaluation.OfficialRoboTwin.dynamic_scheduler.remote_shell",
+                    side_effect=lambda host, command, timeout=30: (
+                        "node-a" if command == "hostname" else "absent" if "test -e" in command else ""
+                    ),
+                ), mock.patch(
+                    "Evaluation.OfficialRoboTwin.dynamic_scheduler.subprocess.run",
+                    side_effect=lambda args, **kwargs: calls.append(args),
+                ), mock.patch(
+                    "Evaluation.OfficialRoboTwin.dynamic_scheduler.write_remote_json"
+                ):
+                    scheduler.stage_code()
+                copied = [str(args[2]) for args in calls if args and args[0] == "scp"]
+                self.assertTrue(any("source-tree/." in path for path in copied))
+                self.assertTrue(any("deployment-tree/." in path for path in copied))
+                self.assertIn("node-a", scheduler._staged_hosts)
+            finally:
+                scheduler.ledger.close()
+
     def test_campaigns_isolate_remote_roots_and_units(self):
         with tempfile.TemporaryDirectory() as td:
             base = {
