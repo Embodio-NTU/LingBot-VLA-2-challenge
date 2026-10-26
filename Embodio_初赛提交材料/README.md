@@ -1,10 +1,10 @@
 # Embodio 初赛提交材料
 
-## 默认方案：LingBot-VLA + PrismWAM-Star
+## 默认方案：PrismLingBot
 
-本次默认提交为团队微调的LingBot-VLA step-10500与PrismWAM-Star融合方案。**PrismWAM-Star基础checkpoint来源：Hugging Face `THUSI-Lab/PrismWAM-Star`，使用`robotwin`权重，固定revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`。** 团队融合训练后的参数区别于公开原始checkpoint；训练链路为V2 step405初始化V3、再训练500步，V2/V3合计905步。
+本次默认提交为 **PrismLingBot**，由团队正式微调的LingBot-VLA step-10500与PrismWAM-Star在V2融合阶段集成。**PrismWAM-Star基础checkpoint来源：Hugging Face `THUSI-Lab/PrismWAM-Star`，使用`robotwin`权重，固定revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`。** V2融合阶段仅训练adapter（投影及40层gate offsets），共405步；此后的集成策略统一称为PrismLingBot。V3从该参数初始化，再训练500步，V2/V3合计905步。
 
-PrismWAM-Star提供深度和动作模块，LingBot视觉语言prefix接入其深度端口。实现、环境及资产准备见[融合代码说明](02_代码材料/src/fusion/README.md)和[融合复现报告](04_复现与调优说明/prism_fusion_report.md)。配置好相应环境变量后，从代码目录执行：
+PrismLingBot集成视觉语言prefix、深度预测和动作模块；深度及动作基础模块继承自Star。V3在clean动作监督下继续训练，并采用内部冻结策略参考分支的自蒸馏正则，以限制已继承动作行为的偏移。参考分支沿用公开Star基座、绕过adapter，匹配动作与深度velocity；其计算定义及损失权重见[融合代码说明](02_代码材料/src/fusion/README.md#训练目标与内部策略参考分支)。实现、环境及资产准备见该说明和[融合复现报告](04_复现与调优说明/prism_fusion_report.md)。配置好相应环境变量后，从代码目录执行：
 
 ```bash
 cd 02_代码材料
@@ -17,7 +17,7 @@ bash eval.sh
 
 ## Fallback：独立LingBot D16250
 
-考虑到PrismWAM-Star本身是较强的公开baseline，若赛方认为融合方案不符合比赛从LingBot-VLA出发微调的初衷或相关规则，请视为我们仅提交**独立D16250 checkpoint**，使用其配套结果和复现材料评审。最终采用哪套方案，以赛方判定为准。
+考虑到PrismWAM-Star本身是较强的公开baseline，若赛方认为PrismLingBot不符合比赛从LingBot-VLA出发微调的初衷或相关规则，请视为我们仅提交**独立D16250 checkpoint**，使用其配套结果和复现材料评审。上述内部自蒸馏术语描述计算结构，不构成对[规则§2.5](https://tianchi.aliyun.com/forum/post/1081761)适用性的认定；公开策略权重及其参考输出的使用一并交赛方判断。
 
 两套实现已通过统一入口选择，无需复制另一套完整package。按[代码README的D16250章节](02_代码材料/README.md)配置fallback环境后，从代码目录执行：
 
@@ -27,7 +27,7 @@ bash eval.sh --variant lingbot_d16250
 bash train.sh --variant lingbot_d16250 --profile depth_d_16250 --run-dir /absolute/runs/depth-d-16250
 ```
 
-| 材料 | 默认Prism融合 | D16250 fallback |
+| 材料 | 默认PrismLingBot | D16250 fallback |
 | --- | --- | --- |
 | 评测结果 | `01_评测结果/results.json`，同份归档`prism_fusion/results.json` | `01_评测结果/lingbot_d16250/results.json` |
 | checkpoint位置 | `03_模型权重/prism_fusion/checkpoint/` | `03_模型权重/checkpoint/` |

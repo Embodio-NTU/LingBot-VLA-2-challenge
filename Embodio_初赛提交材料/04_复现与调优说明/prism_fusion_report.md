@@ -1,14 +1,20 @@
-# Embodio LingBot-VLA + PrismWAM-Star 复现与调优说明
+# Embodio PrismLingBot 复现与调优说明
 
-团队：Embodio，team_id `1385359`。方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。默认采用本融合方案；PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）。独立D16250是fallback，入口为 `bash eval.sh --variant lingbot_d16250`；融合的参赛适用性由赛方判断。
+团队：Embodio，team_id `1385359`。模型名称 **PrismLingBot**，方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。默认采用本方案；V2融合阶段使用的PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）。独立D16250是fallback，入口为 `bash eval.sh --variant lingbot_d16250`；融合的参赛适用性由赛方判断。
 
 ## 实现与配置
 
-LingBot正式微调step10500的视觉语言prefix，经可训练投影接入公开PrismWAM-Star的深度image port；Star提供深度和动作模块。V2使用convex replacement，V3增加rank-8分段residual并微调LingBot prefix。Star基础模块保持冻结；V3训练张量包括721个prefix张量和46个adapter张量。推理不按任务切换模型。
+**V2是405步adapter融合阶段**：LingBot正式微调step10500的视觉语言prefix，经投影接入公开PrismWAM-Star的深度image port。V2使用convex replacement，仅训练adapter投影及40层gate offsets，prefix和基础模块冻结。融合后的集成策略统一称为 **PrismLingBot**，包括视觉语言prefix、RGB、深度及动作模块，后三者的基础权重继承自Star。V3增加rank-8分段residual并微调视觉语言prefix；基础模块保持冻结，可训练部分包括721个prefix张量和46个adapter张量。推理不按任务切换模型。
 
-训练链路以实际checkpoint来源为准：**V2训练至405，V3从该checkpoint参数初始化，再训练500步，V2/V3累计905步**。V3重新建立优化器、采样器和调度，不继承V2 optimizer state。各阶段cosine horizon均保留600、warmup50、global batch1024；V2/V3 seed分别20261024/20261026。原有V1投影warm-start是V2初始化依赖，不计入这905步，也不等于从随机投影开始训练。
+训练链路以实际checkpoint来源为准：**V2融合405步，PrismLingBot V3从该checkpoint参数初始化，再训练500步，V2/V3累计905步**。V3重新建立优化器、采样器和调度，不继承V2 optimizer state。各阶段cosine horizon均保留600、warmup50、global batch1024；V2/V3 seed分别20261024/20261026。原有V1投影warm-start是V2初始化依赖，不计入这905步，也不等于从随机投影开始训练。
 
-动作flow loss权重1、depth flow loss权重0，冻结Star depth velocity anchor权重0.5；V2 action anchor为0.5，V3保持150步后按600步周期向0.1衰减。完整参数见 `02_代码材料/configs/prism_fusion/{v2,v3,stages}.json`。V2/V3指融合端口版本，与其他历史同名实验无关。
+### PrismLingBot内部策略自蒸馏
+
+V3在clean动作flow主监督之外，使用 **PrismLingBot内部冻结策略参考分支的自蒸馏正则**，目的为限制已继承动作行为在微调中的偏移，并保持深度预测的一致性。参考分支复用集成模型的冻结基础模块，沿用公开Star权重，绕过adapter/prefix注入，并关闭训练专用的深度条件dropout；其输出不包含V2融合后prefix→adapter路径的贡献。参考分支以相同带噪输入和时间步产生停止梯度的动作、深度velocity目标，匹配误差通过学习分支反传至adapter和V3的prefix。“内部自蒸馏”在本文中仅表示这一前向分支一致性约束。
+
+两阶段总损失均包含权重1的clean动作flow损失、权重0.5的深度velocity参考匹配和动作velocity参考匹配；直接估计深度flow损失权重为0。动作匹配系数V2为0.5，V3保持150步后按600步周期向0.1衰减，实际停于500步。代码中的 `star_reference` 为上述冻结参考分支，`anchor_depth`/`anchor_action` 为对应自蒸馏系数，保留原名以兼容已评测源码和checkpoint。完整公式及实现映射见[训练目标说明](../02_代码材料/src/fusion/README.md#训练目标与内部策略参考分支)，参数见 `02_代码材料/configs/prism_fusion/{v2,v3,stages}.json`。V2/V3指融合端口版本，与其他历史同名实验无关。
+
+模型名称及内部自蒸馏术语不改变参考权重的公开来源，也不构成对规则§2.5适用性的认定；赛方可据上述实现判断是否接受本方案，或采用独立D16250 fallback。
 
 ## 数据及处理
 
@@ -21,9 +27,9 @@ LingBot正式微调step10500的视觉语言prefix，经可训练投影接入公�
 从提交代码目录执行：
 
 1. 按 `src/fusion/README.md` 创建独立融合环境，准备公开冻结权重、LingBot10500 prefix和clean数据；固定版本及哈希在 `assets/prism_fusion.manifest.json`、`assets/prism_fusion/`。
-2. `prepare_runtime.py`在包外新目录组装本包源码和外部资产。`launch_depth.py`生成原始teacher深度；`finalize_data.py`完成校准、manifest与校验收据。
-3. `bash train.sh v2`训练到405；V2初始投影资产须单独提供，或由历史V1完整run通过随包regraft脚本生成。
-4. `bash train.sh v3`固定从V2 `checkpoint_00000405`初始化，训练500步。阶段内部的中断恢复使用`--resume`。
+2. `prepare_runtime.py`在包外新目录组装本包源码和外部资产。`launch_depth.py`使用MoGe2→LingBot-Depth生成原始估计深度；`finalize_data.py`完成校准、manifest与校验收据。
+3. `bash train.sh v2`执行405步adapter融合，形成PrismLingBot；V2初始投影资产须单独提供，或由历史V1完整run通过随包regraft脚本生成。
+4. `bash train.sh v3`固定从PrismLingBot V2 `checkpoint_00000405`初始化，在clean动作监督及上述内部策略自蒸馏正则下训练500步。阶段内部的中断恢复使用`--resume`。
 5. `bash eval.sh`启动单卡模型服务，依次运行50任务×两setting；参数、环境变量、路径和异常处理见代码README。融合默认target10，设置100并运行新输出目录才对应官方预算。
 
 代码来自融合实现分支和本轮实际评测runtime快照；后者含加载/执行适配修正。确切revision及导入源码哈希见 `src/fusion/SOURCE_ORIGIN.json`，随包完整源码哈希见 `SOURCE_MANIFEST.sha256`。包内训练与评测入口不依赖开发branch的Operations目录或远端集群调度器。

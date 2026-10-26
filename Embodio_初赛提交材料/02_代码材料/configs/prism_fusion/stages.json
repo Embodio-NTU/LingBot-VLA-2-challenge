@@ -1,15 +1,18 @@
 {
   "implementation": "prism_fusion",
+  "model_name": "PrismLingBot",
   "lingbot_initial_step": 10500,
   "stages": [
     {
       "name": "v2",
+      "description": "405-update adapter-only fusion stage forming PrismLingBot; prefix and base modules frozen",
       "topology": "convex_replace_v2",
       "stop_updates": 405,
       "schedule_updates": 600
     },
     {
       "name": "v3",
+      "description": "500-update PrismLingBot policy finetuning with clean action supervision and internal frozen-reference self-distillation; reference bypasses adapter/prefix injection and retains released Star weights, matching both action and depth velocities",
       "topology": "segment_residual_v3",
       "initialize_from_v2_step": 405,
       "stop_updates": 500,
