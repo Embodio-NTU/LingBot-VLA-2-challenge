@@ -122,7 +122,10 @@ def build(args: argparse.Namespace) -> dict[str, dict]:
             "poll_seconds": 1,
             "launch_check_seconds": 15,
             "assignment_concurrency": 32,
-            "bootstrap_concurrency": 1,
+            # Source/deployment staging is independent per host.  A small
+            # bounded fan-out keeps startup from serialising dozens of idle
+            # GPUs while avoiding an uncontrolled scp storm.
+            "bootstrap_concurrency": 4,
             "memory_policy": {"server_workers": 1, "sim_workers": "auto",
                               "auto_worker_cap": 5, "memory_per_worker_mb": 7000,
                               "memory_reserve_mb": 8192},
