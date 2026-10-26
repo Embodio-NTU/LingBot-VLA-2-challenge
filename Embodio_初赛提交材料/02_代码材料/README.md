@@ -43,6 +43,8 @@ bash train.sh --profile visual_control_16000 --run-dir /local/runs/embodio-visua
 
 ## 评测入口
 
+**评测环境披露：**实际结果在 BlockElite 平台以 CUDA + cuRobo 路径产生；系统为 Ubuntu 22.04.4 LTS，NVIDIA 驱动 570.158.01、CUDA 12.8、PyTorch 2.8.0+cu128。调度涉及 A100-SXM4-80GB（59 个 GPU 槽位）、A100-SXM4-40GB（7 个）和 A800-SXM4-40GB（14 个），数量按全程不同节点/GPU 索引去重；每个模型服务使用单卡，当前默认入口也使用单卡。基本环境信息与 Dockerfile 说明见 [评测环境披露](../04_复现与调优说明/evaluation_environment.md)。
+
 当前正式入口是 `eval.sh -> src/evaluation/run_official.py -> RTC/run_server.sh -> official_group.py`。它启动一个模型服务，并在仿真环境中依次运行 50 个任务的 clean/randomized 两个 setting。`official_worker.py` 是历史远端多 GPU worker 的兼容记录，不是当前提交入口；历史调度使用的外部 coordinator、node manifest 和远端路径不属于本提交包。
 
 评测节点需准备模型/仿真两个环境、CUDA toolkit、Qwen tokenizer/config 和实际 step-16000 导出。`deployment/` 已包含经审阅的 wrapper、推理配置、robot config 和归一化统计。默认读取 `../03_模型权重/checkpoint/`；入口先校验 `VERIFIED.json`、step、1708 个 tensor 的 index 和分片大小/SHA256，再从包内源码自动组装模型 source，并在输出目录内复制 deployment、链接外部权重。不会向提交目录写运行数据。

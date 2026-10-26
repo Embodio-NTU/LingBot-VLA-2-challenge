@@ -1,5 +1,7 @@
 # 环境安装与构建
 
+实际评测平台、GPU 型号与数量、系统/驱动、PyTorch、运动规划器及 Dockerfile 状态汇总在 [评测环境披露](../../04_复现与调优说明/evaluation_environment.md)。本页提供原生 Conda 双环境的固定构建步骤；包内上游 Dockerfile 的版本组合不对应本次评测。
+
 以下命令从 `02_代码材料/` 执行，只依赖本提交包及明确列出的公开上游资源。所有安装根、缓存、数据和运行目录放在包外。准备 Linux x86_64、可用的 NVIDIA CUDA/Vulkan 驱动、CUDA toolkit 12.8、GCC/G++ 12、Git、patch、CMake、Ninja、unzip、FFmpeg 及共享库、libGL、libEGL、libvulkan 和字体运行库。Ubuntu 可由管理员提供 `build-essential gcc-12 g++-12 cmake ninja-build git patch unzip ffmpeg libgl1 libegl1 libvulkan1 vulkan-tools fontconfig`；CUDA wheel 不包含 nvcc 或 Vulkan 驱动。
 
 记录中的训练硬件是 8×A100 80GB，global batch 1024；评测可按默认入口在一个有足够显存的 GPU 上顺序执行。不同 GPU、驱动和仿真版本可能导致轨迹差异，不能仅凭种子承诺逐位一致。

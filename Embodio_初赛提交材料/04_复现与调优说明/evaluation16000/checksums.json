@@ -1,11 +1,12 @@
 {
   "01_评测结果/results.json": "99a942ee1b2dceb360211c9255c96f1eb8dc7616dd646b95e84a76af25bd549b",
-  "04_复现与调优说明/evaluation16000/README.md": "87c65da90c85ea2bb91fcef4119cfcbbe66c3b117fd455c30680a1f00bf86c87",
+  "04_复现与调优说明/evaluation16000/README.md": "4fd43436d10fc1292fdb844c3d5dbdb61cb452f25440171437e8e30864cb76fb",
   "04_复现与调优说明/evaluation16000/attempt_audit.json": "8803f931ed9c9a7877a94a75aab37f12da3bf0e391c788cd7fb8afb4a4fef20c",
   "04_复现与调优说明/evaluation16000/episodes.csv": "f4c9119b7f2615ae01cd83ad637295cadf5e760215a09eeb5d4a119619887f1f",
   "04_复现与调优说明/evaluation16000/official_results_template.json": "f3c2a028fc2d65001a4157f367de1e887cce3ec6efe863bdcdb7f16641511fa8",
   "04_复现与调优说明/evaluation16000/provenance.json": "9183fab2568182f75148daf301544dd4be352ca8183010daad3f358083f7d37a",
   "04_复现与调优说明/evaluation16000/summary.json": "98c412e78100bbd4b0bbe9b66eccfb40a601d46354ee4cfab7598f38e2030877",
   "04_复现与调优说明/evaluation16000/tasks.csv": "ef6eaf4d738180ad3ed9e442c70191ed8ecc1a4d698a2885ad772cebd76c9b5e",
-  "04_复现与调优说明/evaluation16000/verify_results.py": "759609a15dd7b0eb3b83cf1a19a1498c0258f8aa4a640fd5d2edb99b65f75029"
+  "04_复现与调优说明/evaluation16000/verify_results.py": "759609a15dd7b0eb3b83cf1a19a1498c0258f8aa4a640fd5d2edb99b65f75029",
+  "04_复现与调优说明/evaluation_environment.md": "ff6473c84663f7c1866d64d029ef05585d30f0136850d9fcabab351e7a9449dd"
 }

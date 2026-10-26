@@ -22,6 +22,8 @@
 
 推理：combined，k=35，H=50，flow steps=10，BF16，vision FlashAttention2，beta=10、alpha=1、d=0，policy seed=0，无历史编码器；模型归一化 SHA-256 一致。实际服务源码哈希、各节点硬件和导出证明均按 metadata_id 保留，未把不同代码快照合并成同一源码哈希。
 
+平台、GPU 型号与数量、系统/驱动、PyTorch、运动规划器和 Dockerfile 说明见 [评测环境披露](../evaluation_environment.md)。
+
 ## 归档文件与复核
 
 - `episodes.csv`：10000 个有效回合，保留 seed、成功标记、匿名来源 ID、原始记录哈希、metadata_id 与场景核验字段。

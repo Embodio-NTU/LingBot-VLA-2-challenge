@@ -45,6 +45,8 @@ V6 保留 regular noise 的浅色 procedural overlay，并叠加颜色/几何/�
 
 clean 单 setting 命令为 `bash eval.sh --settings clean`，randomized 为 `bash eval.sh --settings randomized`（从代码目录执行并分别使用新的 `EVAL_OUTPUT`）；正式完整结果使用默认 `bash eval.sh` 一次运行两个 setting。模型和仿真环境、RoboTwin revision 及所有外部资源见代码目录的 `env/README.md` 和 `assets/README.md`。
 
+**评测环境：**BlockElite 云 GPU 平台，Ubuntu 22.04.4 LTS，NVIDIA 驱动 570.158.01，CUDA 12.8、PyTorch 2.8.0+cu128；模型/仿真 Python 分别为 3.12.15/3.10.22，运动规划器为 cuRobo 0.7.8。调度记录累计分配 59 个 A100-SXM4-80GB、7 个 A100-SXM4-40GB、14 个 A800-SXM4-40GB GPU 槽位；单模型服务使用 1 卡。基本环境信息与 Dockerfile 说明见 [评测环境披露](evaluation_environment.md)。
+
 ## 运行记录
 
 每次训练 run directory 会写解析配置、数据列表哈希、源码哈希和 checkpoint provenance。数据、sidecar、仿真缓存和运行输出均在包外；当前工作副本的 checkpoint 目录有意空置，正式提交时需放入与评测结果对应的真实导出。`01_评测结果/results.json` 已按官方 JSON 模板填写，team_id 为 `1385359`。
