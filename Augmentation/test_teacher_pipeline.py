@@ -119,7 +119,7 @@ class TeacherPipelineTests(unittest.TestCase):
             with self.subTest(geometric=geometric):
                 config = copy.deepcopy(base)
                 config['instruction_swap']['enabled'] = False
-                for key in ('regular_noise', 'color', 'occlusion'):
+                for key in ('overlay_degradation', 'color', 'occlusion'):
                     config[key]['p'] = 1.
                 config['geometric']['p'] = float(geometric)
                 for options in config['photometric'].values():
@@ -134,7 +134,7 @@ class TeacherPipelineTests(unittest.TestCase):
             with self.subTest(geometric=geometric):
                 config = copy.deepcopy(base)
                 config['instruction_swap']['enabled'] = False
-                config['regular_noise']['p'] = 1.
+                config['overlay_degradation']['p'] = 1.
                 config['photometric']['jpeg']['p'] = 1.
                 strong = config['strong_visual']
                 strong['affine']['p'] = float(geometric)

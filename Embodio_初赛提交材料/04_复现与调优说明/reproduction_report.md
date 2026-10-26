@@ -1,6 +1,6 @@
 # Embodio 双方案复现与调优说明
 
-本包并列保留独立 LingBot D16250 与 PrismLingBot，供赛方选择。**默认入口与顶层results.json采用PrismLingBot**，其V2融合阶段集成团队LingBot10500与Hugging Face `THUSI-Lab/PrismWAM-Star`基础权重，仅训练adapter；此后统一称为PrismLingBot。V3以clean动作监督和内部冻结策略参考分支的自蒸馏正则继续训练，参考分支定义及规则适用边界见 [融合复现报告](prism_fusion_report.md)。本页“独立D16250 fallback”之后的详细章节专门说明备用方案；默认实现的结构、训练和入口见 [融合代码说明](../02_代码材料/src/fusion/README.md)。若融合方案未被赛方接受，则仅评审独立D16250及其配套材料。
+本包并列保留独立 LingBot D16250 与 PrismLingBot，供赛方选择。**默认入口与顶层results.json采用PrismLingBot**，其V2融合阶段集成团队LingBot10500与Hugging Face `THUSI-Lab/PrismWAM-Star`基础权重，仅训练adapter；此后统一称为PrismLingBot。V3以clean动作监督和内部冻结策略参考分支的自蒸馏正则继续训练，参考分支定义见 [融合复现报告](prism_fusion_report.md)。本页“独立D16250 fallback”之后的详细章节专门说明备用方案；默认实现的结构、训练和入口见 [融合代码说明](../02_代码材料/src/fusion/README.md)。若融合方案未被赛方接受，则仅评审独立D16250及其配套材料。
 
 | 方案 | 训练终点 | clean | randomized | 总体 |
 | --- | --- | --- | --- | --- |
@@ -45,7 +45,7 @@
 
 ## V6 与强视觉增强
 
-V6 保留 regular noise 的浅色 procedural overlay，并叠加颜色/几何/光度退化、遮挡和已存在的指令替换；不做背景纹理替换、物体 Copy-Paste/CutMix、物体插入/删除/替换或 segmentation 合成。几何增强同步作用于 teacher，非几何增强只作用于 policy 输入。13500→16000 及 D 组续训配置在 10% global clean 桶之外使用强视觉对照参数：色彩/色温、轻微缩放平移、避开启发式保护区的矩形遮挡、噪声、互斥模糊；保护区是图像退化的安全启发式，不依赖仿真 segmentation。这里的“规则边界”是实现约束说明，不代表主办方对该实现作出额外认证。
+V6 保留叠加退化的浅色 procedural overlay，并叠加颜色/几何/光度退化、遮挡和已存在的指令替换；不做背景纹理替换、物体 Copy-Paste/CutMix、物体插入/删除/替换或 segmentation 合成。几何增强同步作用于 teacher，非几何增强只作用于 policy 输入。13500→16000 及 D 组续训配置在 10% global clean 桶之外使用强视觉对照参数：色彩/色温、轻微缩放平移、避开启发式保护区的矩形遮挡、噪声、互斥模糊；保护区是图像退化的安全启发式，不依赖仿真 segmentation。这里的“规则边界”是实现约束说明。
 
 ## 输入扰动和历史注入
 

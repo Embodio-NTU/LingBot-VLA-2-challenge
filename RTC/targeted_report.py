@@ -75,7 +75,7 @@ def build(campaign, exports, output):
                 f'{p["gained"]} / {p["lost"]} | {probability} |')
     lines += ['', 'bootstrap1000、RNG20261017，配对seed；整体任务等权、clean/randomized分开。'
         '逐任务检验为探索性，未校正多重比较。valid用于成功率分母；invalid_env/runtime_error及缺失配对单列于report.json。'
-        '未检出退化不等于非劣性证明。分类和视觉结论由用户决定。']
+        '分类和视觉结论由用户决定。']
     (output/'task_comparison.json').write_text(json.dumps(comparisons, indent=2))
     (output/'task_comparison.md').write_text('\n'.join(lines)+'\n')
     for name in ('jobs.json', 'scope.json'):

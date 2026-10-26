@@ -7,7 +7,7 @@
 | clean | 101/120，84.17% [77.50,90.00] | 101/120，84.17% [78.33,90.00] | 101/120，84.17% [78.33,90.00] |
 | randomized | 33/120，27.50% [21.67,34.17] | 38/120，31.67% [25.00,37.52] | 37/120，30.83% [24.17,37.50] |
 
-RTC−原始：clean 0pp，配对95% CI [−5.83,+5.83]、6 gained/6 lost、exact McNemar p=1；randomized +3.33pp [0,+7.50]、5 gained/1 lost、p=0.21875。RTC−组合：clean 0pp [−6.67,+5.85]、8/8、p=1；randomized −0.83pp [−5,+3.33]、3/4、p=1。尚无足够证据确认RTC成功率提升或优于组合基线，未检出退化不证明非劣性。
+RTC−原始：clean 0pp，配对95% CI [−5.83,+5.83]、6 gained/6 lost、exact McNemar p=1；randomized +3.33pp [0,+7.50]、5 gained/1 lost、p=0.21875。RTC−组合：clean 0pp [−6.67,+5.85]、8/8、p=1；randomized −0.83pp [−5,+3.33]、3/4、p=1。尚无足够证据确认RTC成功率提升或优于组合基线。
 
 六个任务的RTC clean成功数分别都等于原始，但hanging_mug/place_can_basket各有3 gained/3 lost，不是所有seed结果相同。randomized相对原始增量为basket +2成功、alarmclock/mug各+1，其余0。与组合相比，RTC clean的basket +5成功被mug −3、alarmclock/can_pot各−1抵消。逐任务差与CI/检验见task_comparison.md；所有逐任务检验为探索性，不进行多重比较后择优宣称显著。basket clean对组合bootstrap CI [5,50]pp但exact p=0.125，不能仅引用区间夸大证据。
 

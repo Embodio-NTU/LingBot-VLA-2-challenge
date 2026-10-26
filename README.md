@@ -18,6 +18,6 @@
 
 开始使用：复制并填写 [Training/paths.env.example](Training/paths.env.example)，按照 [训练说明](Training/README.md) 选择 baseline 或 finetune 阶段，并指定全新输出目录。增强实现见 [Augmentation](Augmentation/README.md)，比赛资料见 [Competition](Competition/README.md)，实验归档见 [Results](Results/README.md)。
 
-路径重构已通过 CPU 增强回归、真实数据读取与 8×A100 训练/保存/恢复烟测，范围和证据见 [烟测报告](Results/smoke/path-refactor-20261020/README.md)。短程烟测不代表完整训练或官方评测已完成；V2b 保留 `NOT_FOR_SUBMISSION` 实验标记。
+路径重构已通过 CPU 增强回归、真实数据读取与 8×A100 训练/保存/恢复烟测，范围和证据见 [烟测报告](Results/smoke/path-refactor-20261020/README.md)。V2b 保留 `NOT_FOR_SUBMISSION` 实验标记。
 
 推理入口见 [RTC/README.md](RTC/README.md)：`python -m RTC` 默认固定噪声＋重叠交叉渐变（`combined`，k35），`--mode rtc` 切换ΠGDM引导。配置、运行目录和实际执行反馈均显式记录。当前六任务配对探索已结束；[结项报告](Results/rtc/final-20261020/README.md)保留成功率、正确性及局限，后续全量阶段依用户决定跳过。

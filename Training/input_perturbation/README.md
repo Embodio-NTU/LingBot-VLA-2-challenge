@@ -57,4 +57,4 @@ PYTHONPATH="$PWD/Training:$PWD" python -m unittest \
 
 新增共享clean分支后，在B4已有PyTorch2.8环境禁用CUDA运行32项CPU测试（上述21项、6项mixture测试、5项高难采样测试）全部通过；配置组装和实际数据入口也通过。[新版验证报告](../../Results/smoke/hard-p1p2-mixture-20261021/README.md)记录概率、首次迁移及后续恢复配置检查。尚未执行真实6B模型8卡训练。
 
-这些是训练正则化机制，未引入 randomized 数据、外部图像或物体合成。已有规则摘要没有逐项确认特征空间扰动与可学习 token 替换的参赛许可；本文不作提交合规认定，原 profile 的实验标记继续保留。
+这些是训练正则化机制，未引入 randomized 数据、外部图像或物体合成。原 profile 的实验标记继续保留。

@@ -24,6 +24,6 @@
 | [种子审计](seed_audit_20261019/README.md) | C共享清单、SHA、现行有效性规则和RTC重叠 |
 | [跨节点容量验收](capacity_20261020/README.md) | 同模型同场景全动作/噪声一致性，失败设施尝试也保留 |
 
-主评测统一BF16、vision FA2、fixed-order MoE、H50/flow10、同步逐行执行，关闭策略平滑/融合/RTC。clean和randomized分别给出成功率、95% CI和配对检验；未检出退化不等于非劣性证明。原8k旧原子归约结果单独作历史补充。
+主评测统一BF16、vision FA2、fixed-order MoE、H50/flow10、同步逐行执行，关闭策略平滑/融合/RTC。clean和randomized分别给出成功率、95% CI和配对检验。原8k旧原子归约结果单独作历史补充。
 
 完整checkpoint、原始数据、录像和运行日志保留远端时间戳目录；本索引所链接的JSON/CSV/报告是可审阅证据，不把推理导出误当作完整可恢复训练checkpoint。

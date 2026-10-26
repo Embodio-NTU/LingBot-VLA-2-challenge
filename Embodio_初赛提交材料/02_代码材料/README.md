@@ -4,7 +4,7 @@
 
 本方案是 Embodio 的微调实现 **PrismLingBot**。V2 融合阶段将团队正式微调的 LingBot-VLA step-10500 视觉语言 prefix 与 `PrismWAM*` 集成，仅训练 adapter（投影及40层 gate offsets），共405步；此后统一称为 PrismLingBot。该策略集成显式未来深度预测与动作生成，深度及动作基础模块继承自 PrismWAM-Star。
 
-考虑到 PrismWAM 本身是一个很强的基线，我们计划同时提交融合方案 checkpoint 和独立的 D 组 step-16250 checkpoint（`depth_d_16250`）。若赛方认为融合方案不符合比赛从 LingBot-VLA 出发进行微调的初衷或相关规则，请将本次提交视为仅提交独立的 step-16250 checkpoint，并以该版本配套的结果和复现材料进行评审；融合方案不参与成绩认定。最终是否接受融合方案，以赛方判定为准。
+考虑到 PrismWAM 本身是一个很强的基线，我们计划同时提交融合方案 checkpoint 和独立的 D 组 step-16250 checkpoint（`depth_d_16250`）。若赛方认为融合方案不符合比赛从 LingBot-VLA 出发进行微调的初衷或相关规则，请将本次提交视为仅提交独立的 step-16250 checkpoint，并以该版本配套的结果和复现材料进行评审；融合方案不参与成绩认定。
 
 本包并列提供两个独立实现，由赛方选择采用哪一套模型及配套结果；不组合两个模型的成绩，也不按任务切换权重。**默认入口和顶层 `01_评测结果/results.json` 对应 PrismLingBot**。PrismWAM-Star 基础 checkpoint 来源为 Hugging Face 的 `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）；本团队融合训练后的参数及其来源另见融合说明。若赛方不接受融合方案，则使用独立 **D16250 fallback**，通过 `--variant lingbot_d16250` 显式选择。统一入口已包含两套实现，无需复制整套提交包。
 
@@ -15,7 +15,7 @@
 
 PrismLingBot 训练链路为 **V2 adapter 融合405步 → V3 继续训练500步，V2/V3 合计905步**。V3 从 V2 参数初始化，新增分段 residual 并训练视觉语言 prefix，重建优化器、采样器和学习率调度；两阶段各自保留600步的学习率周期。905 不包含更早的 LingBot step-10500 微调或其他初始化阶段。
 
-V3 使用 clean demonstration 的动作 flow 主损失，并加入 **PrismLingBot 内部冻结策略参考分支的自蒸馏正则**，以限制已继承动作行为的偏移。参考分支使用模型内冻结的公开 Star 基座，绕过 adapter/prefix 注入，提供停止梯度的动作及深度 velocity 目标；它不经过 V2 融合后的 prefix→adapter 路径。该术语描述内部一致性约束，规则适用性仍由赛方判断。精确损失、分支定义及代码字段映射见[训练目标说明](src/fusion/README.md#训练目标与内部策略参考分支)。PrismLingBot 评测使用当前观测的仿真深度，输入和冻结/可训练模块均在融合说明披露。
+V3 使用 clean demonstration 的动作 flow 主损失，并加入 **PrismLingBot 内部冻结策略参考分支的自蒸馏正则**，以限制已继承动作行为的偏移。参考分支使用模型内冻结的公开 Star 基座，绕过 adapter/prefix 注入，提供停止梯度的动作及深度 velocity 目标；它不经过 V2 融合后的 prefix→adapter 路径。该术语描述内部一致性约束。精确损失、分支定义及代码字段映射见[训练目标说明](src/fusion/README.md#训练目标与内部策略参考分支)。PrismLingBot 评测使用当前观测的仿真深度，输入和冻结/可训练模块均在融合说明披露。
 
 融合结果为 clean 462/500（92.4%）、randomized 346/500（69.2%），总体 808/1000（80.8%）；50 个任务、两个 setting、每单元 10 回合。这是本次 1000 回合评测，不等同于官方每单元 100 回合的完整 10000 回合预算。D16250 的 10000 回合结果为 67.88%。
 

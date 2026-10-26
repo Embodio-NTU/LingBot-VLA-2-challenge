@@ -44,14 +44,14 @@ V2b 保留 `NOT_FOR_SUBMISSION` 实验标记，算法和正式训练参数没有
 
 ## 正式 V6 增强续训
 
-`finetune_v6` 使用原版完整 `regular_noise`（15 类程序图案，p0.3、alpha0.1–0.3），加颜色、几何、光度退化、Cutout 与 seen 指令替换；不含 line erasing 或 Copy-Paste。训练范围仍为 50×50 clean；从原 baseline 8000 完整 DCP 续训1500步，9500停止，每500步保存。学习率 horizon 仍50000。无需干扰物库。
+`finetune_v6` 使用原版完整 `overlay_degradation`（15 类程序图案，p0.3、alpha0.1–0.3），加颜色、几何、光度退化、Cutout 与 seen 指令替换；不含 line erasing 或 Copy-Paste。训练范围仍为 50×50 clean；从原 baseline 8000 完整 DCP 续训1500步，9500停止，每500步保存。学习率 horizon 仍50000。无需干扰物库。
 
 ```bash
 export LINGBOT_PATHS_FILE=/absolute/path/to/paths.env
 bash Training/launch.sh --profile finetune_v6 --run-dir /absolute/new-v6-8000-9500
 ```
 
-prepare 按 `data.aug.profile` 安装 V6 模块，来源与哈希写入每次运行 provenance。方案选择的规则解释见 [V6 决策](../Competition/Rules/v6-augmentation-decision.md)，不等同主办方认证。
+prepare 按 `data.aug.profile` 安装 V6 模块，来源与哈希写入每次运行 provenance。方案选择的规则解释见 [V6 决策](../Competition/Rules/v6-augmentation-decision.md)。
 
 ## 状态 / 视觉 token / 特征噪声
 

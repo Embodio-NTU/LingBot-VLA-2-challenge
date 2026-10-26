@@ -10,7 +10,7 @@
 - A：归一化关节σ=0.03，夹爪高斯σ=0；A启用后25%概率将整体状态替换为可学习空状态（包括夹爪有效维度，padding为零），其余75%使用关节噪声。空状态总边际概率8.75%。原动作标签不改。
 - B：每个样本随机遮挡10–30%视觉patch，以可学习向量替换；主嵌入及全部DeepStack共享patch掩码，不改变序列长度、mRoPE位置或attention mask。
 - C：每个token按自身RMS乘以均匀采样的5–10%作为高斯σ，对主嵌入及DeepStack加噪；C先于B，B掩码位置最终使用可学习常量。
-- V6内部概率不变，regular_noise条件概率0.3，总边际概率10.5%。当前/未来帧和三个相机共享V6开关；teacher约定不变。clean分支不替换指令、不变换图像、不做A/B/C，`image_augment=false`。同一frame/epoch沿用确定性分支及触发组合；A/B/C具体噪声由已保存Torch RNG控制。推理eval关闭全部扰动。
+- V6内部概率不变，叠加退化条件概率0.3，总边际概率10.5%。当前/未来帧和三个相机共享V6开关；teacher约定不变。clean分支不替换指令、不变换图像、不做A/B/C，`image_augment=false`。同一frame/epoch沿用确定性分支及触发组合；A/B/C具体噪声由已保存Torch RNG控制。推理eval关闭全部扰动。
 - 8GPU、BF16、Muon、compile、seed42，mbs16/accum8/global1024；原cosine horizon50000，未重启学习率周期。
 - 首次阶段切换：严格恢复原model/optimizer/scheduler/已保存RNG，仅初始化新增可学习空状态/视觉掩码向量及其优化器状态（`initialize_input_perturbation=true`），**有意重置dataloader到epoch0/step0**，global_step保留9500。不能将50任务旧游标带入新加权流。
 
@@ -72,4 +72,4 @@ prepare对9500首次切换启用一次性新增向量迁移；对后续`--resume
 
 新版共享门控在B4的Python3.12/PyTorch2.8环境通过32项CPU测试及实际prepare验证，见 `Results/smoke/hard-p1p2-mixture-20261021/README.md`、`Operations/hard-p1p2-v6-20261021/mixture-validation.log`。10000样本观测增强分支49.46%、V6/A/B/C分别34.19%/34.82%/34.66%/14.98%。9500首次迁移及10000严格恢复配置均组装通过。检查目录 `/var/tmp/chenyuhong/lingbot-hard-mixture-check-20261021-9I7iEh` 同样借用了8k路径，只用于组装，不能用于正式训练。新版替代旧的V6 50%概率配置；尚未做真实6B模型8卡FSDP2迁移或GPU训练验证。
 
-语义标签是clean seen文本启发式提取，未声称视觉标注准确率；其影响有界。比赛规则解释沿用`Competition/Rules/v6-augmentation-decision.md`，不是主办方认证。
+语义标签是clean seen文本启发式提取，未声称视觉标注准确率；其影响有界。比赛规则解释沿用`Competition/Rules/v6-augmentation-decision.md`。

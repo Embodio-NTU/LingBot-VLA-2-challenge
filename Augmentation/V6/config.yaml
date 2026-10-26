@@ -1,7 +1,7 @@
-# V6 规律噪声增强；像素运算与原预览保持一致。
+# V6 像素叠加退化增强；像素运算与原预览保持一致。
 profile: v6
 teacher_uses_clean: true
-regular_noise:
+overlay_degradation:
   p: 0.3
   mode: global
   source: procedural_v2

@@ -1,4 +1,4 @@
-"""V6 deterministic CPU image augmentation with 规律噪声.
+"""V6 deterministic CPU image augmentation with 像素叠加退化.
 
 Per-camera RGB fields are blended over the whole frame with image luminance.
 The student receives geometry, colour, photometric degradation and Cutout;
@@ -110,7 +110,7 @@ def perlin_noise(rng, size=256, cells=8):
     return ((1-v)*((1-u)*dot(0,0)+u*dot(1,0))+v*((1-u)*dot(0,1)+u*dot(1,1))).astype(np.float32)
 
 
-def procedural_regular_noise(rng, size=256, kind=None):
+def procedural_overlay_field(rng, size=256, kind=None):
     y, x = np.mgrid[:size,:size].astype(np.float32)/size
     kind = int(rng.integers(8)) if kind is None else kind
     noise = cv2.resize(rng.random((16,16)).astype(np.float32), (size,size), interpolation=cv2.INTER_CUBIC)
@@ -406,13 +406,13 @@ GREY = ((105, 106, 108), (195, 195, 195))
 BEIGE = ((190, 172, 140), (238, 228, 208))
 
 
-RING_PALETTES = (((92, 58, 34), (140, 94, 58)), ((150, 104, 62), (205, 160, 110)), ((205, 172, 130), (236, 212, 176)))
+CONCENTRIC_PALETTES = (((92, 58, 34), (140, 94, 58)), ((150, 104, 62), (205, 160, 110)), ((205, 172, 130), (236, 212, 176)))
 
 
-CROSSHATCH_PALETTES = (((38, 46, 78), (72, 84, 124)), ((88, 92, 58), (130, 130, 88)), ((98, 40, 44), (142, 70, 70)), GREY, BEIGE)
+INTERLEAVED_PALETTES = (((38, 46, 78), (72, 84, 124)), ((88, 92, 58), (130, 130, 88)), ((98, 40, 44), (142, 70, 70)), GREY, BEIGE)
 
 
-SPECKLE_PALETTES = (((55, 55, 55), (95, 95, 95)), ((228, 228, 222), (250, 250, 246)), ((146, 78, 52), (186, 112, 80)),
+STIPPLED_PALETTES = (((55, 55, 55), (95, 95, 95)), ((228, 228, 222), (250, 250, 246)), ((146, 78, 52), (186, 112, 80)),
          ((186, 156, 88), (216, 186, 122)), ((108, 124, 108), (146, 162, 140)))
 
 
@@ -430,37 +430,37 @@ def _finish(image):
     return np.clip(image, 0, 255).astype(np.uint8)
 
 
-def ring_regular_noise(rng, size=256):
-    """Regular noise with warped rings, directional bands and segment boundaries."""
+def concentric_overlay_field(rng, size=256):
+    """Overlay field of warped concentric arcs, directional bands and segment boundaries."""
     y, x = np.mgrid[:size, :size].astype(np.float32) / size
-    planks = int(rng.integers(1, 5))
-    index = np.minimum((y * planks).astype(int), planks - 1)
-    cx, cy = rng.uniform(-1, 2, planks)[index], rng.uniform(-3, -1, planks)[index]
+    segments = int(rng.integers(1, 5))
+    index = np.minimum((y * segments).astype(int), segments - 1)
+    cx, cy = rng.uniform(-1, 2, segments)[index], rng.uniform(-3, -1, segments)[index]
     r = np.sqrt(((x - cx) * rng.uniform(.05, .2)) ** 2 + (y - cy) ** 2)
-    rings = (r * rng.uniform(12, 35) + _smooth(rng, 4, size) * rng.uniform(.5, 1.5)) % 1
-    streak = cv2.resize(rng.random((size, 6)).astype(np.float32), (size, size), interpolation=cv2.INTER_LINEAR)
-    v = np.clip(.8 * rings ** rng.uniform(3, 6) + .35 * (streak - .5), 0, 1)
-    seam = (y * planks) % 1 < 1.5 / size * planks if planks > 1 else np.zeros_like(y, bool)
-    light = _colour(rng, RING_PALETTES[int(rng.integers(len(RING_PALETTES)))])
-    image = light * (1 - v[..., None] * rng.uniform(.25, .45))
-    image[seam] *= .6
+    radial = (r * rng.uniform(12, 35) + _smooth(rng, 4, size) * rng.uniform(.5, 1.5)) % 1
+    bands = cv2.resize(rng.random((size, 6)).astype(np.float32), (size, size), interpolation=cv2.INTER_LINEAR)
+    v = np.clip(.8 * radial ** rng.uniform(3, 6) + .35 * (bands - .5), 0, 1)
+    boundary = (y * segments) % 1 < 1.5 / size * segments if segments > 1 else np.zeros_like(y, bool)
+    tone = _colour(rng, CONCENTRIC_PALETTES[int(rng.integers(len(CONCENTRIC_PALETTES)))])
+    image = tone * (1 - v[..., None] * rng.uniform(.25, .45))
+    image[boundary] *= .6
     return _finish(image)
 
 
-def vein_regular_noise(rng, size=256):
-    """Regular noise with sharp turbulent curves and low-frequency variation."""
+def filament_overlay_field(rng, size=256):
+    """Overlay field of sharp turbulent filaments over low-frequency variation."""
     y, x = np.mgrid[:size, :size].astype(np.float32) / size
     turbulence = sum(_smooth(rng, cells, size) / k for k, cells in ((1, 4), (2, 8), (4, 16), (8, 32)))
     a = rng.uniform(0, np.pi)
     t = (x * np.cos(a) + y * np.sin(a)) * rng.uniform(1, 3) + turbulence * rng.uniform(.3, .8)
-    vein = (1 - np.abs(np.sin(np.pi * t))) ** rng.uniform(10, 30)
+    ridge = (1 - np.abs(np.sin(np.pi * t))) ** rng.uniform(10, 30)
     base = _colour(rng, (LIGHT, BEIGE)[int(rng.integers(2))]) * (1 - .04 * turbulence[..., None])
-    veins = _colour(rng, ((80, 82, 86), (165, 165, 165)))
-    return _finish(base * (1 - vein[..., None]) + veins * vein[..., None])
+    ridge_colour = _colour(rng, ((80, 82, 86), (165, 165, 165)))
+    return _finish(base * (1 - ridge[..., None]) + ridge_colour * ridge[..., None])
 
 
-def grid_regular_noise(rng, size=256):
-    """Regular noise with square cells, boundary lines and per-cell intensity variation."""
+def cellular_overlay_field(rng, size=256):
+    """Overlay field of square cells with boundary lines and per-cell intensity variation."""
     n = int(rng.integers(2, 9))
     y, x = np.mgrid[:size, :size]
     iy, ix = y * n // size, x * n // size
@@ -469,64 +469,64 @@ def grid_regular_noise(rng, size=256):
     shade = 1 + rng.normal(0, .025, (n, n)).astype(np.float32)[iy, ix]
     image = np.where(((iy + ix) % 2 == 0)[..., None], first, second) * shade[..., None]
     width = rng.uniform(1, 3.5)
-    grout = ((y * n) % size < width * n) | ((x * n) % size < width * n)
-    image[grout] = first * rng.choice([rng.uniform(.55, .8), rng.uniform(1.05, 1.15)])
+    boundary = ((y * n) % size < width * n) | ((x * n) % size < width * n)
+    image[boundary] = first * rng.choice([rng.uniform(.55, .8), rng.uniform(1.05, 1.15)])
     return _finish(image + rng.normal(0, 1.5, image.shape[:2])[..., None])
 
 
-def crosshatch_regular_noise(rng, size=256):
-    """Regular noise with alternating orthogonal or diagonal shaded bands."""
+def interleaved_overlay_field(rng, size=256):
+    """Overlay field of alternating orthogonal or diagonal shaded bands."""
     t = int(rng.integers(3, 8))
     y, x = np.mgrid[:size, :size]
     over = ((x // t + y // t) % 2 == 0) if rng.random() < .5 else ((x // t - y // t) % 4 < 2)
     shade = np.where(over, np.sin(np.pi * (x % t + .5) / t), np.sin(np.pi * (y % t + .5) / t)).astype(np.float32)
-    warp = _colour(rng, CROSSHATCH_PALETTES[int(rng.integers(len(CROSSHATCH_PALETTES)))])
-    weft = warp * rng.uniform(.82, 1.0) if rng.random() < .8 else _colour(rng, CROSSHATCH_PALETTES[int(rng.integers(len(CROSSHATCH_PALETTES)))])
-    fibre = 1 + rng.normal(0, .04, (size // t + 1, size // t + 1)).astype(np.float32)[y // t, x // t]
-    image = np.where(over[..., None], warp, weft) * ((.72 + .28 * shade) * fibre)[..., None]
+    primary = _colour(rng, INTERLEAVED_PALETTES[int(rng.integers(len(INTERLEAVED_PALETTES)))])
+    secondary = primary * rng.uniform(.82, 1.0) if rng.random() < .8 else _colour(rng, INTERLEAVED_PALETTES[int(rng.integers(len(INTERLEAVED_PALETTES)))])
+    cell_jitter = 1 + rng.normal(0, .04, (size // t + 1, size // t + 1)).astype(np.float32)[y // t, x // t]
+    image = np.where(over[..., None], primary, secondary) * ((.72 + .28 * shade) * cell_jitter)[..., None]
     return _finish(image)
 
 
-def speckle_regular_noise(rng, size=256):
-    """Regular noise with multiscale elliptical speckles over a constant base."""
+def stippled_overlay_field(rng, size=256):
+    """Overlay field of multiscale elliptical stipples over a constant base."""
     image = np.empty((size, size, 3), np.float32)
     image[:] = _colour(rng, (LIGHT, GREY, BEIGE)[int(rng.integers(3))])
     image += rng.normal(0, 1.5, (size, size, 1))
-    speckle = rng.random() < .4
+    fine_mode = rng.random() < .4
     for _ in range(int(rng.integers(150, 500))):
-        r = rng.uniform(.5, 1.5) if speckle else 1 + 6 * rng.random() ** 2
+        r = rng.uniform(.5, 1.5) if fine_mode else 1 + 6 * rng.random() ** 2
         axes = (max(1, round(r)), max(1, round(r * rng.uniform(.5, 1))))
         centre = (int(rng.integers(size)), int(rng.integers(size)))
-        colour = _colour(rng, SPECKLE_PALETTES[int(rng.integers(len(SPECKLE_PALETTES)))]).tolist()
+        colour = _colour(rng, STIPPLED_PALETTES[int(rng.integers(len(STIPPLED_PALETTES)))]).tolist()
         cv2.ellipse(image, centre, axes, float(rng.uniform(0, 180)), 0, 360, colour, -1)
     return _finish(image)
 
 
-def directional_regular_noise(rng, size=256):
-    """Regular noise with fine directional streaks and low-frequency variation."""
+def anisotropic_overlay_field(rng, size=256):
+    """Overlay field of fine directional streaks and low-frequency variation."""
     base = _colour(rng, ((138, 140, 144), (205, 206, 208)), 2)
     streak = cv2.resize(rng.normal(0, 1, (size, 4)).astype(np.float32), (size, size), interpolation=cv2.INTER_LINEAR)
     fine = cv2.blur(rng.normal(0, 1, (size, size)).astype(np.float32), (31, 1))
-    sheen = _smooth(rng, 2, size) - .5
-    v = streak * rng.uniform(2, 6) + fine * rng.uniform(8, 16) + sheen * rng.uniform(10, 30)
+    low_freq = _smooth(rng, 2, size) - .5
+    v = streak * rng.uniform(2, 6) + fine * rng.uniform(8, 16) + low_freq * rng.uniform(10, 30)
     return _finish(base + v[..., None])
 
 
-def plain_regular_noise(rng, size=256):
-    """Low-amplitude regular noise over a nearly constant RGB field."""
-    box = (LIGHT, GREY, BEIGE, RING_PALETTES[2])[int(rng.integers(4))]
+def uniform_overlay_field(rng, size=256):
+    """Low-amplitude overlay field over a nearly constant RGB base."""
+    box = (LIGHT, GREY, BEIGE, CONCENTRIC_PALETTES[2])[int(rng.integers(4))]
     v = rng.normal(0, rng.uniform(.5, 3), (size, size)) + (_smooth(rng, 3, size) - .5) * rng.uniform(0, 10)
     return _finish(_colour(rng, box) + v[..., None])
 
 
-PROCEDURAL_V2 = (ring_regular_noise, vein_regular_noise, grid_regular_noise, crosshatch_regular_noise, speckle_regular_noise,
-                 directional_regular_noise, plain_regular_noise)
+PROCEDURAL_V2 = (concentric_overlay_field, filament_overlay_field, cellular_overlay_field, interleaved_overlay_field, stippled_overlay_field,
+                 anisotropic_overlay_field, uniform_overlay_field)
 
 
 # This immutable byte namespace preserves the original random draws after renaming.
-REGULAR_NOISE_STREAM_ID = bytes.fromhex('676c6f62616c5f74657874757265').decode('ascii')
-REGULAR_NOISE_ALPHA = (0.1, 0.3)
-REGULAR_NOISE_SOURCES = ('procedural', 'procedural_v2')
+OVERLAY_DEGRADATION_STREAM_ID = bytes.fromhex('676c6f62616c5f74657874757265').decode('ascii')
+OVERLAY_DEGRADATION_ALPHA = (0.1, 0.3)
+OVERLAY_DEGRADATION_SOURCES = ('procedural', 'procedural_v2')
 
 
 def enabled(config, policy_eval=False):
@@ -546,36 +546,36 @@ def sample_enabled(config, seed, epoch, index, policy_eval=False):
     return probability == 1.0 or sample_rng(seed, epoch, index, 'sample_gate').random() < probability
 
 
-def check_regular_noise(config):
-    """Validate the global, procedural regular-noise parameters."""
-    _section(config, ('p', 'mode', 'source', 'alpha'), 'regular_noise')
-    _number(config.get('p', .3), 'p', 0, 1, section='regular_noise')
+def check_overlay_degradation(config):
+    """Validate the global, procedural overlay-degradation parameters."""
+    _section(config, ('p', 'mode', 'source', 'alpha'), 'overlay_degradation')
+    _number(config.get('p', .3), 'p', 0, 1, section='overlay_degradation')
     if config.get('mode', 'global') != 'global':
-        raise ValueError('regular_noise.mode must be global')
-    if config.get('source', 'procedural') not in REGULAR_NOISE_SOURCES:
-        raise ValueError(f'regular_noise.source must be one of {REGULAR_NOISE_SOURCES}')
-    _interval(config.get('alpha', REGULAR_NOISE_ALPHA), 'alpha', 0, 1, section='regular_noise')
+        raise ValueError('overlay_degradation.mode must be global')
+    if config.get('source', 'procedural') not in OVERLAY_DEGRADATION_SOURCES:
+        raise ValueError(f'overlay_degradation.source must be one of {OVERLAY_DEGRADATION_SOURCES}')
+    _interval(config.get('alpha', OVERLAY_DEGRADATION_ALPHA), 'alpha', 0, 1, section='overlay_degradation')
 
 
-def make_regular_noise(config, rng):
+def make_overlay_degradation(config, rng):
     source = config.get('source', 'procedural')
     if source == 'procedural':
-        tile = procedural_regular_noise(rng)
+        tile = procedural_overlay_field(rng)
     elif source == 'procedural_v2':
         kind = int(rng.integers(8 + len(PROCEDURAL_V2)))
         if kind >= 8:
             return np.ascontiguousarray(np.rot90(PROCEDURAL_V2[kind - 8](rng), int(rng.integers(4))))
-        tile = procedural_regular_noise(rng, kind=kind)
+        tile = procedural_overlay_field(rng, kind=kind)
     else:
-        raise ValueError('Unsupported regular-noise source')
+        raise ValueError('Unsupported overlay-degradation source')
     tile = np.rot90(tile, int(rng.integers(4)))
     size = int(rng.integers(64, 257))
     tile = cv2.resize(tile, (size, size))
     return np.tile(tile, (math.ceil(256 / size), math.ceil(256 / size), 1))[:256, :256]
 
 
-def overlay_regular_noise(image, field, alpha):
-    """Blend one RGB regular-noise field using the image's own luminance."""
+def apply_overlay_degradation(image, field, alpha):
+    """Blend one RGB overlay-degradation field using the image's own luminance."""
     h, w = image.shape[:2]
     field = cv2.resize(field, (w, h)).astype(np.float32)
     img = image.astype(np.float32)
@@ -584,9 +584,9 @@ def overlay_regular_noise(image, field, alpha):
 
 
 class V6Augment:
-    """规律噪声 → geometry → colour → temperature/blur/JPEG → Cutout.
+    """像素叠加退化 → geometry → colour → temperature/blur/JPEG → Cutout.
 
-    Images are CHW tensors in the 0..255 range. Each camera has one regular-noise
+    Images are CHW tensors in the 0..255 range. Each camera has one overlay-degradation
     field; current and future views share all sampled augmentation parameters.
     """
 
@@ -598,8 +598,8 @@ class V6Augment:
             probability = config.get(operation, {}).get('p', .5 if operation == 'color' else .3)
             if not 0 <= probability <= 1:
                 raise ValueError(f'{operation}.p must be in [0,1]')
-        regular_noise = config.get('regular_noise', {})
-        check_regular_noise(regular_noise)
+        overlay_degradation = config.get('overlay_degradation', {})
+        check_overlay_degradation(overlay_degradation)
         self.occlusion = occlusion_config(config.get('occlusion'))
         self.photometric = photometric_config(config.get('photometric'))
         self.degradation = (photometric_params(self.photometric, sample_rng(seed, epoch, index, 'photometric'))
@@ -619,7 +619,7 @@ class V6Augment:
             (b0, b1), (c0, c1), (s0, s1) = (c.get('brightness', BRIGHTNESS), c.get('contrast', CONTRAST), c.get('saturation', SATURATION))
             self.color = (rng.uniform(b0, b1), rng.uniform(c0, c1), rng.uniform(s0, s1),
                           int(rng.integers(-4, 5)), rng.uniform(0, 2), rng.uniform(0, .5))
-        self.global_regular_noise = rng.random() < regular_noise.get('p', .3)
+        self.global_overlay_degradation = rng.random() < overlay_degradation.get('p', .3)
         # Preserve the disabled legacy operation's draw for instruction-swap alignment.
         rng.random()
         if not config.get('teacher_uses_clean', True):
@@ -628,11 +628,11 @@ class V6Augment:
     def observe_actions(self, item):
         self.idle_arm = detect_idle_arm(item, self.config.get('idle_arm', {}))
 
-    def regular_noise_params(self, camera):
-        config = self.config.get('regular_noise', {})
-        rng = sample_rng(*self._key, f'{REGULAR_NOISE_STREAM_ID}:{camera}')
-        alpha = float(rng.uniform(*config.get('alpha', REGULAR_NOISE_ALPHA)))
-        return make_regular_noise(config, rng), alpha
+    def overlay_degradation_params(self, camera):
+        config = self.config.get('overlay_degradation', {})
+        rng = sample_rng(*self._key, f'{OVERLAY_DEGRADATION_STREAM_ID}:{camera}')
+        alpha = float(rng.uniform(*config.get('alpha', OVERLAY_DEGRADATION_ALPHA)))
+        return make_overlay_degradation(config, rng), alpha
 
     def apply_pair(self, current, future=None):
         prefix = 'observation.images.'
@@ -651,12 +651,12 @@ class V6Augment:
             images = [uint8_hwc(tensor)]
             if future and camera in future:
                 images.append(uint8_hwc(future[camera]))
-            params = self.regular_noise_params(camera) if self.global_regular_noise else None
+            params = self.overlay_degradation_params(camera) if self.global_overlay_degradation else None
             for i, im in enumerate(images):
                 teacher = geometry(im, self.geom) if self.geom else im.copy()
                 student = im.copy()
                 if params is not None:
-                    student = overlay_regular_noise(student, *params)
+                    student = apply_overlay_degradation(student, *params)
                 if self.geom:
                     student = geometry(student, self.geom)
                 if self.color:
@@ -689,9 +689,9 @@ class V6Augment:
             geometry_images = [affine(image, scale, shift) if geometric else image.copy() for image in original]
             plans, metrics = rectangles(geometry_images, sample_rng(*self._key, f'strong:rectangles:{camera}'), strong['rectangles'])
             self.strong_metrics[camera] = metrics
-            noise_params = self.regular_noise_params(camera) if self.global_regular_noise else None
+            overlay_params = self.overlay_degradation_params(camera) if self.global_overlay_degradation else None
             for position, (image, teacher) in enumerate(zip(original, geometry_images)):
-                student = overlay_regular_noise(image, *noise_params) if noise_params else image.copy()
+                student = apply_overlay_degradation(image, *overlay_params) if overlay_params else image.copy()
                 if geometric:
                     student = affine(student, scale, shift)
                 if colour_active:

@@ -28,7 +28,7 @@ class V6Contracts(unittest.TestCase):
         return config
 
     def test_current_future_and_teacher(self):
-        config = self.config_with(regular_noise={'p': 1}, geometric={'p': 1}, occlusion={'p': 1})
+        config = self.config_with(overlay_degradation={'p': 1}, geometric={'p': 1}, occlusion={'p': 1})
         frames = self.frames()
         for i in range(6):
             context = aug.V6Augment(config, 42, 0, i)
@@ -42,7 +42,7 @@ class V6Contracts(unittest.TestCase):
                 self.assertFalse(torch.equal(student[c], teacher[c]))
 
     def test_qualified_camera_keys_apply_once(self):
-        config = self.config_with(regular_noise={'p': 1})
+        config = self.config_with(overlay_degradation={'p': 1})
         frames = self.frames()
         short = aug.V6Augment(config, 42, 3, 1).apply_pair(frames)
         qualified = aug.V6Augment(config, 42, 3, 1).apply_pair({'observation.images.' + k: v for k, v in frames.items()})
@@ -51,7 +51,7 @@ class V6Contracts(unittest.TestCase):
                 self.assertTrue(torch.equal(a[c], b['observation.images.' + c]))
 
     def test_camera_order_does_not_change_outputs(self):
-        config = self.config_with(regular_noise={'p': 1})
+        config = self.config_with(overlay_degradation={'p': 1})
         frames = self.frames()
         a = aug.V6Augment(config, 7, 2, 12).apply_pair(frames)[0]
         b = aug.V6Augment(config, 7, 2, 12).apply_pair(dict(reversed(list(frames.items()))))[0]
@@ -71,7 +71,7 @@ class V6Contracts(unittest.TestCase):
         self.assertTrue(torch.equal(state, context.perturb_state(state)))
 
     def test_disabled_noise_and_invalid_config(self):
-        config = self.config_with(regular_noise={'p': 0}, geometric={'p': 0}, color={'p': 0}, occlusion={'p': 0})
+        config = self.config_with(overlay_degradation={'p': 0}, geometric={'p': 0}, color={'p': 0}, occlusion={'p': 0})
         config['photometric'] = {}
         frames = self.frames()
         student, teacher, _, _ = aug.V6Augment(config, 42, 0, 1).apply_pair(frames)
@@ -80,7 +80,7 @@ class V6Contracts(unittest.TestCase):
             self.assertTrue(torch.equal(teacher[c], frames[c]))
         for changes in ({'p': -1}, {'p': 2}, {'alpha': [.3, .1]}, {'source': 'files'}, {'mode': 'mask'}):
             with self.assertRaises(ValueError):
-                aug.V6Augment(self.config_with(regular_noise=changes), 42, 0, 1)
+                aug.V6Augment(self.config_with(overlay_degradation=changes), 42, 0, 1)
 
 
 if __name__ == '__main__':

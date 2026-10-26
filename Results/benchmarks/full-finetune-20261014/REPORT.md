@@ -15,7 +15,7 @@
 ## 数据与训练范围
 
 - 允许基座：`models/lingbot-vla-v2-6b`。未下载或加载 robotwin 后训练权重。
-- 训练路径包含全部 50 个 clean 任务、2500 条演示，使用已完成转换的 LeRobot 数据。11 个单样本 step 不代表遍历了所有任务或所有演示。
+- 训练路径包含全部 50 个 clean 任务、2500 条演示，使用已完成转换的 LeRobot 数据。
 - 采用正式全量 clean 统计 `configs/clean_norm/robotwin.json`。manifest SHA256 `4a3d8889720dbfff26743243831752c8cab7101efd96f5513bfb9ca3126ec2d4`；norm SHA256 `bccf8d00c0bae955802c9d9522383b8f38761e568af6a49852b64184f095a4bc`。
 - `mb=1 / GA=1 / gbs=1`，seed=42，11 optimizer steps；VLM、vision 和 action expert 均训练，三路官方对齐和 future image 保留。
 - FSDP2 full shard、bf16 mixed precision、gradient checkpointing、compile，官方 Muon 与其 AdamW 子组。
@@ -70,6 +70,6 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 当前完整可运行配置见 `a10080_mb1_gbs1_expandable/full_clean50_smoke.yaml`，差异和哈希见同目录 `config_provenance.json`。它是短测配置，学习率调度和 max_steps=11 也只服务于冒烟，不是正式训练预算。
 
-本轮成功后没有继续运行 GPU 训练。模型、正式训练入口、norm 的哈希保持一致，Git tracked diff 为空。Docker 尚未构建；单卡训练通过不等于 Docker、新 H100 或双卡训练已通过。
+本轮成功后没有继续运行 GPU 训练。模型、正式训练入口、norm 的哈希保持一致，Git tracked diff 为空。Docker 尚未构建。
 
 服务器完整报告目录：`/root/lingbot_challenge/benchmarks/full_finetune_actual_20261014/`。

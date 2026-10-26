@@ -48,4 +48,4 @@ RTC为本次240个新回合；两种参考复用原表k35的480行。此前人�
 | place_can_basket/randomized | original | +10.0 [-10.0, 30.0] | 3 / 1 | 0.625 |
 | place_can_basket/randomized | combined | +5.0 [-10.0, 20.0] | 2 / 1 | 1 |
 
-bootstrap1000、RNG20261017，配对seed；整体任务等权、clean/randomized分开。逐任务检验为探索性，未校正多重比较。valid用于成功率分母；invalid_env/runtime_error及缺失配对单列于report.json。未检出退化不等于非劣性证明。分类和视觉结论由用户决定。
+bootstrap1000、RNG20261017，配对seed；整体任务等权、clean/randomized分开。逐任务检验为探索性，未校正多重比较。valid用于成功率分母；invalid_env/runtime_error及缺失配对单列于report.json。分类和视觉结论由用户决定。

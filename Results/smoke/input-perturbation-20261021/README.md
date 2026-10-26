@@ -22,4 +22,4 @@ PYTHONPATH="$PWD/Training:$PWD" python -m unittest \
 
 测试发现并修正了 ParameterList 的 compile 迭代兼容问题、DCP 优化器初始化 dummy step 导致新增参数 step=1 的问题，以及 CLI 将 `data.joints` 解析为字符串列表的差异。
 
-限制：不是完整 6B 模型或真实 Qwen mRoPE 内核测试；位置不变检查使用实际 prefix 构造方法与 stub 位置生成器。未验证 PyTorch 2.8、CUDA/Inductor、8 卡 FSDP2 分片续训、GPU 内存/吞吐和实际策略效果。模型扰动实现与验证不代表比赛方确认合规。
+限制：不是完整 6B 模型或真实 Qwen mRoPE 内核测试；位置不变检查使用实际 prefix 构造方法与 stub 位置生成器。未验证 PyTorch 2.8、CUDA/Inductor、8 卡 FSDP2 分片续训、GPU 内存/吞吐和实际策略效果。

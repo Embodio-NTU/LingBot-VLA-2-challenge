@@ -10,7 +10,7 @@
 
 ## 官方 JSON 格式
 
-`../../01_评测结果/lingbot_d16250/results.json` 严格沿用官方 JSON 模板：`schema_version: 1`、`team_id`、`results.clean/randomized.<task>.attempts/successes`。所有 100 个单元的 `attempts` 均为 100。原始 JSON 模板保存在 `official_results_template.json`，模板/ZIP SHA-256 见 `provenance.json`。未添加主办方模板之外的字段。格式核验不代表平台已接收或主办方已认可评测流程。
+`../../01_评测结果/lingbot_d16250/results.json` 严格沿用官方 JSON 模板：`schema_version: 1`、`team_id`、`results.clean/randomized.<task>.attempts/successes`。所有 100 个单元的 `attempts` 均为 100。原始 JSON 模板保存在 `official_results_template.json`，模板/ZIP SHA-256 见 `provenance.json`。未添加主办方模板之外的字段。
 
 ## 统计口径
 

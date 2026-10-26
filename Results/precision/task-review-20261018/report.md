@@ -35,7 +35,7 @@ lift_pot clean：5k 为 70%→20%，5 个 BF16 独有成功、0 个 FP32 独有�
 - 11k BF16 不完整：lift_pot 每设置仅 2 回合、place_fan 每设置仅 1 回合；未纳入上述完整组比较。匹配到的 6 对结果均一致。
 - 本次记录没有运行报错；配对场景 SHA256 一致，存在的原始 seed、instruction、policy seed 字段已核验。
 - BF16 视觉 attention 为 FlashAttention2，FP32 为 eager，硬件分布亦不同。因此比较的是现有两套推理配置，不能将差异全部归因于 dtype。
-- 每组只有 10 个场景；不显著不代表两精度等效。lift_pot random 全失败，未提供区分精度的有效信号。
+- 每组只有 10 个场景。lift_pot random 全失败，未提供区分精度的有效信号。
 - 未混入 policy seed 和场景不同的 k 消融，也未启动新评测或修改在运行的任务。
 
 证据：snapshot.json（逐条来源与原始结果字段）、pairs.json（配对成功/失败）、analysis.json（计数及检验）、analyze.py（可复算脚本）。

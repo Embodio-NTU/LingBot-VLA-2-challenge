@@ -21,7 +21,7 @@
 | 指定基座的 HF 快照 | `11c703bf6a5c1f45b3b69168482da11fdbba53d7` |
 | RoboTwin2.0 数据快照 | `3dc3b798668feb99ac61cc9086d84cbcc3d79186` |
 
-赛事指定资源仓库；上述 commit/revision 是本项目为复现固定的快照，不代表主办方强制指定这些版本。公开 API 已核验源码 358 文件、基座 23 项文件元数据、50 个 clean ZIP 元数据一致；未下载二进制进行重新校验。
+赛事指定资源仓库；上述 commit/revision 是本项目为复现固定的快照。公开 API 已核验源码 358 文件、基座 23 项文件元数据、50 个 clean ZIP 元数据一致；未下载二进制进行重新校验。
 
 **上游 example 使用 clean + randomized 混合训练。** 其训练列表、默认归一化统计和评测 checkpoint 示例不可直接视为比赛配置。团队的 clean-only 训练配置见 [Training](../Training/README.md)，实际增强见 [Augmentation](../Augmentation/README.md)；本目录上游代码保留原样。
 

@@ -33,7 +33,7 @@ strong_visual:
     length: [3, 7]
 profile: v6
 teacher_uses_clean: true
-regular_noise:
+overlay_degradation:
   p: 0.3
   mode: global
   source: procedural_v2

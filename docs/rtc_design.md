@@ -29,7 +29,7 @@
 
 **统一 clean 门槛（用户最新修正，取代旧阈值）：** 相对于原始无平滑基线 k=37，设成功率配对差值为 Δ_clean（候选减基线，百分点），95% CI 为 [l,u]。仅当 `u >= 0 且 Δ_clean >= -5` 时通过。即 CI 不完全落在 0 以下，且点估计不低于 −5 个百分点。C 在六任务 ×20 seed 的 clean 集上每配置最多 120 回合；不再使用“CI 下界 ≥ −3”。A/B 的同 k 分析用于筛选与机制归因，不能取代 C 对最佳原始基线 k=37 的门槛。
 
-D 及最终报告分别给出 clean、randomized 的 Δ 和 CI。“不显著”只写作**未检出退化**，不作非劣性或等效性证明。通过 clean 门槛后主要看 randomized 增益；综合均值不掩盖任一设置的变化。若 randomized 点估计最优候选与更稳健候选不同，报告两者证据；是否把两者都带入 D 由用户审核决定，不擅自扩大条件。探索集多次比较与样本选择的偏差必须披露。
+D 及最终报告分别给出 clean、randomized 的 Δ 和 CI。“不显著”只写作**未检出退化**。通过 clean 门槛后主要看 randomized 增益；综合均值不掩盖任一设置的变化。若 randomized 点估计最优候选与更稳健候选不同，报告两者证据；是否把两者都带入 D 由用户审核决定，不擅自扩大条件。探索集多次比较与样本选择的偏差必须披露。
 
 ## 2. 调查来源与可复核证据
 
@@ -220,7 +220,7 @@ v1 阻塞准备：click_bell、click_alarmclock、lift_pot、move_can_pot、plac
 | 项目 | 固定方法与通过条件 |
 | --- | --- |
 | 零引导严格回归 | 固定输入与显式 noise clone，原 sampler vs beta=0 兼容分支，全部 50×55 `torch.equal`；同 grad 内核的无引导实现也逐元素一致。不用近似误差冒充逐元素一致 |
-| 内核混杂筛查 | 原快内核 vs grad-zero：逐维报告误差；BF16 数值筛查为 `abs(Δz) <= 2^-7*max(1,abs(z_ref))`（active 全维），另报 ULP/物理 rad。通过只是数值筛查，不证明闭环等效；不通过保留独立控制并报告 |
+| 内核混杂筛查 | 原快内核 vs grad-zero：逐维报告误差；BF16 数值筛查为 `abs(Δz) <= 2^-7*max(1,abs(z_ref))`（active 全维），另报 ULP/物理 rad。通过是数值筛查；不通过保留独立控制并报告 |
 | VJP / 符号 / W 一次 | 可解析线性流及数值有限差分（FP64 toy），验证 `x-t*v`、负时间方向、W 非 W²、padding mask、端点稳定 |
 | 强引导近零 | 解析可收敛 toy，使用固定强度/步长组合，重叠 MSE<1e-6，无硬覆盖。**真实 BF16 10 步不能保证 beta 越大误差越小或精确为零**；真实强度扫必须有限且稳定，报告误差曲线。若用户将真实网络“近零”作为硬门槛，需要另定可达阈值，不能用覆盖伪造 |
 | 真实连续 pair | 相同固定 next-observation/noise，在 k 对应 e 的重叠段比较原始与 RTC；主要指标为 active 维 `sum(W*(Z-Y)^2)/sum(W)`，另报不加权、双臂/夹爪误差 |
@@ -231,7 +231,7 @@ v1 阻塞准备：click_bell、click_alarmclock、lift_pot、move_can_pot、plac
 
 真实误差下降按 pair 等权先聚合到 episode，再按 task-setting 等权；固定后不改变分母。下降率定义为 `1-MSE_RTC/MSE_base`（并报告绝对差），使用 episode cluster bootstrap 避免把同回合多个 pair 当独立样本。边界差检验同样保留 episode 聚类。默认 beta=5 不达标先查时间符号、归一化、Y 对齐、MoE backward、clip/缓存、BF16 与强度稳定区，不能直接把成功率结果用来豁免测试。
 
-若 kernel-zero 在 A 与原始相比有明显差异，则 D 加入同 k kernel-zero 控制。只有数值筛查通过且 A 的原始-vs-zero 配对 CI 包含 0 时可考虑省略，报告仍说明“未检出差异”不等于证明内核无影响。
+若 kernel-zero 在 A 与原始相比有明显差异，则 D 加入同 k kernel-zero 控制。只有数值筛查通过且 A 的原始-vs-zero 配对 CI 包含 0 时可考虑省略。
 
 ## 7. 指标、数值监控与 randomized 失败分类
 

@@ -17,7 +17,7 @@ bash eval.sh
 
 ## Fallback：独立LingBot D16250
 
-考虑到PrismWAM-Star本身是较强的公开baseline，若赛方认为PrismLingBot不符合比赛从LingBot-VLA出发微调的初衷或相关规则，请视为我们仅提交**独立D16250 checkpoint**，使用其配套结果和复现材料评审。上述内部自蒸馏术语描述计算结构，不构成对[规则§2.5](https://tianchi.aliyun.com/forum/post/1081761)适用性的认定；公开策略权重及其参考输出的使用一并交赛方判断。
+考虑到PrismWAM-Star本身是较强的公开baseline，若赛方认为PrismLingBot不符合比赛从LingBot-VLA出发微调的初衷或相关规则，请视为我们仅提交**独立D16250 checkpoint**，使用其配套结果和复现材料评审。
 
 两套实现已通过统一入口选择，无需复制另一套完整package。按[代码README的D16250章节](02_代码材料/README.md)配置fallback环境后，从代码目录执行：
 

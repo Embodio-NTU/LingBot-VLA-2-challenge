@@ -1,6 +1,6 @@
 # V7 强视觉增强
 
-V7 是本次 `strong_history` 对照组使用的强增广版本。复用 V6 规律噪声及确定性随机流，打包当前部署的像素实现和样本门控；版本名称为 V7，底层兼容配置仍使用 `profile: v6` 与 `strong_visual`。
+V7 是本次 `strong_history` 对照组使用的强增广版本。复用 V6 像素叠加退化及确定性随机流，打包当前部署的像素实现和样本门控；版本名称为 V7，底层兼容配置仍使用 `profile: v6` 与 `strong_visual`。
 
 每个样本有 10% 概率保留原图，90% 进入增强分支。下表概率均为进入增强分支后的条件概率。
 
@@ -12,7 +12,7 @@ V7 是本次 `strong_history` 对照组使用的强增广版本。复用 V6 规�
 | 高斯噪声 / 椒盐噪声 | 50% / 15% | 像素 sigma 3–12；椒盐比例 0.001–0.01 |
 | 高斯模糊 / 运动模糊 | 25% / 10%，互斥 | sigma 0.3–1.5、核 5；运动核长度 3–7 |
 | JPEG | 30% | 沿用已有质量 40–90 |
-| V6 regular noise | 30% | `procedural_v2`；alpha 0.1–0.3 |
+| V6 叠加退化 | 30% | `procedural_v2`；alpha 0.1–0.3 |
 
 矩形保护区由当前与未来 RGB 帧的 Lab 颜色和边缘启发式取并集；找不到安全区域时跳过，95% 是请求概率。该保护区不是语义分割准确性的保证。实现仅做像素退化与遮挡，不读取仿真 segmentation 或替换 sim 资产。规则依据见 [仿真规则](../../Competition/Rules/simulation-rules.md) 与 [V6 方案说明](../../Competition/Rules/v6-augmentation-decision.md)。
 

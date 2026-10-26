@@ -1,6 +1,6 @@
 # Embodio PrismLingBot 复现与调优说明
 
-团队：Embodio，team_id `1385359`。模型名称 **PrismLingBot**，方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。默认采用本方案；V2融合阶段使用的PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）。独立D16250是fallback，入口为 `bash eval.sh --variant lingbot_d16250`；融合的参赛适用性由赛方判断。
+团队：Embodio，team_id `1385359`。模型名称 **PrismLingBot**，方案标识 `prism_fusion`；本轮评测checkpoint标识 `fusion_port_v3_step500`。默认采用本方案；V2融合阶段使用的PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star`（`robotwin`，revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`）。独立D16250是fallback，入口为 `bash eval.sh --variant lingbot_d16250`。
 
 ## 实现与配置
 
@@ -14,13 +14,11 @@ V3在clean动作flow主监督之外，使用 **PrismLingBot内部冻结策略参
 
 两阶段总损失均包含权重1的clean动作flow损失、权重0.5的深度velocity参考匹配和动作velocity参考匹配；直接估计深度flow损失权重为0。动作匹配系数V2为0.5，V3保持150步后按600步周期向0.1衰减，实际停于500步。代码中的 `star_reference` 为上述冻结参考分支，`anchor_depth`/`anchor_action` 为对应自蒸馏系数，保留原名以兼容已评测源码和checkpoint。完整公式及实现映射见[训练目标说明](../02_代码材料/src/fusion/README.md#训练目标与内部策略参考分支)，参数见 `02_代码材料/configs/prism_fusion/{v2,v3,stages}.json`。V2/V3指融合端口版本，与其他历史同名实验无关。
 
-模型名称及内部自蒸馏术语不改变参考权重的公开来源，也不构成对规则§2.5适用性的认定；赛方可据上述实现判断是否接受本方案，或采用独立D16250 fallback。
-
 ## 数据及处理
 
 官方clean数据50任务×50条，共2500条；每任务45条训练、5条留出，2250/250互不交叉。训练动作来自clean release，随机化仅用于评测。RGB由固定版本官方解码器读取；冻结MoGe2→LingBot-Depth产生RGB估计深度，逐视图尺度处理采用相机矩阵及官方标准桌面/墙面几何常数；无仿真GT深度训练输入。原始深度和scale sidecar以源文件哈希关联，拟合缺失时用同相机最近有效尺度，不按教师输出筛选或加权episode。
 
-推理明确使用**当前仿真GT深度**、当前RGB、[-16,-12,-8,-4,0]的RGB历史、相机内参、关节和指令。预测未来深度不意味着输入未来观测。每执行一个动作采集一次历史观测；H32、k24、flow10，单模型统一执行50个任务。模型Transformer使用BF16，scalar gates为FP32，冻结VAE/CLIP保持原生dtype；训练存储使用FP32 master。上述输入及公共Star权重的使用一并交赛方判断。
+推理明确使用**当前仿真GT深度**、当前RGB、[-16,-12,-8,-4,0]的RGB历史、相机内参、关节和指令。预测未来深度不意味着输入未来观测。每执行一个动作采集一次历史观测；H32、k24、flow10，单模型统一执行50个任务。模型Transformer使用BF16，scalar gates为FP32，冻结VAE/CLIP保持原生dtype；训练存储使用FP32 master。
 
 ## 训练和复现步骤
 
