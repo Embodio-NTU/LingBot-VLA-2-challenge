@@ -1,0 +1,136 @@
+data:
+  aug:
+    color:
+      brightness:
+      - 0.75
+      - 1.1
+      contrast:
+      - 0.6
+      - 1.4
+      p: 0.5
+      saturation:
+      - 0.5
+      - 1.5
+    geometric:
+      max_shift: 0.04
+      min_area: 0.9
+      p: 0.3
+    idle_arm:
+      arm_key: action.arm.position
+      gripper_key: action.effector.position
+      threshold: 0.05
+    instruction_swap:
+      enabled: true
+    mixture:
+      clean_p: 0.5
+      state_p: 0.7
+      v6_p: 0.7
+      visual_mask_p: 0.7
+      visual_noise_p: 0.3
+    occlusion:
+      area:
+      - 0.02
+      - 0.1
+      aspect:
+      - 0.5
+      - 2.0
+      bias:
+        gripper_front_p: 0.3
+        head_region_y:
+        - 0.3
+        - 1.0
+        idle_focus_p: 0.3
+        wrist_front_region:
+        - 0.3
+        - 0.15
+        - 0.95
+        - 0.85
+      cameras:
+      - camera_top
+      - camera_wrist_left
+      - camera_wrist_right
+      count:
+      - 1
+      - 3
+      fill:
+        dark_value:
+        - 0
+        - 60
+        mode_p:
+          dark: 0.7
+          noise: 0.3
+      p: 0.5
+      rotation_deg: 15
+      shapes:
+      - rect
+      - ellipse
+      - rounded_rect
+    photometric:
+      jpeg:
+        p: 0.3
+        quality:
+        - 40
+        - 90
+      motion_blur:
+        angle_deg:
+        - 0
+        - 180
+        length:
+        - 3
+        - 7
+        p: 0.15
+      temperature:
+        p: 0.3
+        shift:
+        - -0.15
+        - 0.15
+    profile: v6
+    regular_noise:
+      alpha:
+      - 0.1
+      - 0.3
+      mode: global
+      p: 0.3
+      source: procedural_v2
+    sample_p: 1.0
+    state_noise:
+      enabled: false
+      std: 0.0
+    teacher_uses_clean: true
+  cameras:
+  - camera_top
+  - camera_wrist_left
+  - camera_wrist_right
+  chat_template: default
+  data_name: multi
+  data_root: null
+  data_tag: default
+  data_type: conversation
+  dataloader_type: native
+  datasets_type: vla
+  drop_last: true
+  hard_sampling_manifest: null
+  image_augment: false
+  image_keys: images
+  img_size: 256
+  joints:
+  - '{''arm.position'': 14}'
+  - '{''end.position'': 14}'
+  - '{''effector.position'': 2}'
+  max_seq_len: 2048
+  norm_stats_file: null
+  norm_type:
+  - '{''arm.position'': ''bounds_99_woclip''}'
+  - '{''end.position'': ''bounds_99_woclip''}'
+  - '{''effector.position'': ''bounds_99_woclip''}'
+  num_workers: 4
+  pin_memory: true
+  prefetch_factor: 4
+  prompt_type: global
+  robot_config_root: null
+  source_name: null
+  state_norm_type: none
+  text_keys: messages
+  train_path: null
+  train_size: 10000000
+  use_future_image: true

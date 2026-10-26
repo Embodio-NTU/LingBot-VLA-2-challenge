@@ -1,0 +1,17 @@
+{
+  "status": "PASS_FULL_CALIBRATED_CACHE",
+  "commit": "712475a8b682eacf32f6bc98b58dcd9fb0d6c89c",
+  "output_kind": "raw_depth_plus_per_view_scale_sidecars",
+  "manifest_sha256": "965b7f42128870353f757b11ee63a2b2446a970b6ecfad8be93ef78e056d3b6a",
+  "recipe_sha256": "1837555ce4cf5092218e73d6a71cdbb7bb34dbdc0a42a1138aa6a2ad2b15f308",
+  "calibration_method": "plane_mode_smallest_v1",
+  "ground_truth_used": false,
+  "calibration_source_sha256": "a69cb027157c24e2b9dced52e30860b68f1f6e9a2d905ecc69d1892d47dcdf52",
+  "tasks": 50,
+  "episodes": 2500,
+  "frames": 552287,
+  "views": 1656861,
+  "train_episodes": 2250,
+  "val_episodes": 250,
+  "fallback_views": 1294
+}

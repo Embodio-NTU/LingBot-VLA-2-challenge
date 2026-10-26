@@ -1,0 +1,85 @@
+{
+  "files": {
+    "THUSI-Lab/PrismWAM-Star/robotwin/action_stats.pt": {
+      "bytes": 2061,
+      "sha256": "2a4ca0120519bea8d03d5c0495640e40daa40e7dac48e0c00abc8bc074cf0546",
+      "uri": "https://huggingface.co/THUSI-Lab/PrismWAM-Star/resolve/4bee934a2e0c3b0244afadf0821e990e738d4c78/robotwin/action_stats.pt"
+    },
+    "THUSI-Lab/PrismWAM-Star/robotwin/config.yaml": {
+      "bytes": 1070,
+      "sha256": "93a91f2c438ae3ed448e1f8bb603ba8a31afcea14390dccd795f9dccfc2dea25",
+      "uri": "https://huggingface.co/THUSI-Lab/PrismWAM-Star/resolve/4bee934a2e0c3b0244afadf0821e990e738d4c78/robotwin/config.yaml"
+    },
+    "THUSI-Lab/PrismWAM-Star/robotwin/depth_vae.pt": {
+      "bytes": 253829195,
+      "sha256": "578136a6e1481c02e78c7d118b8fbfec0e8b5fcb9991f5873b85ff984f03c963",
+      "uri": "https://huggingface.co/THUSI-Lab/PrismWAM-Star/resolve/4bee934a2e0c3b0244afadf0821e990e738d4c78/robotwin/depth_vae.pt"
+    },
+    "THUSI-Lab/PrismWAM-Star/robotwin/policy.pt": {
+      "bytes": 37330493284,
+      "sha256": "bd9c95e04d760f06db040a4bc58b3752defdabd754ccc59e73fe3e25463d69bf",
+      "uri": "https://huggingface.co/THUSI-Lab/PrismWAM-Star/resolve/4bee934a2e0c3b0244afadf0821e990e738d4c78/robotwin/policy.pt"
+    },
+    "THUSI-Lab/PrismWAM-Star/robotwin/rgb_vae.pth": {
+      "bytes": 507609880,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981",
+      "uri": "https://huggingface.co/THUSI-Lab/PrismWAM-Star/resolve/4bee934a2e0c3b0244afadf0821e990e738d4c78/robotwin/rgb_vae.pth"
+    },
+    "Wan-AI/Wan2.1-I2V-14B-480P/models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth": {
+      "bytes": 4772359047,
+      "sha256": "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/resolve/6b73f84e66371cdfe870c72acd6826e1d61cf279/models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth"
+    },
+    "Wan-AI/Wan2.1-I2V-14B-480P/xlm-roberta-large/sentencepiece.bpe.model": {
+      "bytes": 5069051,
+      "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/resolve/6b73f84e66371cdfe870c72acd6826e1d61cf279/xlm-roberta-large/sentencepiece.bpe.model"
+    },
+    "Wan-AI/Wan2.1-I2V-14B-480P/xlm-roberta-large/special_tokens_map.json": {
+      "bytes": 280,
+      "sha256": "06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/resolve/6b73f84e66371cdfe870c72acd6826e1d61cf279/xlm-roberta-large/special_tokens_map.json"
+    },
+    "Wan-AI/Wan2.1-I2V-14B-480P/xlm-roberta-large/tokenizer.json": {
+      "bytes": 17082660,
+      "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/resolve/6b73f84e66371cdfe870c72acd6826e1d61cf279/xlm-roberta-large/tokenizer.json"
+    },
+    "Wan-AI/Wan2.1-I2V-14B-480P/xlm-roberta-large/tokenizer_config.json": {
+      "bytes": 418,
+      "sha256": "efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P/resolve/6b73f84e66371cdfe870c72acd6826e1d61cf279/xlm-roberta-large/tokenizer_config.json"
+    },
+    "Wan-AI/Wan2.2-TI2V-5B/google/umt5-xxl/special_tokens_map.json": {
+      "bytes": 6623,
+      "sha256": "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/google/umt5-xxl/special_tokens_map.json"
+    },
+    "Wan-AI/Wan2.2-TI2V-5B/google/umt5-xxl/spiece.model": {
+      "bytes": 4548313,
+      "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/google/umt5-xxl/spiece.model"
+    },
+    "Wan-AI/Wan2.2-TI2V-5B/google/umt5-xxl/tokenizer.json": {
+      "bytes": 16837417,
+      "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/google/umt5-xxl/tokenizer.json"
+    },
+    "Wan-AI/Wan2.2-TI2V-5B/google/umt5-xxl/tokenizer_config.json": {
+      "bytes": 61728,
+      "sha256": "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/google/umt5-xxl/tokenizer_config.json"
+    },
+    "Wan-AI/Wan2.2-TI2V-5B/models_t5_umt5-xxl-enc-bf16.pth": {
+      "bytes": 11361920418,
+      "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+      "uri": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth"
+    }
+  },
+  "prefix": {
+    "source": "Embodio formal LingBot step-10500 full DCP",
+    "manifest_sha256": "16eed99038b4f75bb65f66f7126a9424d53c4721bc07871c6f1f18f001c1bc20",
+    "extraction_script": "src/fusion/PrismWAMPort/extract_prefix.py"
+  },
+  "data_manifest_sha256": "965b7f42128870353f757b11ee63a2b2446a970b6ecfad8be93ef78e056d3b6a"
+}

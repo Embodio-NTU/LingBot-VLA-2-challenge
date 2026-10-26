@@ -1,0 +1,17 @@
+# Fusion model environment: versions read from the evaluation interpreter.
+# Install PyTorch/CUDA and FlashAttention separately as documented.
+transformers==4.57.3
+huggingface-hub==0.36.2
+safetensors==0.5.3
+numpy==2.2.6
+h5py==3.13.0
+pillow==11.1.0
+PyYAML==6.0.2
+einops==0.8.1
+sentencepiece==0.2.1
+ftfy==6.3.1
+opencv-python-headless==4.12.0.88
+hydra-core==1.3.2
+omegaconf==2.3.0
+rich==14.0.0
+tqdm==4.67.1

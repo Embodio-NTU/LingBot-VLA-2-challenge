@@ -1,0 +1,14 @@
+{
+  "checkpoint": "fusion_port_v3_step500",
+  "H": 32,
+  "k": 24,
+  "flow_steps": 10,
+  "depth_source": "simulator_ground_truth",
+  "precision": "checkpoint_native_mixed_precision",
+  "episodes_per_task_setting": 10,
+  "settings": [
+    "clean",
+    "randomized"
+  ],
+  "tasks": 50
+}

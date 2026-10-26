@@ -1,0 +1,132 @@
+# LingBot-VLA + PrismWAM-Star 融合方案
+
+本实现与独立 LingBot D16250 并列供赛方选择。融合是否符合指定基座的参赛边界，由赛方判定；如不接受，请采用 D16250 及其配套结果。两套结果、权重和入口不混用。本文中的 V2/V3 是融合端口版本，不是历史图像增强实验的同名版本。
+
+## 结构和训练记录
+
+以团队正式微调 LingBot step-10500 的视觉语言 prefix 为输入，经投影接入 PrismWAM-Star 的深度 image port。PrismWAM-Star 提供 RGB、深度和动作模块，融合输出动作来自其动作模块。它不是只为未改动的 LingBot 动作头添加一个深度教师。
+
+| 阶段 | 初始化 | 训练步数 | 可训练部分 |
+| --- | --- | --- | --- |
+| V2 `convex_replace_v2` | LingBot10500 + 冻结 Star；投影沿用历史 V1 的 regraft 初始化 | 405 updates | prefix 投影、40 层 gate offsets；LingBot prefix 冻结 |
+| V3 `segment_residual_v3` | V2 `checkpoint_00000405`，新建 optimizer/sampler/scheduler | 500 updates | 保留 V2 参数，新增 rank-8 分段 residual，并训练 LingBot prefix |
+
+**V2/V3 累计 905 updates**。此数不含 LingBot 的10500步或此前初始化实验。V3 是参数继承后新建训练 run，不是恢复 V2 的优化器/采样器。V2→V3 保留投影及全部40个gate offsets，新增 residual 初始函数为 identity。V3 保存 721 个 prefix 张量及46个adapter张量。
+
+两阶段各自的 cosine horizon 均为 **600**，warmup50，停止点分别405、500，不能把 horizon 改成停止点。AdamW：adapter lr1e-4→1e-5、betas(0.9,0.95)、weight decay0.01、clip norm1；V3 prefix lr为adapter的0.1倍，prefix weight decay0。global batch1024；历史V2 microbatch4、8卡时累积32，V3 microbatch1、8卡时累积128。弹性入口以1024样本划分每次更新，实际卡数变化时保持有效batch。seed分别20261024、20261026。配置见 `../../configs/prism_fusion/`。
+
+动作 flow loss权重1、teacher-depth flow loss权重0；两阶段 depth velocity anchor均为0.5。V2 action velocity anchor为0.5；V3先保持0.5至150步，随后按600步周期cosine衰减至0.1。anchor匹配同一输入下冻结Star的预测，不是额外环境交互。V3训练结束于500，尚未走到600步周期末端。
+
+## 数据和输入
+
+仅使用固定revision的2500条官方clean demonstrations；每任务45条训练、5条留出（2250/250），划分入口 `s1_data.split_episodes`，划分seed20261022。动作监督来自release动作，未用randomized示范训练。
+
+训练深度由未增强的clean RGB经冻结MoGe2→LingBot-Depth估计，再使用 `s1_calibration.py` 的 `plane_mode_smallest_v1` 做逐视图尺度校准。此实现使用release相机矩阵及官方标准场景的桌面/墙面几何常数；没有读取仿真GT depth作为训练标签。无法拟合的视图沿用同一相机最近有效帧的尺度，不丢弃或重加权训练episode。原始深度、尺度sidecar与clean源文件均绑定哈希。`assets/prism_fusion/recorded_calibration.json` 保存历史处理摘要。
+
+推理输入：三相机当前RGB、相机内参、14维关节状态、任务指令，以及**当前时刻对齐的仿真GT深度**。RGB历史为[-16,-12,-8,-4,0]，每执行一个原生动作记录一次观测；缺少早期历史时复制第一帧。不读取未来RGB或未来GT深度。H32、执行前24步后重观测、flow10，policy seed为候选seed+chunk index。模型内部可预测未来深度与动作；未来观测不作为推理输入。
+
+## 环境安装
+
+融合模型环境独立于D16250模型环境。已记录的评测环境：Python3.12.15、PyTorch2.10.0+cu128、torchvision0.25.0+cu128、Transformers4.57.3、FlashAttention2.8.3。其余直接依赖见 `../../env/fusion-requirements.txt`。模型服务每卡一实例，使用A10080GB，加载前要求至少72GiB空闲显存；历史完整任务由38个GPU槽位并发完成，提交入口可在一张卡上顺序执行。
+
+```bash
+# 从 02_代码材料 执行；新建个人环境，不更新共享环境。
+python3.12 -m venv /absolute/envs/fusion
+export FUSION_ENV=/absolute/envs/fusion
+export CUDA_HOME=/absolute/cuda-12.8
+export PATH="$CUDA_HOME/bin:$PATH"
+"$FUSION_ENV/bin/python" -m pip install --upgrade pip setuptools wheel packaging ninja
+"$FUSION_ENV/bin/python" -m pip install torch==2.10.0 torchvision==0.25.0 \
+  --index-url https://download.pytorch.org/whl/cu128
+"$FUSION_ENV/bin/python" -m pip install -r env/fusion-requirements.txt
+MAX_JOBS=8 "$FUSION_ENV/bin/python" -m pip install flash-attn==2.8.3 --no-build-isolation
+```
+
+运行使用随包PrismWAM源码（revision见 `PrismWAM/source_revision.json`），无需安装其上游默认训练依赖；保持Transformers4.57.3。深度预处理的MoGe/MDM扩展依赖按 `../../env/README.md` 中模型环境构建，其源码已包含于reference；可在该独立环境中设置本节PYTHONPATH运行预处理。GPU训练原记录使用B300；本包未重新进行905步训练或GPU全量评测，不声称不同GPU/内核逐位一致。
+
+仿真环境沿用 `../../env/README.md` 的独立Python3.10环境、CUDA12.8、Vulkan/FFmpeg和cuRobo0.7.8构建方式；构建固定 RoboTwin `ea8b21121ebb3cd201ff5b3fe361944ac94eda3f`，其`_base_task.py`和`put_bottles_dustbin.py`与本轮评测的专家源码哈希一致（入口会验证）。`FUSION_SIM_RUNTIME`下须有`env/`；FFmpeg/动态库可由环境或系统提供，也支持`local/usr/`布局。Vulkan可使用系统ICD、`ROBOTWIN_VULKAN_ICD`显式指定，或`local/vulkan/nvidia_icd.json`。评测平台、系统和驱动见复现报告的环境披露。没有本次实测构建的Dockerfile。
+
+按主环境说明执行`bash scripts/install_sim.sh`并准备资产后，在该**新建的个人安装**中增加原评测使用的兼容目录链接；如`task_config`已经存在则保留原目录并核对内容，不覆盖：
+
+```bash
+test -e "$ROBOTWIN_INSTALL/RoboTwin/task_config" || \
+  ln -s env_cfg/task_config "$ROBOTWIN_INSTALL/RoboTwin/task_config"
+```
+
+## 资产准备与运行目录
+
+1. 下载 `../../assets/prism_fusion.manifest.json` 列出的公开固定版本资产，按其中相对路径放到一个weights根目录。文件大小与SHA256可逐项校验；Star policy、RGB/depth VAE、CLIP、T5、tokenizer均为必需依赖。
+2. 准备正式LingBot10500完整DCP；可按主README前四阶段生成。执行下列prefix导出。基座与clean下载入口沿用主包 `../../assets/README.md`，融合release清单单独固定在 `assets/prism_fusion/`。
+3. 为训练准备官方clean根目录及包含 `XPolicyLab/utils/process_data.py` 的官方RGB解码源码（**XPolicyLab** revision `fa431ecd893ee706883e64fe5fe1464ec8cd928d`）。上述仿真安装已包含该子模块，可将`--decoder-root`指向其RoboTwin根目录。训练解码revision与仿真revision分别固定。
+
+```bash
+"$FUSION_ENV/bin/python" -B src/fusion/PrismWAMPort/extract_prefix.py \
+  --checkpoint /absolute/checkpoints/global_step_10500 --output /absolute/exports/prefix10500
+export FUSION_RUNTIME=/absolute/work/fusion-runtime
+"$FUSION_ENV/bin/python" -B src/fusion/prepare_runtime.py \
+  --output "$FUSION_RUNTIME" --weights /absolute/models/fusion-weights \
+  --prefix /absolute/exports/prefix10500 --verify-assets \
+  --decoder-root /absolute/source/robotwin-decoder --clean-root /absolute/data/official_clean
+export PYTHONPATH="$FUSION_RUNTIME/PrismWAMPort:$FUSION_RUNTIME/PrismWAM/src"
+export PRISMWAM_WEIGHTS_ROOT="$FUSION_RUNTIME/weights"
+```
+
+`prepare_runtime.py`只接受新目录，复制本包源码，链接明确指定的外部资产；无开发仓库或内部机器路径依赖。仅做评测时可以不传decoder/clean根目录。运行目录和输出置于提交包外。
+
+## clean深度缓存
+
+`"$FUSION_ENV/bin/python" -B src/fusion/PrismWAMPort/stage_clean.py --manifest assets/prism_fusion/clean_archives.manifest.json --root /absolute/data/official_clean` 可下载并校验50个官方clean归档；`audit_clean.py`核验每episode及指令。以下原始depth生成需要4或8张显式指定的空闲GPU，launcher核验占用并加锁；全量必须设置 `--limit 0`。
+
+```bash
+mkdir -p /absolute/work/gpu-locks
+"$FUSION_ENV/bin/python" -B "$FUSION_RUNTIME/PrismWAMPort/launch_depth.py" \
+  --root "$FUSION_RUNTIME" --manifest assets/prism_fusion/clean_episodes.manifest.json \
+  --out /absolute/data/raw-depth --run /absolute/work/depth-build \
+  --lock-root /absolute/work/gpu-locks --gpus GPU-UUID-1 GPU-UUID-2 GPU-UUID-3 GPU-UUID-4 \
+  --moge /absolute/models/MoGe-2-vitb-normal/model.pt \
+  --mdm /absolute/models/lingbot-depth/model.pt --tokens 1200 --batch 16 --limit 0
+"$FUSION_ENV/bin/python" -B src/fusion/finalize_data.py \
+  --corpus /absolute/data/official_clean --depth-root /absolute/data/raw-depth \
+  --output /absolute/data/calibrated-depth
+```
+
+`finalize_data.py`先验证原始缓存，生成尺度sidecar与45/5划分manifest，检查两组哈希、shape与有效尺度，最后写 `completion.json`；失败不伪造完成收据。原始缓存不覆盖。重新生成的manifest含本机路径，其文件哈希不必与历史绝对路径manifest相同。
+
+## V2 405 → V3 500入口
+
+```bash
+export FUSION_MANIFEST=/absolute/data/calibrated-depth/s1_manifest.json
+export FUSION_CALIBRATION=/absolute/data/calibrated-depth/completion.json
+export FUSION_LOCK_ROOT=/absolute/work/gpu-locks
+export FUSION_MAX_SECONDS=86400
+# 历史V2复现需该初始化资产；不可用随机投影冒充原始初始化。
+export FUSION_V2_INIT=/absolute/initialization/v1-to-v2.pt
+export FUSION_OUT=/absolute/runs/fusion-v2
+bash train.sh --variant prism_fusion v2
+export FUSION_V2_RUN="$FUSION_OUT"
+export FUSION_OUT=/absolute/runs/fusion-v3
+bash train.sh --variant prism_fusion v3
+```
+
+V2沿用历史V1投影warm-start；已有源V1 run时，可用 `s1_regraft.py --run <V1-run> --checkpoint checkpoint_00000190 --target convex_replace_v2 --out <new-init.pt>` 生成。V1 run或对应warm-start属于另行准备的初始化权重，当前Git包不包含；仅复现V3时可直接提供真实V2 step405完整run。`s1_regraft.py`读取源run的base、manifest及训练状态，不能拿单纯推理权重代替完整训练run。
+
+V3入口固定读取 `checkpoint_00000405` 并生成新的regraft文件，再训练至500。每阶段中断重启用相同 `FUSION_OUT` 加 `--resume`；此时恢复本阶段状态，不重新regraft。监督器只管理本次run拥有的进程，按原实现保存校验checkpoint并保留最近两个有效提交点；需要保存V2来源时，应在启动其他续训前另外备份step405。
+
+## 评测入口与待补权重
+
+本轮评测使用的格式是训练张量单文件safetensors及同目录 `SINGLE_COMPLETE.json`，仍需上述冻结资产和prefix基础张量。loader核对外层SHA256、内嵌tensor清单、721个prefix及46个adapter张量和关键源码，随后严格加载。**后续整合权重文件的格式及 `VERIFIED.json` 尚待提供**，本包不虚构它们，也不声明现有loader已适配未来不同格式。
+
+```bash
+export FUSION_CHECKPOINT=/absolute/exports/fusion-v3-step500/model.safetensors
+export FUSION_SIM_RUNTIME=/absolute/robotwin-install
+export FUSION_SIM_ROOT="$FUSION_SIM_RUNTIME/RoboTwin"
+export EVAL_OUTPUT=/absolute/eval/fusion-v3-step500
+bash eval.sh --variant prism_fusion
+# 可选正式100/单元预算：使用新EVAL_OUTPUT，再设置 EPISODES_PER_CELL=100。
+```
+
+默认复现本次10回合/单元预算，50任务×2setting共1000回合，并从归档episodes.csv读取各单元的实际seed集合（不读取成功标签作为选择条件）。这些seed来自原分布式评测，不能替换成顺序0–9后声称重放同一组回合；归档seed若在当前环境变得不可行，入口保留记录并停止。使用`--fresh-seeds`或非10回合预算时，改用从`--seed-start`起的顺序候选seed。
+
+单任务烟测可加 `--tasks adjust_bottle --settings clean` 并设置 `EPISODES_PER_CELL=1`。每次运行要求新输出目录，端口占用或资源缺失会拒绝启动；运行错误保留日志并停止，不作为失败/无效场景吞掉。专家不可行场景单独记录，策略成功/失败均计入有效回合。完整50任务×2setting才写官方字段格式的results.json，summary另记预算；只有target100才标记官方10000预算完成。GPU/内核差异仍可能改变重放结果。
+
+提交归档为clean462/500、randomized346/500、总体808/1000（80.8%），不与D16250的10000回合预算混称同等样本量。归档校验：`python3 ../04_复现与调优说明/evaluation_prism_fusion/verify_results.py`（从代码目录执行）。

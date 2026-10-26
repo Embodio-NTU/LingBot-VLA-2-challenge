@@ -1,0 +1,21 @@
+{
+  "implementation": "prism_fusion",
+  "lingbot_initial_step": 10500,
+  "stages": [
+    {
+      "name": "v2",
+      "topology": "convex_replace_v2",
+      "stop_updates": 405,
+      "schedule_updates": 600
+    },
+    {
+      "name": "v3",
+      "topology": "segment_residual_v3",
+      "initialize_from_v2_step": 405,
+      "stop_updates": 500,
+      "schedule_updates": 600,
+      "new_optimizer_and_sampler": true
+    }
+  ],
+  "cumulative_v2_v3_updates": 905
+}

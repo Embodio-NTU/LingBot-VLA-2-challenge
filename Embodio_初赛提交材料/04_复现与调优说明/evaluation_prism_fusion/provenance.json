@@ -1,0 +1,26 @@
+{
+  "report_sha256": "2f408b44c230e7dcf447b5129d99347739b4f677d012a5d1b8f909848284c91a",
+  "ledger_snapshot_sha256": "9fdc17a87ae546e2fc05c6b6aed5eaa518886f6dabbb2a73a10061f38265e037",
+  "selection": "first 10 accepted seeds ascending in each task/setting, independent of outcomes",
+  "recorded_checkpoint_sha256": "ead99c7fc9c99bfc88c44a1c700fc2a850d319a3eb44c22efe86f9c9826274a1",
+  "merged_checkpoint_verification": "deferred; no VERIFIED.json generated",
+  "protocol": {
+    "checkpoint": "fusion_port_v3_step500",
+    "H": 32,
+    "k": 24,
+    "flow_steps": 10,
+    "depth_source": "simulator_ground_truth",
+    "precision": "checkpoint_native_mixed_precision",
+    "episodes_per_task_setting": 10,
+    "settings": [
+      "clean",
+      "randomized"
+    ],
+    "tasks": 50
+  },
+  "training_stages": {
+    "v2_updates": 405,
+    "v3_updates": 500,
+    "cumulative_updates": 905
+  }
+}

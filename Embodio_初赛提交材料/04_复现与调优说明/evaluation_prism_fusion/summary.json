@@ -1,0 +1,25 @@
+{
+  "implementation": "prism_fusion",
+  "checkpoint": "fusion_port_v3_step500",
+  "complete_for_recorded_budget": true,
+  "episodes_per_task_setting": 10,
+  "summary": {
+    "clean": {
+      "episodes": 500,
+      "successes": 462,
+      "success_rate": 0.924
+    },
+    "randomized": {
+      "episodes": 500,
+      "successes": 346,
+      "success_rate": 0.692
+    },
+    "overall": {
+      "episodes": 1000,
+      "successes": 808,
+      "success_rate": 0.808
+    }
+  },
+  "pending_runtime_reviews": 0,
+  "official_100_episode_budget_complete": false
+}

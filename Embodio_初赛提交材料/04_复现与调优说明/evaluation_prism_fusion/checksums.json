@@ -1,0 +1,9 @@
+{
+  "01_评测结果/prism_fusion/results.json": "a4481ff77ed07438bb4ede47c2d0857c760174f52f17acbf93a2a3f320febac5",
+  "02_代码材料/configs/prism_fusion/stages.json": "f3cd76e09a20996f1016d6c6eec48312e3a3d99f0c4dea1ad6df4c88029722c3",
+  "04_复现与调优说明/evaluation_prism_fusion/README.md": "b9bfe2dd8fd940ec16c83ec9f8dc9ae5cb8312b943484d83a3e52fe90b4b1565",
+  "04_复现与调优说明/evaluation_prism_fusion/episodes.csv": "569a35691b9e92caa47182c5ab8dca76b579ac397ba361c93aa40bc90c761565",
+  "04_复现与调优说明/evaluation_prism_fusion/provenance.json": "d3b3f09350b609475bf921229e8936150b5c464c68a209473350ee22591d05a7",
+  "04_复现与调优说明/evaluation_prism_fusion/summary.json": "7a6b0d474191d650ba3e40655683f6cb8c909ae720ecac31b05f13d46d586ed3",
+  "04_复现与调优说明/evaluation_prism_fusion/verify_results.py": "97640877ea580bb3dfa6244f9d8a31c723593b93bf79031a0a525d86bf330dd4"
+}
