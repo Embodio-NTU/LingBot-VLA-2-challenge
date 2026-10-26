@@ -1,6 +1,6 @@
 # PrismLingBot 融合与策略微调方案
 
-PrismLingBot 是提交包的**默认方案**，实现标识保持 `prism_fusion`。PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star` 的 `robotwin`，固定revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`；团队以此与LingBot10500进行V2融合训练，之后的集成策略统一称为PrismLingBot。独立 LingBot D16250 作为fallback供赛方选择，入口为 `bash eval.sh --variant lingbot_d16250`。融合是否符合指定基座的参赛边界，由赛方判定；如不接受，请采用 D16250 及其配套结果。两套结果、权重和入口不混用。本文中的 V2/V3 是融合端口版本，不是历史图像增强实验的同名版本。
+PrismLingBot 是提交包的**默认方案**，实现标识保持 `prism_fusion`。PrismWAM-Star基础checkpoint来源为Hugging Face `THUSI-Lab/PrismWAM-Star` 的 `robotwin`，固定revision `4bee934a2e0c3b0244afadf0821e990e738d4c78`；团队以此与LingBot10500进行V2融合训练，之后的集成策略统一称为PrismLingBot。独立 LingBot D16250 作为fallback供赛方选择，入口为 `bash eval.sh --variant lingbot_d16250`。如不接受融合方案，请采用 D16250 及其配套结果。两套结果、权重和入口不混用。本文中的 V2/V3 是融合端口版本，不是历史图像增强实验的同名版本。
 
 V2/V3主方法、训练环境、独立的历史初始化来源及复现限制见 [fusion500训练披露](../../../04_复现与调优说明/fusion500_training.md)。
 
@@ -19,13 +19,13 @@ V2为adapter融合阶段：以团队正式微调 LingBot step-10500 的视觉语
 
 ## 训练目标与内部策略参考分支
 
-V2 adapter融合与V3 PrismLingBot策略微调均以clean demonstration动作作为主监督。V3同时采用 **PrismLingBot内部冻结策略参考分支的自蒸馏正则**，用于限制微调时已继承动作行为的偏移，并保持深度预测的一致性；这是训练目标的设计目的，不代表已单独验证该项带来的性能收益。
+V2 adapter融合与V3 PrismLingBot策略微调均以clean demonstration动作作为主监督。V3同时采用 **PrismLingBot内部冻结策略参考分支的自蒸馏正则**，用于限制微调时已继承动作行为的偏移，并保持深度预测的一致性。
 
 学习分支经过视觉语言prefix及adapter，冻结策略参考分支复用同一模型内的基础RGB/深度/动作模块、绕过adapter/prefix注入，并关闭仅用于训练的深度条件dropout。参考分支在相同带噪输入和时间步上生成动作及深度velocity目标，执行 `no_grad`/`detach`；匹配误差经学习分支反传至adapter，V3还反传至可训练prefix。参考权重沿用上述公开Star基座，不经过V2融合后的prefix→adapter路径。这里的“内部自蒸馏”特指这两条前向路径的一致性约束。
 
 总损失为 `L = L_action(clean) + 0 × L_depth(estimated) + 0.5 × R_depth + w_action(t) × R_action`。`R_depth`、`R_action`按 `flow_loss` 的时间步权重和有效位mask，匹配参考分支的相应velocity。直接估计深度flow损失系数为0，但深度仍参与带噪输入与参考匹配。V2的 `w_action=0.5`；V3在前150步保持0.5，随后按600步周期cosine向0.1衰减，训练停止于500，尚未走到周期末端。
 
-为保持已评测checkpoint及源码校验兼容，代码沿用 `star_reference`、`uses_star_anchor`、`anchor_depth`、`anchor_action` 名称，分别对应上述参考分支、正则开关、深度及动作匹配系数；实现见 `PrismWAMPort/s1_runtime.py` 的 `loss`/`star_reference`。MoGe2→LingBot-Depth的感知预处理用途单独见下节。上述术语及模型集成方式不构成对[规则§2.5](https://tianchi.aliyun.com/forum/post/1081761)的合规认定；公开策略权重和参考输出的使用由赛方判断，如不接受则采用D16250 fallback。
+为保持已评测checkpoint及源码校验兼容，代码沿用 `star_reference`、`uses_star_anchor`、`anchor_depth`、`anchor_action` 名称，分别对应上述参考分支、正则开关、深度及动作匹配系数；实现见 `PrismWAMPort/s1_runtime.py` 的 `loss`/`star_reference`。MoGe2→LingBot-Depth的感知预处理用途单独见下节。
 
 ## 数据和输入
 
